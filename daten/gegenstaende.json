@@ -1,0 +1,351 @@
+{
+ "schema": 1,
+ "_erklaerung": [
+  "Gegenstände sind Vokabeln (neu in 1.8.1, Phase 5c). art: fund = liegt in der Welt (Fundort über fund: id an einem Objekt in gebiete.js), kleidung = im Mercado zu kaufen (kosmetisch, slot kopf|augen|hals|oberteil, Farben für die Grafik), training = im Mercado sichtbar, Wirkung (wirkt: atk|def|lp) folgt später, verkauf: false = noch nicht käuflich.",
+  "preis: Fortuna (vorläufig). fundText: Text beim Fund, [[…]] = Spanisch. hinweis: Merkhilfe im Inventar.",
+  "Gegenstände zählen (vorläufig) nicht zu den 97 Wörtern der Unidad 1, nicht zum Wortzähler und nicht zum Dojo.",
+  "art belohnung (1.9): Gegenstände, die es nur als Quest-Belohnung gibt.",
+  "2.9.1: art kampf = Kampf-Items (im Mercado, teuer, höchstens maxImBesitz Stück; im Kampf über den Knopf „Items“, kostet die Runde, höchstens kampfItems.maxProKampf je Kampf). wirkung.typ: heilen (anteil der LP), atk (anteil mehr ATK bis Kampfende), schutz (anteil weniger Schaden bis Kampfende), netz (Fangen schon unter fangLpUnter, fangAufgabenWeniger Aufgaben weniger; nur Wildkämpfe). Trainingsitems wirken dauerhaft auf den Begleiter: plus je Benutzung, höchstens max je Monster."
+ ],
+ "_vorlaeufig": true,
+ "gegenstaende": [
+  {
+   "id": "g_flor",
+   "es": "la flor",
+   "de": "die Blume",
+   "art": "fund",
+   "fundText": "Zwischen den Blättern blüht eine einzelne rote Blume: [[la flor]]. Du nimmst sie vorsichtig mit.",
+   "hinweis": "Plural: las flores."
+  },
+  {
+   "id": "g_naranja",
+   "es": "la naranja",
+   "de": "die Orange",
+   "art": "fund",
+   "fundText": "Ganz oben in der Kiste liegt eine besonders schöne Orange: [[la naranja]]. Die Händlerin nickt dir zu – nimm sie ruhig.",
+   "hinweis": "naranja = Orange (Frucht und Farbe)."
+  },
+  {
+   "id": "g_aceituna",
+   "es": "la aceituna",
+   "de": "die Olive",
+   "art": "fund",
+   "fundText": "Neben dem Fass ist eine Olive heruntergefallen: [[la aceituna]]. Sie glänzt dunkelgrün.",
+   "hinweis": "Der Olivenbaum heißt el olivo."
+  },
+  {
+   "id": "g_manzana",
+   "es": "la manzana",
+   "de": "der Apfel",
+   "art": "fund",
+   "fundText": "Zwischen den Orangen liegt ein einzelner roter Apfel: [[la manzana]].",
+   "hinweis": "manzana ist weiblich: la manzana."
+  },
+  {
+   "id": "g_moneda",
+   "es": "la moneda",
+   "de": "die Münze",
+   "art": "fund",
+   "fundText": "Am Rand des Brunnens glitzert etwas: eine alte Münze, [[la moneda]].",
+   "hinweis": "Plural: las monedas."
+  },
+  {
+   "id": "g_miel",
+   "es": "la miel",
+   "de": "der Honig",
+   "art": "fund",
+   "fundText": "Neben dem Bienenstock steht ein kleines Glas Honig mit einem Zettel: „Für dich“. [[La miel]].",
+   "hinweis": "Achtung: la miel ist weiblich, anders als „der Honig“."
+  },
+  {
+   "id": "g_pluma",
+   "es": "la pluma",
+   "de": "die Feder",
+   "art": "fund",
+   "fundText": "In der Rinde steckt eine lange, bunte Feder: [[la pluma]].",
+   "hinweis": "la pluma kann auch „Füller“ heißen."
+  },
+  {
+   "id": "g_pelota",
+   "es": "la pelota",
+   "de": "der Ball",
+   "art": "fund",
+   "fundText": "Tief im Busch liegt ein vergessener Ball: [[la pelota]].",
+   "hinweis": "la pelota ist weiblich."
+  },
+  {
+   "id": "g_pan",
+   "es": "el pan",
+   "de": "das Brot",
+   "art": "fund",
+   "fundText": "Auf der Decke liegt ein frisches Brot und ein Zettel: „Bedien dich!“ [[El pan]].",
+   "hinweis": ""
+  },
+  {
+   "id": "g_agua",
+   "es": "el agua",
+   "de": "das Wasser",
+   "art": "fund",
+   "fundText": "Du füllst eine kleine Flasche mit kühlem Wasser: [[el agua]].",
+   "hinweis": "agua ist weiblich, steht aber mit el: el agua fría."
+  },
+  {
+   "id": "g_llave",
+   "es": "la llave",
+   "de": "der Schlüssel",
+   "art": "fund",
+   "fundText": "Unter den Zweigen blitzt etwas Metallisches: ein alter Schlüssel, [[la llave]]. Wozu er wohl passt?",
+   "hinweis": "la llave ist weiblich."
+  },
+  {
+   "id": "g_lapiz",
+   "es": "el lápiz",
+   "de": "der Bleistift",
+   "art": "fund",
+   "fundText": "Aus dem Rucksack ragt ein angespitzter Bleistift: [[el lápiz]]. Den kann man immer brauchen.",
+   "hinweis": "Plural: los lápices."
+  },
+  {
+   "id": "g_libro",
+   "es": "el libro",
+   "de": "das Buch",
+   "art": "fund",
+   "fundText": "Unter den Heften liegt ein kleines Buch mit leeren Seiten: [[el libro]].",
+   "hinweis": ""
+  },
+  {
+   "id": "g_goma",
+   "es": "la goma",
+   "de": "der Radiergummi",
+   "art": "fund",
+   "fundText": "Zwischen den zerknüllten Zetteln liegt ein Radiergummi: [[la goma]].",
+   "hinweis": "Ganz genau: la goma de borrar."
+  },
+  {
+   "id": "g_limon",
+   "es": "el limón",
+   "de": "die Zitrone",
+   "art": "fund",
+   "fundText": "In der Obstschale liegt eine leuchtend gelbe Zitrone: [[el limón]].",
+   "hinweis": "Plural: los limones (ohne Akzent)."
+  },
+  {
+   "id": "k_gorra",
+   "es": "la gorra",
+   "de": "die Kappe",
+   "art": "kleidung",
+   "slot": "kopf",
+   "preis": 25,
+   "farbe": "#1f8a86",
+   "farbeS": "#14605d"
+  },
+  {
+   "id": "k_sombrero",
+   "es": "el sombrero",
+   "de": "der Hut",
+   "art": "kleidung",
+   "slot": "kopf",
+   "preis": 40,
+   "farbe": "#ecd391",
+   "farbeS": "#c9ad62",
+   "band": "#b8402e"
+  },
+  {
+   "id": "k_gafas",
+   "es": "las gafas de sol",
+   "de": "die Sonnenbrille",
+   "art": "kleidung",
+   "slot": "augen",
+   "preis": 30,
+   "farbe": "#1c1c24"
+  },
+  {
+   "id": "k_bufanda",
+   "es": "la bufanda",
+   "de": "der Schal",
+   "art": "kleidung",
+   "slot": "hals",
+   "preis": 20,
+   "farbe": "#e8424a",
+   "farbeS": "#ffd23f"
+  },
+  {
+   "id": "k_camiseta_roja",
+   "es": "la camiseta roja",
+   "de": "das rote T-Shirt",
+   "art": "kleidung",
+   "slot": "oberteil",
+   "preis": 35,
+   "farbe": "#d64545"
+  },
+  {
+   "id": "k_camiseta_verde",
+   "es": "la camiseta verde",
+   "de": "das grüne T-Shirt",
+   "art": "kleidung",
+   "slot": "oberteil",
+   "preis": 35,
+   "farbe": "#3f9a4a"
+  },
+  {
+   "id": "i_tirita",
+   "es": "la tirita",
+   "de": "das Pflaster",
+   "art": "kampf",
+   "preis": 45,
+   "wirkung": {
+    "typ": "heilen",
+    "anteil": 0.35
+   },
+   "hinweis": "Plural: las tiritas. In Lateinamerika sagt man oft la curita."
+  },
+  {
+   "id": "i_zumo",
+   "es": "el zumo",
+   "de": "der Saft",
+   "art": "kampf",
+   "preis": 100,
+   "wirkung": {
+    "typ": "heilen",
+    "anteil": 0.75
+   },
+   "hinweis": "el zumo de naranja = der Orangensaft."
+  },
+  {
+   "id": "i_cafe",
+   "es": "el café",
+   "de": "der Kaffee",
+   "art": "kampf",
+   "preis": 80,
+   "wirkung": {
+    "typ": "atk",
+    "anteil": 0.25
+   },
+   "hinweis": "Mit Akzent: el café."
+  },
+  {
+   "id": "i_casco",
+   "es": "el casco",
+   "de": "der Helm",
+   "art": "kampf",
+   "preis": 80,
+   "wirkung": {
+    "typ": "schutz",
+    "anteil": 0.3
+   },
+   "hinweis": "el casco: auch der Fahrradhelm."
+  },
+  {
+   "id": "i_red",
+   "es": "la red",
+   "de": "das Netz",
+   "art": "kampf",
+   "preis": 70,
+   "wirkung": {
+    "typ": "netz"
+   },
+   "hinweis": "la red: auch das Internet-Netz."
+  },
+  {
+   "id": "t_pesa",
+   "es": "la pesa",
+   "de": "die Hantel",
+   "art": "training",
+   "preis": 220,
+   "wirkt": "atk",
+   "verkauf": true,
+   "plus": 2,
+   "max": 3
+  },
+  {
+   "id": "t_escudo",
+   "es": "el escudo",
+   "de": "der Schild",
+   "art": "training",
+   "preis": 220,
+   "wirkt": "def",
+   "verkauf": true,
+   "plus": 2,
+   "max": 3
+  },
+  {
+   "id": "t_vitaminas",
+   "es": "las vitaminas",
+   "de": "die Vitamine",
+   "art": "training",
+   "preis": 180,
+   "wirkt": "lp",
+   "verkauf": true,
+   "plus": 6,
+   "max": 3
+  },
+  {
+   "id": "b_cuaderno",
+   "es": "el cuaderno",
+   "de": "das Heft",
+   "art": "belohnung",
+   "hinweis": "Belohnung von Profesora Vega."
+  },
+  {
+   "id": "b_medalla",
+   "es": "la medalla",
+   "de": "die Medaille",
+   "art": "belohnung",
+   "hinweis": "Belohnung von Señora Luz."
+  },
+  {
+   "id": "b_brujula",
+   "es": "la brújula",
+   "de": "der Kompass",
+   "art": "belohnung",
+   "hinweis": "Belohnung von Don Ramón."
+  },
+  {
+   "id": "b_mapa",
+   "es": "el mapa",
+   "de": "die Landkarte",
+   "art": "belohnung",
+   "hinweis": "el mapa ist männlich, obwohl es auf -a endet."
+  },
+  {
+   "id": "b_permiso",
+   "es": "el permiso",
+   "de": "die Genehmigung, der Passierschein",
+   "art": "belohnung",
+   "fundText": "Ein vorläufiger Passierschein: [[el permiso]]. GENEHMIGT steht darauf, in roter Stempelschrift. Unten klebt ein kleines Siegel aus schwarzem Wachs – mit zwei goldenen Hörnern. Und das Papier riecht ganz leicht nach Rosen.",
+   "hinweis": "permiso = Erlaubnis. Wer hat dieses Siegel wohl gedrückt?"
+  },
+  {
+   "id": "b_billete",
+   "es": "el billete",
+   "de": "die Fahrkarte",
+   "art": "belohnung",
+   "fundText": "Eine Fahrkarte aus festem Papier: Villapalabra – Campolindo, hin und zurück. [[El billete]].",
+   "hinweis": "el billete de tren = die Zugfahrkarte. Von Inma, für die Fahrt zu den Großeltern."
+  },
+  {
+   "id": "b_rosa",
+   "es": "la rosa",
+   "de": "die Rose",
+   "art": "belohnung",
+   "fundText": "Eine rote Rose. Sie duftet stark – und ein bisschen nach Papier. [[La rosa]].",
+   "hinweis": "Lag im Zug auf dem Sitz gegenüber. Von wem?"
+  },
+  {
+   "id": "b_foto",
+   "es": "la foto de familia",
+   "de": "das Familienfoto",
+   "art": "belohnung",
+   "fundText": "Ein Foto aus Abuelas Rahmen: du und {zw}, lachend, vor der roten Scheune. [[La foto de familia]].",
+   "hinweis": "Von Abuela Reme. Damit niemand {zw} je wieder vergisst."
+  }
+ ],
+ "kampfItems": {
+  "maxProKampf": 2,
+  "maxImBesitz": 5,
+  "netz": {
+   "fangLpUnter": 0.45,
+   "fangAufgabenWeniger": 2
+  }
+ }
+}

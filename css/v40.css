@@ -1,0 +1,76 @@
+/* lexiGÓ 4.0 – Postkarten, Dokumente, Sammelmappe, Frage (js/story-40.js) und die Zugfahrt (js/zug-40.js) */
+.sy-ov{z-index:30;background:rgba(15,22,30,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;opacity:0;transition:opacity .25s}
+.sy-ov.sy-auf{opacity:1}
+.sy-ov[hidden]{display:none}
+.sy-buehne{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:min(96vw,720px);max-height:calc(100vh - 110px);overflow:auto}
+.sy-titel{color:var(--sun-l);font:600 20px var(--font);text-shadow:2px 2px 0 var(--ink);text-align:center}
+.sy-tipp{color:#e8e0cc;font-size:12px}
+.sy-knoepfe{display:flex;gap:10px;width:min(96vw,520px)}
+.sy-knoepfe .btn{margin-top:0}
+/* Postkarte mit Vorder- und Rückseite */
+.sy-karte{position:relative;width:min(92vw,600px);aspect-ratio:16/10;perspective:1400px;cursor:pointer}
+.sy-seite{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,.1,.2,1);border:4px solid #f8f2e4;box-shadow:0 0 0 2px #6b5a44,8px 10px 0 rgba(0,0,0,.35)}
+.sy-vorn{background:#fff}
+.sy-vorn img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.sy-hinten-s{transform:rotateY(180deg);background:#fbf3e2;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,100,70,.08) 27px 28px);display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:14px 14px 10px}
+.sy-karte.sy-hinten .sy-vorn{transform:rotateY(-180deg)}
+.sy-karte.sy-hinten .sy-hinten-s{transform:rotateY(0deg)}
+.sy-text{border-right:2px solid rgba(107,90,68,.35);padding-right:10px;color:#24345a;font-size:clamp(11px,2.1vw,15px);line-height:1.45;transform:rotate(-0.6deg);overflow:hidden;position:relative}
+.sy-text p{margin:0 0 6px}
+.sy-text em.es{color:#8e2a1e}
+.sy-gruss{text-align:right;font-weight:700}
+.sy-leer{color:#5a6a8a}
+.sy-blass{opacity:.28;filter:blur(.6px);animation:syFlackern 3.4s ease-in-out infinite}
+.sy-weg{color:transparent;background:radial-gradient(ellipse at center,rgba(90,100,140,.18) 0 55%,transparent 70%);border-radius:40%}
+@keyframes syFlackern{0%,100%{opacity:.28}50%{opacity:.12}}
+.sy-maske{position:absolute;right:8px;bottom:6px;width:48px;height:84px;image-rendering:pixelated;opacity:.85;filter:sepia(.3) contrast(1.1)}
+.sy-rechts{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sy-marke{width:44px;height:52px;image-rendering:pixelated;transform:rotate(3deg)}
+.sy-poststempel{position:absolute;right:34px;top:10px;width:70px;height:70px;border:3px double rgba(60,60,90,.45);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:10px;color:rgba(60,60,90,.6);transform:rotate(-12deg);padding:6px;line-height:1.1}
+.sy-adresse{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:2px;font-size:clamp(10px,1.9vw,14px);color:#24345a}
+.sy-adresse span,.sy-adresse b{border-bottom:1px solid rgba(107,90,68,.4);padding:2px 0}
+.sy-adresse span:first-child{border:0;color:#8a7a5a;font-size:11px}
+/* Dokumente */
+.sy-akte{position:relative;width:min(92vw,560px);background:#d9d6cc;border:4px solid #6c7079;box-shadow:inset 0 0 0 3px #eeebe2,8px 10px 0 rgba(0,0,0,.35);padding:18px 20px 16px;color:#2b2f45;font-size:15px}
+.sy-akte dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:10px 0 0}
+.sy-akte dt{color:#6c7079}
+.sy-akte dd{margin:0;border-bottom:1px dashed #9a9ea7;padding-bottom:3px}
+.sy-reiter{position:absolute;top:-22px;left:16px;background:#b8bcc4;border:4px solid #6c7079;border-bottom:0;padding:2px 10px;font-size:12px}
+.sy-stempel{display:inline-block;color:#b8402e;border:3px solid #b8402e;padding:2px 10px;transform:rotate(-4deg);font-weight:700;letter-spacing:2px;opacity:.85}
+.sy-riss{letter-spacing:-1px;color:#9a9ea7}
+.sy-siegel{position:absolute;right:14px;bottom:12px;width:48px;height:48px;image-rendering:pixelated}
+.sy-siegel.gross{position:static;display:block;margin:8px auto;width:72px;height:72px}
+.sy-weisung{background:#efe9da;text-align:center}
+.sy-weisung p{margin:6px 0}
+.sy-unterschrift{text-align:right;font-weight:700}
+.sy-rose{color:#a81c30}
+.sy-rosenkarte{background:#2a2430;color:#f3ead6;border-color:#120e16}
+.sy-rosenkarte .sy-maske{position:static;display:block;margin:8px auto;width:48px;height:84px}
+.sy-heft{width:min(92vw,520px);background:#fffdf4;background-image:repeating-linear-gradient(0deg,transparent 0 25px,#bcd6ec 25px 26px);border-left:24px solid #f6efe0;box-shadow:inset 2px 0 0 #e8a0a0,8px 10px 0 rgba(0,0,0,.35);border:4px solid #6e4425;padding:10px 16px 14px 30px;color:#24345a}
+.sy-heft h3{margin:0 0 8px;font-size:16px;color:#8e2a1e}
+.sy-heft ul{columns:2;margin:0 0 10px;padding-left:16px}
+.sy-heft li{animation:syVerblassen 2.2s ease-in forwards;line-height:26px}
+@keyframes syVerblassen{0%{opacity:1;filter:none}100%{opacity:.08;filter:blur(1.2px)}}
+.sy-hand{transform:rotate(-1deg);color:#24345a;font-weight:700}
+/* Sammelmappe */
+.sy-mappe{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:min(92vw,620px)}
+.sy-eintrag{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(15,42,47,.45);font:600 13px var(--font);color:var(--ink);cursor:pointer;min-height:44px}
+.sy-mini{display:grid;place-items:center;width:128px;height:80px;background:#d9d6cc;border:2px solid var(--ink);font-size:30px;color:#6c7079}
+.sy-mini img{width:100%;height:100%;image-rendering:pixelated}
+.sy-leer-t{color:var(--cream);text-align:center}
+.sy-frage{background:var(--cream);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--paper),5px 5px 0 rgba(15,42,47,.55);padding:18px 22px;font-size:20px;text-align:center;min-width:min(90vw,420px)}
+/* Zugfahrt */
+.zf-ov{position:fixed;inset:0;z-index:40;background:#0a080e;display:grid;place-items:center;animation:zfEin .5s ease-out}
+.zf-ov.zf-aus{animation:zfAus .45s ease-in forwards}
+.zf-ov canvas{width:min(100vw,177.78vh);height:min(56.25vw,100vh);image-rendering:pixelated}
+.zf-balken{position:fixed;left:0;right:0;height:max(10vh,46px);background:#0a080e}
+.zf-balken.oben{top:0}
+.zf-balken.unten{bottom:0;display:flex;align-items:center;justify-content:center;padding:0 16px 8px}
+.zf-text{margin:0;color:#f6efe2;font:600 clamp(14px,2.6vw,22px) var(--font);text-align:center;text-shadow:2px 2px 0 #000;opacity:0;max-width:900px}
+.zf-text.zf-da{animation:zfText .6s ease-out forwards}
+.zf-text em.es{color:var(--sun-l)}
+.zf-skip{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-height:44px;padding:4px 14px;background:rgba(255,244,220,.12);color:#f6efe2;border:2px solid rgba(255,244,220,.5);font:600 15px var(--font);cursor:pointer;z-index:41}
+@keyframes zfEin{from{opacity:0}to{opacity:1}}
+@keyframes zfAus{to{opacity:0}}
+@keyframes zfText{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.sy-karte{aspect-ratio:auto;height:min(64vh,460px)}.sy-karte .sy-vorn{height:auto;aspect-ratio:16/10;bottom:auto;top:50%;transform:translateY(-50%)}.sy-karte.sy-hinten .sy-vorn{transform:translateY(-50%) rotateY(-180deg)}.sy-hinten-s{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px}.sy-text{border-right:0;border-bottom:2px solid rgba(107,90,68,.35);padding:0 0 8px;font-size:13px}.sy-rechts{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.sy-poststempel{position:static;transform:rotate(-8deg);width:56px;height:56px}.sy-adresse{flex:1 1 60%;margin-top:0}.sy-maske{width:36px;height:63px}}

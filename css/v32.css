@@ -1,0 +1,4 @@
+/* lexiGÓ 3.2 · Aufträge: erledigte Einträge kompakt, damit die Liste auf dem Handy kurz bleibt */
+.qs-row.erledigt{padding:4px 10px;margin-top:5px}
+.qs-row.erledigt b{font-size:16px}
+.qs-row.erledigt small{display:none}

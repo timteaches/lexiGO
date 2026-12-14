@@ -1,0 +1,610 @@
+{
+ "schema": 1,
+ "_hinweis": "Unidad 2 „En mi casa“ (2.0). Format wie dialoge.json: {{w_id}} schaltet ein Wort frei, {{w_id|Text}} zeigt eine Form (z. B. „están“) und schaltet das Wort frei, [[…]] = Spanisch ohne Freischalten. Eigene Texte, keine Buchtexte. Personen ohne spanische Familienwörter (die kommen in Unidad 3); hermano/hermana stehen in der Vokabelliste von Unidad 2.",
+ "dialoge": {
+  "dlg_u2_ortega": {
+   "abschnitt": "b1_u2_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_ortega",
+     "text": "¡Hombre, {name}! Da bist du ja wieder. Ich gieße gerade die Geranien von deiner Mutter – sie hat mich darum gebeten."
+    },
+    {
+     "wer": "npc_ortega",
+     "text": "Kennst du mich noch? Ich bin Ortega. Ich {{w_vivir|vivo}} gleich nebenan – [[vivir]] heißt wohnen, leben."
+    },
+    {
+     "wer": "npc_ortega",
+     "text": "Meine Wohnung ist oben im gelben Haus. Ein kleines {{w_piso}}, aber mit Blick auf die ganze Straße.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_ortega",
+     "text": "Seit die grauen Herren durch die Calle gegangen sind, reden die Leute kaum noch. Bring uns die Wörter zurück, ja?"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ortega",
+     "text": "Ich [[vivo]] hier seit vierzig Jahren. In meinem [[piso]] hat jede Fliese eine Geschichte."
+    }
+   ]
+  },
+  "dlg_u2_marisol": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_marisol",
+     "text": "¡Hola, {name}! Ich bin auf dem Weg zur {{w_heladeria}} – zur Eisdiele. Es gibt heute Zitroneneis!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_marisol",
+     "text": "Sie ist an der {{w_plaza}}, dem großen Platz im Dorf. Neben dem Brunnen, du weißt schon."
+    },
+    {
+     "wer": "npc_marisol",
+     "text": "Hay helado de limón. {{w_vamos}} – gehen wir zusammen?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "npc_marisol",
+     "text": "Ach so, du willst erst nach Hause. Verstehe. Dann ein anderes Mal!"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_marisol",
+     "text": "Die [[heladería]] an der [[plaza]] hat bis acht offen. [[¿Vamos?]] heißt: Gehen wir?"
+    }
+   ]
+  },
+  "dlg_u2_kiko": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_kiko",
+     "text": "{{w_oye}}, {name}! Hör mal! Fang!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_kiko",
+     "text": "… Okay, ich hab nicht geworfen. Aber du hast gezuckt!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_kiko",
+     "text": "Wenn du jemanden rufen willst, sag [[¡oye!]]. Meine Mutter sagt das zehnmal am Tag zu mir."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_kiko",
+     "text": "[[¡Oye!]] Spielst du später mit? Tomi ist der Torwart. Er hält nichts."
+    }
+   ]
+  },
+  "dlg_u2_clara": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_clara",
+     "text": "Ah, {name}. Endlich. Weißt du, wie still es ohne dich war?"
+    },
+    {
+     "wer": "npc_clara",
+     "text": "Das {{w_salon}} ist mein Revier – das Wohnzimmer. Und das Fensterbrett hier ist {{w_lugar_favorito}}. Mein Lieblingsplatz."
+    },
+    {
+     "wer": "npc_clara",
+     "text": "Gerade schreibe ich meiner Freundin. Mein {{w_movil}} hat schon wieder nur noch drei Prozent.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_clara",
+     "text": "Sie schreibt mir ein {{w_mensaje}} nach dem anderen. Eine Nachricht, noch eine Nachricht …"
+    },
+    {
+     "wer": "npc_clara",
+     "text": "Tomis Zeitschriften? Keine Ahnung. {{w_detras_de}} el sofá no están – hinter dem Sofa sind sie nicht. Hab schon geschaut."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_clara",
+     "text": "[[El salón]] ist mein [[lugar favorito]]. Und nein, Tomis [[revistas]] sind nicht [[detrás del sofá]]."
+    }
+   ]
+  },
+  "dlg_u2_valeria": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_valeria",
+     "text": "Hallo! Ich bin Valeria, Claras Freundin von nebenan. Wir wollten eigentlich lernen …"
+    },
+    {
+     "wer": "npc_valeria",
+     "text": "… aber dann lief im Fernseher eine Serie. Die {{w_tele}} – so sagt man kurz für [[la televisión]].",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_valeria",
+     "text": "Por la tarde {{w_ver|vemos}} la tele. [[Ver]] heißt sehen."
+    },
+    {
+     "wer": "npc_valeria",
+     "text": "{{w_seguro_que}} Clara gleich wieder sagt: „Nur noch eine Folge!“ Sicherlich. Ganz sicher."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_valeria",
+     "text": "[[Seguro que]] die nächste Folge noch spannender wird. Willst du mit [[ver]]?"
+    }
+   ]
+  },
+  "dlg_u2_inma": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_inma",
+     "text": "¡{name}! Mein Schatz, komm her. Lass dich ansehen!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_inma",
+     "text": "Du kommst genau richtig: In der {{w_cocina}} gibt es gleich die {{w_merienda}} – den Imbiss am Nachmittag."
+    },
+    {
+     "wer": "npc_inma",
+     "text": "Ich mache dir ein {{w_bocadillo}}. Mit Tomate und Käse, wie immer."
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    },
+    {
+     "wer": "npc_inma",
+     "text": "Na, dann {{w_comer|come}} erst mal was – [[comer]] heißt essen. Danach sieht die Welt anders aus."
+    },
+    {
+     "wer": "npc_inma",
+     "text": "Ach, und falls Tomi wieder nach seinen Zeitschriften fragt: {{w_encima_de}} la mesa no están. Auf dem Tisch liegen sie nicht."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_inma",
+     "text": "In der [[cocina]] ist immer was los. Die [[merienda]] ist fertig, wenn der Topf pfeift."
+    },
+    {
+     "wer": "npc_inma",
+     "text": "Tomis [[revistas]]? Nicht [[encima de la mesa]]. Frag mal oben nach."
+    }
+   ]
+  },
+  "dlg_u2_pura": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_pura",
+     "text": "Ah, das ist also {name}! Ich bin Doña Pura von gegenüber. Ich habe Orangen mitgebracht."
+    },
+    {
+     "wer": "npc_pura",
+     "text": "Aus Orangen macht man den besten {{w_zumo}}. Frischer Saft, ganz ohne Zucker."
+    },
+    {
+     "wer": "npc_pura",
+     "text": "Ich {{w_beber|bebo}} jeden Morgen ein Glas. [[Beber]] heißt trinken. Deshalb bin ich so fit!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_pura",
+     "text": "Komm, setz dich. Wollen wir etwas {{w_tomar}}? [[Tomar]] – etwas zu sich nehmen, essen oder trinken."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pura",
+     "text": "Noch ein [[zumo]]? Man muss viel [[beber]], sagt meine Ärztin. Komm, wir [[tomar]] etwas zusammen."
+    }
+   ]
+  },
+  "dlg_u2_benito": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_benito",
+     "text": "{{w_ay}}, {{w_ay|ay}}, {{w_ay|ay}} … Diese Dusche!",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_benito",
+     "text": "Oh, hallo. Ich bin Benito, der Klempner. Euer {{w_bano}} – das Badezimmer – hat ein Leck."
+    },
+    {
+     "wer": "npc_benito",
+     "text": "Das {{w_problema}} ist die alte Dichtung. Ein Problem, aber kein großes."
+    },
+    {
+     "wer": "npc_benito",
+     "text": "Merk dir: [[el problema]] ist männlich, obwohl es auf -a endet. Wie ein Wasserhahn, der sich nicht an die Regeln hält.",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_benito",
+     "text": "[[¡Ay!]] Noch fünf Minuten. Dann ist das [[problema]] im [[baño]] gelöst."
+    }
+   ]
+  },
+  "dlg_u2_tomi": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_tomi",
+     "text": "{name}! Du bist wieder da! Ich bin dein {{w_hermano}} Tomi – ach, das weißt du ja.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_tomi",
+     "text": "Hör zu, es ist ein Notfall. Meine Zeitschriften sind weg! Meine Comic-Hefte, meine {{w_revista|revistas}}!"
+    },
+    {
+     "wer": "npc_tomi",
+     "text": "{{w_donde}} {{w_estar|están}} mis revistas? Wo sind sie bloß? [[Estar]] sagt, wo etwas ist."
+    },
+    {
+     "wer": "npc_tomi",
+     "text": "Ich wette, Clara hat sie versteckt. Oder Bigotes. Oder ein Monster!",
+     "emote": "wolke"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_tomi",
+     "text": "[[¿Dónde están mis revistas?]] Ich hab schon überall gesucht. Na ja, fast überall."
+    }
+   ]
+  },
+  "dlg_u2_lalo": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_lalo",
+     "text": "Hey. Ich bin Lalo, Tomis Kumpel aus der Klasse. Wir zocken {{w_despues_del_colegio}} – nach der Schule."
+    },
+    {
+     "wer": "npc_lalo",
+     "text": "Die {{w_consola}} ist der Hammer. Nur der Controller klebt ein bisschen. Frag nicht, warum."
+    },
+    {
+     "wer": "npc_lalo",
+     "text": "Du und Tomi, ihr {{w_compartir|compartís}} das Zimmer, oder? [[Compartir]] – teilen. Meine Schwester und ich auch.",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_lalo",
+     "text": "Und dann {{w_discutir|discutimos}} den ganzen Tag. [[Discutir]] heißt diskutieren oder streiten. Meistens streiten."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lalo",
+     "text": "[[Después del colegio]] immer hierher. Die [[consola]] wartet. Und [[compartir]] ist Ehrensache."
+    }
+   ]
+  },
+  "dlg_u2_cati": {
+   "abschnitt": "b1_u2_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_cati",
+     "text": "Ah, {name}, Kind. Ich bin Doña Cati. Ich passe heute auf das Haus auf und stricke dabei.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_cati",
+     "text": "Schau: {{w_un_una|un}} jersey, {{w_un_una|una}} bufanda. [[Un]] vor männlichen Wörtern, [[una]] vor weiblichen."
+    },
+    {
+     "wer": "npc_cati",
+     "text": "Und das hier sind {{w_mi_mis|mis}} agujas – meine Stricknadeln. [[Mi]] für eins, [[mis]] für mehrere."
+    },
+    {
+     "wer": "npc_cati",
+     "text": "Ob ich eine Mütze stricke oder einen Schal – für mich ist das {{w_lo_mismo}}. Dasselbe. Hauptsache Wolle."
+    },
+    {
+     "wer": "npc_cati",
+     "text": "Tomis Zeitschriften? {{w_delante_de}} la puerta no están. Vor der Tür hab ich nichts gesehen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_cati",
+     "text": "[[Mi]] Wolle, [[mis]] Nadeln, [[un]] Pullover. Es ist immer [[lo mismo]] – und immer schön."
+    }
+   ]
+  },
+  "dlg_u2_nuria": {
+   "abschnitt": "b1_u2_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_nuria",
+     "text": "Hallo, ich bin Nuria von oben. Ich bringe Inma die gebügelten Hemden zurück."
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "Eigentlich wollte ich ihr nur kurz eine Nachricht {{w_escribir}} – schreiben."
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "{{w_pero}} – aber – mein Stift ist leer. Also bin ich gleich selbst gekommen.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_nuria",
+     "text": "[[Escribir]] oder vorbeikommen? Vorbeikommen ist netter. [[Pero]] die Treppe ist steil."
+    }
+   ]
+  },
+  "dlg_u2_andres": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_andres",
+     "text": "{name}! Komm her, lass dich drücken. Ich bin gerade mitten in einem Plan für die neue Bibliothek.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_andres",
+     "text": "Seit die grauen Herren da waren, finde ich die richtigen Wörter für meine Berichte {{w_ya_no}} – nicht mehr."
+    },
+    {
+     "wer": "npc_andres",
+     "text": "{{w_ademas}} ist mein Kaffee kalt. Außerdem klingelt ständig das Telefon.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_andres",
+     "text": "Wenn du etwas wissen willst, musst du nur {{w_preguntar}} – fragen. Das ist das Wichtigste beim Lernen."
+    },
+    {
+     "wer": "npc_andres",
+     "text": "Tomis Hefte? {{w_al_lado_de}} mi escritorio no están. Neben dem Schreibtisch liegt nur Papier."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_andres",
+     "text": "[[Preguntar]] kostet nichts. [[Además]] lernt man dabei am meisten."
+    }
+   ]
+  },
+  "dlg_u2_yoli": {
+   "abschnitt": "b1_u2_a",
+   "zeilen": [
+    {
+     "wer": "npc_yoli",
+     "text": "Hi! Ich bin Yoli, Kikos große Schwester. Andrés hilft mir mit meinem Referat über Häuser."
+    },
+    {
+     "wer": "npc_yoli",
+     "text": "Weißt du, wie man „hier“ sagt? {{w_aqui}}! Estoy [[aquí]] – ich bin hier."
+    },
+    {
+     "wer": "npc_yoli",
+     "text": "Und das Gegenteil, „dort“, heißt [[allí]]. Das findest du bestimmt auch irgendwo im Haus."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_yoli",
+     "text": "[[Aquí]] = hier, [[allí]] = dort. Mehr brauchst du für mein Referat nicht zu wissen."
+    }
+   ]
+  },
+  "dlg_u2_fermin": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_fermin",
+     "text": "Buenas tardes! Ich bin Fermín, ich wohne auf dem Dach nebenan. Na ja, im Haus darunter.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Ich sitze hier {{w_siempre}} um diese Zeit. Immer. Die Sonne und ich, wir haben eine Verabredung."
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Deine {{w_hermana}} Clara war vorhin hier oben. Sie hat Tomi etwas hinterhergerufen, ziemlich laut."
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Schau mal, die Wäsche hängt {{w_entre}} el muro y la palmera – zwischen der Mauer und der Palme."
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Und Tomis Zeitschriften? Der Junge versteckt seine Schätze immer in seinem eigenen Zimmer. Ganz sicher.",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_fermin",
+     "text": "[[Siempre]] die gleiche Bank, [[siempre]] die gleiche Sonne. Grüß deine [[hermana]] von mir."
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Weißt du, was mein Großvater erzählt hat? Es gibt ein uraltes Wesen: Prepositum. Es weiß immer, wo alles ist – oben, unten, dahinter, dazwischen.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_fermin",
+     "text": "Wer es gesehen hat, redet nicht darüber. Es versteckt sich nirgends – es zeigt sich nur dem, der die Rätsel dieses Hauses löst. Aber wenn du es triffst: Es ist stärker als alle anderen. Und sein Blick kann einen erstarren lassen."
+    }
+   ]
+  },
+  "dlg_u2_begona": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_begona",
+     "text": "Hola, {name}! Ich bin Begoña von nebenan. Meine Hühner sind schon wieder über den Zaun geflattert!"
+    },
+    {
+     "wer": "npc_begona",
+     "text": "{{w_siempre_lo_mismo}} – immer dasselbe! Jeden Nachmittag.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_begona",
+     "text": "Und weißt du was? Die Hennen {{w_esconder|esconden}} ihre Eier überall. [[Esconder]] heißt verstecken."
+    },
+    {
+     "wer": "npc_begona",
+     "text": "Gestern lag eins im Blumentopf. Vorgestern in einem Gummistiefel."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_begona",
+     "text": "Die Hennen [[esconden]] die Eier, ich suche sie. [[¡Siempre lo mismo!]]"
+    }
+   ]
+  },
+  "dlg_u2_chema": {
+   "abschnitt": "b1_u2_b",
+   "zeilen": [
+    {
+     "wer": "npc_chema",
+     "text": "Buenas. Ich bin Chema, ich helfe deiner Familie im Garten. Die Tomaten wachsen dieses Jahr wie verrückt."
+    },
+    {
+     "wer": "npc_chema",
+     "text": "Dieser Garten ist ein guter {{w_lugar}} – ein guter Ort. Sonne am Morgen, Schatten am Nachmittag."
+    },
+    {
+     "wer": "npc_chema",
+     "text": "Hörst du die Bienen? Und siehst du die Zitronen? {{w_es_genial}} – das ist genial!",
+     "emote": "sonne"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_chema",
+     "text": "Ein [[lugar]] zum Durchatmen. [[¡Es genial!]]"
+    }
+   ]
+  },
+  "dlg_u2_passierschein": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Doch kaum bist du durch das Tor, tritt dir jemand in den Weg. Grauer Anzug, grauer Hut, ein Klemmbrett unter dem Arm."
+    },
+    {
+     "wer": "grauer",
+     "text": "[[¡Alto!]] Halt! Stehen bleiben. Personenkontrolle.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "grauer",
+     "text": "Die Calle del Sol ist ab heute genehmigungspflichtig. Ich brauche Ihren Passierschein: Formular P-38, gestempelt und gelocht."
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "grauer",
+     "text": "Kein Passierschein? Auch kein Antrag auf einen Passierschein? Nicht einmal ein Antrag auf das Antragsformular?"
+    },
+    {
+     "wer": "grauer",
+     "text": "Unerhört. Dann beschlagnahme ich Ihre Wörter. Alle. Vorschrift ist Vorschrift."
+    },
+    {
+     "wer": "grauer",
+     "text": "Sie wollen sich wehren? Mit mehreren Monstern? Dafür gibt es ein eigenes Verfahren: das große Verfahren. Ein Teamkampf!",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Er pfeift durch die Zähne. Hinter dem Briefkasten rasseln Ketten – zwei gekettete Monster springen hervor!"
+    }
+   ]
+  },
+  "dlg_u2_passierschein_wieder": {
+   "zeilen": [
+    {
+     "wer": "grauer",
+     "text": "Sie schon wieder. Der Passierschein fehlt immer noch, nehme ich an.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "grauer",
+     "text": "Dann eben noch einmal das große Verfahren. Beamte, antreten!"
+    }
+   ]
+  },
+  "dlg_u2_passierschein_muede": {
+   "zeilen": [
+    {
+     "wer": "grauer",
+     "text": "Ihre Monster sind ja völlig erschöpft. So kann ich kein ordentliches Verfahren führen."
+    },
+    {
+     "wer": "grauer",
+     "text": "Kommen Sie wieder, wenn sie ausgeruht sind. Ich warte. Wir grauen Herren haben immer Zeit."
+    }
+   ]
+  },
+  "dlg_u2_passierschein_sieg": {
+   "zeilen": [
+    {
+     "wer": "grauer",
+     "text": "Das … das ist nicht vorgesehen. Dafür gibt es kein Formular.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "grauer",
+     "text": "Na schön. Ausnahmsweise stelle ich Ihnen einen vorläufigen Passierschein aus."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Er knallt einen Stempel auf ein Blatt, drückt es dir in die Hand und rückt seinen Hut zurecht."
+    },
+    {
+     "wer": "grauer",
+     "text": "Der Jefe wird davon erfahren. Der Jefe erfährt alles."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Dann eilt er davon, die Ketten klirren hinter ihm her. Zurück bleibt ein Duft, der nicht in diese Straße passt: Rosen."
+    }
+   ]
+  }
+ }
+}

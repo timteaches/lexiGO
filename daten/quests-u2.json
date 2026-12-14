@@ -1,0 +1,276 @@
+{
+ "schema": 1,
+ "_hinweis": "Aufträge von Unidad 2 (2.0), Format wie quests.json. ziel.flags (neu in 2.0): zusätzliche Bedingungen, die das Spiel als Merker setzt (u2_revistas = Zeitschriften unter Tomis Bett gefunden). Belohnungen wie bisher vorläufig in lernlogik.quests.belohnung. 3.2: Questreihe „La leyenda de Prepositum“ – neue Felder voraus (Liste von Quest-IDs; davor gibt der Auftraggeber nur texte.gesperrt) und neue Typen besuche, finde, jagd, begegnung (js/quests-32.js).",
+ "quests": [
+  {
+   "id": "q_revistas",
+   "typ": "sammel",
+   "npc": "npc_tomi",
+   "ort": "casa_habitacion",
+   "titel": "¿Dónde están mis revistas?",
+   "kurz": "Tomis Zeitschriften finden – die Leute sagen, wo sie NICHT sind",
+   "ziel": {
+    "woerter": [
+     "w_encima_de",
+     "w_detras_de",
+     "w_al_lado_de",
+     "w_delante_de",
+     "w_entre",
+     "w_debajo_de"
+    ],
+    "flags": [
+     "u2_revistas"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "{name}, du musst mir helfen. Ohne meine [[revistas]] kann ich nicht einschlafen!",
+     "Frag alle im Haus. Jeder weiß, wo sie NICHT sind – Mama sagt: nicht auf dem Tisch, Clara sagt: nicht hinter dem Sofa …",
+     "Achte darauf, wie sie es sagen: [[encima de]], [[detrás de]] … Diese kleinen Wörter verraten, wo etwas ist. Und dann such selbst!"
+    ],
+    "erinnerung": [
+     "Hast du sie? Du hast {a} von {b} Hinweisen. Frag in der Küche, im Wohnzimmer, im Arbeitszimmer, bei Doña Cati und oben auf der Terrasse. Und dann such!"
+    ],
+    "abgabe": [
+     "Meine [[revistas]]! [[¡Es genial!]] Wo waren sie denn – unter MEINEM Bett? Hm. Okay, vielleicht war ich das selbst.",
+     "Aber sag mal: Kennst du jetzt die Wörter für „wo“? Ich teste dich!"
+    ],
+    "danach": [
+     "Meine [[revistas]] sind wieder da. Jetzt verstecke ich sie [[detrás del armario]]. Psst!"
+    ]
+   }
+  },
+  {
+   "id": "q_hobbee",
+   "typ": "monster",
+   "npc": "npc_begona",
+   "ort": "casa_jardin",
+   "titel": "Summen im Zitronenbaum",
+   "kurz": "Hobbee mit Actividachs besiegen",
+   "ziel": {
+    "gegner": "mon_hobbee",
+    "mit": "mon_actividachs",
+    "anzahl": 1
+   },
+   "texte": {
+    "auftrag": [
+     "Noch etwas, {name}: Ein wilder [[Hobbee]] summt um meine Bienenstöcke. Meine Bienen trauen sich nicht mehr heraus!",
+     "Hobbee liebt Freizeit und Musik – genau wie Actividachs mit seinen Kopfhörern. Die zwei verstehen sich … oder eben nicht.",
+     "Besiege einen wilden Hobbee mit Actividachs als Begleiter. Hobbees verstecken sich in den Büschen hier im Garten."
+    ],
+    "erinnerung": [
+     "Der Hobbee summt immer noch. Nimm Actividachs als Begleiter und schau in die Büsche im Garten."
+    ],
+    "abgabe": [
+     "Hörst du? Meine Bienen summen wieder normal! Das hast du toll gemacht."
+    ],
+    "danach": [
+     "Die Bienen arbeiten wieder. Bald gibt es Honig – ich bringe euch ein Glas."
+    ]
+   }
+  },
+  {
+   "id": "q_merienda",
+   "typ": "besuche",
+   "npc": "npc_inma",
+   "ort": "casa_cocina",
+   "titel": "Merienda para todos",
+   "kurz": "Bei Andrés, Yoli und Nuria die Bestellung für die merienda erfragen",
+   "voraus": [
+    "q_revistas",
+    "q_hobbee"
+   ],
+   "ziel": {
+    "npcs": [
+     "npc_andres",
+     "npc_yoli",
+     "npc_nuria"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Ach, {name}, gerade brennt mir fast das Backblech an. Hilf erst Tomi und Begoña, dann habe ich eine Aufgabe für dich!"
+    ],
+    "auftrag": [
+     "Du hast Tomi und Begoña geholfen – da hast du dir ein Bocadillo verdient, {name}. Aber erst eine Aufgabe!",
+     "Heute soll die [[merienda]] für das ganze Haus sein, und ich weiß nicht, wer was möchte. Frag Andrés, Yoli und Nuria: [[¿Qué quieres tomar?]] – Was möchtest du nehmen?",
+     "Andrés und Yoli findest du im Arbeitszimmer, Nuria ist bei Doña Cati und Tomis Eltern."
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} Bestellungen. Andrés und Yoli sitzen im Arbeitszimmer, Nuria ist oben bei den Eltern. [[¿Qué quieres tomar?]], vergiss das nicht!"
+    ],
+    "abgabe": [
+     "Ein Käsebrötchen für Andrés, einen Orangensaft für Nuria, beides für Yoli – perfekt, mein Schatz!",
+     "Übrigens: Don Fermín oben auf der Dachterrasse hat nach dir gefragt. Er sucht jemanden mit guten Augen – und guten Beinen."
+    ],
+    "danach": [
+     "Die [[merienda]] ist fertig! Greif zu – [[buen provecho]]!"
+    ],
+    "besuch": {
+     "npc_andres": [
+      "Die [[merienda]]? Gute Idee! Für mich einen {{w_bocadillo|bocadillo}} de queso, [[por favor]].",
+      "Sag Inma: [[Para mí, un bocadillo de queso.]] – Für mich ein Käsebrötchen."
+     ],
+     "npc_yoli": [
+      "Merienda? Ich muss noch an meinem Referat schreiben … Dann schnell {{w_tomar|tomar algo}}: [[un bocadillo y un zumo]]."
+     ],
+     "npc_nuria": [
+      "Wie nett von Inma! Ich nehme nur einen {{w_zumo|zumo}} – [[un zumo de naranja]], [[por favor]].",
+      "Und so fragt man höflich: [[¿Qué quieres tomar?]] Das hast du gut gemacht."
+     ]
+    }
+   }
+  },
+  {
+   "id": "q_karte",
+   "typ": "finde",
+   "npc": "npc_fermin",
+   "ort": "casa_terraza",
+   "titel": "Die zerrissene Karte",
+   "kurz": "Drei Kartenstücke im Haus finden: Küche, Bad, Wohnzimmer",
+   "voraus": [
+    "q_merienda"
+   ],
+   "ziel": {
+    "flags": [
+     "u2_karte1",
+     "u2_karte2",
+     "u2_karte3"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Weißt du, was mein Großvater erzählt hat? Es gibt ein uraltes Wesen: [[Prepositum]]. Es weiß immer, wo alles ist.",
+     "Ich bräuchte Hilfe bei einem Rätsel darüber. Aber du siehst beschäftigt aus – komm wieder, wenn die [[merienda]] gegessen ist."
+    ],
+    "auftrag": [
+     "Gut, dass du da bist, {name}. Inma hat dich geschickt, oder? Sie hat ein Gespür für Leute.",
+     "Mein Großvater hat eine Karte gezeichnet – zu [[Prepositum]], dem Wesen, das immer weiß, wo alles ist. Gestern hat der Wind sie in drei Stücke gerissen und durchs Haus geweht!",
+     "Ich weiß nur noch drei Fetzen: Eines liegt [[encima de]] etwas Kaltem, eines [[debajo de]] etwas Schmutzigem, eines [[detrás de]] etwas Weichem.",
+     "Kalt, schmutzig, weich … Dein Spanisch von den Zeitschriften hilft dir sicher weiter. Such in der Küche, im Bad und im Wohnzimmer!"
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} Kartenstücken. Kalt – schmutzig – weich. Und denk an die kleinen Wörter: [[encima de]], [[debajo de]], [[detrás de]]."
+    ],
+    "abgabe": [
+     "Alle drei! Schau – so sieht sie zusammen aus: ein Haus, ein Pfeil, ein Kreuz … und am Rand lauter kleine Notizen in Großvaters Schrift.",
+     "Ich kann sie nicht entziffern. Aber unten steht einer meiner Lieblingssätze: „Wer die Wächter der Casa nicht kennt, kennt die Casa nicht.“",
+     "Die Wächter, das müssen die [[Casakis]] sein. Marisol vor der Haustür hat gestern etwas von einem Casaki im Haus erzählt. Sprich mit ihr."
+    ],
+    "danach": [
+     "Die Karte liegt vor mir und ich lese sie jeden Abend. [[Siempre]] wieder dasselbe Kreuz."
+    ]
+   }
+  },
+  {
+   "id": "q_casaki",
+   "typ": "jagd",
+   "npc": "npc_marisol",
+   "ort": "casa_calle",
+   "titel": "Der Wächter der Casa",
+   "kurz": "Einen wilden Casaki im Haus besiegen oder fangen",
+   "voraus": [
+    "q_karte"
+   ],
+   "ziel": {
+    "gegner": "mon_casaki",
+    "anzahl": 1
+   },
+   "texte": {
+    "gesperrt": [
+     "Heute habe ich nur Eis im Kopf, {name}! [[¿Vamos a la heladería?]] – Später vielleicht, im Haus wird es bald Arbeit für dich geben."
+    ],
+    "auftrag": [
+     "{name}! Gut, dass du kommst. Durchs Fenster habe ich etwas Seltsames gesehen: Ein Casaki turnt im Haus herum und klappert mit den Kisten!",
+     "Fermín sagt, die Casakis sind die Wächter der Casa. Wer sie nicht kennt, kennt die Casa nicht … Hör auf ihn.",
+     "Such einen wilden Casaki und besiege oder fang ihn. Mit wem du kämpfst, ist egal. Mein Eis wird warm – ich muss los!"
+    ],
+    "erinnerung": [
+     "Casakis turnen in der Mauernische im Flur und oben in den Kisten. Die Wächter der Casa, {name} – denk an Fermíns Satz."
+    ],
+    "abgabe": [
+     "Ruhe im Haus! Danke, {name}. Der Casaki war gar nicht böse, nur neugierig, glaube ich.",
+     "Andrés hat Fermíns Karte übrigens schon in der Hand. Die Notizen am Rand soll er für euch entziffern."
+    ],
+    "danach": [
+     "Es ist ruhig in der Casa. [[¿Vamos a la heladería?]] Ich lade dich ein!"
+    ]
+   }
+  },
+  {
+   "id": "q_pruefung",
+   "typ": "sammel",
+   "npc": "npc_andres",
+   "ort": "casa_estudio",
+   "titel": "Großvaters Randnotiz",
+   "kurz": "Die Wörter der Notiz kennen: dónde, estar, aquí, siempre, lugar",
+   "voraus": [
+    "q_casaki"
+   ],
+   "ziel": {
+    "woerter": [
+     "w_donde",
+     "w_estar",
+     "w_aqui",
+     "w_siempre",
+     "w_lugar",
+     "w_lugar_favorito"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Ich bin gerade mitten in einem Bericht, {name}. Komm später! Und wenn du Fermín mit seiner Karte hilfst: Ich übersetze gern."
+    ],
+    "auftrag": [
+     "Fermín war da und hat mir seine Karte gezeigt. Am Rand steht eine Notiz von seinem Großvater – in altem Spanisch, aber die wichtigsten Wörter kennt man.",
+     "Es sind sechs: [[¿dónde?]], [[estar]], [[aquí]], [[siempre]], [[el lugar]] und [[mi lugar favorito]]. Wer sie versteht, versteht den Ort auf der Karte.",
+     "Du hast sie im Haus und im Garten schon gehört. Kennst du sie wirklich? Dann gib mir Bescheid, und ich frage dich ab!"
+    ],
+    "erinnerung": [
+     "Du kennst {a} von {b} Wörtern der Notiz. Hör dich um: Tomi, Yoli, Fermín, Clara und Begoña kennen sie."
+    ],
+    "abgabe": [
+     "Dann bist du bereit. Ich frage dich die Wörter der Notiz ab – ganz entspannt."
+    ],
+    "danach": [
+     "„[[¿Dónde]]? [[Aquí]], [[siempre]], en [[mi lugar favorito]].“ So liest sich die Notiz jetzt. Bring sie Fermín!"
+    ]
+   }
+  },
+  {
+   "id": "q_prepositum",
+   "typ": "begegnung",
+   "npc": "npc_fermin",
+   "ort": "casa_terraza",
+   "titel": "La leyenda de Prepositum",
+   "kurz": "Prepositum an der Dachkante der Terrasse fangen",
+   "voraus": [
+    "q_pruefung"
+   ],
+   "ziel": {
+    "gegner": "mon_prepositum",
+    "anzahl": 1
+   },
+   "texte": {
+    "gesperrt": [
+     "Die Karte hat noch Geheimnisse, {name}. Hilf Marisol mit dem Wächter der Casa – und dann soll Andrés dir die Randnotiz erklären. Danach reden wir über [[Prepositum]]."
+    ],
+    "auftrag": [
+     "Andrés hat es übersetzt, {name}: „[[¿Dónde?]] – [[Aquí]], [[siempre]], en [[mi lugar favorito]].“ Das Kreuz auf der Karte ist diese Terrasse!",
+     "Ein Wächter hat dich anerkannt, die Wörter hast du bestanden. Prepositum zeigt sich dem, der beides geschafft hat – an der Dachkante, bei den Tauben.",
+     "Aber es ist stärker als alles, was du bisher getroffen hast. Geh nur mit einem fitten Begleiter hin. Und ein Fangnetz, [[la red]], wäre klug – eines gibt es im Mercado."
+    ],
+    "erinnerung": [
+     "Die Dachkante bei den Tauben, {name}. Geh nur mit einem fitten Begleiter hin – und ein Fangnetz, [[la red]], wäre klug."
+    ],
+    "abgabe": [
+     "Du hast es wirklich gefangen! Mein Großvater hätte geweint vor Glück.",
+     "[[¿Dónde está Prepositum?]] – Bei dir. Pass gut auf es auf, {name}."
+    ],
+    "danach": [
+     "[[¿Dónde está Prepositum?]] – Bei dir. Und das ist der beste Ort für ein Wesen, das alles findet."
+    ]
+   }
+  }
+ ]
+}

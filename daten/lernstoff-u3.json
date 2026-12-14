@@ -1,0 +1,1351 @@
+{
+ "schema": 1,
+ "stand": "13.12.2026 (Version 4.0)",
+ "_hinweis": "Unidad 3 „Mi familia“ (Buch 1, S. 178–180). Nur Vokabeln und deutsche Bedeutung aus der Liste; Lückensätze, Kontexte, Merkhilfen und Rätsel sind eigene Sätze. Wird von js/u3.js zum Lernstoff dazugeladen (außer mit #aus-u3).",
+ "_monsterHinweis": "4.0: Die vier Monster sind VORSCHLÄGE (vorschlag: true) mit Platzhalter-Bildern aus werkzeuge/monster_u3.py. Namen, Optik und Werte legt der Nutzer später fest.",
+ "einheit": {
+  "id": "b1_u3",
+  "typ": "unidad",
+  "nummer": 3,
+  "titel": "Mi familia",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u3_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Familie, también/tampoco",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u3_pueblo",
+    "wortnetze": [
+     "netz_familia",
+     "netz_granja",
+     "netz_tener",
+     "netz_charla"
+    ]
+   },
+   {
+    "id": "b1_u3_a",
+    "typ": "A",
+    "titel": "¿Cómo es tu familia?",
+    "thema": "tener, Adjektive, Possessivbegleiter",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u3_granja",
+    "wortnetze": [
+     "netz_familia",
+     "netz_retrato",
+     "netz_tener",
+     "netz_charla"
+    ]
+   },
+   {
+    "id": "b1_u3_b",
+    "typ": "B",
+    "titel": "¿Por qué no?",
+    "thema": "Haustiere, querer (e→ie), por qué/porque",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u3_granja",
+    "wortnetze": [
+     "netz_granja",
+     "netz_retrato",
+     "netz_tener",
+     "netz_charla"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_familia",
+   "titel": "Familie: wer gehört zu wem?",
+   "art": "T",
+   "monster": "mon_familion",
+   "abschnitte": [
+    "b1_u3_acercate",
+    "b1_u3_a"
+   ]
+  },
+  {
+   "id": "netz_retrato",
+   "titel": "Wie ist jemand? Eigenschaften",
+   "art": "T",
+   "monster": "mon_adjetivaca",
+   "abschnitte": [
+    "b1_u3_a",
+    "b1_u3_b"
+   ]
+  },
+  {
+   "id": "netz_granja",
+   "titel": "Tiere und Bauernhof",
+   "art": "T",
+   "monster": "mon_mascoton",
+   "abschnitte": [
+    "b1_u3_acercate",
+    "b1_u3_b"
+   ]
+  },
+  {
+   "id": "netz_tener",
+   "titel": "Haben, wollen, wie alt?",
+   "art": "G",
+   "monster": "mon_tenertuga",
+   "abschnitte": [
+    "b1_u3_a",
+    "b1_u3_b"
+   ]
+  },
+  {
+   "id": "netz_charla",
+   "titel": "Gesprächswörter: auch, warum, weil",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u3_acercate",
+    "b1_u3_b"
+   ]
+  }
+ ],
+ "monster": [
+  {
+   "id": "mon_familion",
+   "name": "Familión",
+   "sprite": "familion",
+   "wortnetz": "netz_familia",
+   "implementiert": true,
+   "basis": {
+    "atk": 12,
+    "def": 10,
+    "lp": 31
+   },
+   "angriff": "schüttelt seine Mähne voller Familienfotos und brüllt alle Namen auf einmal",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "trotten",
+    "cut": 0.58,
+    "tail": 0.72,
+    "amp": 1,
+    "tyMax": 0.82,
+    "mitte": 0.5
+   },
+   "platzhalter": {
+    "farbe": "#e8a83a",
+    "kuerzel": "FAM",
+    "form": "blob"
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "heilen",
+      "prozent": 8
+     }
+    ],
+    "3": [
+     {
+      "typ": "heilen",
+      "prozent": 10
+     },
+     {
+      "typ": "teamAura",
+      "lpProzent": 20,
+      "atkProzent": 5
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "vorschlag": true,
+   "angriffAnim": {
+    "farbe": "#f0b53c",
+    "mund": [
+     0.14,
+     0.42
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "welle",
+      "groesse": 1
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "welle",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "zurueck",
+      "bewegung": "sprung",
+      "effekt": "welle",
+      "groesse": 3,
+      "schlaege": 2,
+      "extra": "stampfen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_adjetivaca",
+   "name": "Adjetivaca",
+   "sprite": "adjetivaca",
+   "wortnetz": "netz_retrato",
+   "implementiert": true,
+   "basis": {
+    "atk": 10,
+    "def": 12,
+    "lp": 33
+   },
+   "angriff": "lässt ihre Flecken wandern – mal groß, mal klein, mal lustig",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "trotten",
+    "cut": 0.55,
+    "tail": 0.7,
+    "amp": 1,
+    "tyMax": 0.85,
+    "mitte": 0.5
+   },
+   "platzhalter": {
+    "farbe": "#f4efe4",
+    "kuerzel": "ADJ",
+    "form": "blob"
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "blindheit",
+      "chance": 0.15,
+      "zuege": 2,
+      "verfehlen": 0.5
+     }
+    ],
+    "3": [
+     {
+      "typ": "blindheit",
+      "chance": 0.25,
+      "zuege": 2,
+      "verfehlen": 0.5
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "vorschlag": true,
+   "angriffAnim": {
+    "farbe": "#ff8fb1",
+    "mund": [
+     0.14,
+     0.42
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "staub",
+      "groesse": 1
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "staub",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "zurueck",
+      "bewegung": "rammen",
+      "effekt": "funke",
+      "groesse": 3,
+      "schlaege": 2,
+      "extra": "stampfen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_mascoton",
+   "name": "Mascotón",
+   "sprite": "mascoton",
+   "wortnetz": "netz_granja",
+   "implementiert": true,
+   "basis": {
+    "atk": 13,
+    "def": 8,
+    "lp": 29
+   },
+   "angriff": "schüttelt ein zerkautes Spielzeug und springt dich schwanzwedelnd um",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "huepfen",
+    "cut": 0.56,
+    "tail": 0.7,
+    "amp": 1,
+    "tyMin": 0.3,
+    "tyMax": 0.88,
+    "mitte": 0.5
+   },
+   "platzhalter": {
+    "farbe": "#c8843a",
+    "kuerzel": "MAS",
+    "form": "blob"
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "doppelbiss",
+      "chance": 0.12
+     }
+    ],
+    "3": [
+     {
+      "typ": "doppelbiss",
+      "chance": 0.22
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "vorschlag": true,
+   "angriffAnim": {
+    "farbe": "#e8424a",
+    "mund": [
+     0.14,
+     0.42
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "biss",
+      "groesse": 1
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "biss",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 3,
+      "schlaege": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_tenertuga",
+   "name": "Tenertuga",
+   "sprite": "tenertuga",
+   "wortnetz": "netz_tener",
+   "implementiert": true,
+   "basis": {
+    "atk": 9,
+    "def": 14,
+    "lp": 34
+   },
+   "angriff": "zieht alles aus ihrem Panzer, was sie HAT – und wirft es",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "schleichen",
+    "cut": 0.5,
+    "tail": 0.66,
+    "amp": 1,
+    "tyMin": 0.4,
+    "tyMax": 0.9,
+    "mitte": 0.5
+   },
+   "platzhalter": {
+    "farbe": "#5fae6a",
+    "kuerzel": "TEN",
+    "form": "igel"
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "lpProzent",
+      "prozent": 20
+     }
+    ],
+    "3": [
+     {
+      "typ": "lpProzent",
+      "prozent": 30
+     },
+     {
+      "typ": "atkProRunde",
+      "prozent": 3
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "vorschlag": true,
+   "angriffAnim": {
+    "farbe": "#7fd36a",
+    "mund": [
+     0.14,
+     0.42
+    ],
+    "stufen": [
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "strahl",
+      "groesse": 1
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "strahl",
+      "groesse": 2
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "strahl",
+      "groesse": 3,
+      "extra": "stampfen"
+     }
+    ]
+   }
+  }
+ ],
+ "woerter": [
+  {
+   "id": "w_familia",
+   "es": "la familia",
+   "de": "die Familie",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Mi ___ es grande: tengo dos tíos y cuatro primos.",
+   "kontext": "Alle, die zusammengehören: Eltern, Geschwister, Großeltern …",
+   "hinweis": "familia – wie das deutsche „Familie“, nur mit a am Ende.",
+   "raetsel": "Eltern, Kinder, Großeltern – alle zusammen."
+  },
+  {
+   "id": "w_mirar",
+   "es": "mirar algo",
+   "de": "etw. anschauen",
+   "wortnetz": "netz_familia",
+   "gruppe": "verb",
+   "luecke": "Los primos ___ las fotos del álbum.",
+   "kontext": "Mit den Augen auf etwas achten",
+   "hinweis": "mirar – „Mira“ ist auch ein Name für einen Stern: Den schaut man an.",
+   "raetsel": "Das machst du mit den Augen, zum Beispiel bei Fotos.",
+   "konj": {
+    "es": [
+     "miro",
+     "miras",
+     "mira",
+     "miramos",
+     "miráis",
+     "miran"
+    ],
+    "de": [
+     "schaue an",
+     "schaust an",
+     "schaut an",
+     "schauen an",
+     "schaut an",
+     "schauen an"
+    ]
+   },
+   "lueckeLoesung": "miran"
+  },
+  {
+   "id": "w_mira",
+   "es": "¡Mira!",
+   "de": "Schau mal!",
+   "wortnetz": "netz_familia",
+   "gruppe": "ausruf",
+   "luecke": "¡___! Este es el caballo del abuelo.",
+   "kontext": "Wenn man jemandem etwas zeigen will",
+   "hinweis": "¡Mira! kommt von mirar: Schau!",
+   "raetsel": "Das ruft man, wenn jemand etwas sehen soll."
+  },
+  {
+   "id": "w_estos_son",
+   "es": "estos son, estas son + sust.",
+   "de": "das sind + S.",
+   "wortnetz": "netz_familia",
+   "gruppe": "ausdruck",
+   "luecke": "___ mis abuelos, Reme y Joaquín.",
+   "kontext": "Wenn man mehrere Personen vorstellt",
+   "hinweis": "este es (einer) → estos son (mehrere). Für Frauen: estas son.",
+   "raetsel": "So stellst du mehrere Personen auf einmal vor.",
+   "lueckeLoesung": "Estos son"
+  },
+  {
+   "id": "w_abuelos",
+   "es": "los abuelos",
+   "de": "die Großeltern",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Los ___ viven en una granja en el campo.",
+   "kontext": "Die Eltern von Mama oder Papa",
+   "hinweis": "abuelo + abuela = los abuelos.",
+   "raetsel": "Die Eltern deiner Eltern – beide zusammen."
+  },
+  {
+   "id": "w_abuelo",
+   "es": "el abuelo",
+   "de": "der Opa, Großvater",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "El ___ Joaquín tiene un caballo.",
+   "kontext": "Der Vater von Mama oder Papa",
+   "hinweis": "el abuelo – ein „Opa“ mit langem Namen.",
+   "raetsel": "Der Vater deiner Mutter oder deines Vaters."
+  },
+  {
+   "id": "w_abuela",
+   "es": "la abuela",
+   "de": "die Oma, Großmutter",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "La ___ Reme hace un pan muy bueno.",
+   "kontext": "Die Mutter von Mama oder Papa",
+   "hinweis": "la abuela – -a für die Oma.",
+   "raetsel": "Die Mutter deiner Mutter oder deines Vaters."
+  },
+  {
+   "id": "w_tia",
+   "es": "la tía",
+   "de": "die Tante",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Mi ___ Lupe es la hermana de mi madre.",
+   "kontext": "Die Schwester von Mama oder Papa",
+   "hinweis": "tía mit Akzent auf dem í: TÍ-a.",
+   "raetsel": "Die Schwester deiner Mutter oder deines Vaters."
+  },
+  {
+   "id": "w_tio",
+   "es": "el tío",
+   "de": "der Onkel",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "El ___ Ramiro es muy divertido.",
+   "kontext": "Der Bruder von Mama oder Papa",
+   "hinweis": "el tío – auch „der Typ“ unter Freunden.",
+   "raetsel": "Der Bruder deiner Mutter oder deines Vaters."
+  },
+  {
+   "id": "w_padres",
+   "es": "los padres",
+   "de": "die Eltern",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Mis ___ viven en Villapalabra.",
+   "kontext": "Mutter und Vater zusammen",
+   "hinweis": "Achtung: los padres = die Eltern, nicht „die Väter“.",
+   "raetsel": "Mutter und Vater zusammen."
+  },
+  {
+   "id": "w_madre",
+   "es": "la madre",
+   "de": "die Mutter",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Mi ___ se llama Inma.",
+   "kontext": "Andere sagen mamá",
+   "hinweis": "madre – Mama sagt man zu Hause: mamá.",
+   "raetsel": "Die Frau, die dich großzieht – zu Hause sagst du Mama."
+  },
+  {
+   "id": "w_padre",
+   "es": "el padre",
+   "de": "der Vater",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Mi ___ se llama Andrés.",
+   "kontext": "Andere sagen papá",
+   "hinweis": "padre – „Pate“ steckt drin.",
+   "raetsel": "Der Mann, der dich großzieht – zu Hause sagst du Papa."
+  },
+  {
+   "id": "w_primo",
+   "es": "el primo, la prima",
+   "de": "der Cousin, die Cousine",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Alba es mi ___: es la hija de mi tía.",
+   "kontext": "Die Kinder von Onkel und Tante",
+   "hinweis": "primo/prima – „prima“ heißt hier nicht toll, sondern Cousine!",
+   "raetsel": "Das Kind deiner Tante oder deines Onkels.",
+   "lueckeLoesung": "prima"
+  },
+  {
+   "id": "w_mujer",
+   "es": "la mujer",
+   "de": "die Frau, die Ehefrau",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Lupe es la ___ de mi tío.",
+   "kontext": "Eine erwachsene Frau – oder die Ehefrau von jemandem",
+   "hinweis": "la mujer: muj-ER. Das j klingt rau, wie ch in „Bach“.",
+   "raetsel": "Eine erwachsene Person, kein Mann – oder die Ehefrau von jemandem."
+  },
+  {
+   "id": "w_hermanos",
+   "es": "los hermanos",
+   "de": "die Geschwister",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "¿Tienes ___? – Sí, tengo dos.",
+   "kontext": "Brüder und Schwestern zusammen",
+   "hinweis": "hermano + hermana = los hermanos.",
+   "raetsel": "Brüder und Schwestern zusammen."
+  },
+  {
+   "id": "w_hijo",
+   "es": "el hijo, la hija",
+   "de": "der Sohn, die Tochter",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Rubén es el ___ de mis tíos.",
+   "kontext": "Das Kind von jemandem",
+   "hinweis": "hijo – das h ist stumm: „IG-o“.",
+   "raetsel": "Das Kind von Eltern: ein Junge oder ein Mädchen."
+  },
+  {
+   "id": "w_companero",
+   "es": "el compañero, la compañera",
+   "de": "der Lebensgefährte, die Lebensgefährtin",
+   "wortnetz": "netz_familia",
+   "gruppe": "familie",
+   "luecke": "Jordi es el ___ de mi prima mayor.",
+   "kontext": "Der Partner, mit dem man zusammenlebt (auch: Mitschüler)",
+   "hinweis": "compañero – wer das Brot (pan) mit dir teilt.",
+   "raetsel": "Der Mensch, mit dem jemand zusammenlebt, ohne verheiratet zu sein."
+  },
+  {
+   "id": "w_pequeno",
+   "es": "pequeño, pequeña",
+   "de": "klein",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "El gatito es muy ___.",
+   "kontext": "Nicht groß",
+   "hinweis": "pequeño mit ñ: pe-KE-njo.",
+   "raetsel": "Das Gegenteil von groß.",
+   "lueckeLoesung": "pequeño"
+  },
+  {
+   "id": "w_grande",
+   "es": "grande",
+   "de": "groß",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "La granja de los abuelos es bastante ___.",
+   "kontext": "Nicht klein",
+   "hinweis": "grande – wie „grandios“: groß.",
+   "raetsel": "Das Gegenteil von klein."
+  },
+  {
+   "id": "w_interesante",
+   "es": "interesante",
+   "de": "interessant",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "La historia del abuelo es muy ___.",
+   "kontext": "Etwas, das man genauer wissen will",
+   "hinweis": "interesante – fast wie im Deutschen.",
+   "raetsel": "So ist etwas, über das man gern mehr erfahren möchte."
+  },
+  {
+   "id": "w_aburrido",
+   "es": "aburrido, aburrida",
+   "de": "langweilig",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Los lunes son un poco ___.",
+   "kontext": "Nicht spannend",
+   "hinweis": "aburrido – „ab-gebrüht“: nichts passiert.",
+   "raetsel": "So ist etwas, bei dem man fast einschläft.",
+   "lueckeLoesung": "aburridos"
+  },
+  {
+   "id": "w_tranquilo",
+   "es": "tranquilo, tranquila",
+   "de": "ruhig",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "El caballo Lucero es muy ___.",
+   "kontext": "Nicht laut und nicht nervös",
+   "hinweis": "tranquilo – „Tranquilizer“ macht ruhig.",
+   "raetsel": "So ist jemand, der leise und gelassen ist."
+  },
+  {
+   "id": "w_majo",
+   "es": "majo, maja",
+   "de": "nett, sympathisch",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Jordi es muy ___: siempre ayuda.",
+   "kontext": "Jemand, den man mag",
+   "hinweis": "majo – „ma-jo, mag ich so“.",
+   "raetsel": "So ist jemand, den alle gern mögen."
+  },
+  {
+   "id": "w_pesado",
+   "es": "pesado, pesada",
+   "de": "nervig",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Mi primo es un poco ___.",
+   "kontext": "Jemand, der einem auf die Nerven geht (wörtlich: schwer)",
+   "hinweis": "pesado heißt auch schwer – wie ein schwerer Rucksack voller Fragen.",
+   "raetsel": "So ist jemand, der dir auf die Nerven geht."
+  },
+  {
+   "id": "w_divertido",
+   "es": "divertido, divertida",
+   "de": "lustig",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "El tío Ramiro es muy ___.",
+   "kontext": "Jemand, mit dem man viel lacht",
+   "hinweis": "divertido – „Divertimento“ ist ein fröhliches Musikstück.",
+   "raetsel": "So ist jemand, mit dem man viel lacht."
+  },
+  {
+   "id": "w_inteligente",
+   "es": "inteligente",
+   "de": "intelligent, klug",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Alba es muy ___: lee mucho.",
+   "kontext": "Jemand, der schnell versteht",
+   "hinweis": "inteligente – wie „intelligent“, mit -e am Ende.",
+   "raetsel": "So ist jemand, der viel weiß und schnell versteht."
+  },
+  {
+   "id": "w_estricto",
+   "es": "estricto, estricta",
+   "de": "streng",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "La tía Lupe es un poco ___ con las gallinas.",
+   "kontext": "Jemand mit vielen Regeln",
+   "hinweis": "estricto – „strikt“.",
+   "raetsel": "So ist jemand, der auf Regeln achtet.",
+   "lueckeLoesung": "estricta"
+  },
+  {
+   "id": "w_precioso",
+   "es": "precioso, preciosa",
+   "de": "entzückend",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "¡Qué gatito tan ___!",
+   "kontext": "Wunderschön, zum Verlieben",
+   "hinweis": "precioso – „kostbar“ wie ein Edelstein.",
+   "raetsel": "So ist etwas, das man unglaublich süß findet."
+  },
+  {
+   "id": "w_carinoso",
+   "es": "cariñoso, cariñosa",
+   "de": "liebevoll, zärtlich, zutraulich",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Los gatos de la abuela son muy ___.",
+   "kontext": "Jemand, der gern kuschelt",
+   "hinweis": "cariñoso mit ñ – „Ka-rin-jo-so“, wie ein Kuss auf die Backe.",
+   "raetsel": "So ist ein Tier, das gern gestreichelt wird.",
+   "lueckeLoesung": "cariñosos"
+  },
+  {
+   "id": "w_fiel",
+   "es": "fiel",
+   "de": "treu",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Canelo es un perro muy ___.",
+   "kontext": "Jemand, der immer zu dir hält",
+   "hinweis": "fiel – er fällt nie von deiner Seite.",
+   "raetsel": "So ist ein Hund, der immer bei dir bleibt."
+  },
+  {
+   "id": "w_facil",
+   "es": "fácil",
+   "de": "leicht",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Este ejercicio es muy ___.",
+   "kontext": "Nicht schwer",
+   "hinweis": "fácil – betont vorn: FÁ-cil.",
+   "raetsel": "Das Gegenteil von schwer."
+  },
+  {
+   "id": "w_dificil",
+   "es": "difícil",
+   "de": "schwer, schwierig",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Montar a caballo es un poco ___.",
+   "kontext": "Nicht leicht",
+   "hinweis": "difícil – betont in der Mitte: di-FÍ-cil.",
+   "raetsel": "Das Gegenteil von leicht."
+  },
+  {
+   "id": "w_alergico",
+   "es": "alérgico, alérgica",
+   "de": "allergisch",
+   "wortnetz": "netz_retrato",
+   "gruppe": "adjektiv",
+   "luecke": "Rubén es ___ a los gatos.",
+   "kontext": "Wenn man von etwas niesen muss",
+   "hinweis": "alérgico – „Allergie“: ha-tschi!",
+   "raetsel": "So ist jemand, der von Katzenhaaren niesen muss."
+  },
+  {
+   "id": "w_payaso",
+   "es": "el payaso",
+   "de": "der Clown",
+   "wortnetz": "netz_retrato",
+   "gruppe": "person",
+   "luecke": "Mi tío es el ___ de la familia.",
+   "kontext": "Jemand, der alle zum Lachen bringt",
+   "hinweis": "payaso – „Bajazzo“ ist ein alter Clownname.",
+   "raetsel": "Er hat eine rote Nase und bringt alle zum Lachen."
+  },
+  {
+   "id": "w_que_adj",
+   "es": "¡Qué + adj. / + sust.!",
+   "de": "Wie …! / Was für ein(e) …!",
+   "wortnetz": "netz_retrato",
+   "gruppe": "ausruf",
+   "luecke": "¡___ granja tan bonita!",
+   "kontext": "Wenn man staunt",
+   "hinweis": "¡Qué grande! – Wie groß! Mit Akzent auf dem é.",
+   "raetsel": "So beginnt ein Ausruf, wenn man staunt.",
+   "lueckeLoesung": "Qué"
+  },
+  {
+   "id": "w_perro",
+   "es": "el perro, la perra",
+   "de": "der Hund, die Hündin",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "El ___ de la granja se llama Canelo.",
+   "kontext": "Ein Haustier, das bellt",
+   "hinweis": "perro mit rr: Das r rollt wie ein Knurren.",
+   "raetsel": "Ein Haustier, das bellt und mit dir spazieren geht.",
+   "lueckeLoesung": "perro"
+  },
+  {
+   "id": "w_mascota",
+   "es": "la mascota",
+   "de": "das Haustier",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "¿Tienes una ___? – Sí, un perro.",
+   "kontext": "Ein Tier, das bei einer Familie lebt",
+   "hinweis": "mascota – auch das Maskottchen.",
+   "raetsel": "Ein Tier, das mit einer Familie zusammenlebt."
+  },
+  {
+   "id": "w_animal",
+   "es": "el animal",
+   "de": "das Tier",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "En la granja hay muchos ___.",
+   "kontext": "Lebewesen wie Hund, Pferd oder Huhn",
+   "hinweis": "el animal – Plural: los animales.",
+   "raetsel": "Hund, Pferd und Huhn sind alle so etwas.",
+   "lueckeLoesung": "animales"
+  },
+  {
+   "id": "w_caballo",
+   "es": "el caballo",
+   "de": "das Pferd",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "El abuelo da agua al ___.",
+   "kontext": "Ein großes Tier, auf dem man reiten kann",
+   "hinweis": "caballo – „Kavallerie“ reitet auf Pferden. ll klingt wie j.",
+   "raetsel": "Ein großes Tier mit Mähne, auf dem man reiten kann."
+  },
+  {
+   "id": "w_gallina",
+   "es": "la gallina",
+   "de": "das Huhn",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "La ___ pone un huevo.",
+   "kontext": "Ein Vogel auf dem Bauernhof, der Eier legt",
+   "hinweis": "gallina – „Gallus“ heißt Hahn auf Latein.",
+   "raetsel": "Ein Vogel auf dem Hof, der Eier legt."
+  },
+  {
+   "id": "w_conejo",
+   "es": "el conejo",
+   "de": "das Kaninchen",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "El ___ come una zanahoria.",
+   "kontext": "Ein Tier mit langen Ohren",
+   "hinweis": "conejo – „Ko-NE-cho“, die Ohren stehen hoch.",
+   "raetsel": "Ein kleines Tier mit langen Ohren, das hoppelt."
+  },
+  {
+   "id": "w_conejillo",
+   "es": "el conejillo de Indias",
+   "de": "das Meerschweinchen",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "Alba tiene un ___ que se llama Chispa.",
+   "kontext": "Ein kleines Haustier, das quiekt",
+   "hinweis": "conejillo = kleines Kaninchen. „de Indias“: aus Amerika.",
+   "raetsel": "Ein kleines, rundes Haustier, das quiekt."
+  },
+  {
+   "id": "w_gato",
+   "es": "el gato, la gata",
+   "de": "der Kater, die Katze",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "La ___ de la abuela tiene tres gatitos.",
+   "kontext": "Ein Haustier, das miaut",
+   "hinweis": "gato – „Ga-to“ miaut.",
+   "raetsel": "Ein Haustier, das miaut und schnurrt.",
+   "lueckeLoesung": "gata"
+  },
+  {
+   "id": "w_gatito",
+   "es": "el gatito",
+   "de": "das Kätzchen",
+   "wortnetz": "netz_granja",
+   "gruppe": "tier",
+   "luecke": "El ___ juega con una pelota.",
+   "kontext": "Eine junge Katze",
+   "hinweis": "-ito macht klein: gato → gatito.",
+   "raetsel": "Eine ganz junge Katze."
+  },
+  {
+   "id": "w_juguete",
+   "es": "el juguete",
+   "de": "das Spielzeug",
+   "wortnetz": "netz_granja",
+   "gruppe": "sache",
+   "luecke": "El perro tiene un ___ rojo.",
+   "kontext": "Etwas zum Spielen",
+   "hinweis": "juguete kommt von jugar – spielen.",
+   "raetsel": "Damit spielen Kinder – und manchmal Hunde."
+  },
+  {
+   "id": "w_agua",
+   "es": "el agua (f.)",
+   "de": "das Wasser",
+   "wortnetz": "netz_granja",
+   "gruppe": "sache",
+   "luecke": "Los animales beben ___.",
+   "kontext": "Zum Trinken",
+   "hinweis": "el agua ist weiblich, hat aber el: el agua fría.",
+   "raetsel": "Das trinken alle Tiere und Menschen.",
+   "lueckeLoesung": "agua"
+  },
+  {
+   "id": "w_granja",
+   "es": "la granja",
+   "de": "der Bauernhof",
+   "wortnetz": "netz_granja",
+   "gruppe": "ort",
+   "luecke": "Los abuelos tienen una ___ con caballos.",
+   "kontext": "Ein Hof mit Tieren und Feldern",
+   "hinweis": "granja – Getreide heißt grano.",
+   "raetsel": "Ein Hof auf dem Land mit Tieren und Feldern."
+  },
+  {
+   "id": "w_campo",
+   "es": "el campo",
+   "de": "das Land",
+   "wortnetz": "netz_granja",
+   "gruppe": "ort",
+   "luecke": "Me gusta el ___: es muy tranquilo.",
+   "kontext": "Das Gegenteil von Stadt",
+   "hinweis": "el campo – „Camping“ macht man auf dem Land.",
+   "raetsel": "Wo es Felder und Bauernhöfe gibt, nicht die Stadt."
+  },
+  {
+   "id": "w_en_el_campo",
+   "es": "en el campo",
+   "de": "auf dem Land",
+   "wortnetz": "netz_granja",
+   "gruppe": "ort",
+   "luecke": "Mis tíos viven ___.",
+   "kontext": "Nicht in der Stadt wohnen",
+   "hinweis": "en = in, auf – en el campo: auf dem Land.",
+   "raetsel": "Dort wohnt man, wenn man nicht in der Stadt wohnt."
+  },
+  {
+   "id": "w_pueblo",
+   "es": "el pueblo",
+   "de": "das Dorf",
+   "wortnetz": "netz_granja",
+   "gruppe": "ort",
+   "luecke": "Campolindo es un ___ pequeño.",
+   "kontext": "Ein kleiner Ort auf dem Land",
+   "hinweis": "pueblo – „Pöbel“ ist ein altes Wort für Volk: Im Dorf kennt jeder jeden.",
+   "raetsel": "Ein kleiner Ort mit wenigen Häusern."
+  },
+  {
+   "id": "w_tener",
+   "es": "tener algo (e → ie)",
+   "de": "etw. haben",
+   "wortnetz": "netz_tener",
+   "gruppe": "verb",
+   "luecke": "Mis abuelos ___ un caballo y tres gatos.",
+   "kontext": "Etwas besitzen",
+   "hinweis": "tener – ich habe: tengo, du hast: tienes (e → ie).",
+   "raetsel": "Das sagst du, wenn dir etwas gehört.",
+   "konj": {
+    "es": [
+     "tengo",
+     "tienes",
+     "tiene",
+     "tenemos",
+     "tenéis",
+     "tienen"
+    ],
+    "de": [
+     "habe",
+     "hast",
+     "hat",
+     "haben",
+     "habt",
+     "haben"
+    ]
+   },
+   "lueckeLoesung": "tienen"
+  },
+  {
+   "id": "w_tengo",
+   "es": "tengo",
+   "de": "ich habe",
+   "wortnetz": "netz_tener",
+   "gruppe": "verbform",
+   "luecke": "___ un perro y dos gatos.",
+   "kontext": "Form von tener für „ich“",
+   "hinweis": "tengo – mit g, wie „gut, dass ich es habe“.",
+   "konjVon": "w_tener",
+   "lueckeLoesung": "Tengo"
+  },
+  {
+   "id": "w_tienes",
+   "es": "tienes",
+   "de": "du hast",
+   "wortnetz": "netz_tener",
+   "gruppe": "verbform",
+   "luecke": "¿___ una mascota?",
+   "kontext": "Form von tener für „du“",
+   "hinweis": "tienes – e wird zu ie: t-IE-nes.",
+   "konjVon": "w_tener",
+   "lueckeLoesung": "Tienes"
+  },
+  {
+   "id": "w_no_tengo",
+   "es": "no tengo",
+   "de": "ich habe keine",
+   "wortnetz": "netz_tener",
+   "gruppe": "verbform",
+   "luecke": "___ hermanos.",
+   "kontext": "Wenn man etwas nicht hat",
+   "hinweis": "no vor das Verb: no tengo.",
+   "konjVon": "w_tener",
+   "lueckeLoesung": "No tengo"
+  },
+  {
+   "id": "w_tener_anos",
+   "es": "tener […] años",
+   "de": "[…] Jahre alt sein",
+   "wortnetz": "netz_tener",
+   "gruppe": "ausdruck",
+   "luecke": "Alba ___ doce años.",
+   "kontext": "Das Alter angeben",
+   "hinweis": "Auf Spanisch „hat“ man Jahre: tengo 12 años.",
+   "raetsel": "So sagst du auf Spanisch dein Alter: mit „haben“.",
+   "lueckeLoesung": "tiene"
+  },
+  {
+   "id": "w_cuantos_anos",
+   "es": "¿Cuántos años tienes?",
+   "de": "Wie alt bist du?",
+   "wortnetz": "netz_tener",
+   "gruppe": "frage",
+   "luecke": "¿___ años tienes? – Tengo doce.",
+   "kontext": "Nach dem Alter fragen",
+   "hinweis": "cuántos = wie viele: Wie viele Jahre hast du?",
+   "raetsel": "Mit dieser Frage erfährst du, wie alt jemand ist.",
+   "lueckeLoesung": "Cuántos"
+  },
+  {
+   "id": "w_querer",
+   "es": "querer algo (e → ie)",
+   "de": "etw. wollen",
+   "wortnetz": "netz_tener",
+   "gruppe": "verb",
+   "luecke": "Rubén ___ un perro, pero no un gato.",
+   "kontext": "Etwas haben möchten",
+   "hinweis": "querer – e wird zu ie: quiero, quieres, quiere.",
+   "raetsel": "Das sagst du, wenn du dir etwas wünschst.",
+   "konj": {
+    "es": [
+     "quiero",
+     "quieres",
+     "quiere",
+     "queremos",
+     "queréis",
+     "quieren"
+    ],
+    "de": [
+     "will",
+     "willst",
+     "will",
+     "wollen",
+     "wollt",
+     "wollen"
+    ]
+   },
+   "lueckeLoesung": "quiere"
+  },
+  {
+   "id": "w_tu_tus",
+   "es": "tu, tus",
+   "de": "dein, deine",
+   "wortnetz": "netz_tener",
+   "gruppe": "begleiter",
+   "luecke": "¿Dónde viven ___ abuelos?",
+   "kontext": "Etwas gehört dir",
+   "hinweis": "tu ohne Akzent = dein. tú mit Akzent = du!",
+   "raetsel": "So sagst du „dein“ – für eins oder für mehrere.",
+   "lueckeLoesung": "tus"
+  },
+  {
+   "id": "w_su_sus",
+   "es": "su, sus",
+   "de": "sein, seine, ihr, ihre",
+   "wortnetz": "netz_tener",
+   "gruppe": "begleiter",
+   "luecke": "La abuela busca ___ gafas.",
+   "kontext": "Etwas gehört ihm oder ihr",
+   "hinweis": "su = sein ODER ihr. Plural: sus.",
+   "raetsel": "So sagst du „sein“ oder „ihr“.",
+   "lueckeLoesung": "sus"
+  },
+  {
+   "id": "w_como_wie",
+   "es": "como",
+   "de": "wie (Vergleich)",
+   "wortnetz": "netz_tener",
+   "gruppe": "vergleich",
+   "luecke": "Mi primo es ___ mi hermano.",
+   "kontext": "Beim Vergleichen",
+   "hinweis": "como ohne Akzent = wie (Vergleich). ¿cómo? mit Akzent = wie? (Frage).",
+   "raetsel": "Das Wort brauchst du, wenn du zwei Dinge vergleichst."
+  },
+  {
+   "id": "w_bastante",
+   "es": "bastante",
+   "de": "ziemlich",
+   "wortnetz": "netz_tener",
+   "gruppe": "menge",
+   "luecke": "La granja es ___ grande.",
+   "kontext": "Mehr als ein bisschen",
+   "hinweis": "bastante – „basta“ heißt genug: ziemlich genug.",
+   "raetsel": "Mehr als ein bisschen, aber nicht sehr."
+  },
+  {
+   "id": "w_un_poco",
+   "es": "un poco",
+   "de": "ein bisschen, ein wenig",
+   "wortnetz": "netz_tener",
+   "gruppe": "menge",
+   "luecke": "Rubén es ___ pesado.",
+   "kontext": "Nur wenig",
+   "hinweis": "un poco – „ein Pöckchen“.",
+   "raetsel": "Nicht viel, nur ein wenig."
+  },
+  {
+   "id": "w_tambien",
+   "es": "también",
+   "de": "auch",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "Ana escucha música. Lili ___.",
+   "kontext": "Wenn man zustimmt: ich auch",
+   "hinweis": "también – betont hinten: tam-BIÉN.",
+   "raetsel": "Das sagst du, wenn es bei dir genauso ist."
+  },
+  {
+   "id": "w_tampoco",
+   "es": "tampoco",
+   "de": "auch nicht",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "No tengo gatos. – Yo ___.",
+   "kontext": "Wenn man bei einem Nein zustimmt",
+   "hinweis": "tampoco – das Nein-Gegenstück zu también.",
+   "raetsel": "Das sagst du, wenn etwas bei dir auch nicht so ist."
+  },
+  {
+   "id": "w_por_que",
+   "es": "¿por qué?",
+   "de": "warum?",
+   "wortnetz": "netz_charla",
+   "gruppe": "frage",
+   "luecke": "¿___ quieres un perro?",
+   "kontext": "Nach dem Grund fragen",
+   "hinweis": "¿por qué? – zwei Wörter, mit Akzent.",
+   "raetsel": "Mit dieser Frage willst du einen Grund wissen.",
+   "lueckeLoesung": "Por qué"
+  },
+  {
+   "id": "w_porque",
+   "es": "porque",
+   "de": "weil",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "Quiero un perro ___ los perros son fieles.",
+   "kontext": "Einen Grund angeben",
+   "hinweis": "porque – ein Wort, ohne Akzent: die Antwort auf ¿por qué?",
+   "raetsel": "Damit gibst du einen Grund an."
+  },
+  {
+   "id": "w_genial",
+   "es": "genial",
+   "de": "genial, toll",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "¡La granja es ___!",
+   "kontext": "Wenn etwas super ist",
+   "hinweis": "genial – wie im Deutschen. Ähnlich: fenomenal.",
+   "raetsel": "So findest du etwas richtig toll."
+  },
+  {
+   "id": "w_no_se",
+   "es": "no sé",
+   "de": "ich weiß nicht",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "¿Dónde está Canelo? – ___.",
+   "kontext": "Wenn man die Antwort nicht kennt",
+   "hinweis": "sé mit Akzent = ich weiß. no sé = ich weiß nicht.",
+   "raetsel": "Das sagst du, wenn du keine Antwort hast."
+  },
+  {
+   "id": "w_seguro",
+   "es": "seguro",
+   "de": "bestimmt, sicherlich",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "¿Viene el tren? – Sí, ___.",
+   "kontext": "Wenn man sich sicher ist",
+   "hinweis": "seguro – „sicher“, wie bei einer Versicherung (seguro).",
+   "raetsel": "Das sagst du, wenn du dir ganz sicher bist."
+  },
+  {
+   "id": "w_por_favor",
+   "es": "por favor",
+   "de": "bitte",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "Un vaso de agua, ___.",
+   "kontext": "Höflich bitten",
+   "hinweis": "por favor – kurz und frech: porfa.",
+   "raetsel": "Das zauberhafte Wort, wenn du um etwas bittest."
+  },
+  {
+   "id": "w_se_llama",
+   "es": "se llama",
+   "de": "er/sie/es heißt",
+   "wortnetz": "netz_charla",
+   "gruppe": "gespraech",
+   "luecke": "El caballo ___ Lucero.",
+   "kontext": "Den Namen von jemandem sagen",
+   "hinweis": "me llamo, te llamas, se llama – ll klingt wie j.",
+   "raetsel": "So sagst du, wie jemand anderes heißt."
+  },
+  {
+   "id": "w_barcelona",
+   "es": "Barcelona",
+   "de": "Barcelona",
+   "wortnetz": "netz_charla",
+   "gruppe": "ort",
+   "luecke": "Jordi es de ___.",
+   "kontext": "Große Stadt am Meer im Nordosten Spaniens",
+   "hinweis": "Barcelona – Hauptstadt von Katalonien, mit dem Fußballclub.",
+   "raetsel": "Eine große Stadt am Mittelmeer, im Nordosten Spaniens."
+  },
+  {
+   "id": "w_historia",
+   "es": "la historia",
+   "de": "die Geschichte",
+   "wortnetz": "netz_charla",
+   "gruppe": "sache",
+   "luecke": "El abuelo cuenta una ___ del pueblo.",
+   "kontext": "Etwas, das man erzählt",
+   "hinweis": "historia – Geschichte, auch das Schulfach.",
+   "raetsel": "Etwas, das jemand erzählt – wahr oder erfunden."
+  }
+ ]
+}

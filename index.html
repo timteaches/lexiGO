@@ -1,162 +1,465 @@
 <!DOCTYPE html>
-<!--
-  lexiGÓ – Welt 1 · Version 1.2 (Phase 2 „Erste Lektion erkunden“)
-  =====================================================================
-  START
-    Über einen Webserver oder GitHub Pages öffnen (nicht per Doppelklick). Internet wird nur für
-    die Spiel-Engine Phaser 3.80.1 (cdnjs) und die Schriften gebraucht.
-    Test-Abkürzung: #sofia oder ?figur=sofia an die Adresse hängen (Sofía ist dann vorausgewählt).
-
-  STEUERUNG
-    WASD oder Pfeiltasten: laufen (diagonal nicht schneller)
-    E oder Enter: mit Personen und Objekten sprechen, Text weiterblättern
-    Esc: Fenster schließen, Menü öffnen und schließen
-    iPad/Touch: Joystick links, E-Knopf rechts, Menüknopf oben rechts
-
-  NEU IN 1.2
-    Tor „Unidad 1“ ist offen und führt in den Lernraum ¡Acércate!. Wörter antippen/anklicken
-    oder mit E entdecken: Wortkarte mit Übersetzung und Aussprache, „Neues Wort!“, Sammlung „Wörter“.
-
-  AUFBAU (jeder Block ein eigenes Skript, später leicht in Dateien zu teilen)
-    content/lernstoff.json  JSON-Daten (per fetch geladen): Lehrwerk → Band → Unidad/Módulo → Abschnitt → Wortnetz → Wörter, Monster
-    LX.Content  Daten: Karte, Lernraum, Objekte, NPCs, Texte (kein Code)
-    LX.Art      Pixel-Art-Generator: alle Grafiken werden im Code gezeichnet (keine fremden Bilder)
-    LX.State    Spielerzustand (Figur, Name), in der Sitzung gespeichert
-    LX.Text     Platzhalter {name} und Genus-Kongruenz {o|a} (Pedro: o, Sofía: a)
-    LX.Input    Tastatur + Touch-Joystick liefern nur eine Richtung
-    LX.UI       Startbildschirm, HUD, Dialog, Menü (HTML-Oberfläche über dem Spiel)
-    LX.Lernstoff, LX.Sammlung, LX.Speech  Vokabeldaten lesen, entdeckte Wörter (Sitzung), Aussprache
-    LX.World    Phaser-Szenen: Hub-Map und Lernraum, Kollision, Kamera, NPCs, Interaktion
-
-  ANNAHMEN
-    Die erwähnten Inspirationsbilder lagen nicht vor; Stil nach Beschreibung (warm, mediterran, Pixel-Art).
-    Kachelgröße 16 px mit ganzzahligem Zoom (statt fester 640x360-Fläche), damit das Bild
-    auf iPad und Desktop ohne schwarze Ränder und gestochen scharf bleibt.
--->
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!--
+  lexiGÓ – Welt 1 · Version 4.3 (Basis 4.2)
+  NEU IN 4.3 „Titelbildschirm“: Bei jedem Aufruf erscheint ein animierter Titel (Dorfplatz bei Abendlicht) mit Spiel fortführen /
+    Neues Spiel, Spiel laden (Spielstand-Code) und Spielstand zurücksetzen (mit Sicherheitsabfrage). Musik dorf.mp3 ab dem ersten Tippen.
+    Neu: js/titel-43.js · css/titel-43.css · Schalter #aus-titel (Start wie 4.2). Für Vercel/GitHub: vercel.json, README.md.
+  Vorher 4.2:  NEU IN 4.2 „Lebendige Welt“: Dächer im Zugfilm korrigiert (Dorfhäuser neu), Campolindo mit Kirche, Markt, Dominotisch und Kapelle, Granja mit Laube, Silo, Obstwiese, Steg, Ziegen, Gänsen, Tauben, Wolkenschatten; Wohnküche, Gästezimmer und Scheune eingerichtet.
+  Vorher 4.1 „Grafik-Politur Bahnhof und Zug“: Dampflok mit Rauch und Zischen, neuer Bahnhof Villapalabra (Wasserturm, Semaphor, Gepäck, Plakatsäule, Wimpel, Drähte mit Spatzen),
+  Zugfilm komplett neu (480×270, Abteil, Parallax-Landschaft, Viadukt, Rose, Einfahrt). Neue Dateien: js/bahnhof-41.js, bahnhof-41b.js, zugfilm-41.js, zugfilm-41b.js.
+  NEU IN 4.0 „Mi familia“: Unidad 3 (73 Wörter, 4 Monster als Vorschläge mit Platzhalter-Bildern), Bahnhof am Südweg,
+    Zugfahrt als Zwischensequenz (Stiermaske, Rose), Campolindo und die Granja der Großeltern mit Tieren, Wohnküche,
+    Gästezimmer und Scheune (Boss Inspektor Polilla). Story über Unidad 1–3: Postkarten des Zwillings, Akte, Notizheft,
+    Stempel, Sammelmappe „Post und Spuren“, Aufträge ¿Quién es quién?, Un retrato, Las huellas, Ruhe im Hühnerhof.
+    Neu: js/u3.js · js/gebiete-u3.js · js/grafik-u3.js · js/tiere-40.js · js/story-40.js · js/zug-40.js · css/v40.css ·
+    daten/lernstoff-u3.json · daten/dialoge-u3.json · daten/quests-u3.json · grafik/monster/{familion,adjetivaca,mascoton,tenertuga}_*
+    Schalter #aus-u3 (Unidad 3 und Story aus), #aus-story, #aus-zugfilm, #u3-offen (Fahrkarte sofort)
+  --- 3.2 (Basis 3.1)
+  NEU IN 3.2: Größenverhältnisse der Monster (Kampf-Sprites wachsen mit der Stufe; js/groesse-32.js, Faktoren pro Art und Stufe),
+    Questreihe „La leyenda de Prepositum“ in Unidad 2: 5 neue Aufträge (Botengang, Suchauftrag, Jagd, Prüfung, Begegnung), die
+    aufeinander aufbauen; Prepositum ist nur noch über das Finale auf der Dachterrasse zu treffen und zu fangen.
+    Neu: js/quests-32.js · css/v32.css · Aufträge in daten/quests-u2.json (Feld voraus)
+  --- 3.1 (Basis 3.0)
+  NEU IN 3.1: neue Sprites für Amigockel, Ser-piente, Holamander, Hablarabe, Actividachs; Evo-Effekte für Hobbee (Gift),
+    Casaki (Reinigen), Habitacióninja (Blenden); Gegner ab Stufe 2 nutzen ihre Effekte. Neu: js/effekte-31.js · css/v31.css
+    · Schalter #aus-gegnereffekte
+  --- 3.0 (Basis 2.9.1)
+  NEU IN 3.0 „Lernen“: Schreibfragen im Kampf und im Dojo (fehlende Akzente zählen mit Hinweis), Lernstand pro Wort
+    (neu/wackelig/sicher, wackelige Wörter kommen öfter), Vokabel-Notizbuch mit Eselsbrücken, Wörter im Satz
+    (Lückensätze aus den Gesprächen, Satzbau-Puzzles), Dojo-Abzeichen (Gürtel) mit Fortschritt, Gebietsbosse mit
+    eigenen Regeln (Doppelpass, Wortschild, Satz-Angriff), Tipp-Knopf. Neu: js/v30-*.js · css/v30.css ·
+    daten/v30.json · daten/eselsbruecken.json · daten/saetze.json · Schalter #aus-30 (und einzeln, siehe v30-kern.js)
+  --- 2.9.1 (Basis 2.9)
+  NEU IN 2.9.1 „Herausforderung“: Wildmonster wachsen mit dem Team (Level, manchmal Stufe 2/3, Wildbonus), Gegner treffen
+    härter (gegnerFaktor 0.8), Konter nach falschen Antworten (×1,5), Trainer auf dem Level deines Teams plus Steigerung,
+    mehr Fortuna je Gegnerlevel. Punch-Klang auf jeden Treffer jeder Attacke (audio/punch.mp3). Items: la tirita, el zumo,
+    el café, el casco, la red (Kampf, Knopf „Items“) und la pesa, el escudo, las vitaminas (dauerhaftes Training), im Mercado.
+    Neu: js/balance-291.js · js/items-291.js · css/items.css · audio/punch.mp3 · Schalter #aus-balance
+  --- 2.9
+  NEU IN 2.9 „Entdecken“: alle Räume neu eingerichtet (Möbel an der Wand, Zonen mit Zweck, sichtbares Treppenhaus,
+    echte Dachterrasse), draußen mehr Details, Torbögen, Ruinen, Lagerplätze, Gemüsebeete und „Glitzern“-Funde.
+    Hohes Gras in gewachsenen Formen, mit Wildmonstern, manche lauern sichtbar (Schalter #aus-gras).
+    Trainer werden nach jedem Sieg stärker (lernlogik.teamkampf.steigerung).
+    Neu: js/grafik-29.js · js/welt-29-raeume.js · js/welt-29-draussen.js · js/gras-29.js · js/trainer-29.js
+  --- 2.8
+  NEU IN 2.8 „Figuren“: alle Menschen neu gezeichnet. Pedro und Sofía (js/grafik-helden.js): feinere Köpfe mit Augenglanz,
+    Reißverschlussjacke mit Kragen bzw. Shirt mit Streifen, Rucksack, lange Locken, weiße Schuhsohlen. Alle übrigen Figuren
+    (js/grafik-figuren.js): Bewohner, Trainer, Ärztin, Grauer Herr, Señora Luz und Unidad 2 im selben Stil (Gesicht, Ohren,
+    Frisuren, Kleidung). Neuer Gangzyklus mit 8 Bildern (16 B/s), Blinzeln und Atmen im Stand, Startkarten animiert.
+    Gleiche Daten wie bisher (A.LOOKS), gleiche Kollision und Geschwindigkeit, höchstens 16 Farben je Figur.
+    Schalter bei Problemen: #aus-figuren (alle außer Pedro/Sofía zeichnen wieder wie in 2.7).
+  --- 2.7
+  NEU IN 2.7 „Ton“: Musik (audio/dorf.mp3 Welt, audio/kampf.mp3 Kampf, nahtlose Schleifen), Impact beim Auftritt
+    (audio/impact.mp3, legendär audio/legende.mp3 mit eigenem Auftritt), audio/levelup.mp3 bei Level-Aufstieg und Fang,
+    kurze Klänge aus Code (Klick, Menü, richtig, falsch, Fangsiegel). Alles in js/audio.js (LX.Audio), Knöpfe: Musik in der
+    Kopfzeile und im Kampf, Musik/Geräusche im Menü (gespeichert in localStorage lexigo.ton.v1). Schalter: #aus-ton.
+  --- 2.6
+  NEU IN 2.6 „Kampf-Optik“: nur Darstellung, keine Änderung an Kampfregeln, Vokabelsystem, Werten oder Monstergrößen.
+    Neue Kampfarena (js/arena.js, js/arena-bild.js: Perspektivboden, Kampfplatz je Ort, Kulisse, Licht, Schwebteile),
+    Monster näher beieinander (js/kampf-layout.js), Attacken-Engine (js/fx-kern.js Spieler, js/fx-muster*.js Effekt-Sprites,
+    js/attacken.js Plan-Bausteine) mit eigenen dreistufigen Attacken je Monster (js/attacken-1…4.js),
+    Besiegt/Wechsel/Heilen/Atmen/Auftritt (js/kampf-effekte.js), Kampfoberfläche (css/kampf-hud.css).
+    Schalter bei Problemen: ?aus=arena (alte Arena) · ?aus=attacken (alte Angriffsanimation) – siehe js/darstellung.js.
+  --- 2.5
+  NEU IN 2.5: Teamkämpfe (js/team.js „Team verwalten“, js/teamkampf.js Kampf, Trainer, Passierschein-Szene; css/team.css),
+    freigeschaltet beim ersten Besuch in Unidad 2 (Flag teamkampfFrei); Trainer aus Unidad 1 danach mit Teams;
+    Mini-XP fürs aktive Team in jedem Kampf (lernlogik.teamkampf.mitXpAnteil); Hinweis auf den Mann mit der Stiermaske
+    (Siegel am Passierschein); Netz „Dinge im Haus“ und mehr untersuchbare Gegenstände (gebiete-u2.js, gebiete.js);
+    neue Fragetypen für Unidad 2 (js/fragetypen.js, css/fragetypen.css): Lückensatz, Umgekehrt, Rätsel,
+    Wortbaukasten, Verbform – im Kampf, beim Fangen und im Dojo; neues Monster-Symbol in der Kopfzeile.
+    js/fragetypen.js · js/team.js · js/teamkampf.js (seit 2.5)
+  --- 2.4
+  NEU IN 2.4: neue Bilder für Hablarabe, Amigockel, Holamander (grafik/monster/, Maul-Punkte in lernstoff angriffAnim);
+    Kampf: Monster kleiner, Figur 3 × Skala (js/kampf-layout.js figurFaktor, monsterHoehe); Aufgabenfeld neu (css/kampf.css);
+    Schrift Tiny5 lokal (fonts/, SIL OFL) statt VT323; Monsterbuch, Meine Wörter, Dojo und Kopfzeile grau, Kopfzeile als
+    einzelne Plaketten mit neuen Icons; Evolution im Vollbild (js/evolution.js, css/evolution.css).
+  --- 2.3
+  NEU IN 2.3: Statuseffekte der Evolutionsstufen für die Monster aus Unidad 1 (js/effekte.js, Daten monster.effekte in
+    daten/lernstoff.json): Verzeihen, Aufdrehen, Ausdauer, Ausweichen, Doppelbiss, Heilen, Team-Aura, Verbrennen;
+    Symbole in der LP-Zeile, Pixel-Effekte; Fähigkeiten im Monsterbuch.
+  --- 2.0.2
+  NEU IN 2.0.2: Ausgleich (lernlogik.balance: Aufholbonus, wenig XP gegen schwache Gegner, Level-Grenze je Stufe; Heimvorteil ATK +4/DEF +2),
+    Prepositum legendär (stärkere Grundwerte, 5 % Betäuben, seltenes Auftauchen, Legende bei Don Fermín), „Meine Wörter“ neu
+    (js/woerterbuch.js), Dojo und Kopfzeile neu gestaltet (css/oberflaeche.css, lernen.js nur Darstellung).
+  --- 2.0.1
+  NEU IN 2.0.1: echte Bilder für Casaki, Habitacióninja, Prepositum, Hobbee (grafik/monster/, Animationsprofile in
+    daten/lernstoff-u2.json); Erizír bleibt Platzhalter. Monsterbuch neu nach Skizze (js/sammlung.js, css/monsterbuch.css):
+    Bühne links, Reiter Entwicklung · Wortnetz · Werte rechts, Übersicht aller Monster oben rechts, Pfeile außen.
+  --- 2.0: Unidad 2 „En mi casa“; Basis 1.9.6.2
+  WICHTIG: Der Artefakt-Viewer sucht das head-Tag in den ersten 8 KB der Datei. Steht er weiter hinten (z. B. hinter einem
+  langen Kommentar), laufen KEINE Skripte (Startbild ohne Figuren, „Los geht's!“ ohne Wirkung). Darum steht dieser
+  Kommentar im das head-Tag hinter dem charset-Tag. Ursache des Startfehlers von 1.9.6/1.9.6.1 und wohl auch von 2.0.
+  1.9.6.1: Startbild sofort bedienbar, Bilder laden nebenher, Startprotokoll.
+  Basis 1.9.6 (1.9.5 + neues Kampf-Layout, Angriffsanimationen, Welt-Animationen mit Begleiter)
+  =====================================================================
+  START
+    Über den Link des Artifacts öffnen (die Daten werden aus dem Ordner daten/ nachgeladen, darum nicht als
+    einzelne Datei vom Gerät öffnen). Internet wird für Phaser 3.80.1 (cdnjs) gebraucht; die Schrift liegt seit 2.4 in fonts/.
+    Test-Abkürzung: #sofia an die Adresse hängen. Spielstand zurücksetzen: Menü › Spielstand zurücksetzen.
+
+  STEUERUNG
+    WASD/Pfeiltasten laufen · E/Enter sprechen, weiter · Esc Menü/schließen · im Kampf 1–4 antworten
+    iPad: Joystick links, E-Knopf rechts; Personen antippen (die Figur läuft hin und spricht sie an)
+
+  NEU IN 2.0 (Unidad 2 „En mi casa“, alles in eigenen Dateien; Basis 1.9.6.2 unverändert, wenn Unidad 2 aus ist)
+    Casa de {name}: Calle del Sol, Eingangsflur, Wohnzimmer, Küche, Bad, Flur oben, Zimmer von Tomi und {name},
+    Schlafzimmer, Arbeitszimmer, Dachterrasse, Garten. 75 neue Wörter (daten/lernstoff-u2.json), 17 Gespräche
+    (daten/dialoge-u2.json), 2 Aufträge (daten/quests-u2.json), 5 neue Monster mit Platzhalter-Bildern.
+    Dateien: js/u2.js (Schalter, Zugang, Haus-Logik), js/gebiete-u2.js (Räume), js/grafik-haus.js (Grafik der Casa),
+    js/grafik-platzhalter.js (Platzhalter). Wortkarte: Merkhilfe; entdeckte Gegenstände zeigen ihre Karte erneut.
+    SCHALTER: ?aus=u2 bzw. #aus-u2 = Unidad 2 aus · ?u2=offen bzw. #u2-offen = Tor sofort offen (auch lernlogik.unidad2).
+  NEU IN 1.9.6 (nur Darstellung; Spiellogik, Lernstoff-Inhalte und Spielstand Schema 5 unverändert)
+    A Kampf-Layout: quer Bühne links und Aufgabenfeld rechts, hochkant Bühne oben. Eine Layout-Funktion (js/kampf-layout.js)
+      berechnet alle Rechtecke und die ganzzahlige Monster-Skala; das Aufgabenfeld passt sich ohne Scrollen ein (Schrift ≥ 20 px).
+      Hintergründe je Ort (Klassenzimmer, Park, Dorf, Schulhof), Bodenschatten (js/grafik-kampf.js).
+    B Angriffsanimationen (js/kampf-anim.js): Ausholen → Angriff → Treffer → Rückkehr, je Monster und Stufe ein Profil im Lernstoff
+      (angriffAnim), per Tippen überspringbar; Treffer-Reaktion und Besiegt-Animation.
+    C Welt-Animationen: je Art 4 Bilder Ruhe und 4 Bilder Laufen (Gangart im Lernstoff, anim.gang), erst bei Bedarf erzeugt;
+      der Begleiter folgt der Figur über ihren Pfad, leicht seitlich versetzt; wilde Monster in Verstecken atmen und blinzeln.
+    SCHALTER: lernlogik.darstellung.schalter (kampfLayout, angriffsAnim, weltAnim) und ?aus=kampf|angriff|welt bzw. #aus-welt,
+      #aus-angriff-kampf, #aus-alle (Artefakt-Link). Technische Fehler stehen unten im Bild (js/darstellung.js).
+  NEU IN 1.9.5 (neue Monster)
+    Alle Monster als Sprite-Bilder aus grafik/monster/ (Kampf 80/80/96, Welt 24×26, je drei Stufen), geladen von js/grafik-mons.js.
+    Umbenannt: Chatopo → Actividachs, Amiguzorro → Amigockel, Hablacuervo → Hablarabe, Serpiente → Ser-piente.
+    Quedagato und Holamander mit neuen Bildern. Artículo entfernt (Kleine Helfer haben kein Monster mehr).
+    Alte Spielstände: umbenannte Monster werden übernommen (lernstoff.monsterAlias, quests.questAlias), Artículo kommt ins Archiv.
+    Der Begleiter zeigt in der Welt seine aktuelle Stufe. Die alten gezeichneten Monster und js/grafik-holamander.js sind entfernt.
+    Neues Monster ohne Code: Bilder in grafik/monster/, Eintrag in daten/lernstoff.json (siehe _monsterHinweis).
+  NEU IN 1.9 (Phase 5b, Werte vorläufig in lernlogik.quests, Inhalte in daten/quests.json)
+    Aufträge: Personen mit „!“ über dem Kopf geben Aufträge, „?“ = erfüllt und abzugeben. Status offen/aktiv/erledigt im Spielstand.
+    Zwei Sammelaufträge (Pronomen Singular bei Profesora Vega, ser Singular bei Señora Luz) mit kurzer Abfrage beim Abgeben,
+    zwei Monsteraufträge (Amiguzorro mit Holamander für Don Ramón, Chatopo mit Serpiente für Carla). Belohnung: Fortuna,
+    Monster-XP, Spieler-XP, Gegenstand. Aktive Aufträge in der Kopfzeile, Fenster „Aufträge“ im Menü. Neue Datei js/quests.js.
+  NEU IN 1.8.1 (Phase 5c/5d, alle Zahlen vorläufig: daten/gegenstaende.json, lernlogik.spieler, lernlogik.begleiterBonus)
+    15 Fundstücke als Vokabeln (Büsche, Kisten, Räume): unsichtbar, Text + Karte „Neuer Gegenstand!“, danach im Inventar.
+    Inventar (HUD-Knopf, Menü) mit Aussprache, Übersetzung, Merkhilfe; Kleidung anziehen/ablegen (kosmetisch, auch im Kampf).
+    Mercado bei Señora Carmen: 6 Kleidungsstücke gegen Fortuna (Vorgang „kauf“, Kontext shop), 3 Trainingsitems sichtbar („bald“).
+    Spielerlevel für P/S (HUD „Lv“): XP aus Sieg, Fang, Tutorial; ab Level 3 nehmen Trainer die Herausforderung an.
+    Begleiter-Bonus: Thema des Begleiters passt zum Gegner → ATK +2 im Kampf; Thema in „Meine Monster“.
+    Neue Dateien: daten/gegenstaende.json, js/inventar.js, js/grafik-outfit.js.
+  NEU IN 1.8 (Phase 5a, alle Zahlen vorläufig in daten/lernlogik.json: heilung, fortuna, belohnung.*.fortuna)
+    Fortuna (Kopfzeile): für Siege, Fänge und das Tutorial; Niederlagen kosten nie Fortuna.
+    Doctora Paz vor dem Consultorio in Villapalabra (Herz über dem Kopf): volle Heilung oder Teilheilung gegen Fortuna.
+    Niederlage: Begleiter auf 0 LP (kampfunfähig), zurück zum Rastpunkt (Bank) bzw. im Dorf zum Consultorio.
+    Kampfunfähige Begleiter kämpfen nicht (Hinweis am Versteck), laufen blass mit. Rastbänke zeigen den Stand der Erholung.
+    Natürliche Erholung in echter Zeit (Zeitstempel), auch ohne zu spielen. Spielstand Schema 4 (Fortuna, Vorgänge).
+    Neue Dateien: js/heilung.js (LX.Arzt, LX.Zeit), js/grafik-arzt.js (Ärztin, Schild).
+  NEU IN 1.7 („Lebendige Welt“)
+    Neue Datei js/grafik-leben.js: Boden mit Grasflecken, Halmen, Erdwegen, Moos im Pflaster, Azulejo-Plätzen, Gartenerde,
+      Waldboden; Höhenstufen mit Treppen; hohes Gras überall (Wind, Rascheln, Blätter, Halme über den Füßen; Begegnungen
+      vorbereitet, aktiv erst mit lernlogik.wild.grasChance > 0 und monster an der Graszone); neue Bäume (Waldbaum, Zitrone,
+      Schirmpinie, Palme), Büsche (Beeren, Lavendel), Teich mit Steinufer; Häuser zweistöckig mit Balkon, Bougainvillea und
+      Rauch; neue Schule mit Glockengiebel und Arkaden; Hecken, Mauern, Zäune; 40 Requisiten mit kurzen Texten; Tiere
+      (Vögel fliegen auf, Frösche, Eidechsen, Hühner, Fische, Libellen); Innenräume mit neuen Böden, Lichtflächen,
+      Wandschmuck und 30 Möbeln (Kamin, Aquarium, Klavier …).
+  NEU IN 1.6.1: Schrift VT323; Verschmelzen behält das höchstgelevelte Exemplar (+XP-Bonus)
+  NEU IN 1.6 (Phase 4c)
+    Dojo (HUD-Knopf mit Zahl fälliger Wörter, Menü): 5-Minuten-Runde, 10 Aufgaben inkl. Genus/Artikel, Tagesziel, Serie.
+    Leitner (5 Boxen, Lerntage ohne Wochenende und Ferien), Obergrenze pro Tag, Schonfrist, Verblassen, Ferienmodus (Menü).
+    Wortkraft: Box-Aufstiege stärken das Monster des Wortnetzes, Dojo-XP mit Tageslimit.
+    Evolution in „Meine Monster“ (Entwickeln bzw. Verschmelzen bei Artículo) mit Animation; Wortnetz-Karte je Monster.
+    Durchgang unten in „Vor der Schule“ bleibt offen: über den Zwischenraum zurück nach Villapalabra. Neue Pixelschrift.
+
+  NEU IN 1.5 (Phase 4b)
+    Lernstoff Unidad 1 vollständig (97 Wörter, 8 Netze). Fangschwelle, Erscheinen, Evolutionsschwellen und
+      Wortzähler werden aus den Daten berechnet.
+    Schule als Dungeon (Flur mit Pausenhof, Klassenzimmer, Lehrerzimmer) mit Wörtern aus Texto A und Trainer-NPCs
+      („noch zu stark“). Park und Bänke (Teilkarte hinter dem Tor) mit Wörtern aus Texto B. Die sieben neuen
+      Begrüßungswörter stecken in „Vor der Schule“.
+    Wortzähler pro Raum bzw. Bereich („x von y Wörtern“) im Kopf links.
+    Neue Wildmonster in Büschen und Nischen: Amiguzorro, Hablacuervo (Schule), Quedagato, Chatopo, Artículo (selten,
+      Park), Serpiente (Vor der Schule). Wiederauftauchen pro Versteck nach Wartezeit, Höchstzahl pro Besuch.
+
+  AUFBAU (seit 1.5 in mehreren Dateien)
+    index.html            Gerüst: Oberfläche, Stil, Lader
+    daten/lernstoff.json  Lehrwerk, Abschnitte, Wortnetze, Monster, Wörter
+    daten/lernlogik.json  Zahlen für Kampf, Fangen, Level, XP, Evolution, Wildmonster
+    daten/dialoge.json    Gespräche mit Wort-IDs
+    js/grafik-welt.js     LX.Art: Figuren, Boden, Pflanzen, Gebäude, Räume, Möbel
+    js/grafik-monster.js  LX.Art: Emotes, Kampfbühne, Tür, Schule, Parktor
+    js/grafik-mons.js     LX.Art (seit 1.9.5): alle Monster aus grafik/monster/*.png (Kampf, Welt, korrumpiert, Porträt)
+    grafik/monster/       Sprite-Bilder <sprite>_kampf_s1..3.png und <sprite>_welt_s1..3.png
+    js/grafik-leben.js    LX.Art (seit 1.7): Boden, hohes Gras, Bäume, Häuser, Schule, Requisiten, Tiere, Innenräume
+    js/logik.js           LX.Spielstand, LX.Lernstoff, LX.Monster, LX.UI, LX.Battle
+    js/fx-kern.js         LX.FX (seit 2.6): Spieler für Effektpläne – pooled Bilder, Zeitpunkt-genau, räumt selbst auf
+    js/fx-muster*.js      LX.FX.Muster (seit 2.6): Effekt-Sprites aus Code (Funken, Ringe, Kratzer, Federn, Glyphen, Kristalle …)
+    js/attacken*.js       LX.Attacken (seit 2.6): Plan-Bausteine + je Monster drei Stufen (attacken-1 Holamander … attacken-4 Unidad 2)
+    js/arena*.js          LX.Arena (seit 2.6): Kampfarena aus Code; js/kampf-effekte.js: Besiegt, Wechsel, Heilen, Atmen, Auftritt
+    js/lernen.js          LX.Kalender, LX.Leitner, LX.Dojo, LX.Netzkarte, LX.Evo (seit 1.6)
+    js/gebiete.js         LX.Content: Dorf, Zwischenraum, Gebiete, Schule, Park, Oberflächentexte
+    js/szenen.js          Phaser-Szenen (Dorf, Raum, Gebiet, Kampf) und LX.Game
+    js/evolution.js       LX.Evo.play im Vollbild (seit 2.4)
+    css/kampf-hud.css     Kampfoberfläche: Schilder, LP-Balken, Meldungen (seit 2.6) · css/kampf.css Aufgabenfeld im Kampf (seit 2.4) · css/evolution.css Evolution (seit 2.4)
+    fonts/                Tiny5 (woff2, SIL OFL, seit 2.4)
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>lexiGÓ – Welt 1 · 1.2</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4.2">
+<title>lexiGÓ – Welt 1 · 4.3</title>
+<meta name="claude:search" content="Ein Pixel-Rollenspiel zum Spanischlernen: Man läuft mit Pedro oder Sofía durch ein spanisches Dorf, sammelt Wörter und kämpft mit Wort-Monstern, indem man Vokabeln zuordnet, selbst schreibt und Sätze baut. Mit Zugfahrt aufs Land, Bauernhof voller Tiere, Postkarten und einer Familiengeschichte. Retro-Grafik im Stil klassischer Monster-Sammelspiele mit Monsterbuch, Dojo, Notizbuch, Bossen und Evolution.">
+<link rel="stylesheet" href="css/schrift.css?v=2.6">
+<link rel="stylesheet" href="css/stil.css?v=2.6">
+<link rel="stylesheet" href="css/monsterbuch.css?v=2.6">
+<link rel="stylesheet" href="css/oberflaeche.css?v=2.6">
+<link rel="stylesheet" href="css/kampf.css?v=2.6">
+<link rel="stylesheet" href="css/kampf-hud.css?v=2.6">
+<link rel="stylesheet" href="css/evolution.css?v=2.6">
+<link rel="stylesheet" href="css/team.css?v=2.6">
+<link rel="stylesheet" href="css/fragetypen.css?v=2.6">
+<link rel="stylesheet" href="css/ton.css?v=2.7">
+<link rel="stylesheet" href="css/items.css?v=2.9.1">
+<link rel="stylesheet" href="css/v30.css?v=3.0">
+<link rel="stylesheet" href="css/v31.css?v=3.1">
+<link rel="stylesheet" href="css/v32.css?v=3.2">
+<link rel="stylesheet" href="css/v40.css?v=4.0">
+<link rel="stylesheet" href="css/titel-43.css?v=4.3">
 </head>
 <body>
 <div id="game"></div>
 <div class="vignette"></div>
 
 <div class="hud" id="hud" hidden>
-  <div class="who"><canvas id="hudFace" width="16" height="16"></canvas><div><b id="hudName">Pedro</b><span id="hudLoc">Villapalabra · Dorfplatz</span></div></div>
-  <div class="hudr">
-    <div class="coins" id="coins" role="status" aria-label="Fortuna"><i></i><span id="coinsCount">0</span></div>
-    <button class="wordsbtn" id="dojoBtn" aria-label="Dojo-Training öffnen"><span>Dojo</span><b class="badge" id="dojoBadge" hidden></b></button>
-    <button class="wordsbtn" id="wordsBtn" aria-label="Meine Wörter öffnen"><i></i><span id="wordsCount">0/0</span></button>
-    <button class="iconbtn" id="menuBtn" aria-label="Menü öffnen"><i></i></button>
+  <div class="who" id="hudWho">
+    <div class="hud-ava" id="hudAva">
+      <svg class="xpring" viewBox="0 0 72 72" aria-hidden="true"><circle class="xr-bg" cx="36" cy="36" r="31"/><circle class="xr-fg" id="xpRing" cx="36" cy="36" r="31"/></svg>
+      <canvas id="hudFace" width="16" height="16"></canvas>
+      <b class="hudlv" id="hudLv">Lv 1</b>
+    </div>
+    <div class="hud-txt">
+      <b class="hudnm" id="hudName">Pedro</b>
+      <span id="hudLoc">Villapalabra · Dorfplatz</span><span class="hudcount" id="hudCount" hidden></span>
+      <span class="hudfortuna" id="hudFortuna"></span>
+    </div>
+  </div>
+  <div class="hudr hbar">
+    <button class="hbtn" id="wordsBtn" aria-label="Meine Wörter"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M1 1h5v1h-5zM10 1h5v1h-5zM0 2h1v1h-1zM6 2h4v1h-4zM15 2h1v1h-1zM0 3h1v1h-1zM7 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM7 4h2v1h-2zM15 4h1v1h-1zM0 5h1v1h-1zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM7 9h2v1h-2zM15 9h1v1h-1zM0 10h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM7 11h2v1h-2zM15 11h1v1h-1zM1 12h1v1h-1zM7 12h2v1h-2zM14 12h1v1h-1zM2 13h2v1h-2zM12 13h2v1h-2zM4 14h8v1h-8z"/><path fill="#fff4dc" d="M1 2h5v1h-5zM10 2h5v1h-5zM1 3h1v1h-1zM5 3h2v1h-2zM9 3h2v1h-2zM14 3h1v1h-1zM1 4h6v1h-6zM9 4h6v1h-6zM1 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h6v1h-6zM9 6h6v1h-6zM1 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM14 7h1v1h-1zM1 8h6v1h-6zM9 8h3v1h-3zM13 8h2v1h-2zM2 9h5v1h-5zM9 9h3v1h-3zM13 9h1v1h-1zM4 10h3v1h-3zM9 10h3v1h-3z"/><path fill="#6b6f78" d="M2 3h3v1h-3zM11 3h3v1h-3zM2 5h4v1h-4zM10 5h4v1h-4zM2 7h3v1h-3zM11 7h1v1h-1zM13 7h1v1h-1z"/><path fill="#ffc93c" d="M12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1z"/><path fill="#e2cfa6" d="M1 9h1v1h-1zM14 9h1v1h-1zM2 10h2v1h-2zM12 10h2v1h-2zM4 11h3v1h-3zM9 11h3v1h-3z"/><path fill="#d4603a" d="M1 10h1v1h-1zM14 10h1v1h-1zM1 11h3v1h-3zM12 11h3v1h-3zM3 12h4v1h-4zM9 12h4v1h-4zM7 13h2v1h-2z"/><path fill="#9e412a" d="M2 12h1v1h-1zM13 12h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3z"/></svg></span><span class="hb-t"><b class="lbl">Wörter</b><small id="wordsCount">0/0</small></span></button>
+    <button class="hbtn" id="monBtn" aria-label="Monsterbuch"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M1 1h2v1h-2zM13 1h2v1h-2zM1 2h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h4v1h-4zM11 3h1v1h-1zM13 3h1v1h-1zM3 4h2v1h-2zM11 4h2v1h-2zM2 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM8 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM8 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM4 11h8v1h-8zM14 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h10v1h-10z"/><path fill="#ffd08a" d="M2 2h1v1h-1zM13 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1z"/><path fill="#f29b38" d="M5 4h6v1h-6zM3 5h10v1h-10zM2 6h4v1h-4zM10 6h4v1h-4zM2 7h3v1h-3zM11 7h3v1h-3zM2 8h3v1h-3zM11 8h3v1h-3zM2 9h4v1h-4zM10 9h4v1h-4zM2 10h12v1h-12zM2 11h2v1h-2zM12 11h2v1h-2z"/><path fill="#ffffff" d="M6 6h4v1h-4zM5 7h3v1h-3zM10 7h1v1h-1zM5 8h3v1h-3zM10 8h1v1h-1zM6 9h4v1h-4zM5 12h1v1h-1zM10 12h1v1h-1z"/><path fill="#c4691f" d="M2 12h2v1h-2zM7 12h2v1h-2zM12 12h2v1h-2zM3 13h10v1h-10z"/></svg></span><span class="hb-t"><b class="lbl">Monster</b></span></button>
+    <button class="hbtn" id="invBtn" aria-label="Inventar"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M5 1h6v1h-6zM4 2h1v1h-1zM6 2h4v1h-4zM11 2h1v1h-1zM3 3h10v1h-10zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM1 9h2v1h-2zM4 9h8v1h-8zM13 9h2v1h-2zM1 10h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM4 13h8v1h-8zM14 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM3 15h10v1h-10z"/><path fill="#6e4022" d="M5 2h1v1h-1zM10 2h1v1h-1zM3 7h4v1h-4zM9 7h4v1h-4zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h10v1h-10z"/><path fill="#d39a5e" d="M3 4h10v1h-10zM2 10h1v1h-1zM5 10h6v1h-6zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1z"/><path fill="#a8673a" d="M3 5h10v1h-10zM3 6h10v1h-10zM3 8h4v1h-4zM9 8h4v1h-4zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM5 11h6v1h-6zM12 11h1v1h-1zM3 12h1v1h-1zM5 12h6v1h-6zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1z"/><path fill="#ffc93c" d="M7 7h2v1h-2zM7 8h1v1h-1z"/><path fill="#c98a12" d="M8 8h1v1h-1z"/></svg></span><span class="hb-t"><b class="lbl">Inventar</b></span></button>
+    <button class="hbtn" id="dojoBtn" aria-label="Dojo"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M0 0h2v1h-2zM14 0h2v1h-2zM0 1h1v1h-1zM2 1h12v1h-12zM15 1h1v1h-1zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM2 4h12v1h-12zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h2v1h-2zM10 5h1v1h-1zM12 5h1v1h-1zM2 6h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM12 6h2v1h-2zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h2v1h-2zM5 8h6v1h-6zM12 8h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM2 13h5v1h-5zM9 13h5v1h-5zM2 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM13 14h1v1h-1zM2 15h5v1h-5zM9 15h5v1h-5z"/><path fill="#d4603a" d="M1 1h1v1h-1zM14 1h1v1h-1zM2 2h12v1h-12zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM3 7h4v1h-4zM9 7h4v1h-4zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#9e412a" d="M2 3h12v1h-12zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1z"/><path fill="#ffc93c" d="M7 6h2v1h-2zM7 7h2v1h-2z"/><path fill="#6b6f78" d="M3 14h1v1h-1zM10 14h1v1h-1z"/><path fill="#a4a9b2" d="M4 14h2v1h-2zM11 14h2v1h-2z"/></svg></span><span class="hb-t"><b class="lbl">Dojo</b></span><b class="badge" id="dojoBadge" hidden>0</b></button>
+    <button class="hbtn" id="tonBtn" aria-label="Musik ausschalten" aria-pressed="false"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M6 2h2v1H6zM5 3h1v1H5zM8 3h1v10H8zM4 4h1v1H4zM1 5h3v1H1zM0 6h1v4H0zM1 10h3v1H1zM4 11h1v1H4zM5 12h1v1H5zM6 13h2v1H6z"/><path fill="#ffc93c" d="M6 3h2v1H6zM5 4h3v1H5zM1 6h7v1H1zM1 7h7v2H1zM1 9h7v1H1zM5 11h3v1H5zM6 12h2v1H6z"/><path fill="#c98a12" d="M4 5h4v1H4zM4 10h4v1H4z"/><path class="ton-wellen" fill="#fff4dc" d="M10 6h1v4h-1zM12 4h1v1h-1zM13 5h1v6h-1zM12 11h1v1h-1z"/><path class="ton-x" fill="#d4603a" d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h2v2h-2zM14 6h1v1h-1zM15 5h1v1h-1zM11 9h1v1h-1zM10 10h1v1h-1zM14 9h1v1h-1zM15 10h1v1h-1z"/></svg></span><span class="hb-t"><b class="lbl">Musik</b></span></button>
+    <i class="hb-sep" aria-hidden="true"></i>
+    <button class="hbtn hb-menu" id="menuBtn" aria-label="Menü öffnen"><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M2 1h12v1h-12zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h12v1h-12zM2 6h12v1h-12zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 11h12v1h-12zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z"/><path fill="#ffc93c" d="M3 2h10v1h-10zM3 7h10v1h-10zM3 12h10v1h-10z"/><path fill="#c98a12" d="M3 3h10v1h-10zM3 8h10v1h-10zM3 13h10v1h-10z"/></svg></span></button>
   </div>
 </div>
 
-<div class="hint" id="hint" hidden><kbd>E</kbd> Interagieren <span id="hintName"></span></div>
+<div class="qtrack" id="qTrack" hidden></div>
 
-<div class="dialog" id="dialog" hidden role="dialog" aria-live="polite">
-  <div class="name" id="dlgName"></div>
-  <p id="dlgText"></p>
+<div class="hint" id="hint" hidden><span class="kb">E</span> <b id="hintAct">Sprechen</b> <span id="hintName"></span></div>
+
+<div class="dialog px" id="dialog" hidden role="dialog" aria-live="polite">
+  <div class="dlg-face" id="dlgFaceBox"><canvas id="dlgFace" width="16" height="16"></canvas></div>
+  <div class="dlg-body"><div class="dlg-name" id="dlgName"></div><p id="dlgText"></p></div>
   <div class="more" id="dlgMore">▼</div>
 </div>
 
-<div class="wordcard" id="wordcard" hidden role="dialog" aria-live="assertive">
+<div class="wordcard px" id="wordcard" hidden role="dialog" aria-live="assertive">
   <div class="newtag" id="wcNew" hidden>Neues Wort!</div>
-  <div class="wc-row"><b class="wc-es" id="wcEs" lang="es"></b><button class="speak" id="wcSpeak" aria-label="Aussprache anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#17393f"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" stroke="#17393f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+  <div class="wc-row"><img class="wc-ic" id="wcIcon" alt="" hidden><b class="wc-es" id="wcEs" lang="es"></b><button class="speak" id="wcSpeak" aria-label="Aussprache anhören"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#17393f"/><path d="M11 5h1v1h1v4h-1v1h-1v-1h1V6h-1zM13 3h1v1h1v8h-1v1h-1v-1h1V4h-1z" fill="#17393f"/></svg></button></div>
   <p class="wc-de" id="wcDe"></p>
   <p class="wc-ctx" id="wcCtx"></p>
-  <div class="wc-foot"><span id="wcCount"></span><button class="wc-close" id="wcClose">Weiter</button></div>
+  <p class="wc-merk" id="wcMerk" hidden></p>
+  <p class="wc-count" id="wcCount"></p>
 </div>
 
-<div class="overlay" id="words" hidden>
-  <div class="panel wide" role="dialog" aria-label="Meine Wörter">
-    <h2>Meine Wörter</h2>
-    <p class="sub" id="wordsSum"></p>
-    <div class="wlist" id="wordsList"></div>
-    <button class="btn primary" data-act="close-words">Schließen</button>
+<div class="overlay wb-ov" id="words" hidden>
+  <div class="wb" role="dialog" aria-label="Meine Wörter">
+    <header class="wb-head">
+      <h2><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M1 1h5v1h-5zM10 1h5v1h-5zM0 2h1v1h-1zM6 2h4v1h-4zM15 2h1v1h-1zM0 3h1v1h-1zM7 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM7 4h2v1h-2zM15 4h1v1h-1zM0 5h1v1h-1zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM7 9h2v1h-2zM15 9h1v1h-1zM0 10h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM7 11h2v1h-2zM15 11h1v1h-1zM1 12h1v1h-1zM7 12h2v1h-2zM14 12h1v1h-1zM2 13h2v1h-2zM12 13h2v1h-2zM4 14h8v1h-8z"/><path fill="#fff4dc" d="M1 2h5v1h-5zM10 2h5v1h-5zM1 3h1v1h-1zM5 3h2v1h-2zM9 3h2v1h-2zM14 3h1v1h-1zM1 4h6v1h-6zM9 4h6v1h-6zM1 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h6v1h-6zM9 6h6v1h-6zM1 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM14 7h1v1h-1zM1 8h6v1h-6zM9 8h3v1h-3zM13 8h2v1h-2zM2 9h5v1h-5zM9 9h3v1h-3zM13 9h1v1h-1zM4 10h3v1h-3zM9 10h3v1h-3z"/><path fill="#6b6f78" d="M2 3h3v1h-3zM11 3h3v1h-3zM2 5h4v1h-4zM10 5h4v1h-4zM2 7h3v1h-3zM11 7h1v1h-1zM13 7h1v1h-1z"/><path fill="#ffc93c" d="M12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1z"/><path fill="#e2cfa6" d="M1 9h1v1h-1zM14 9h1v1h-1zM2 10h2v1h-2zM12 10h2v1h-2zM4 11h3v1h-3zM9 11h3v1h-3z"/><path fill="#d4603a" d="M1 10h1v1h-1zM14 10h1v1h-1zM1 11h3v1h-3zM12 11h3v1h-3zM3 12h4v1h-4zM9 12h4v1h-4zM7 13h2v1h-2z"/><path fill="#9e412a" d="M2 12h1v1h-1zM13 12h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3z"/></svg></span><span>Meine Wörter</span></h2>
+      <div class="wb-sum"><div class="wb-sumbar"><i id="wbSumBar"></i></div><span id="wordsSum"></span></div>
+      <button class="bk-x" data-act="close" aria-label="Schließen"></button>
+    </header>
+    <div class="wb-tools">
+      <div class="wb-units" id="wbUnits" role="tablist"></div>
+      <label class="wb-search"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 1h5v1H5zM3 2h2v1H3zM10 2h2v1h-2zM2 3h1v2H2zM12 3h1v2h-1zM1 5h1v5H1zM13 5h1v5h-1zM2 10h1v2H2zM12 10h1v2h-1zM3 12h2v1H3zM10 12h3v1h-3zM5 13h5v1H5zM13 13h1v1h-1zM14 14h1v1h-1z"/></svg><input id="wbSearch" type="search" placeholder="Suchen – Spanisch oder Deutsch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+      <div class="wb-filter" id="wbFilter"></div>
+    </div>
+    <div class="wb-body">
+      <nav class="wb-nav" id="wbNav" aria-label="Wortnetze"></nav>
+      <div class="wb-main" id="wbMain"><div id="wordsList"></div><div class="wb-detail tipp" id="wbDetail"></div></div>
+    </div>
   </div>
 </div>
 
-<div class="overlay" id="dojo" hidden>
-  <div class="panel wide dj-panel" role="dialog" aria-label="Dojo-Training">
-    <h2>Dojo-Training</h2>
-    <p class="sub" id="djProg"></p>
-    <div class="dj-lucia"><b id="djLuciaName"></b><span id="djLucia"></span></div>
-    <p class="bt-msg" id="djMsg" aria-live="polite"></p>
-    <div class="bt-q" id="djQ"><b class="bt-es" id="djEs" lang="es"></b><button class="speak" id="djSpeak" aria-label="Aussprache anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#17393f"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" stroke="#17393f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
-    <div class="bt-ans" id="djAns"></div>
-    <button class="btn primary" id="djNext" hidden>Weiter</button>
-    <button class="btn" id="djEnd">Beenden</button>
+<div class="overlay bk-ov" id="monsters" hidden>
+  <div class="bk" role="dialog" aria-label="Monsterbuch">
+    <header class="bk-head">
+      <h2><b class="bk-buch"></b><span>Monsterbuch</span></h2>
+      <div class="bk-prog"><div class="bk-progbar"><i id="mbProgBar"></i></div><span id="mbProg"></span></div>
+      <div class="bk-meta" id="mbMeta"></div>
+      <button class="bk-gridbtn" id="mbGridBtn" data-act="grid" aria-label="Alle Monster" aria-pressed="false"><i></i><i></i><i></i><i></i></button>
+      <button class="bk-x" data-act="close" aria-label="Schließen"></button>
+    </header>
+    <div class="bk-body detail" id="mbBody"></div>
   </div>
 </div>
 
-<div class="overlay" id="monsters" hidden>
-  <div class="panel wide" role="dialog" aria-label="Meine Monster">
-    <h2>Meine Monster</h2>
-    <p class="sub" id="monstersSum"></p>
-    <div class="wlist" id="monstersList"></div>
-    <button class="btn primary" data-act="close-monsters">Schließen</button>
+<div class="overlay dj-ov" id="dojo" hidden>
+  <div class="dj2" role="dialog" aria-label="Dojo">
+    <header class="dj2-head">
+      <h2><span class="hb-ic"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M0 0h2v1h-2zM14 0h2v1h-2zM0 1h1v1h-1zM2 1h12v1h-12zM15 1h1v1h-1zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM2 4h12v1h-12zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h2v1h-2zM10 5h1v1h-1zM12 5h1v1h-1zM2 6h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM12 6h2v1h-2zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h2v1h-2zM5 8h6v1h-6zM12 8h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM2 13h5v1h-5zM9 13h5v1h-5zM2 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM13 14h1v1h-1zM2 15h5v1h-5zM9 15h5v1h-5z"/><path fill="#d4603a" d="M1 1h1v1h-1zM14 1h1v1h-1zM2 2h12v1h-12zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM3 7h4v1h-4zM9 7h4v1h-4zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#9e412a" d="M2 3h12v1h-12zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1z"/><path fill="#ffc93c" d="M7 6h2v1h-2zM7 7h2v1h-2z"/><path fill="#6b6f78" d="M3 14h1v1h-1zM10 14h1v1h-1z"/><path fill="#a4a9b2" d="M4 14h2v1h-2zM11 14h2v1h-2z"/></svg></span><span>Dojo</span></h2>
+      <span class="dj-serie" id="djSerie"></span>
+      <button class="bk-x dj2-x" aria-label="Schließen"></button>
+    </header>
+    <div class="dj2-ziel"><span class="dj2-zl">Tagesziel</span><div class="dj2-zielbar"><i id="djZielBar"></i></div><span id="djZiel"></span></div>
+    <div class="dj2-steps" id="djSteps"></div>
+    <div class="dj2-body" id="djBody"></div>
+    <div class="dj2-act bt-actions" id="djAct"></div>
   </div>
 </div>
 
-<div class="battle" id="battle" hidden>
-  <div class="bt-top">
-    <div class="bt-mon"><b id="btName">Holamander</b><div class="bt-bar"><i id="btFill"></i></div><span class="bt-lp" id="btLp"></span><span class="bt-team" id="btTeam"></span></div>
-    <button class="btn bt-back" id="btBack">Zurück</button>
+<div class="overlay" id="netz" hidden>
+  <div class="panel wide px" role="dialog" aria-label="Wortnetz-Karte">
+    <h2 id="nzTitel">Wortnetz</h2>
+    <p class="sub" id="nzSub"></p>
+    <div class="nzmap" id="nzMap"></div>
+    <div class="nzinfo" id="nzInfo"></div>
+    <p class="nzleg" id="nzLeg"></p>
+    <button class="btn primary" data-act="close">Zurück</button>
   </div>
-  <div class="bt-panel" id="btPanel">
-    <p class="bt-msg" id="btMsg" aria-live="polite"></p>
-    <div class="bt-q"><b class="bt-es" id="btEs" lang="es"></b><button class="speak" id="btSpeak" aria-label="Aussprache anhören"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#17393f"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" stroke="#17393f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
-    <div class="bt-ans" id="btAns"></div>
-    <button class="btn primary bt-next" id="btNext" hidden>Weiter</button>
-    <div class="bt-weak" id="btWeak" hidden><span id="btWeakText"></span><button class="btn primary" id="btCatch">Fangen</button></div>
+</div>
+
+<div class="overlay evofx" id="evofx" hidden>
+  <div class="panel px evo-box" role="dialog" aria-label="Evolution">
+    <canvas id="evoCv" width="96" height="96"></canvas>
+    <p class="evo-txt" id="evoTxt"></p>
+    <button class="btn primary" id="evoOk" hidden>Weiter</button>
+  </div>
+</div>
+
+<div class="overlay" id="arzt" hidden>
+  <div class="panel wide px" role="dialog" aria-label="Consultorio">
+    <div class="dj-head"><h2 id="azTitel">Consultorio</h2><span class="dj-serie" id="azStand"></span></div>
+    <p class="sub" id="azSub"></p>
+    <div id="azBody"></div>
+    <p class="az-msg" id="azMsg" aria-live="polite"></p>
+    <div class="bt-actions" id="azAct"></div>
+  </div>
+</div>
+
+<div class="overlay" id="inventar" hidden>
+  <div class="ivp px" role="dialog" aria-label="Inventar">
+    <header class="mb-head">
+      <h2><i class="ic ic-bag"></i>Inventar</h2>
+      <span class="iv-sub" id="ivSub"></span>
+      <button class="mb-x" data-act="close" aria-label="Schließen"></button>
+    </header>
+    <div class="iv-body">
+      <aside class="iv-side">
+        <h3>Ausrüstung</h3>
+        <div class="iv-figbox"><canvas class="iv-fig" id="ivFigur" width="16" height="24"></canvas><div class="iv-equip" id="ivEquip"></div></div>
+      </aside>
+      <section class="iv-main">
+        <div class="iv-tabs" id="ivTabs"></div>
+        <div class="iv-grid" id="ivGrid"></div>
+        <div class="iv-pager" id="ivPager" hidden></div>
+        <div class="iv-det" id="ivDet"></div>
+        <p class="iv-info" id="ivInfo"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="shop" hidden>
+  <div class="panel wide px" role="dialog" aria-label="Mercado">
+    <div class="iv-head"><div><div class="dj-head"><h2>Mercado</h2><span class="dj-serie" id="shStand"></span></div><p class="sub" id="shSub"></p></div><canvas class="iv-fig" id="shFigur" width="16" height="24"></canvas></div>
+    <p class="az-msg" id="shMsg" aria-live="polite"></p>
+    <div id="shBody"></div>
+    <button class="btn primary" data-act="close">Schließen</button>
+  </div>
+</div>
+
+<div class="overlay" id="quest" hidden>
+  <div class="panel wide px" role="dialog" aria-label="Auftrag">
+    <h2 id="qsTitel">Aufträge</h2>
+    <p class="sub" id="qsSub"></p>
+    <div id="qsBody"></div>
+    <div class="bt-actions" id="qsAct"></div>
   </div>
 </div>
 
 <div class="overlay" id="menu" hidden>
-  <div class="panel" role="dialog" aria-label="Menü">
+  <div class="panel px" role="dialog" aria-label="Menü">
     <h2>Pause</h2>
     <p class="sub" id="menuWho">Pedro · Villapalabra</p>
+    <p class="small ferien-info" id="menuLv"></p>
     <button class="btn primary" data-act="resume">Weiterspielen</button>
     <button class="btn" data-act="words">Meine Wörter</button>
-    <button class="btn" data-act="monsters">Meine Monster</button>
+    <button class="btn" data-act="monsters">Monsterbuch</button>
+    <button class="btn" data-act="inventar">Inventar</button>
+    <button class="btn" data-act="team" id="teamMenuBtn" hidden>Team verwalten</button>
+    <button class="btn" data-act="auftraege">Aufträge</button>
+    <button class="btn" data-act="dojo">Dojo</button>
+    <button class="btn" data-act="ferien" id="ferienBtn">Ferienmodus: aus</button>
+    <p class="small ferien-info">Für Ferien, Krankheit oder andere Pausen: Fälligkeit, Verblassen und Serie ruhen. Wochenenden zählen nie.</p>
+    <button class="btn" data-act="ton-musik" id="tonMusikBtn">Musik: an</button>
+    <button class="btn" data-act="ton-sfx" id="tonSfxBtn">Geräusche: an</button>
     <button class="btn" data-act="controls">Steuerung</button>
     <button class="btn" data-act="switch">Figur wechseln</button>
-    <div class="ctrl" id="ctrlBox" hidden>
-      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> oder <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> laufen</div>
-      <div><kbd>E</kbd> oder <kbd>Enter</kbd> sprechen, Wort entdecken, weiterblättern</div>
-      <div>Im Lernraum: Personen antippen oder anklicken</div>
-      <div><kbd>Esc</kbd> Fenster schließen, Menü</div>
-      <div>Touch: Joystick links laufen, E-Knopf rechts sprechen</div>
+    <button class="btn" data-act="transfer">Spielstand übertragen</button>
+    <div class="ctrl" id="transferBox" hidden>
+      <div>Code dieses Spielstands (zum Mitnehmen in eine neue Version):</div>
+      <textarea id="trOut" readonly rows="3" aria-label="Spielstand-Code"></textarea>
+      <button class="btn small" data-act="tr-copy">Code kopieren</button>
+      <div>Code aus einer anderen Version einfügen:</div>
+      <textarea id="trIn" rows="3" aria-label="Spielstand-Code einfügen"></textarea>
+      <button class="btn danger" data-act="tr-load">Code laden (ersetzt diesen Spielstand)</button>
     </div>
-    <p class="small">Esc schließt das Menü · lexiGÓ Version 1.2</p>
+    <button class="btn danger" data-act="reset">Spielstand zurücksetzen</button>
+    <div class="ctrl" id="resetBox" hidden>
+      <div>Alle entdeckten Wörter und Monster auf diesem Gerät löschen?</div>
+      <button class="btn danger" data-act="reset-yes">Ja, zurücksetzen</button>
+    </div>
+    <div class="ctrl" id="ctrlBox" hidden>
+      <div><span class="kb">W</span><span class="kb">A</span><span class="kb">S</span><span class="kb">D</span> oder Pfeiltasten: laufen</div>
+      <div><span class="kb">E</span> / <span class="kb">Enter</span> sprechen, weiter</div>
+      <div><span class="kb">Esc</span> Fenster schließen, Menü</div>
+      <div>Im Kampf: <span class="kb">1</span>–<span class="kb">4</span> Antwort wählen (Zuordnung: erst links, dann rechts), <span class="kb">Enter</span> prüfen</div>
+      <div>Touch: Joystick laufen, E-Knopf sprechen, Personen antippen</div>
+    </div>
+    <p class="small">Esc schließt das Menü · lexiGÓ Version 4.3</p>
+  </div>
+</div>
+
+<div class="battle" id="battle" hidden>
+  <button class="ton-btn" id="tonKampfBtn" aria-label="Musik ausschalten" aria-pressed="false"><svg class="hic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1c20" d="M6 2h2v1H6zM5 3h1v1H5zM8 3h1v10H8zM4 4h1v1H4zM1 5h3v1H1zM0 6h1v4H0zM1 10h3v1H1zM4 11h1v1H4zM5 12h1v1H5zM6 13h2v1H6z"/><path fill="#ffc93c" d="M6 3h2v1H6zM5 4h3v1H5zM1 6h7v1H1zM1 7h7v2H1zM1 9h7v1H1zM5 11h3v1H5zM6 12h2v1H6z"/><path fill="#c98a12" d="M4 5h4v1H4zM4 10h4v1H4z"/><path class="ton-wellen" fill="#fff4dc" d="M10 6h1v4h-1zM12 4h1v1h-1zM13 5h1v6h-1zM12 11h1v1h-1z"/><path class="ton-x" fill="#d4603a" d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h2v2h-2zM14 6h1v1h-1zM15 5h1v1h-1zM11 9h1v1h-1zM10 10h1v1h-1zM14 9h1v1h-1zM15 10h1v1h-1z"/></svg></button>
+  <div class="bt-enemy px">
+    <div class="bt-row"><b id="btName">Holamander</b><span id="btLv"></span></div>
+    <div class="hp" id="btHp"></div>
+    <div class="hpl" id="btHpl"></div>
+  </div>
+  <div class="bt-turn" id="btTurn"></div>
+  <div class="bt-ally px" id="btAlly" hidden></div>
+  <div class="bt-panel px" id="btPanel">
+    <div class="bt-tip" id="btTip" hidden></div>
+    <p class="bt-msg" id="btMsg"></p>
+    <div class="bt-q" id="btQ" hidden><div><small id="btQs"></small><b id="btQw"></b><small class="ctx" id="btQc"></small></div><button class="speak" id="btSpeak" aria-label="Aussprache anhören" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#17393f"/><path d="M11 5h1v1h1v4h-1v1h-1v-1h1V6h-1zM13 3h1v1h1v8h-1v1h-1v-1h1V4h-1z" fill="#17393f"/></svg></button></div>
+    <div class="seal" id="btSeal" hidden></div>
+    <div class="ansgrid" id="btAns"></div>
+    <div class="bt-actions" id="btAct"></div>
   </div>
 </div>
 
 <section class="start" id="start" aria-label="Startbildschirm">
   <h1 class="logo">lexiG<span>Ó</span></h1>
-  <p class="tag">Pedro und die verlorene Sprache</p>
+  <p class="tag2">Pedro und die verlorene Sprache</p>
   <p class="pick">Wähle deine Figur</p>
   <div class="cards">
     <button class="card" data-figur="pedro" aria-pressed="true"><div class="stage"><canvas width="16" height="24"></canvas></div><b>Pedro</b><small>Neugierig und mutig</small></button>
     <button class="card" data-figur="sofia" aria-pressed="false"><div class="stage"><canvas width="16" height="24"></canvas></div><b>Sofía</b><small>Kreativ und hellwach</small></button>
   </div>
   <button class="btn primary go" id="goBtn">Los geht’s!</button>
-  <div class="keys">
-    <span class="k-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> laufen</span>
-    <span class="k-keys"><kbd>E</kbd> / <kbd>Enter</kbd> sprechen</span>
-    <span class="k-keys"><kbd>Esc</kbd> Menü</span>
+  <div class="keys px">
+    <span class="k-keys"><span class="kb">W</span><span class="kb">A</span><span class="kb">S</span><span class="kb">D</span> / Pfeile: laufen</span>
+    <span class="k-keys"><span class="kb">E</span> / <span class="kb">Enter</span> sprechen</span>
+    <span class="k-keys"><span class="kb">Esc</span> Menü</span>
     <span class="k-touch" hidden>Joystick links: laufen</span>
-    <span class="k-touch" hidden><kbd>E</kbd>-Knopf rechts: sprechen</span>
+    <span class="k-touch" hidden><span class="kb">E</span>-Knopf oder Person antippen: sprechen</span>
   </div>
   <p class="err" id="engineErr" hidden>Die Spiel-Engine konnte nicht geladen werden. Bitte prüfe die Internetverbindung und lade die Seite neu.</p>
-  <p class="err" id="dataErr" hidden>Die Lerndaten konnten nicht geladen werden. Bitte öffne das Spiel über den Webserver (nicht per Doppelklick auf die Datei) und lade die Seite neu.</p>
-  <p class="ver">Version 1.2 · Welt 1 · Unidad 1 ¡Acércate!</p>
+  <p class="err" id="dataErr" hidden>Die Spieldaten konnten nicht geladen werden. Bitte öffne das Spiel über seinen Link (nicht als einzelne Datei) und lade die Seite neu.</p>
+  <p class="ver">Version 2.6 · Welt 1 · En mi casa</p>
 </section>
 
 <div id="touch" hidden>
@@ -164,23 +467,133 @@
   <button class="abtn" id="abtn" aria-label="Interagieren">E</button>
 </div>
 <div class="toast" id="toast" hidden></div>
+<script src="js/titel-43.js?v=4.3"></script>
 
+<script src="js/darstellung.js"></script>
+<script src="js/u2.js"></script>
+<script src="js/u3.js?v=4.0"></script>
+<script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', 'laeuft');</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
-<script src="src/content.js?v=4.2"></script>
-<script src="src/art/figuren.js?v=4.2"></script>
-<script src="src/art/boden.js?v=4.2"></script>
-<script src="src/art/gebaeude.js?v=4.2"></script>
-<script src="src/art/lernraum.js?v=4.2"></script>
-<script src="src/art-monster.js?v=4.2"></script>
-<script src="src/lernstoff.js?v=4.2"></script>
-<script src="src/state.js?v=4.2"></script>
-<script src="src/input.js?v=4.2"></script>
-<script src="src/ui.js?v=4.2"></script>
-<script src="src/world.js?v=4.2"></script>
-<script src="src/battle.js?v=4.2"></script>
-<script src="src/leitner.js?v=4.2"></script>
-<script src="src/werte.js?v=4.2"></script>
-<script src="src/dojo.js?v=4.2"></script>
-<script src="src/main.js?v=4.2"></script>
+<script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', window.Phaser ? 'ok' : 'fehler'); window.LX && LX.StartLog && LX.StartLog.schritt('skripte', 'Skripte', 'laeuft');</script>
+<script src="js/gebiete.js"></script>
+<script src="js/gebiete-u2.js"></script>
+<script src="js/gebiete-u3.js?v=4.0"></script>
+<script src="js/grafik-welt.js"></script>
+<script src="js/grafik-monster.js"></script>
+<script src="js/grafik-leben.js"></script>
+<script src="js/grafik-mons.js"></script>
+<script src="js/grafik-arzt.js"></script>
+<script src="js/grafik-outfit.js"></script>
+<script src="js/grafik-helden.js?v=2.8"></script>
+<script src="js/grafik-figuren.js?v=2.8"></script>
+<script src="js/grafik-items.js?v=2.9.1"></script>
+<script src="js/grafik-anim.js"></script>
+<script src="js/grafik-kampf.js"></script>
+<script src="js/kampf-layout.js?v=2.6"></script>
+<script src="js/kampf-anim.js"></script>
+<script src="js/fx-kern.js?v=2.6"></script>
+<script src="js/fx-muster.js?v=2.6"></script>
+<script src="js/fx-muster2.js?v=2.6"></script>
+<script src="js/attacken.js?v=2.6"></script>
+<script src="js/attacken-1.js?v=2.6"></script>
+<script src="js/attacken-2.js?v=2.6"></script>
+<script src="js/attacken-3.js?v=2.6"></script>
+<script src="js/attacken-4.js?v=2.6"></script>
+<script src="js/arena-bild.js?v=2.6"></script>
+<script src="js/arena.js?v=2.6"></script>
+<script src="js/kampf-effekte.js?v=2.6"></script>
+<script src="js/grafik-haus.js"></script>
+<script src="js/grafik-platzhalter.js"></script>
+<script src="js/grafik-29.js?v=2.9"></script>
+<script src="js/welt-29-raeume.js?v=2.9"></script>
+<script src="js/welt-29-draussen.js?v=2.9"></script>
+<script src="js/gras-29.js?v=2.9"></script>
+<script src="js/trainer-29.js?v=2.9.1"></script>
+<script src="js/grafik-u3.js?v=4.0"></script>
+<script src="js/bahnhof-41.js?v=4.1"></script>
+<script src="js/bahnhof-41b.js?v=4.1"></script>
+<script src="js/granja-41.js?v=4.1"></script>
+<script src="js/granja-41b.js?v=4.1"></script>
+<script src="js/granja-41c.js?v=4.1"></script>
+<script src="js/zugfilm-41.js?v=4.1"></script>
+<script src="js/zugfilm-41b.js?v=4.1"></script>
+<script src="js/logik.js?v=2.6"></script>
+<script src="js/lernen.js"></script>
+<script src="js/effekte.js?v=2.6"></script>
+<script src="js/evolution.js?v=2.7"></script>
+<script src="js/team.js?v=2.6"></script>
+<script src="js/teamkampf.js?v=2.9.1"></script>
+<script src="js/fragetypen.js?v=2.6"></script>
+<script src="js/heilung.js"></script>
+<script src="js/inventar.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/sammlung.js?v=2.6"></script>
+<script src="js/woerterbuch.js?v=2.6"></script>
+<script src="js/szenen.js?v=2.9.1"></script>
+<script src="js/balance-291.js?v=2.9.1"></script>
+<script src="js/items-291.js?v=2.9.1"></script>
+<script src="js/audio.js?v=2.9.1"></script>
+<script src="js/v30-kern.js?v=3.0"></script>
+<script src="js/v30-schreiben.js?v=3.0"></script>
+<script src="js/v30-satz.js?v=3.0"></script>
+<script src="js/v30-notizbuch.js?v=3.0"></script>
+<script src="js/v30-dojo.js?v=3.0"></script>
+<script src="js/v30-boss.js?v=3.0"></script>
+<script src="js/effekte-31.js?v=3.1"></script>
+<script src="js/groesse-32.js?v=3.2"></script>
+<script src="js/quests-32.js?v=3.2"></script>
+<script src="js/tiere-40.js?v=4.0"></script>
+<script src="js/story-40.js?v=4.0"></script>
+<script src="js/zug-40.js?v=4.0"></script>
+<script>
+/* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
+   Jeder Schritt steht im Startprotokoll; nichts wartet unbegrenzt. */
+(function () {
+  const L = (id, t, st) => { try { LX.StartLog.schritt(id, t, st); } catch (e) {} };
+  L('skripte', 'Skripte', LX.UI && LX.Game && LX.Art && LX.Art.ladeMonsterSprites ? 'ok' : 'fehler');
+  window.addEventListener('error', e => { try { LX.UI.toast('Fehler: ' + e.message, 6000); } catch (_) {} });
+  const V = '4.3', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
+  let geladen = 0; const DATEIEN = ['lernstoff', 'lernlogik', 'dialoge', 'gegenstaende', 'quests'];
+  // 2.0: Unidad 2 lädt nebenher und ist freiwillig – fehlt eine Datei, läuft das Spiel wie 1.9.6.2
+  const U2 = window.LX && LX.U2, holU2 = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => r.ok ? r.json() : null).catch(e => { console.warn('Unidad 2:', n, e); return null; });
+  const u2Daten = U2 && U2.sollLaden() ? Promise.all(['lernstoff-u2', 'dialoge-u2', 'quests-u2'].map(holU2)) : Promise.resolve([null, null, null]);
+  // 4.0: Unidad 3 ebenso freiwillig (braucht Unidad 2)
+  const U3 = window.LX && LX.U3, u3Daten = U3 && U3.sollLaden() ? Promise.all(['lernstoff-u3', 'dialoge-u3', 'quests-u3'].map(holU2)) : Promise.resolve([null, null, null]);
+  const hol = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); })
+    .then(j => { geladen++; L('daten', 'Daten ' + geladen + '/' + DATEIEN.length, geladen === DATEIEN.length ? 'ok' : 'laeuft'); return j; });
+  const fehler = (schritt, text, err) => { console.error(err); L(schritt, text, 'fehler'); try { window.lxFehler(text + ': ' + (err && err.message || err)); } catch (e) {} };
+  L('daten', 'Daten 0/' + DATEIEN.length, 'laeuft');
+  Promise.all(DATEIEN.map(hol).concat([u2Daten, u3Daten]))
+    .then(([ls, ll, dl, gg, qq, u2, u3]) => {
+      if (U2 && u2 && u2[0]) { try { if (U2.merge({ lernstoff: ls, lernlogik: ll, dialoge: dl, quests: qq }, { lernstoff: u2[0], dialoge: u2[1], quests: u2[2] })) L('daten', 'Daten + Unidad 2', 'ok'); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 2 · Daten: ' + e.message, 'index.html'); } catch (x) {} } }
+      if (U3 && u3 && u3[0]) { try { if (U3.merge({ lernstoff: ls, lernlogik: ll, dialoge: dl, quests: qq }, { lernstoff: u3[0], dialoge: u3[1], quests: u3[2] })) L('daten', 'Daten + Unidad 2 + 3', 'ok'); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 3 · Daten: ' + e.message, 'index.html'); } catch (x) {} } }
+      LX.initInhalte(ls, ll, dl); LX.Gegenstaende.init(gg); LX.Quests.init(qq);
+      if (U2) { try { U2.vorSpielstand(); } catch (e) { console.warn(e); } }
+      L('spielstand', 'Spielstand', 'laeuft');
+      return frist(LX.Spielstand.init(), 10000, 'Spielstand'); })
+    .then(() => {
+      L('spielstand', 'Spielstand', 'ok');
+      LX.State.load(); LX.UI.init(); L('startbild', 'Startbild', 'ok');
+      if (U2) { try { U2.init(); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 2 · Start: ' + e.message, 'u2.js'); } catch (x) {} } }
+      if (U3) { try { U3.init(); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 3 · Start: ' + e.message, 'u3.js'); } catch (x) {} } }
+      const weg = LX.Spielstand.entferntMeldung || [], alt = LX.Lernstoff.raw.monsterNamenAlt || {};
+      if (weg.length) { LX.Spielstand.jetztSpeichern(); setTimeout(() => LX.UI.toast(weg.map(a => alt[a] || a.replace(/^mon_/, '')).join(', ') + ' gibt es in dieser Version nicht mehr. Dein Fortschritt mit den anderen Monstern bleibt.', 7000), 1200); }
+      // Monster-Bilder (1.9.5) laden nebenher; die Engine startet, wenn sie da sind, spätestens nach 12 s (fehlende → Platzhalter)
+      L('bilder', 'Bilder', 'laeuft');
+      let bilderFertig = false;
+      const bilder = LX.Art.ladeMonsterSprites(LX.Lernstoff.raw.monster, V, (n, g) => { if (!bilderFertig) L('bilder', 'Bilder ' + n + '/' + g, n >= g ? 'ok' : 'laeuft'); })
+        .then(fehlt => { bilderFertig = true; L('bilder', 'Bilder' + (fehlt && fehlt.length ? ' (' + fehlt.length + ' fehlen)' : ''), fehlt && fehlt.length ? 'fehler' : 'ok');
+          if (fehlt && fehlt.length) LX.UI.toast('Monster-Bilder fehlen: ' + fehlt.join(', '), 8000); })
+        .catch(err => { bilderFertig = true; fehler('bilder', 'Bilder', err); });
+      return Promise.race([bilder, new Promise(ok => setTimeout(() => { if (!bilderFertig) { bilderFertig = true; L('bilder', 'Bilder: Zeitüberschreitung', 'fehler'); try { window.lxFehler('Monster-Bilder kamen nicht in 12 s – Platzhalter'); } catch (e) {} } ok(); }, 12000))]);
+    })
+    .then(() => {
+      if (!(window.Phaser && LX.Game)) { L('welt', 'Welt', 'fehler'); LX.UI.engineMissing(); return; }
+      L('welt', 'Welt', 'laeuft');
+      try { LX.Game.boot(); } catch (err) { fehler('welt', 'Welt', err); }
+    })
+    .catch(err => { fehler('daten', 'Daten', err); document.getElementById('dataErr').hidden = false; document.getElementById('goBtn').disabled = true; });
+})();
+</script>
 </body>
 </html>

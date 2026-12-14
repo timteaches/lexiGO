@@ -1,0 +1,41 @@
+/* lexiGÓ 2.4 – Evolution im Vollbild (js/evolution.js) */
+.evo2{position:fixed;inset:0;z-index:40;background:#07060c;overflow:hidden;color:#fff4dc;animation:evo2ein .5s ease-out both;touch-action:none}
+.evo2.zu{animation:evo2aus .26s ease-in forwards}
+@keyframes evo2ein{from{opacity:0}to{opacity:1}}
+@keyframes evo2aus{to{opacity:0}}
+.evo2-cv{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
+.evo2-blitz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.evo2-blitz.an{animation:evo2blitz .9s ease-out forwards}
+@keyframes evo2blitz{0%{opacity:0}12%{opacity:1}35%{opacity:.95}100%{opacity:0}}
+/* Band oben: „… entwickelt sich …“ */
+.evo2-kopf{position:absolute;left:0;right:0;top:max(28px,calc(env(safe-area-inset-top) + 16px));display:flex;justify-content:center;pointer-events:none;transition:opacity .3s,transform .3s}
+.evo2-kopf.weg{opacity:0;transform:translateY(-12px)}
+.evo2-band{font-size:28px;font-weight:700;letter-spacing:1px;padding:10px 28px 8px;color:#fff4dc;background:rgba(20,16,34,.75);
+  box-shadow:0 0 0 3px #1b1c20,0 0 0 5px #ffc93c,6px 6px 0 5px rgba(0,0,0,.4);text-shadow:2px 2px 0 #000;animation:evo2puls 1.1s steps(2) infinite}
+@keyframes evo2puls{50%{color:#ffe28a}}
+.evo2-tipp{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:rgba(255,244,220,.55);pointer-events:none}
+/* Enthüllung unten */
+.evo2-ende{position:absolute;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translate(-50%,24px);width:min(560px,calc(100% - 24px));
+  display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.evo2-ende.an{opacity:1;transform:translate(-50%,0)}
+.evo2-stufe{display:flex;align-items:center;gap:8px}
+.evo2-stufe i{width:16px;height:16px;transform:rotate(45deg);background:#3b3e45;box-shadow:0 0 0 3px #1b1c20}
+.evo2-stufe i.an{background:#ffc93c;box-shadow:0 0 0 3px #1b1c20,inset -3px -3px 0 #c98a12}
+.evo2-stufe i.neu{animation:evo2pip 1s steps(3) .5s both}
+@keyframes evo2pip{0%{transform:rotate(45deg) scale(0)}60%{transform:rotate(45deg) scale(1.6)}100%{transform:rotate(45deg) scale(1)}}
+.evo2-stufe b{margin-left:6px;font-size:16px;color:#ffe28a;letter-spacing:1px;text-shadow:2px 2px 0 #000}
+.evo2-titel{margin:0;font-size:36px;line-height:1.1;text-align:center;color:#fff;text-shadow:3px 3px 0 #1b1c20,-2px -2px 0 #1b1c20,2px -2px 0 #1b1c20,-2px 2px 0 #1b1c20,0 0 18px rgba(255,201,60,.6)}
+.evo2-faeh:empty{display:none}
+.evo2-faeh{width:100%;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#fff4dc;color:#23252a;box-shadow:0 0 0 3px #1b1c20,inset 0 0 0 3px #e2bf7e,5px 5px 0 3px rgba(0,0,0,.45)}
+.evo2-faeh small{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9e412a}
+.evo2-fh{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.25}
+.evo2-fh .st-ic{flex:none;width:28px;height:28px;display:grid;place-items:center;background:#23252a;box-shadow:inset 0 0 0 2px #ffc93c}
+.evo2-fh .st-ic svg{width:20px;height:20px}
+.evo2-ok{width:min(320px,100%);margin-top:4px;visibility:hidden}
+.evo2-ok.da{visibility:visible;animation:pop .25s steps(3)}
+@media(max-height:560px){.evo2-titel{font-size:28px}.evo2-band{font-size:20px;padding:6px 16px 5px}.evo2-ende{gap:6px}.evo2-faeh{padding:6px 10px}.evo2-fh{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.evo2-band{animation:none}.evo2-stufe i.neu{animation:none}}
+/* Telefon quer: Text rechts neben dem Monster */
+.evo2.seitlich .evo2-ende{left:auto;right:max(16px,env(safe-area-inset-right));bottom:50%;width:min(48%,440px);transform:translate(0,calc(50% + 24px))}
+.evo2.seitlich .evo2-ende.an{transform:translate(0,50%)}
+.evo2.seitlich .evo2-kopf{justify-content:flex-start;padding-left:16px}

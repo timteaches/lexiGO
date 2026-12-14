@@ -1,0 +1,17 @@
+/* lexiGÓ 3.1 · Gift, Reinigen, Blindheit, Fähigkeiten der Gegner (js/effekte-31.js) */
+.bt-float.fx-gift{color:#c9a2ff;font-size:24px}
+.bt-float.fx-blind{color:#f4f1e8;font-size:24px;text-shadow:2px 2px 0 #14262a}
+.bt-float.fx-cleanse{color:#9fe8ff;font-size:24px}
+.fxp-gift i{background:#9b5de5;box-shadow:0 0 0 2px #5e2f99;border-radius:0}
+.fxp-gift i:nth-child(3n){background:#7ccf4a;box-shadow:0 0 0 2px #3f8a2a;width:4px;height:4px}
+.fxp-blind i{background:#f4f1e8;box-shadow:0 0 0 2px #14262a}
+.fxp-blind i:nth-child(2n){background:#2a2c31;box-shadow:0 0 0 2px #f4f1e8;width:4px;height:4px}
+.fxp-cleanse i{background:#ffffff;box-shadow:0 0 0 2px #3fb7d8}
+.fxp-cleanse i:nth-child(3n){background:#9fe8ff;box-shadow:0 0 0 2px #ffffff;width:4px;height:4px}
+/* Fähigkeiten des Gegners: gestrichelter Rand, damit man sie von Zuständen unterscheidet */
+.st-ic.gegner{border-style:dashed;border-color:#8a4b4b;opacity:.9}
+/* mehr Symbole: lieber in eine zweite Zeile umbrechen, als die LP-Anzeige abzuschneiden */
+.battle .hpl{flex-wrap:wrap;row-gap:3px}
+.battle .hpl .hpt{flex:0 0 auto}
+.battle.lay2 .hpl{overflow:visible}
+.battle.lay2 .hpl .st-row{margin-bottom:3px}

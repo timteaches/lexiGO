@@ -1,0 +1,1687 @@
+{
+ "schema": 1,
+ "stand": "06.12.2026 – Unidad 2 „En mi casa“ aus der Vokabelliste (Buch 1, S. 174–176)",
+ "_hinweis": "Wird nur geladen, wenn Unidad 2 an ist (nicht mit ?aus=u2 bzw. #aus-u2). js/u2.js fügt Einheit, Netze, Monster und Wörter in den Lernstoff ein. Wörter aus Unidad 1 behalten ihre ID (w_no aus netz_fragen wird für die Verneinung mitbenutzt). Lückensätze, Kontexte und Merkhilfen sind eigene Sätze.",
+ "_monsterHinweis": "Platzhalter: platzhalter.farbe/kuerzel/form zeichnen ein bewusst grobes Ersatzbild (js/grafik-platzhalter.js), solange grafik/monster/<sprite>_kampf_s1..3.png (80/80/96) und <sprite>_welt_s1..3.png (24×26) fehlen. Liegt ein Bild im Ordner, ersetzt es den Platzhalter automatisch. anim.gang und angriffAnim.farbe sind gesetzt, sonst gilt das Standardprofil (Ducken, Vorschnellen, Treffer).",
+ "einheit": {
+  "id": "b1_u2",
+  "typ": "unidad",
+  "nummer": 2,
+  "titel": "En mi casa",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u2_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Zimmer, un/una, hay",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "casa_calle",
+    "wortnetze": [
+     "netz_casa",
+     "netz_moebel",
+     "netz_estar",
+     "netz_verben",
+     "netz_ausrufe",
+     "netz_dinge"
+    ]
+   },
+   {
+    "id": "b1_u2_a",
+    "typ": "A",
+    "titel": "¿Dónde están mis revistas?",
+    "thema": "Wohnung, estar, ver, Präpositionen (Ortsangaben), del, Verneinung",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "casa_calle",
+    "wortnetze": [
+     "netz_casa",
+     "netz_lugar",
+     "netz_tarde",
+     "netz_estar",
+     "netz_ausrufe",
+     "netz_dinge"
+    ]
+   },
+   {
+    "id": "b1_u2_b",
+    "typ": "B",
+    "titel": "Compartir habitación… ¡uf!",
+    "thema": "Verben auf -er/-ir, nach der Schule",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "casa_jardin",
+    "wortnetze": [
+     "netz_tarde",
+     "netz_verben",
+     "netz_moebel",
+     "netz_lugar",
+     "netz_estar",
+     "netz_ausrufe",
+     "netz_dinge"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_casa",
+   "titel": "Zuhause: Räume und Mitbewohner",
+   "art": "T",
+   "monster": "mon_casaki",
+   "abschnitte": [
+    "b1_u2_acercate",
+    "b1_u2_a"
+   ]
+  },
+  {
+   "id": "netz_moebel",
+   "titel": "Möbel und Sachen im Zimmer",
+   "art": "T",
+   "monster": "mon_habitacioninja",
+   "abschnitte": [
+    "b1_u2_acercate",
+    "b1_u2_b"
+   ]
+  },
+  {
+   "id": "netz_lugar",
+   "titel": "Wo ist was? Ortsangaben",
+   "art": "G",
+   "monster": "mon_prepositum",
+   "abschnitte": [
+    "b1_u2_a",
+    "b1_u2_b"
+   ]
+  },
+  {
+   "id": "netz_tarde",
+   "titel": "Nach der Schule und Freizeit",
+   "art": "T",
+   "monster": "mon_hobbee",
+   "abschnitte": [
+    "b1_u2_b",
+    "b1_u2_a"
+   ]
+  },
+  {
+   "id": "netz_verben",
+   "titel": "Verben auf -er und -ir",
+   "art": "G",
+   "monster": "mon_erizir",
+   "abschnitte": [
+    "b1_u2_b",
+    "b1_u2_acercate"
+   ]
+  },
+  {
+   "id": "netz_estar",
+   "titel": "estar, hay und kleine Wörter",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u2_acercate",
+    "b1_u2_a",
+    "b1_u2_b"
+   ]
+  },
+  {
+   "id": "netz_ausrufe",
+   "titel": "Ausrufe und Gesprächswörter",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u2_a",
+    "b1_u2_acercate",
+    "b1_u2_b"
+   ]
+  },
+  {
+   "id": "netz_dinge",
+   "titel": "Dinge im Haus (Extra)",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u2_acercate",
+    "b1_u2_a",
+    "b1_u2_b"
+   ],
+   "_hinweis": "2.5: Extra-Wörter aus der Umgebung (nicht aus der Vokabelliste). Man findet sie beim Untersuchen von Gegenständen in der Casa."
+  }
+ ],
+ "monster": [
+  {
+   "id": "mon_casaki",
+   "effekte": {"2": [{"typ": "cleanse", "chance": 0.3}], "3": [{"typ": "cleanse", "chance": 0.5, "bonus": 1.5}]},
+   "name": "Casaki",
+   "sprite": "casaki",
+   "wortnetz": "netz_casa",
+   "implementiert": true,
+   "basis": {
+    "atk": 11,
+    "def": 9,
+    "lp": 30
+   },
+   "angriff": "schwingt sich von Raum zu Raum und schleudert eine Fliese",
+   "begegnung": {
+    "abschnitt": "b1_u2_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "huepfen",
+    "cut": 0.55,
+    "tail": 0.7,
+    "amp": 1,
+    "tyMin": 0.35,
+    "tyMax": 0.9,
+    "mitte": 0.45
+   },
+   "platzhalter": {
+    "farbe": "#e0782a",
+    "kuerzel": "CAS",
+    "form": "affe"
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#e0782a",
+    "mund": [
+     0.12,
+     0.3
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "staub",
+      "groesse": 1
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "staub",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "zurueck",
+      "bewegung": "sprung",
+      "effekt": "funke",
+      "groesse": 3,
+      "schlaege": 2,
+      "extra": "stampfen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_habitacioninja",
+   "effekte": {"2": [{"typ": "blindheit", "chance": 0.2, "zuege": 2, "verfehlen": 0.5}], "3": [{"typ": "blindheit", "chance": 0.3, "zuege": 2, "verfehlen": 0.5}]},
+   "name": "Habitacióninja",
+   "sprite": "habitacioninja",
+   "wortnetz": "netz_moebel",
+   "implementiert": true,
+   "basis": {
+    "atk": 12,
+    "def": 8,
+    "lp": 26
+   },
+   "angriff": "verschwindet hinter dem Schrank und taucht hinter dir wieder auf",
+   "begegnung": {
+    "abschnitt": "b1_u2_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "schleichen",
+    "cut": 0.55,
+    "tail": 0.68,
+    "amp": 1,
+    "tyMin": 0.4,
+    "tyMax": 0.92,
+    "mitte": 0.5
+   },
+   "platzhalter": {
+    "farbe": "#7a4fd0",
+    "kuerzel": "NIN",
+    "form": "ninja"
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#e2443c",
+    "mund": [
+     0.15,
+     0.3
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 1
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 3,
+      "schlaege": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_prepositum",
+   "name": "Prepositum",
+   "sprite": "prepositum",
+   "wortnetz": "netz_lugar",
+   "implementiert": true,
+   "selten": true,
+   "basis": {
+    "atk": 15,
+    "def": 15,
+    "lp": 40
+   },
+   "angriff": "greift von oben, unten und hinten gleichzeitig an",
+   "begegnung": {
+    "abschnitt": "b1_u2_a"
+   },
+   "evolutionsart": "merge",
+   "anim": {
+    "gang": "huepfen",
+    "cut": 0.5,
+    "tail": 1,
+    "amp": 0,
+    "mitte": 0.5,
+    "fluegel": true
+   },
+   "platzhalter": {
+    "farbe": "#18b6c8",
+    "kuerzel": "PRE",
+    "form": "wuerfel"
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#8f7ae6",
+    "mund": [
+     0.3,
+     0.4
+    ],
+    "stufen": [
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 1,
+      "glow": [
+       0,
+       1
+      ]
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 2,
+      "schlaege": 2,
+      "glow": [
+       0,
+       1
+      ]
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 3,
+      "schlaege": 3,
+      "glow": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "legendaer": true,
+   "betaeuben": 0.05
+  },
+  {
+   "id": "mon_hobbee",
+   "effekte": {"2": [{"typ": "gift", "chance": 0.3, "runden": 2, "prozent": 3}], "3": [{"typ": "gift", "chance": 0.5, "runden": 3, "prozent": 3}]},
+   "name": "Hobbee",
+   "sprite": "hobbee",
+   "wortnetz": "netz_tarde",
+   "implementiert": true,
+   "basis": {
+    "atk": 11,
+    "def": 8,
+    "lp": 27
+   },
+   "angriff": "summt im Sturzflug heran und sticht zu",
+   "begegnung": {
+    "abschnitt": "b1_u2_b"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "huepfen",
+    "cut": 0.55,
+    "tail": 0.8,
+    "amp": 1,
+    "tyMin": 0.5,
+    "mitte": 0.5,
+    "fluegel": true
+   },
+   "platzhalter": {
+    "farbe": "#f2c21b",
+    "kuerzel": "HOB",
+    "form": "biene"
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#f2b51b",
+    "mund": [
+     0.1,
+     0.4
+    ],
+    "stufen": [
+     {
+      "ausholen": "aufsteigen",
+      "bewegung": "sturz",
+      "effekt": "funke",
+      "groesse": 1
+     },
+     {
+      "ausholen": "aufsteigen",
+      "bewegung": "sturz",
+      "effekt": "funke",
+      "groesse": 2,
+      "schlaege": 2
+     },
+     {
+      "ausholen": "aufsteigen",
+      "bewegung": "sturz",
+      "effekt": "funke",
+      "groesse": 3,
+      "schlaege": 2,
+      "extra": "stampfen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_erizir",
+   "name": "Erizír",
+   "sprite": "erizir",
+   "wortnetz": "netz_verben",
+   "implementiert": true,
+   "basis": {
+    "atk": 10,
+    "def": 10,
+    "lp": 29
+   },
+   "angriff": "rollt sich zusammen und schießt Stacheln mit -er und -ir",
+   "begegnung": {
+    "abschnitt": "b1_u2_b"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "trotten"
+   },
+   "platzhalter": {
+    "farbe": "#d23a6e",
+    "kuerzel": "ERI",
+    "form": "igel"
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#d23a6e"
+   }
+  }
+ ],
+ "woerter": [
+  {
+   "id": "w_en_mi_casa",
+   "es": "en mi casa",
+   "de": "bei mir zu Hause",
+   "wortnetz": "netz_casa",
+   "gruppe": "zuhause",
+   "luecke": "___ hay un sofá azul.",
+   "kontext": "Wenn jemand von seinem eigenen Zuhause erzählt",
+   "hinweis": "casa = Haus – en mi casa: wörtlich „in meinem Haus“."
+  },
+  {
+   "id": "w_habitacion",
+   "es": "la habitación (Pl. las habitaciones)",
+   "de": "das Zimmer",
+   "wortnetz": "netz_casa",
+   "gruppe": "raeume",
+   "luecke": "Mi ___ es pequeña, pero me gusta.",
+   "kontext": "Ein Zimmer in der Wohnung",
+   "hinweis": "-ción-Wörter sind weiblich: la habitación. Plural ohne Akzent: habitaciones.",
+   "raetsel": "Ein Raum in der Wohnung, zum Beispiel zum Schlafen oder Spielen."
+  },
+  {
+   "id": "w_piso",
+   "es": "el piso",
+   "de": "die Wohnung",
+   "wortnetz": "netz_casa",
+   "gruppe": "zuhause",
+   "luecke": "Vivimos en un ___ en la plaza.",
+   "kontext": "Wohnung in einem Haus mit mehreren Stockwerken",
+   "hinweis": "piso heißt auch Stockwerk – eine Wohnung liegt auf einem piso.",
+   "raetsel": "Mehrere Zimmer in einem großen Haus, in denen eine Familie wohnt."
+  },
+  {
+   "id": "w_pasillo",
+   "es": "el pasillo",
+   "de": "der Flur, das Treppenhaus",
+   "wortnetz": "netz_casa",
+   "gruppe": "raeume",
+   "luecke": "El baño está al final del ___.",
+   "kontext": "Der Gang zwischen den Zimmern",
+   "hinweis": "pasillo klingt nach „Passage“: man geht hindurch.",
+   "raetsel": "Ein langer, schmaler Gang, der die Zimmer verbindet."
+  },
+  {
+   "id": "w_salon",
+   "es": "el salón (Pl. los salones)",
+   "de": "das Wohnzimmer",
+   "wortnetz": "netz_casa",
+   "gruppe": "raeume",
+   "luecke": "Por la tarde vemos la tele en el ___.",
+   "kontext": "Das große Zimmer, in dem alle zusammensitzen",
+   "hinweis": "Salon – im Deutschen ein feines Wohnzimmer.",
+   "raetsel": "Hier sitzt die Familie abends zusammen und schaut fern."
+  },
+  {
+   "id": "w_bano",
+   "es": "el baño",
+   "de": "das Badezimmer",
+   "wortnetz": "netz_casa",
+   "gruppe": "raeume",
+   "luecke": "Mi hermano siempre está en el ___.",
+   "kontext": "Zimmer mit Dusche und Waschbecken",
+   "hinweis": "baño hat ein ñ: „banjo“ gesprochen.",
+   "raetsel": "Hier putzt du dir die Zähne und duschst."
+  },
+  {
+   "id": "w_cocina",
+   "es": "la cocina",
+   "de": "die Küche",
+   "wortnetz": "netz_casa",
+   "gruppe": "raeume",
+   "luecke": "Mamá prepara la merienda en la ___.",
+   "kontext": "Hier wird gekocht",
+   "hinweis": "cocina – cocinar = kochen.",
+   "raetsel": "Hier wird gekocht – und es riecht oft gut."
+  },
+  {
+   "id": "w_pared",
+   "es": "la pared",
+   "de": "die Wand",
+   "wortnetz": "netz_casa",
+   "gruppe": "zuhause",
+   "luecke": "En la ___ hay un póster.",
+   "kontext": "Wand eines Zimmers",
+   "hinweis": "la pared ist weiblich, obwohl es auf -d endet.",
+   "raetsel": "Daran hängen Bilder und Poster."
+  },
+  {
+   "id": "w_lugar",
+   "es": "el lugar",
+   "de": "der Platz, der Ort",
+   "wortnetz": "netz_casa",
+   "gruppe": "zuhause",
+   "luecke": "La terraza es un ___ genial.",
+   "kontext": "Ein Ort, an dem man sein kann",
+   "hinweis": "Lugar – denk an „Lager“: ein Ort, an dem etwas liegt.",
+   "raetsel": "Eine Stelle, an der etwas ist oder passiert."
+  },
+  {
+   "id": "w_lugar_favorito",
+   "es": "mi lugar favorito",
+   "de": "mein Lieblingsplatz",
+   "wortnetz": "netz_casa",
+   "gruppe": "zuhause",
+   "luecke": "El sillón es ___.",
+   "kontext": "Der Platz, an dem man am liebsten ist",
+   "hinweis": "favorito = Lieblings-, wie das englische „favourite“.",
+   "raetsel": "Die Stelle, an der du am allerliebsten bist."
+  },
+  {
+   "id": "w_hermana",
+   "es": "la hermana",
+   "de": "die Schwester",
+   "wortnetz": "netz_casa",
+   "gruppe": "mitbewohner",
+   "luecke": "Lucía es la ___ de Pablo.",
+   "kontext": "Mädchen in derselben Familie",
+   "hinweis": "hermano/hermana – mit stummem h am Anfang.",
+   "raetsel": "Ein Mädchen mit denselben Eltern wie du."
+  },
+  {
+   "id": "w_hermano",
+   "es": "el hermano",
+   "de": "der Bruder",
+   "wortnetz": "netz_casa",
+   "gruppe": "mitbewohner",
+   "luecke": "Comparto mi habitación con mi ___ Tomi.",
+   "kontext": "Junge in derselben Familie",
+   "hinweis": "el hermano, la hermana – nur die Endung wechselt.",
+   "raetsel": "Ein Junge mit denselben Eltern wie du."
+  },
+  {
+   "id": "w_cama",
+   "es": "la cama",
+   "de": "das Bett",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "Las revistas están debajo de la ___.",
+   "kontext": "Darin schläft man",
+   "hinweis": "cama – „Kammer“, in der das Bett steht.",
+   "raetsel": "Darin schläfst du jede Nacht."
+  },
+  {
+   "id": "w_armario",
+   "es": "el armario",
+   "de": "der Schrank",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "Mi ropa está en el ___.",
+   "kontext": "Großes Möbel mit Türen für Kleidung",
+   "hinweis": "armario – im Schrank liegt auch die Armee der Kleider.",
+   "raetsel": "Ein großes Möbel mit Türen, in dem deine Kleidung hängt."
+  },
+  {
+   "id": "w_escritorio",
+   "es": "el escritorio",
+   "de": "der Schreibtisch",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "Hago los deberes en el ___.",
+   "kontext": "Tisch zum Schreiben und Lernen",
+   "hinweis": "escribir = schreiben → escritorio = Schreibtisch.",
+   "raetsel": "Ein Tisch, an dem du deine Hausaufgaben machst."
+  },
+  {
+   "id": "w_estanteria",
+   "es": "la estantería",
+   "de": "das Regal",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "En la ___ hay libros y fotos.",
+   "kontext": "Möbel mit Brettern für Bücher",
+   "hinweis": "estante = Brett; viele Bretter ergeben la estantería.",
+   "raetsel": "Ein Möbel mit Brettern für Bücher und Sachen."
+  },
+  {
+   "id": "w_lampara",
+   "es": "la lámpara",
+   "de": "die Lampe",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "La ___ está encima del escritorio.",
+   "kontext": "Gibt Licht",
+   "hinweis": "Lampe – fast gleich, nur mit Akzent auf dem ersten a.",
+   "raetsel": "Sie macht Licht, wenn es dunkel ist."
+  },
+  {
+   "id": "w_sillon",
+   "es": "el sillón (Pl. los sillones)",
+   "de": "der Sessel",
+   "wortnetz": "netz_moebel",
+   "gruppe": "moebel",
+   "luecke": "Papá lee en el ___.",
+   "kontext": "Bequemer Stuhl mit Armlehnen",
+   "hinweis": "silla = Stuhl, sillón = großer Stuhl: -ón macht Dinge größer.",
+   "raetsel": "Ein bequemer, weicher Sitz für eine Person, mit Armlehnen."
+  },
+  {
+   "id": "w_poster",
+   "es": "el póster",
+   "de": "das Poster",
+   "wortnetz": "netz_moebel",
+   "gruppe": "sachen",
+   "luecke": "Tengo un ___ de mi grupo favorito.",
+   "kontext": "Großes Bild an der Wand",
+   "hinweis": "wie im Deutschen, nur mit Akzent auf dem o.",
+   "raetsel": "Ein großes Bild aus Papier, das man an die Wand hängt."
+  },
+  {
+   "id": "w_foto",
+   "es": "la foto",
+   "de": "das Foto",
+   "wortnetz": "netz_moebel",
+   "gruppe": "sachen",
+   "luecke": "En la ___ estamos en la playa.",
+   "kontext": "Bild aus der Kamera oder dem Handy",
+   "hinweis": "la foto ist weiblich: kurz für la fotografía.",
+   "raetsel": "Ein Bild, das mit einer Kamera oder einem Handy gemacht wurde."
+  },
+  {
+   "id": "w_revista",
+   "es": "la revista",
+   "de": "die Zeitschrift",
+   "wortnetz": "netz_moebel",
+   "gruppe": "sachen",
+   "luecke": "¿Dónde están mis ___s?",
+   "kontext": "Heft mit Bildern und Artikeln",
+   "hinweis": "revista – man „revidiert“, blättert sie immer wieder durch.",
+   "raetsel": "Ein dünnes Heft mit bunten Bildern, das jede Woche neu erscheint."
+  },
+  {
+   "id": "w_diario",
+   "es": "el diario",
+   "de": "das Tagebuch",
+   "wortnetz": "netz_moebel",
+   "gruppe": "sachen",
+   "luecke": "Escribo en mi ___ todas las noches.",
+   "kontext": "Heft für eigene Gedanken",
+   "hinweis": "día = Tag → diario = Tagebuch.",
+   "raetsel": "Ein Buch, in das du heimlich schreibst, was du jeden Tag erlebst."
+  },
+  {
+   "id": "w_cosa",
+   "es": "la cosa",
+   "de": "die Sache, das Ding",
+   "wortnetz": "netz_moebel",
+   "gruppe": "sachen",
+   "luecke": "¿Qué es esta ___?",
+   "kontext": "Irgendein Gegenstand",
+   "hinweis": "cosa – wie „Kosa“: ein Ding, dessen Namen man vergessen hat.",
+   "raetsel": "Irgendein Gegenstand – wenn dir der Name gerade nicht einfällt."
+  },
+  {
+   "id": "w_donde",
+   "es": "¿dónde?",
+   "de": "wo?",
+   "wortnetz": "netz_lugar",
+   "gruppe": "frage",
+   "luecke": "¿___ está el baño?",
+   "kontext": "Frage nach dem Ort",
+   "hinweis": "¿dónde? fragt nach dem Ort – mit Akzent. ¿de dónde? = woher?",
+   "raetsel": "Damit fragst du, an welchem Ort etwas ist."
+  },
+  {
+   "id": "w_encima_de",
+   "es": "encima de",
+   "de": "auf, über",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "El gato está ___ la mesa.",
+   "kontext": "Etwas liegt oben auf etwas",
+   "hinweis": "encima – „en cima“: auf dem Gipfel.",
+   "raetsel": "Oben drauf auf etwas."
+  },
+  {
+   "id": "w_debajo_de",
+   "es": "debajo de",
+   "de": "unter",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "Las revistas están ___ la cama.",
+   "kontext": "Etwas liegt unter etwas",
+   "hinweis": "bajo = niedrig → debajo de = unter. Gegenteil: encima de.",
+   "raetsel": "Weiter unten als etwas anderes – darunter."
+  },
+  {
+   "id": "w_al_lado_de",
+   "es": "al lado de",
+   "de": "neben",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "El baño está ___ la cocina.",
+   "kontext": "Etwas steht direkt daneben",
+   "hinweis": "lado = Seite: al lado de = an der Seite von. a + el wird zu al, de + el zu del.",
+   "raetsel": "Direkt an der Seite von etwas."
+  },
+  {
+   "id": "w_delante_de",
+   "es": "delante de",
+   "de": "vor",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "La bici está ___ la puerta.",
+   "kontext": "Etwas steht davor",
+   "hinweis": "delante – „de-lante“: vorne. Gegenteil: detrás de.",
+   "raetsel": "Auf der vorderen Seite von etwas."
+  },
+  {
+   "id": "w_detras_de",
+   "es": "detrás de",
+   "de": "hinter",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "La pelota está ___ el sofá.",
+   "kontext": "Etwas ist versteckt dahinter",
+   "hinweis": "detrás – das t klingt hart wie ein Schritt nach hinten. Gegenteil: delante de.",
+   "raetsel": "Auf der hinteren Seite, versteckt dahinter."
+  },
+  {
+   "id": "w_entre",
+   "es": "entre … y …",
+   "de": "zwischen … und …",
+   "wortnetz": "netz_lugar",
+   "gruppe": "praeposition",
+   "luecke": "La lámpara está ___ la cama y el armario.",
+   "kontext": "Etwas steht in der Mitte von zwei Dingen",
+   "hinweis": "entre – wie „Entree“: der Eingang zwischen zwei Räumen.",
+   "raetsel": "In der Mitte von zwei Dingen.",
+   "lueckeLoesung": "entre"
+  },
+  {
+   "id": "w_aqui",
+   "es": "aquí",
+   "de": "hier",
+   "wortnetz": "netz_lugar",
+   "gruppe": "ort",
+   "luecke": "Estoy ___, en el salón.",
+   "kontext": "Ort ganz nah beim Sprecher",
+   "hinweis": "aquí = hier (nah), allí = dort (weit) – beide mit Akzent auf dem i.",
+   "raetsel": "An dem Ort, an dem du gerade stehst."
+  },
+  {
+   "id": "w_alli",
+   "es": "allí",
+   "de": "dort",
+   "wortnetz": "netz_lugar",
+   "gruppe": "ort",
+   "luecke": "¿El baño? ___, al lado de la cocina.",
+   "kontext": "Ort weiter weg",
+   "hinweis": "ll spricht man wie „j“: „aji“.",
+   "raetsel": "An einem Ort weiter weg von dir."
+  },
+  {
+   "id": "w_despues_del_colegio",
+   "es": "después del colegio",
+   "de": "nach der Schule",
+   "wortnetz": "netz_tarde",
+   "gruppe": "zeit",
+   "luecke": "___ tomamos la merienda.",
+   "kontext": "Die Zeit am Nachmittag",
+   "hinweis": "de + el wird zu del: después del colegio.",
+   "raetsel": "Wenn der Unterricht vorbei ist und du heimgehst."
+  },
+  {
+   "id": "w_despues_de",
+   "es": "después de + sust.",
+   "de": "nach + Substantiv",
+   "wortnetz": "netz_tarde",
+   "gruppe": "zeit",
+   "luecke": "___ la merienda, hago los deberes.",
+   "kontext": "Etwas passiert danach",
+   "hinweis": "después = danach. después de la clase = nach dem Unterricht."
+  },
+  {
+   "id": "w_tomar",
+   "es": "tomar algo",
+   "de": "etw. nehmen, essen, trinken",
+   "wortnetz": "netz_tarde",
+   "gruppe": "essen",
+   "luecke": "¿Vamos a ___ algo en la plaza?",
+   "kontext": "Einen Snack oder ein Getränk nehmen",
+   "hinweis": "tomar – wie „Tomate nehmen“: etwas zu sich nehmen.",
+   "raetsel": "Etwas essen oder trinken – zum Beispiel ein Eis auf der Plaza."
+  },
+  {
+   "id": "w_merienda",
+   "es": "la merienda",
+   "de": "die Vesper, der Imbiss am Nachmittag",
+   "wortnetz": "netz_tarde",
+   "gruppe": "essen",
+   "luecke": "La ___ está en la cocina.",
+   "kontext": "Kleines Essen nach der Schule",
+   "hinweis": "merienda – die Mahlzeit am „Mittnachmittag“.",
+   "raetsel": "Ein kleines Essen am Nachmittag."
+  },
+  {
+   "id": "w_bocadillo",
+   "es": "el bocadillo",
+   "de": "das belegte Brötchen",
+   "wortnetz": "netz_tarde",
+   "gruppe": "essen",
+   "luecke": "Mi ___ es de queso.",
+   "kontext": "Spanisches Brötchen mit Belag",
+   "hinweis": "boca = Mund: ein bocadillo ist ein „Mundhäppchen“.",
+   "raetsel": "Ein Brötchen mit Käse oder Schinken darin."
+  },
+  {
+   "id": "w_zumo",
+   "es": "el zumo",
+   "de": "der Saft",
+   "wortnetz": "netz_tarde",
+   "gruppe": "essen",
+   "luecke": "Lili bebe un ___ de naranja.",
+   "kontext": "Getränk aus Obst",
+   "hinweis": "zumo – „Zum-o“: zum Trinken.",
+   "raetsel": "Ein Getränk aus gepressten Früchten, zum Beispiel aus Orangen."
+  },
+  {
+   "id": "w_vamos",
+   "es": "¿Vamos?",
+   "de": "Gehen wir (hin)?",
+   "wortnetz": "netz_tarde",
+   "gruppe": "treffen",
+   "luecke": "Hay una heladería en la plaza. ¿___?",
+   "kontext": "Vorschlag, zusammen loszugehen",
+   "hinweis": "¿Vamos? – kurz und praktisch: Gehen wir?",
+   "raetsel": "Damit fragst du jemanden, ob ihr zusammen losgeht."
+  },
+  {
+   "id": "w_heladeria",
+   "es": "la heladería",
+   "de": "die Eisdiele",
+   "wortnetz": "netz_tarde",
+   "gruppe": "orte",
+   "luecke": "En la ___ hay helado de limón.",
+   "kontext": "Hier gibt es Eis",
+   "hinweis": "helado = Eis → la heladería = Eisdiele. -ería = Laden.",
+   "raetsel": "Ein Laden, in dem man Eis kaufen kann."
+  },
+  {
+   "id": "w_plaza",
+   "es": "la plaza",
+   "de": "der Platz",
+   "wortnetz": "netz_tarde",
+   "gruppe": "orte",
+   "luecke": "Mis amigos y yo quedamos en la ___.",
+   "kontext": "Großer Platz mitten im Ort",
+   "hinweis": "plaza – der Dorfplatz von Villapalabra ist eine plaza.",
+   "raetsel": "Ein großer, offener Ort mitten im Dorf, wo sich alle treffen."
+  },
+  {
+   "id": "w_consola",
+   "es": "la consola de videojuegos",
+   "de": "die Spielkonsole",
+   "wortnetz": "netz_tarde",
+   "gruppe": "medien",
+   "luecke": "Tomi esconde la ___ debajo de la cama.",
+   "kontext": "Gerät zum Videospielen",
+   "hinweis": "video + juego (Spiel) = videojuego.",
+   "raetsel": "Ein Gerät, mit dem man Videospiele am Fernseher spielt."
+  },
+  {
+   "id": "w_tele",
+   "es": "la tele (= la televisión)",
+   "de": "der Fernseher",
+   "wortnetz": "netz_tarde",
+   "gruppe": "medien",
+   "luecke": "Por la tarde vemos la ___.",
+   "kontext": "Gerät im Wohnzimmer",
+   "hinweis": "la tele ist weiblich – kurz für la televisión.",
+   "raetsel": "Ein Gerät, auf dem Filme, Serien und Nachrichten laufen."
+  },
+  {
+   "id": "w_movil",
+   "es": "el móvil",
+   "de": "das Handy",
+   "wortnetz": "netz_tarde",
+   "gruppe": "medien",
+   "luecke": "¿Dónde está mi ___?",
+   "kontext": "Telefon für die Tasche",
+   "hinweis": "móvil = beweglich: ein Telefon, das mitgeht.",
+   "raetsel": "Ein kleines Telefon, das du immer in der Tasche hast."
+  },
+  {
+   "id": "w_mensaje",
+   "es": "el mensaje",
+   "de": "die SMS, die Nachricht",
+   "wortnetz": "netz_tarde",
+   "gruppe": "medien",
+   "luecke": "Escribo un ___ a mi amiga.",
+   "kontext": "Nachricht auf dem Handy",
+   "hinweis": "mensaje – wie „Message“ im Englischen.",
+   "raetsel": "Ein kurzer Text, den du jemandem aufs Handy schickst."
+  },
+  {
+   "id": "w_comer",
+   "es": "comer algo",
+   "de": "etw. essen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "En la cafetería los chicos ___ bocadillos.",
+   "kontext": "Verb auf -er",
+   "hinweis": "comer – „Komm her, essen!“",
+   "raetsel": "Das machst du mit Messer und Gabel, wenn du Hunger hast.",
+   "konj": {
+    "es": [
+     "como",
+     "comes",
+     "come",
+     "comemos",
+     "coméis",
+     "comen"
+    ],
+    "de": [
+     "esse",
+     "isst",
+     "isst",
+     "essen",
+     "esst",
+     "essen"
+    ]
+   },
+   "lueckeLoesung": "comen"
+  },
+  {
+   "id": "w_beber",
+   "es": "beber algo",
+   "de": "etw. trinken",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "Por la tarde ___ un zumo.",
+   "kontext": "Verb auf -er",
+   "hinweis": "beber – wie „Biber“: der trinkt am Fluss.",
+   "raetsel": "Das machst du mit einem Glas, wenn du Durst hast.",
+   "konj": {
+    "es": [
+     "bebo",
+     "bebes",
+     "bebe",
+     "bebemos",
+     "bebéis",
+     "beben"
+    ],
+    "de": [
+     "trinke",
+     "trinkst",
+     "trinkt",
+     "trinken",
+     "trinkt",
+     "trinken"
+    ]
+   },
+   "lueckeLoesung": "bebo"
+  },
+  {
+   "id": "w_leer",
+   "es": "leer algo",
+   "de": "etw. lesen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "Me gusta ___ revistas en el sillón.",
+   "kontext": "Verb auf -er",
+   "hinweis": "leer – zwei e, wie zwei Augen beim Lesen.",
+   "raetsel": "Das machst du mit einem Buch oder einer Zeitschrift.",
+   "konj": {
+    "es": [
+     "leo",
+     "lees",
+     "lee",
+     "leemos",
+     "leéis",
+     "leen"
+    ],
+    "de": [
+     "lese",
+     "liest",
+     "liest",
+     "lesen",
+     "lest",
+     "lesen"
+    ]
+   }
+  },
+  {
+   "id": "w_leo",
+   "es": "leo",
+   "de": "ich lese",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "Por la tarde ___ una revista.",
+   "kontext": "leer in der ich-Form",
+   "hinweis": "yo leo – ich-Form endet auf -o.",
+   "konjVon": "w_leer"
+  },
+  {
+   "id": "w_ver",
+   "es": "ver algo",
+   "de": "etw. sehen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "¿Vamos a ___ la tele?",
+   "kontext": "Verb auf -er (ich-Form: veo)",
+   "hinweis": "ver – „Vier Augen sehen mehr“.",
+   "raetsel": "Das machst du mit den Augen, zum Beispiel bei einem Film.",
+   "konj": {
+    "es": [
+     "veo",
+     "ves",
+     "ve",
+     "vemos",
+     "veis",
+     "ven"
+    ],
+    "de": [
+     "sehe",
+     "siehst",
+     "sieht",
+     "sehen",
+     "seht",
+     "sehen"
+    ]
+   }
+  },
+  {
+   "id": "w_esconder",
+   "es": "esconder algo",
+   "de": "etw. verstecken",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_er",
+   "luecke": "Tomi ___ las revistas.",
+   "kontext": "Verb auf -er",
+   "hinweis": "esconder – „es-con-der“: Versteckspiel = el escondite.",
+   "raetsel": "Etwas an einen Ort tun, wo es niemand findet.",
+   "konj": {
+    "es": [
+     "escondo",
+     "escondes",
+     "esconde",
+     "escondemos",
+     "escondéis",
+     "esconden"
+    ],
+    "de": [
+     "verstecke",
+     "versteckst",
+     "versteckt",
+     "verstecken",
+     "versteckt",
+     "verstecken"
+    ]
+   },
+   "lueckeLoesung": "esconde"
+  },
+  {
+   "id": "w_abrir",
+   "es": "abrir algo",
+   "de": "etw. öffnen, aufmachen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_ir",
+   "luecke": "¿Puedes ___ la ventana?",
+   "kontext": "Verb auf -ir",
+   "hinweis": "abrir – „Abra-kadabra“, und die Tür geht auf.",
+   "raetsel": "Eine Tür oder ein Fenster aufmachen.",
+   "konj": {
+    "es": [
+     "abro",
+     "abres",
+     "abre",
+     "abrimos",
+     "abrís",
+     "abren"
+    ],
+    "de": [
+     "öffne",
+     "öffnest",
+     "öffnet",
+     "öffnen",
+     "öffnet",
+     "öffnen"
+    ]
+   }
+  },
+  {
+   "id": "w_escribir",
+   "es": "escribir algo",
+   "de": "etw. schreiben",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_ir",
+   "luecke": "Ana ___ en su diario.",
+   "kontext": "Verb auf -ir",
+   "hinweis": "escribir – „Skribent“: jemand, der schreibt.",
+   "raetsel": "Das machst du mit einem Stift auf Papier.",
+   "konj": {
+    "es": [
+     "escribo",
+     "escribes",
+     "escribe",
+     "escribimos",
+     "escribís",
+     "escriben"
+    ],
+    "de": [
+     "schreibe",
+     "schreibst",
+     "schreibt",
+     "schreiben",
+     "schreibt",
+     "schreiben"
+    ]
+   },
+   "lueckeLoesung": "escribe"
+  },
+  {
+   "id": "w_compartir",
+   "es": "compartir algo",
+   "de": "etw. teilen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_ir",
+   "luecke": "Mi hermano y yo ___ la habitación.",
+   "kontext": "Verb auf -ir",
+   "hinweis": "compartir – com (zusammen) + partir (teilen).",
+   "raetsel": "Etwas gemeinsam mit anderen haben oder benutzen, zum Beispiel ein Zimmer.",
+   "konj": {
+    "es": [
+     "comparto",
+     "compartes",
+     "comparte",
+     "compartimos",
+     "compartís",
+     "comparten"
+    ],
+    "de": [
+     "teile",
+     "teilst",
+     "teilt",
+     "teilen",
+     "teilt",
+     "teilen"
+    ]
+   },
+   "lueckeLoesung": "compartimos"
+  },
+  {
+   "id": "w_vivir",
+   "es": "vivir (en + sust.)",
+   "de": "(in + S.) leben, wohnen",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_ir",
+   "luecke": "Nosotros ___ en Villapalabra.",
+   "kontext": "Verb auf -ir",
+   "hinweis": "vivir – „vital“: leben.",
+   "raetsel": "In einer Wohnung oder einem Haus zu Hause sein.",
+   "konj": {
+    "es": [
+     "vivo",
+     "vives",
+     "vive",
+     "vivimos",
+     "vivís",
+     "viven"
+    ],
+    "de": [
+     "wohne",
+     "wohnst",
+     "wohnt",
+     "wohnen",
+     "wohnt",
+     "wohnen"
+    ]
+   },
+   "lueckeLoesung": "vivimos"
+  },
+  {
+   "id": "w_discutir",
+   "es": "discutir",
+   "de": "diskutieren, streiten",
+   "wortnetz": "netz_verben",
+   "gruppe": "verben_ir",
+   "luecke": "A veces mi hermano y yo ___.",
+   "kontext": "Verb auf -ir",
+   "hinweis": "discutir – wie „diskutieren“, nur manchmal lauter.",
+   "raetsel": "Laut miteinander reden, weil man anderer Meinung ist.",
+   "konj": {
+    "es": [
+     "discuto",
+     "discutes",
+     "discute",
+     "discutimos",
+     "discutís",
+     "discuten"
+    ],
+    "de": [
+     "streite",
+     "streitest",
+     "streitet",
+     "streiten",
+     "streitet",
+     "streiten"
+    ]
+   },
+   "lueckeLoesung": "discutimos"
+  },
+  {
+   "id": "w_estar",
+   "es": "estar",
+   "de": "(da) sein, sich befinden",
+   "wortnetz": "netz_estar",
+   "gruppe": "verb",
+   "luecke": "¿Dónde ___ mis revistas?",
+   "kontext": "Wo etwas oder jemand ist",
+   "hinweis": "estar sagt, WO etwas ist (estoy, estás, está …); ser sagt, WAS es ist.",
+   "raetsel": "Damit sagst du, wo jemand oder etwas gerade ist.",
+   "konj": {
+    "es": [
+     "estoy",
+     "estás",
+     "está",
+     "estamos",
+     "estáis",
+     "están"
+    ],
+    "de": [
+     "bin (da)",
+     "bist (da)",
+     "ist (da)",
+     "sind (da)",
+     "seid (da)",
+     "sind (da)"
+    ]
+   },
+   "lueckeLoesung": "están"
+  },
+  {
+   "id": "w_hay",
+   "es": "hay",
+   "de": "es gibt",
+   "wortnetz": "netz_estar",
+   "gruppe": "verb",
+   "luecke": "En mi habitación ___ un póster.",
+   "kontext": "Etwas ist vorhanden",
+   "hinweis": "hay hat nur eine Form – egal ob eins oder viele: hay un sofá, hay dos sillones.",
+   "raetsel": "Damit sagst du, dass etwas vorhanden ist."
+  },
+  {
+   "id": "w_un_una",
+   "es": "un, una",
+   "de": "ein, eine",
+   "wortnetz": "netz_estar",
+   "gruppe": "begleiter",
+   "luecke": "En la cocina hay ___ mesa.",
+   "kontext": "Unbestimmter Artikel",
+   "hinweis": "un vor männlichen, una vor weiblichen Wörtern: un sofá, una cama.",
+   "lueckeLoesung": "una",
+   "lueckeOptionen": [
+    "una",
+    "un",
+    "mi",
+    "mis"
+   ]
+  },
+  {
+   "id": "w_mi_mis",
+   "es": "mi, mis",
+   "de": "mein, meine",
+   "wortnetz": "netz_estar",
+   "gruppe": "begleiter",
+   "luecke": "___ revistas están en la estantería.",
+   "kontext": "Besitz: mein, meine",
+   "hinweis": "mi vor einem Ding, mis vor mehreren: mi foto, mis fotos.",
+   "lueckeLoesung": "mis",
+   "lueckeOptionen": [
+    "mis",
+    "mi",
+    "un",
+    "una"
+   ]
+  },
+  {
+   "id": "w_ya_no",
+   "es": "ya no",
+   "de": "nicht mehr",
+   "wortnetz": "netz_estar",
+   "gruppe": "zeitwort",
+   "luecke": "Tomi ___ es pequeño.",
+   "kontext": "Etwas ist vorbei",
+   "hinweis": "ya = schon; ya no = nicht mehr.",
+   "raetsel": "Früher war es so – heute ist es vorbei."
+  },
+  {
+   "id": "w_pero",
+   "es": "pero",
+   "de": "aber",
+   "wortnetz": "netz_estar",
+   "gruppe": "verbindung",
+   "luecke": "Mi habitación es pequeña, ___ genial.",
+   "kontext": "Verbindet zwei Gegensätze",
+   "hinweis": "pero mit einem r – perro (Hund) hat zwei.",
+   "raetsel": "Damit verbindest du zwei Gegensätze."
+  },
+  {
+   "id": "w_ademas",
+   "es": "además",
+   "de": "außerdem",
+   "wortnetz": "netz_estar",
+   "gruppe": "verbindung",
+   "luecke": "La casa es bonita. ___, tiene una terraza.",
+   "kontext": "Fügt etwas hinzu",
+   "hinweis": "además – „a-más“: noch mehr dazu.",
+   "raetsel": "Damit fügst du noch etwas hinzu."
+  },
+  {
+   "id": "w_siempre",
+   "es": "siempre",
+   "de": "immer",
+   "wortnetz": "netz_estar",
+   "gruppe": "zeitwort",
+   "luecke": "Mi hermano ___ está en el baño.",
+   "kontext": "Etwas passiert jedes Mal",
+   "hinweis": "siempre – „sie-m-pre“: sie ist immer pünktlich.",
+   "raetsel": "Jedes Mal, ohne Ausnahme."
+  },
+  {
+   "id": "w_ahora",
+   "es": "ahora",
+   "de": "jetzt",
+   "wortnetz": "netz_estar",
+   "gruppe": "zeitwort",
+   "luecke": "¡Ven ___, la merienda está lista!",
+   "kontext": "In diesem Moment",
+   "hinweis": "ahora – das h ist stumm: „a-ora“.",
+   "raetsel": "In diesem Moment, sofort."
+  },
+  {
+   "id": "w_ay",
+   "es": "¡Ay!",
+   "de": "Mensch!, Ach!",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausruf",
+   "luecke": "¡___, mi móvil! ¿Dónde está?",
+   "kontext": "Kurzer Ausruf bei Ärger oder Schreck",
+   "hinweis": "¡Ay! – wie ein kleiner Seufzer."
+  },
+  {
+   "id": "w_siempre_lo_mismo",
+   "es": "¡Siempre lo mismo!",
+   "de": "Immer dasselbe!",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausruf",
+   "luecke": "¡Otra vez el baño ocupado! ¡___!",
+   "kontext": "Wenn etwas nervt, weil es immer passiert",
+   "hinweis": "siempre (immer) + lo mismo (dasselbe)."
+  },
+  {
+   "id": "w_lo_mismo",
+   "es": "lo mismo",
+   "de": "dasselbe",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "«Porfa» y «por favor» es ___.",
+   "kontext": "Gleiche Sache",
+   "hinweis": "mismo = selbst/gleich."
+  },
+  {
+   "id": "w_seguro_que",
+   "es": "Seguro que + Satz",
+   "de": "Sicherlich + Satz",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "___ las revistas están en el salón.",
+   "kontext": "Man ist sich sicher",
+   "hinweis": "seguro = sicher, wie „Security“."
+  },
+  {
+   "id": "w_oye",
+   "es": "¡oye!",
+   "de": "hey!, hör mal!",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausruf",
+   "luecke": "¡___, Tomi! ¿Dónde está mi consola?",
+   "kontext": "Jemanden ansprechen",
+   "hinweis": "oír = hören → ¡oye! = hör mal!",
+   "raetsel": "Damit rufst du jemanden, damit er dir zuhört."
+  },
+  {
+   "id": "w_es_genial",
+   "es": "¡Es genial!",
+   "de": "Das ist genial!",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausruf",
+   "luecke": "Mi lugar favorito es la terraza. ¡___!",
+   "kontext": "Begeisterung",
+   "hinweis": "genial wie im Deutschen, Betonung hinten: he-ni-AL."
+  },
+  {
+   "id": "w_desastre",
+   "es": "el desastre",
+   "de": "die Katastrophe",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "Mi habitación siempre es un ___.",
+   "kontext": "Großes Durcheinander",
+   "hinweis": "desastre – wie „Desaster“.",
+   "raetsel": "Wenn alles schiefgeht und nichts mehr stimmt."
+  },
+  {
+   "id": "w_porfa",
+   "es": "porfa (= por favor)",
+   "de": "bitte",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "Mamá, ¿un zumo, ___?",
+   "kontext": "Umgangssprachlich und kurz",
+   "hinweis": "porfa – kurz für por favor.",
+   "raetsel": "Ein kurzes, freundliches Wort, wenn du um etwas bittest."
+  },
+  {
+   "id": "w_problema",
+   "es": "el problema",
+   "de": "das Problem",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "¡No hay ___!",
+   "kontext": "Etwas ist schwierig",
+   "hinweis": "el problema ist männlich, obwohl es auf -a endet!",
+   "raetsel": "Eine schwierige Sache, für die man eine Lösung braucht.",
+   "lueckeLoesung": "problema"
+  },
+  {
+   "id": "w_preguntar",
+   "es": "preguntar algo",
+   "de": "etw. fragen",
+   "wortnetz": "netz_ausrufe",
+   "gruppe": "ausdruck",
+   "luecke": "Voy a ___ a mamá.",
+   "kontext": "Verb auf -ar",
+   "hinweis": "pregunta = Frage → preguntar = fragen.",
+   "raetsel": "Das machst du, wenn du etwas wissen willst."
+  },
+  {
+   "id": "w_mesa",
+   "es": "la mesa",
+   "de": "der Tisch",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "El bocadillo está encima de ___.",
+   "kontext": "Darauf stellt man Teller und Gläser",
+   "hinweis": "mesa – wie der Tisch in der Mensa.",
+   "zusatz": true,
+   "raetsel": "Ein Möbel mit vier Beinen, an dem man isst."
+  },
+  {
+   "id": "w_silla",
+   "es": "la silla",
+   "de": "der Stuhl",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "Mi gato duerme en ___ de la cocina.",
+   "kontext": "Darauf sitzt man am Tisch",
+   "hinweis": "silla – klingt wie „Sitz-ja“.",
+   "zusatz": true,
+   "raetsel": "Darauf sitzt du am Tisch."
+  },
+  {
+   "id": "w_ventana",
+   "es": "la ventana",
+   "de": "das Fenster",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "Desde ___ veo la calle.",
+   "kontext": "Glas in der Wand, man schaut hinaus",
+   "hinweis": "ventana – durch das Fenster kommt der Wind (viento).",
+   "zusatz": true,
+   "raetsel": "Durch die Glasscheibe in der Wand schaust du nach draußen."
+  },
+  {
+   "id": "w_puerta",
+   "es": "la puerta",
+   "de": "die Tür",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "___ de la casa es azul.",
+   "kontext": "Dadurch geht man in ein Zimmer",
+   "hinweis": "puerta – wie Portal.",
+   "zusatz": true,
+   "raetsel": "Durch sie gehst du in ein Zimmer hinein."
+  },
+  {
+   "id": "w_cojin",
+   "es": "el cojín",
+   "de": "das Kissen",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "Encima del sofá hay ___ rojo.",
+   "kontext": "Weich, liegt auf dem Sofa oder im Bett",
+   "hinweis": "cojín – mit Akzent auf dem i, Plural: los cojines.",
+   "zusatz": true,
+   "raetsel": "Ein weiches Ding auf dem Sofa, zum Anlehnen.",
+   "lueckeLoesung": "un cojín"
+  },
+  {
+   "id": "w_plato",
+   "es": "el plato",
+   "de": "der Teller",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "La merienda está en ___.",
+   "kontext": "Darauf liegt das Essen",
+   "hinweis": "plato – flach wie ein Plateau.",
+   "zusatz": true,
+   "raetsel": "Darauf liegt dein Essen."
+  },
+  {
+   "id": "w_vaso",
+   "es": "el vaso",
+   "de": "das Glas (zum Trinken)",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "¿Hay ___ de zumo para mí?",
+   "kontext": "Daraus trinkt man",
+   "hinweis": "vaso – wie eine kleine Vase.",
+   "zusatz": true,
+   "raetsel": "Daraus trinkst du Wasser oder Saft.",
+   "lueckeLoesung": "un vaso"
+  },
+  {
+   "id": "w_sofa",
+   "es": "el sofá",
+   "de": "das Sofa",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "Tomi ve la tele en ___.",
+   "kontext": "Weiches Möbel für mehrere Personen",
+   "hinweis": "sofá – fast wie auf Deutsch, mit Akzent auf dem a.",
+   "zusatz": true,
+   "raetsel": "Ein langer, weicher Sitz für mehrere Personen."
+  },
+  {
+   "id": "w_espejo",
+   "es": "el espejo",
+   "de": "der Spiegel",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "Me miro en ___.",
+   "kontext": "Darin siehst du dich selbst",
+   "hinweis": "espejo – wie Spieglein.",
+   "zusatz": true,
+   "raetsel": "Darin siehst du dich selbst."
+  },
+  {
+   "id": "w_planta",
+   "es": "la planta",
+   "de": "die Pflanze",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "___ está al lado de la ventana.",
+   "kontext": "Grün, im Topf, braucht Wasser",
+   "hinweis": "planta – wie Plantage.",
+   "zusatz": true,
+   "raetsel": "Sie ist grün, wächst im Topf und braucht Wasser."
+  },
+  {
+   "id": "w_nevera",
+   "es": "la nevera",
+   "de": "der Kühlschrank",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "El zumo está en ___.",
+   "kontext": "Darin bleibt das Essen kalt",
+   "hinweis": "nevera – von nieve, Schnee: dort ist es kalt.",
+   "zusatz": true,
+   "raetsel": "Ein kalter Schrank in der Küche für Milch und Käse."
+  },
+  {
+   "id": "w_alfombra",
+   "es": "la alfombra",
+   "de": "der Teppich",
+   "wortnetz": "netz_dinge",
+   "gruppe": "dinge",
+   "luecke": "El gato duerme en ___.",
+   "kontext": "Liegt weich auf dem Boden",
+   "hinweis": "alfombra – klingt nach Teppich aus 1001 Nacht.",
+   "zusatz": true,
+   "raetsel": "Ein weicher Stoff, der auf dem Boden liegt."
+  }
+ ],
+ "mitbenutzt": {
+  "w_no": "Verneinung (no = nicht, kein) – Wort aus Unidad 1 (netz_fragen, „nein“)"
+ },
+ "_hinweisFragetypen": "2.5: raetsel = Beschreibung für den Fragetyp Rätsel (Deutsch, ohne das deutsche Wort). konj = Präsensformen (yo, tú, él/ella, nosotros, vosotros, ellos/ellas) für den Fragetyp Verbform; konjVon verweist auf das Verb. lueckeLoesung = Form, die genau in die Lücke passt (sonst wird es ohne Zusätze genommen); lueckeOptionen = feste Auswahl."
+}

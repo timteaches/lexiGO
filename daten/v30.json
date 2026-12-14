@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "_erklaerung": "3.0: Zahlen und Inhalte für Lernstand (A2), Schreibfragen (A1), Wörter im Satz (A5), Notizbuch (A3), Dojo-Abzeichen (B15) und Gebietsbosse (B10). Die Umsetzung steht in js/v30-*.js. Alle Zahlen vorläufig.",
+  "lernstand": {
+    "_erklaerung": "Punkte je Wort 0 bis max. Ohne Antwort seit dem Entdecken = neu. Ab sicherAb Punkten = sicher, sonst wackelig. Richtig +plusRichtig (geschrieben +plusGeschrieben, mit Tipp +plusMitTipp), falsch −minusFalsch. Gewichte: wie oft ein Wort im Kampf gezogen wird bzw. wie weit vorn es in der Dojo-Warteschlange steht. kennenAb: ab so vielen Punkten gilt ein Wort als bekannt und darf als Schreibfrage kommen. Alte Spielstände: Startwert aus der Leitner-Box (startAusBox).",
+    "max": 6,
+    "sicherAb": 4,
+    "plusRichtig": 1,
+    "plusGeschrieben": 2,
+    "plusMitTipp": 1,
+    "minusFalsch": 2,
+    "kennenAb": 1,
+    "gewicht": {
+      "neu": 2,
+      "wackelig": 3,
+      "sicher": 1
+    },
+    "startAusBox": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 5,
+      "5": 6
+    }
+  },
+  "schreiben": {
+    "_erklaerung": "Anteil der Schreibfragen im Kampf bzw. im Dojo (nur bekannte Wörter, sonst Auswahl). schadenFaktor: eine richtig geschriebene Antwort trifft stärker. Fehlende Akzente (á, é, í, ó, ú, ñ, ü) zählen als richtig, mit Hinweis. Der Artikel darf fehlen (Hinweis), ein falscher Artikel ist ein Fehler.",
+    "kampf": 0.35,
+    "dojo": 0.4,
+    "maxLaenge": 22,
+    "schadenFaktor": 1.25,
+    "tasten": [
+      "á",
+      "é",
+      "í",
+      "ó",
+      "ú",
+      "ñ",
+      "¿",
+      "¡"
+    ]
+  },
+  "satz": {
+    "_erklaerung": "Wörter im Satz: Lückensätze aus den Gesprächen (dialogluecke) und Satzbau-Puzzles (satzbau, Sätze aus daten/saetze.json). Anteil im Kampf und im Dojo. Ein Satz kommt nur, wenn alle seine Wörter entdeckt sind (Puzzle) bzw. das Lückenwort entdeckt ist.",
+    "kampf": 0.12,
+    "dojo": 0.2,
+    "schadenFaktor": 1.25,
+    "maxSteine": 8
+  },
+  "notizbuch": {
+    "maxEintraege": 30
+  },
+  "tipp": {
+    "_erklaerung": "Tipp-Knopf: in Bosskämpfen bei jeder Aufgabe, sonst bei Schreibfragen und Satz-Puzzles. Auswahl: zwei falsche Antworten weg. Zuordnung: ein Paar steht fest. Schreiben: erster Buchstabe und Länge. Puzzle/Baukasten: der erste Stein liegt. Höchstens ein Tipp je Aufgabe."
+  },
+  "dojoStufen": [
+    {
+      "id": "blanco",
+      "name": "Weißer Gürtel",
+      "es": "el cinturón blanco",
+      "farbe": "#f4f1e8",
+      "rand": "#9a9384",
+      "bedingung": {
+        "runden": 1
+      }
+    },
+    {
+      "id": "amarillo",
+      "name": "Gelber Gürtel",
+      "es": "el cinturón amarillo",
+      "farbe": "#ffd23f",
+      "rand": "#b88a10",
+      "bedingung": {
+        "runden": 3,
+        "sicher": 10
+      }
+    },
+    {
+      "id": "naranja",
+      "name": "Oranger Gürtel",
+      "es": "el cinturón naranja",
+      "farbe": "#f28c28",
+      "rand": "#a85a14",
+      "bedingung": {
+        "runden": 5,
+        "sicher": 20,
+        "geschrieben": 5
+      }
+    },
+    {
+      "id": "verde",
+      "name": "Grüner Gürtel",
+      "es": "el cinturón verde",
+      "farbe": "#5cb85c",
+      "rand": "#2f7a35",
+      "bedingung": {
+        "runden": 8,
+        "sicher": 30,
+        "geschrieben": 15
+      }
+    },
+    {
+      "id": "azul",
+      "name": "Blauer Gürtel",
+      "es": "el cinturón azul",
+      "farbe": "#3b7dd8",
+      "rand": "#22508f",
+      "bedingung": {
+        "runden": 12,
+        "sicher": 45,
+        "perfekt": 1,
+        "saetze": 5
+      }
+    },
+    {
+      "id": "morado",
+      "name": "Lila Gürtel",
+      "es": "el cinturón morado",
+      "farbe": "#9b5de5",
+      "rand": "#5e2f99",
+      "bedingung": {
+        "runden": 16,
+        "sicher": 60,
+        "geschrieben": 40,
+        "serie": 3
+      }
+    },
+    {
+      "id": "marron",
+      "name": "Brauner Gürtel",
+      "es": "el cinturón marrón",
+      "farbe": "#8b5a2b",
+      "rand": "#5a3615",
+      "bedingung": {
+        "runden": 22,
+        "sicher": 85,
+        "perfekt": 3,
+        "saetze": 20
+      }
+    },
+    {
+      "id": "negro",
+      "name": "Schwarzer Gürtel",
+      "es": "el cinturón negro",
+      "farbe": "#2a2a30",
+      "rand": "#000000",
+      "bedingung": {
+        "runden": 30,
+        "sicher": 120,
+        "geschrieben": 80,
+        "serie": 5
+      }
+    }
+  ],
+  "bosse": [
+    {
+      "id": "boss_schule",
+      "trainer": "npc_moreno",
+      "gebiet": "Schule",
+      "titel": "Boss der Schule",
+      "regel": "doppel",
+      "regelName": "Doppelpass",
+      "regelText": "Coach Moreno schickt zwei Monster gleichzeitig! Das hintere greift jede Runde mit an. Deine Treffer streifen es mit halber Kraft.",
+      "werte": {
+        "partnerSchaden": 0.5,
+        "streif": 0.5,
+        "levelPlus": 1,
+        "bonusPlus": 0.1
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "heilen",
+        "wert": 0.3,
+        "text": "„Auszeit!“ Coach Moreno pfeift. {monster} holt tief Luft: +{n} LP."
+      },
+      "bonusOhneTipp": 60,
+      "vor": [
+        "Du willst den Boss der Schule herausfordern? Dann gelten meine Regeln.",
+        "Doppelpass! Zwei Monster auf einmal. Pass auf beide auf!"
+      ],
+      "wieder": [
+        "Wieder da? Dann trainieren wir den Doppelpass noch einmal."
+      ],
+      "sieg": "¡Fenomenal! Du hast den Doppelpass geknackt. Du bist jetzt der Boss der Schule – bis zur Revanche!",
+      "_werte": "partnerSchaden: Anteil des Schadens vom hinteren Monster, streif: Anteil deines Treffers am hinteren, levelPlus: Level für das Ass des Bosses, bonusPlus: zusätzlicher Wertebonus (Anteil) für alle Boss-Monster"
+    },
+    {
+      "id": "boss_park",
+      "trainer": "npc_ivan",
+      "gebiet": "Park",
+      "titel": "Boss des Parks",
+      "regel": "schild",
+      "regelName": "Wortschild",
+      "regelText": "Iváns Monster tragen einen Wortschild aus drei Steinen. Antworten zum Ankreuzen prallen fast ab. Nur geschriebene Wörter und gebaute Sätze brechen einen Stein heraus.",
+      "werte": {
+        "steine": 3,
+        "schutz": 0.3,
+        "bruchWirkung": 0.6,
+        "auswahlBrichtJede": 3,
+        "dritter": true,
+        "levelPlus": 1,
+        "bonusPlus": 0.1
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "schild",
+        "wert": 2,
+        "text": "Iván lacht: „Neuer Schild!“ {monster} bekommt wieder {n} Steine."
+      },
+      "bonusOhneTipp": 60,
+      "vor": [
+        "Im Park bin ich der Boss. Meine Monster haben einen Wortschild.",
+        "Ankreuzen hilft da wenig. Du musst die Wörter selbst schreiben!"
+      ],
+      "wieder": [
+        "Mein Schild ist stärker geworden. Schreib schnell!"
+      ],
+      "sieg": "Mein Schild ist zerbrochen … ¡Muy bien! Du schreibst wie ein Profi.",
+      "_werte": "steine: Schildsteine je Monster, schutz: Wirkung von Auswahl-Antworten bei stehendem Schild, bruchWirkung: Wirkung des Treffers, der einen Stein bricht, auswahlBrichtJede: jede n-te richtige Auswahl bricht auch einen Stein, dritter: Iván bringt immer sein drittes Monster mit"
+    },
+    {
+      "id": "boss_casa",
+      "trainer": "npc_rocio",
+      "gebiet": "Casa de {name}",
+      "titel": "Boss der Calle del Sol",
+      "regel": "parade",
+      "regelName": "Satz-Angriff",
+      "regelText": "Rocío greift mit Sätzen an! Bei jedem Satz-Angriff baust du einen Satz. Richtig: Du wehrst ab und triffst zurück. Falsch: Der Treffer wird härter.",
+      "werte": {
+        "jede": 2,
+        "konter": 0.6,
+        "hart": 1.25,
+        "levelPlus": 1,
+        "bonusPlus": 0.1
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "wut",
+        "wert": 1.2,
+        "text": "Rocío ruft: „¡Ahora en serio!“ Jetzt ist jeder Angriff ein Satz-Angriff – und {monster} wird stärker."
+      },
+      "bonusOhneTipp": 70,
+      "npc": {
+        "gebiet": "casa_jardin",
+        "name": "Rocío",
+        "look": "u2rocio",
+        "x": 27.6,
+        "y": 16.4,
+        "dir": "left",
+        "looks": [
+          "left",
+          "down"
+        ]
+      },
+      "team": {
+        "fortunaBonus": 60,
+        "reserve": "mon_casaki",
+        "team": [
+          {
+            "monster": "mon_hobbee",
+            "level": 7
+          },
+          {
+            "monster": "mon_casaki",
+            "level": 8
+          },
+          {
+            "monster": "mon_habitacioninja",
+            "level": 9,
+            "stufe": 2
+          }
+        ]
+      },
+      "vor": [
+        "Hola, soy Rocío. Ich bin die beste Monster-Trainerin der Calle del Sol.",
+        "Meine Monster sprechen in ganzen Sätzen. Kannst du mithalten?"
+      ],
+      "wieder": [
+        "¿Otra vez? Gern! Meine Sätze sind länger geworden."
+      ],
+      "sieg": "¡Es genial! Deine Sätze sitzen. Ab heute bist du der Boss der Calle del Sol.",
+      "muede": "Deine Monster sind müde. Ruh dich aus – ich warte hier im Garten.",
+      "_werte": "jede: jeder n-te Angriff ist ein Satz-Angriff, konter: Stärke des Gegenschlags nach einer Parade, hart: Faktor für den Treffer nach einem falschen Satz"
+    },
+    {
+      "id": "boss_granja",
+      "trainer": "npc_polilla",
+      "gebiet": "Granja",
+      "titel": "Boss der Granja",
+      "regel": "schild",
+      "regelName": "Aktenschild",
+      "regelText": "Polilla heftet seine Monster in Akten ab! Jedes trägt einen Schild aus Aktendeckeln. Schreib Wörter selbst, um die Deckel zu zerreißen – Auswahl-Antworten prallen fast ab.",
+      "werte": {
+        "steine": 3,
+        "schutz": 0.3,
+        "bruchWirkung": 0.6,
+        "auswahlBrichtJede": 3,
+        "dritter": true,
+        "levelPlus": 1,
+        "bonusPlus": 0.1
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "wut",
+        "wert": 1.2,
+        "text": "Polilla stempelt wild: „¡Urgente!“ – {monster} wird stärker."
+      },
+      "bonusOhneTipp": 80,
+      "vor": [
+        "Formular B-7: Widerstand gegen die Abheftung.",
+        "Meine Monster sind korrekt abgeheftet. Bearbeitungszeit: ein Kampf."
+      ],
+      "wieder": [
+        "Sie schon wieder. Meine Akten sind neu sortiert. Antreten!"
+      ],
+      "sieg": "Unerhört. Völlig unerhört. Das gibt einen Vermerk.",
+      "muede": "Ihre Monster sind erschöpft. Antrag abgelehnt – kommen Sie ausgeruht wieder."
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+ "schema": 6,
+ "_erklaerung": [
+  "Alle Zahlen für Kampf, Fangen, Level, XP, Belohnung, Evolution und Wildmonster. Nichts davon steht fest im Code.",
+  "kampf.schaden: Schaden = runden(ATK × ATK / (ATK + DEF) × Wirkung × Serienfaktor), mindestens min bei Wirkung > 0. gegnerFaktor: Angriffe von Wildmonstern wirken mit diesem Anteil.",
+  "kampf.teilschaden: Wirkung je Anzahl richtiger Paare, Schlüssel = Zahl der Paare. kampf.einzelAufgabe: Wirkung einer richtig gelösten Einzelaufgabe.",
+  "kampf.serie: Serienbonus ab n vollen Treffern. kampf.aufgabenFolge: Reihenfolge der Aufgabentypen. kampf.mcKaempfe: so viele Kämpfe nur Multiple Choice.",
+  "kampf.anpassung: nach n verpatzten Angriffen eine Stufe leichter (paareMin/antwortenMin), nach m vollen Treffern wieder normal.",
+  "kampf.fangNetzMin: Anteil des Wortnetzes, der zum Fangen entdeckt sein muss (Fangschwelle = aufgerundet Anteil × Netzgröße). fangLpUnter/fangLpLeicht: LP-Grenzen; fangAufgaben/fangAufgabenLeicht: Zahl der Übersetzungen.",
+  "kampf.minWoerter: Untergrenze, ab der Holamander im Zwischenraum erscheint. Tatsächlich gilt der größere Wert aus minWoerter und Fangschwelle (bei 18 Wörtern: 6).",
+  "kampf.fangfenster: Ein Treffer, der ein Wildmonster von mindestens 20 % direkt auf 0 brächte, lässt es mit 1 LP stehen.",
+  "kampf.wildLevel: Level der Wildmonster je Art.",
+  "wild.wartezeitMin: Minuten, bis ein Versteck nach einem Sieg oder Fang wieder ein Monster hat (Platzhalter). wild.maxProBesuch: so viele Kämpfe gibt es pro Versteck und Besuch eines Raums oder Gebiets höchstens; wer den Ort verlässt und wiederkommt, beginnt einen neuen Besuch (die Wartezeit gilt trotzdem). wild.seltenAnteil: Chance, dass in einem Versteck mit seltenem Monster (Lernstoff: selten = true) dieses statt des häufigen sitzt. wild.rascheln: Ein besetztes Versteck raschelt ab und zu, wenn man in diesem Abstand (Kacheln) steht.",
+  "leitner (neu in 1.6): fünf Boxen. intervalleTage = Lerntage bis zur nächsten Fälligkeit je Box (Box 1 … 5). Neu entdeckte Wörter starten in startBox und sind nach einem Lerntag fällig. Richtig bei einem fälligen Wort = eine Box hoch; falsch = falschZurueck Boxen zurück (nie unter Box 1). Pro Wort und Tag ändert sich die Box höchstens einmal (die erste Dojo-Antwort des Tages zählt). Kampfantworten verändern die Boxen nicht.",
+  "leitner.maxFaelligProTag: Obergrenze fälliger Wörter, die das Dojo an einem Tag anbietet (kein Wörterberg nach einer Pause).",
+  "leitner.schonfristTage: so viele Lerntage darf ein Wort überfällig sein, bevor es verblasst. Danach sinkt seine Wirkung im Kampf um verblassenProTag je weiteren Lerntag bis höchstens auf verblassenMin.",
+  "pause: Lerntage zählen nur Montag bis Freitag (wochenendeFrei) und nicht während des Ferienmodus (Schalter im Menü, später Eintrag der Lehrkraft). Pausentage verschieben Fälligkeit, Schonfrist, Verblassen und Serie.",
+  "dojo: aufgaben je Runde, minuten = weiche Zeitgrenze, aufgabenFolge, tagesziel = geübte Wörter pro Tag, xpProRichtig an das Monster des Wortnetzes (Exemplar mit dem meisten XP, der Begleiter zuerst), xpTageslimitProMonster, minWoerter = so viele entdeckte Wörter braucht das Dojo.",
+  "werte.wortPunkte: Punkte pro erreichter Box (Box 2, 3, 4: je 1, Box 5: 3 extra). Wortkraft = Punkte / höchstmögliche Punkte des Netzes. Bonus = gerundet Wortkraft × werte.wortBonusMax (ATK, DEF, LP). Zählt die höchste je erreichte Box: kein Stat-Verlust bei Fehlern.",
+  "werte.stufenBonus: Bonus auf ATK, DEF, LP je Evolutionsstufe.",
+  "kampf.niederlage (1.8, vorläufig): lpAnteil = LP-Anteil des Begleiters nach einer Niederlage (0 = kampfunfähig). P/S kommt zum Rastpunkt des Gebiets bzw. im Dorf zum Arzt. Wörter, Boxen, Fortschritt und Fortuna bleiben.",
+  "belohnung.*.fortuna (1.8, vorläufig): Fortuna für Sieg, Fang und das Tutorial. Niederlagen kosten nie Fortuna.",
+  "heilung (1.8, alle Werte vorläufig): arztVoll.preis = Fortuna für volle Heilung pro Monster; arztTeil.preis = Fortuna für Teilheilung auf arztTeil.aufAnteil der LP (nur wenn darunter). auchAngeschlagen: true = der Arzt heilt auch Monster mit LP > 0, false = nur kampfunfähige (0 LP). erholungProStunde = natürliche Erholung als Anteil der vollen LP pro Stunde echter Zeit, gerechnet ab dem Zeitstempel des letzten Schadens (läuft auch, wenn man nicht spielt). erholungAuchBeiNull: Erholung greift auch bei 0 LP. rastHeilt: Rastbänke heilen sofort (seit 1.8 aus, sie zeigen nur den Stand). migrationAltLpProMinute: Erholungsrate der Versionen bis 1.7.1, nur für die Übernahme alter Spielstände.",
+  "fortuna (1.8, vorläufig): start = Fortuna bei einem neuen Spielstand, migrationStart = Fortuna, mit der ein älterer Spielstand (bis 1.7.1) in 1.8 startet.",
+  "spieler (1.8.1, vorläufig): Spielerlevel für P/S. xpFuerLevel = Gesamt-XP je Level (Level 1 = Index 0). xp = XP je Sieg, Fang, Tutorial und (ab Teil 5b) je Quest-Art. trainerAbLevel = ab diesem Level nehmen Trainer-NPCs die Herausforderung an (die Kämpfe selbst kommen später). migrationXpProKampf = XP je bisher geführtem Kampf für Spielstände ohne Spielerlevel.",
+  "begleiterBonus (1.8.1, vorläufig): Passt das Thema des Begleiters zum Thema des Gegners (themen je Monster), bekommt der Begleiter für diesen Kampf atk zusätzlich.",
+  "quests (1.9, vorläufig): belohnung je Quest-Art (Fortuna, XP für das Monster – Begleiter bzw. bei Monsterquests das verlangte Monster); Spieler-XP stehen in spieler.xp.quest. abfrageAntworten = Antwortmöglichkeiten bei der Abfrage einer Sammelquest. zaehltGefangen: ein Fang zählt bei Monsterquests wie ein Sieg.",
+  "evolution (2.0, vorläufig): Evolution nur noch durch Verschmelzen (Merge), für alle Monsterarten gleich. Je Zielstufe in stufen: minLevel, anteilWoerter (Anteil des Wortnetzes, der entdeckt sein muss) und material (zusätzlich gefangene Exemplare derselben Art, die beim Verschmelzen verbraucht werden). Alle drei Bedingungen müssen erfüllt sein. Wie viele Stufen eine Art hat, steht im Lernstoff (monster.stufen). zusatz: weitere Bedingungen einzelner Arten (abEinheit = erst ab dieser Einheit; je Stufe woerterNoetig = bestimmte Wörter). standardEinheit: Einheit, ab der Evolutionen sonst möglich sind.",
+  "merge.bonusXp: XP, die das Monster beim Verschmelzen zusätzlich bekommt."
+ ],
+ "kampf": {
+  "minWoerter": 5,
+  "spieler": {
+   "atk": 12
+  },
+  "schaden": {
+   "min": 1,
+   "gegnerFaktor": 0.8,
+   "_291": "2.9.1: gegnerFaktor 0.6 → 0.8 (Gegner treffen härter)"
+  },
+  "teilschaden": {
+   "4": [
+    0,
+    0,
+    0.3,
+    0.6,
+    1
+   ],
+   "3": [
+    0,
+    0,
+    0.5,
+    1
+   ],
+   "2": [
+    0,
+    0,
+    1
+   ]
+  },
+  "einzelAufgabe": 1,
+  "serie": [
+   {
+    "ab": 2,
+    "faktor": 1.25
+   },
+   {
+    "ab": 4,
+    "faktor": 1.5
+   }
+  ],
+  "aufgabenFolge": [
+   "zuordnung",
+   "luecke",
+   "zuordnung",
+   "de_es",
+   "zuordnung",
+   "es_de"
+  ],
+  "mcKaempfe": 1,
+  "paare": 4,
+  "paareMin": 3,
+  "antworten": 4,
+  "antwortenMin": 3,
+  "anpassung": {
+   "fehlerInFolge": 2,
+   "serieZurueck": 3
+  },
+  "fangLpUnter": 0.2,
+  "fangLpLeicht": 0.1,
+  "fangNetzMin": 0.3,
+  "fangAufgaben": 5,
+  "fangAufgabenLeicht": 3,
+  "fangfenster": true,
+  "niederlage": {
+   "lpAnteil": 0,
+   "_vorlaeufig": true
+  },
+  "wildLevel": {
+   "mon_holamander": 2,
+   "mon_serpiente": 2,
+   "mon_amigockel": 2,
+   "mon_hablarabe": 2,
+   "mon_quedagato": 3,
+   "mon_actividachs": 3
+  }
+ },
+ "wild": {
+  "wartezeitMin": 3,
+  "maxProBesuch": 2,
+  "seltenAnteil": 0.2,
+  "rascheln": 4,
+  "legendaerAnteil": 0.06,
+  "_gras": "2.9: Begegnungen im hohen Gras. grasChance je neuer Graskachel, grasRuhe = ruhige Schritte danach, grasPauseSek = Pause nach einem Kampf, lauer* = sichtbar lauernde Monster",
+  "grasChance": 0.08,
+  "grasRuhe": 6,
+  "grasPauseSek": 25,
+  "lauerChance": 0.95,
+  "lauerDauer": 7000,
+  "lauerPause": 6000
+ },
+ "level": {
+  "xpFuerLevel": [
+   0,
+   10,
+   25,
+   45,
+   70,
+   100,
+   140,
+   190,
+   250,
+   320,
+   400,
+   500
+  ],
+  "bonusLp": 3,
+  "bonusAtkOderDef": 1
+ },
+ "belohnung": {
+  "sieg": {
+   "xp": 8,
+   "fortuna": 12
+  },
+  "gefangen": {
+   "xp": 5,
+   "fortuna": 8
+  },
+  "tutorial": {
+   "xp": 10,
+   "fortuna": 20
+  },
+  "richtigeAntwort": {
+   "xp": 1
+  },
+  "_vorlaeufig": "fortuna-Werte (neu in 1.8) vorläufig"
+ },
+ "evolution": {
+  "_vorlaeufig": true,
+  "stufen": {
+   "2": {
+    "minLevel": 5,
+    "anteilWoerter": 0.7,
+    "material": 3
+   },
+   "3": {
+    "minLevel": 10,
+    "anteilWoerter": 1.0,
+    "material": 10
+   }
+  },
+  "zusatz": {
+   "mon_holamander": {
+    "abEinheit": "b1_u2"
+   },
+   "mon_serpiente": {
+    "2": {
+     "woerterNoetig": [
+      "w_somos",
+      "w_sois",
+      "w_son"
+     ]
+    }
+   }
+  },
+  "standardEinheit": "b1_u1"
+ },
+ "leitner": {
+  "boxen": 5,
+  "intervalleTage": [
+   1,
+   2,
+   7,
+   14,
+   30
+  ],
+  "startBox": 1,
+  "falschZurueck": 1,
+  "maxFaelligProTag": 20,
+  "schonfristTage": 3,
+  "verblassenProTag": 0.1,
+  "verblassenMin": 0.5
+ },
+ "pause": {
+  "wochenendeFrei": true
+ },
+ "dojo": {
+  "aufgaben": 10,
+  "minuten": 5,
+  "minWoerter": 4,
+  "aufgabenFolge": [
+   "es_de",
+   "zuordnung",
+   "de_es",
+   "genus",
+   "luecke",
+   "es_de",
+   "zuordnung",
+   "de_es",
+   "genus",
+   "luecke"
+  ],
+  "tagesziel": 10,
+  "xpProRichtig": 2,
+  "xpTageslimitProMonster": 30,
+  "antworten": 4,
+  "paare": 4
+ },
+ "werte": {
+  "wortPunkte": {
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 3
+  },
+  "wortBonusMax": {
+   "atk": 8,
+   "def": 6,
+   "lp": 30
+  },
+  "stufenBonus": {
+   "2": {
+    "atk": 2,
+    "def": 2,
+    "lp": 6
+   },
+   "3": {
+    "atk": 4,
+    "def": 3,
+    "lp": 12
+   }
+  }
+ },
+ "merge": {
+  "bonusXp": 10
+ },
+ "heilung": {
+  "_vorlaeufig": true,
+  "arztVoll": {
+   "preis": 30
+  },
+  "arztTeil": {
+   "preis": 10,
+   "aufAnteil": 0.5
+  },
+  "auchAngeschlagen": true,
+  "erholungProStunde": 0.1,
+  "erholungAuchBeiNull": true,
+  "rastHeilt": false,
+  "migrationAltLpProMinute": 1
+ },
+ "fortuna": {
+  "_vorlaeufig": true,
+  "start": 50,
+  "migrationStart": 50
+ },
+ "spieler": {
+  "_vorlaeufig": true,
+  "xpFuerLevel": [
+   0,
+   20,
+   50,
+   90,
+   140,
+   200,
+   270,
+   350,
+   440,
+   540
+  ],
+  "xp": {
+   "sieg": 6,
+   "gefangen": 8,
+   "tutorial": 10,
+   "quest": {
+    "sammel": 15,
+    "monster": 20,
+    "besuche": 12,
+    "finde": 14,
+    "jagd": 22,
+    "begegnung": 40
+   }
+  },
+  "trainerAbLevel": 3,
+  "migrationXpProKampf": 5
+ },
+ "begleiterBonus": {
+  "_vorlaeufig": true,
+  "atk": 4,
+  "themen": {
+   "mon_holamander": "menschen",
+   "mon_amigockel": "menschen",
+   "mon_serpiente": "grammatik",
+   "mon_hablarabe": "schule",
+   "mon_quedagato": "freizeit",
+   "mon_actividachs": "freizeit"
+  },
+  "def": 2
+ },
+ "quests": {
+  "_vorlaeufig": true,
+  "belohnung": {
+   "sammel": {
+    "fortuna": 40,
+    "xpMonster": 15
+   },
+   "monster": {
+    "fortuna": 60,
+    "xpMonster": 20
+   },
+   "besuche": {
+    "fortuna": 50,
+    "xpMonster": 15
+   },
+   "finde": {
+    "fortuna": 60,
+    "xpMonster": 18
+   },
+   "jagd": {
+    "fortuna": 80,
+    "xpMonster": 22
+   },
+   "begegnung": {
+    "fortuna": 150,
+    "xpMonster": 40
+   }
+  },
+  "abfrageAntworten": 4,
+  "zaehltGefangen": true
+ },
+ "darstellung": {
+  "_erklaerung": [
+   "1.9.6: nur Darstellung, keine Spielregeln. schalter: jeden Teil einzeln abschalten (false = wie 1.9.5). Zusätzlich über die Adresse: ?aus=kampf, ?aus=angriff, ?aus=welt (kombinierbar) bzw. im Artefakt-Link #aus-welt, #aus-angriff-kampf, #aus-alle.",
+   "kampfLayout: Maße in CSS-Pixeln bzw. Anteilen (js/kampf-layout.js). querAb = Seitenverhältnis, ab dem die Bühne links und das Aufgabenfeld rechts steht. ausschlag = Platz um jedes Monster (Anteile der Bildgröße) für Sprung, Anlauf, Atmen und Effekte. hintergrund: Regeln Ort → Bild (klasse, park, dorf, schulhof), die erste passende gilt.",
+   "angriff: Zeiten der Angriffsanimation in ms (js/kampf-anim.js), die Profile je Monster stehen im Lernstoff (angriffAnim). welt: Welt-Animationen und Begleiter (js/grafik-anim.js, szenen.js), die Gangart je Monster steht im Lernstoff (anim.gang)."
+  ],
+  "schalter": {
+   "kampfLayout": true,
+   "angriffsAnim": true,
+   "weltAnim": true
+  },
+  "kampfLayout": {
+   "rand": 8,
+   "spalt": 8,
+   "querAb": 1.2,
+   "panelBreite": {
+    "anteil": 0.44,
+    "min": 360,
+    "max": 560
+   },
+   "panelHoehe": {
+    "ideal": 500,
+    "min": 380,
+    "max": 560
+   },
+   "schild": {
+    "anteil": 0.46,
+    "min": 170,
+    "max": 300,
+    "h": 96,
+    "hKlein": 88
+   },
+   "ausschlag": {
+    "oben": 0.34,
+    "seite": 0.14,
+    "unten": 0.06
+   },
+   "maxSkala": 6,
+   "hintergrund": [
+    {
+     "modus": "tutorial",
+     "bild": "schulhof"
+    },
+    {
+     "ort": "u1_park",
+     "bild": "park"
+    },
+    {
+     "ort": "u1_eingang",
+     "bild": "schulhof"
+    },
+    {
+     "ort": "schule_flur",
+     "draussen": true,
+     "bild": "schulhof"
+    },
+    {
+     "ort": "schule_",
+     "bild": "klasse"
+    },
+    {
+     "ort": "world",
+     "bild": "dorf"
+    },
+    {
+     "ort": "raum_",
+     "bild": "klasse"
+    }
+   ]
+  },
+  "angriff": {
+   "ausholenMs": 280,
+   "bewegungMs": 220,
+   "trefferMs": 220,
+   "rueckkehrMs": 220,
+   "schlagMs": 170,
+   "taktMs": 150,
+   "maxMs": 1200,
+   "besiegtMs": 650
+  },
+  "welt": {
+   "abstand": 18,
+   "seitlich": 10,
+   "sprung": 48,
+   "stillMs": 140,
+   "ruheFps": 3,
+   "laufFps": 8,
+   "fps": {
+    "laufen": 8,
+    "trotten": 7,
+    "huepfen": 8,
+    "schleichen": 6,
+    "schlaengeln": 8
+   }
+  }
+ },
+ "unidad2": {
+  "_erklaerung": [
+   "2.0: Unidad 2 „En mi casa“. aus: true = Unidad 2 komplett aus (wie ?aus=u2 bzw. #aus-u2). offen: true = Tor sofort offen (wie ?u2=offen bzw. #u2-offen, zum Testen).",
+   "zugangAnteil (vorläufig): Anteil der Wörter von Unidad 1, der entdeckt sein muss, damit Señora Luz die Figur nach Hause schickt und das Tor „Unidad 2“ im Dorf aufgeht (0,8 = 78 von 97).",
+   "ergaenzung: Werte, die nur gelten, wenn Unidad 2 an ist (werden beim Laden in kampf.wildLevel, begleiterBonus.themen und darstellung.kampfLayout.hintergrund eingetragen).",
+   "monster: Arten von Unidad 2. Ist Unidad 2 aus, ruhen sie im Spielstand (u2Ruhe) statt im Archiv und kommen beim nächsten Start mit Unidad 2 unverändert zurück."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "zugangAnteil": 0.8,
+  "ergaenzung": {
+   "wildLevel": {
+    "mon_casaki": 3,
+    "mon_habitacioninja": 3,
+    "mon_prepositum": 3,
+    "mon_hobbee": 3,
+    "mon_erizir": 4
+   },
+   "themen": {
+    "mon_casaki": "zuhause",
+    "mon_habitacioninja": "zuhause",
+    "mon_prepositum": "grammatik",
+    "mon_hobbee": "freizeit",
+    "mon_erizir": "grammatik"
+   },
+   "hintergrund": [
+    {
+     "ort": "casa_jardin",
+     "bild": "park"
+    },
+    {
+     "ort": "casa_calle",
+     "bild": "dorf"
+    },
+    {
+     "ort": "casa_terraza",
+     "bild": "dorf"
+    },
+    {
+     "ort": "casa_",
+     "bild": "zuhause"
+    }
+   ]
+  },
+  "monster": [
+   "mon_casaki",
+   "mon_habitacioninja",
+   "mon_prepositum",
+   "mon_hobbee",
+   "mon_erizir"
+  ]
+ },
+ "balance": {
+  "_erklaerung": "2.0.2: damit mehrere Monster genutzt werden. aufholen: Monster, die mindestens {abstand} Level unter dem stärksten Team-Monster liegen, bekommen XP × faktor. ueberlevel: liegt der Begleiter mindestens {abstand} Level über dem Gegner, gibt es nur XP × faktor. levelGrenze: höchstes Level je Stufe – weiter erst nach dem Verschmelzen (XP darüber verfallen nicht rückwirkend, werden aber nicht mehr gesammelt).",
+  "_vorlaeufig": true,
+  "aufholen": {
+   "abstand": 3,
+   "faktor": 1.5
+  },
+  "ueberlevel": {
+   "abstand": 4,
+   "faktor": 0.25
+  },
+  "levelGrenze": {
+   "1": 5,
+   "2": 10,
+   "3": 12
+  }
+ },
+ "teamkampf": {
+  "_erklaerung": "2.5: Teamkämpfe (js/teamkampf.js). Je besiegtem Gegner ein XP-Topf = (xpProGegner + Gegnerlevel × xpProLevel + richtige Antworten gegen ihn) × xpFaktor; mehrere beteiligte Monster teilen ihn, jedes bekommt Topf/Anzahl × teilenBonus. Nicht beteiligte Team-Monster bekommen Topf × mitXpAnteil (auch in normalen Kämpfen: Anteil der XP des Begleiters). Fortuna = fortunaProGegner × Gegnerzahl (× Faktor bei Wiederholung) + Siegprämie. Ausgleich (balance) und Level-Grenzen gelten wie immer.",
+  "_vorlaeufig": true,
+  "xpProGegner": 10,
+  "xpProLevel": 2,
+  "xpFaktor": 1,
+  "teilenBonus": 1.25,
+  "mitXpAnteil": 0.2,
+  "fortunaProGegner": 18,
+  "trainerWiederholung": {
+   "fortunaFaktor": 0.5,
+   "_erklaerung": "Grundfaktor nach dem ersten Sieg; die Steigerung (unten) legt je Rang etwas drauf"
+  },
+  "steigerung": {
+   "_erklaerung": "2.9: Rang = Siege gegen diese Person. Je Rang +levelProRang Level (höchstens maxLevel), ab stufe2AbRang je Rang ein Monster mehr in Stufe 2, drittes Monster (reserve) ab dritterAbRang sicher (davor mit dritterVorherChance), ab stufe3AbRang Stufe 3. Fortuna je Gegner = Grundfaktor + Rang × fortunaFaktorProRang, dazu Rang × praemieProRang.",
+   "maxRang": 8,
+   "levelProRang": 0.5,
+   "maxLevel": 14,
+   "stufe2AbRang": 1,
+   "dritterAbRang": 2,
+   "dritterVorherChance": 0.4,
+   "stufe3AbRang": 5,
+   "stufe3ZweiteAbRang": 7,
+   "stufe3MinLevel": 10,
+   "fortunaFaktorProRang": 0.2,
+   "fortunaFaktorMax": 2,
+   "praemieProRang": 10,
+   "praemieMax": 80,
+   "nachTeam": true,
+   "teamAbstand": [
+    -2,
+    -1,
+    0
+   ],
+   "bonusAnteil": 0.2,
+   "bonusProRang": 0.04,
+   "bonusMax": 0.5,
+   "_291": "2.9.1: Trainer richten sich nach dem stärksten Monster deines aktiven Teams (nachTeam): Level = Bezug + teamAbstand (das letzte Monster ist das Ass) + Rang × levelProRang (abgerundet), nie unter den Grundwerten. Dazu ein Bonus wie bei gelernten Wörtern: Anteil bonusAnteil + Rang × bonusProRang (höchstens bonusMax) von werte.wortBonusMax, plus stufenBonus."
+  },
+  "passierschein": {
+   "gegner": "Der graue Herr",
+   "look": "grauer",
+   "fortunaBonus": 40,
+   "team": [
+    {
+     "monster": "mon_serpiente",
+     "level": 5,
+     "korrupt": true
+    },
+    {
+     "monster": "mon_hablarabe",
+     "level": 5,
+     "korrupt": true
+    }
+   ],
+   "von": "vom grauen Herrn"
+  },
+  "trainer": {
+   "npc_alex": {
+    "fortunaBonus": 30,
+    "reserve": "mon_serpiente",
+    "team": [
+     {
+      "monster": "mon_amigockel",
+      "level": 4
+     },
+     {
+      "monster": "mon_hablarabe",
+      "level": 5
+     }
+    ]
+   },
+   "npc_ivan": {
+    "fortunaBonus": 45,
+    "reserve": "mon_hablarabe",
+    "team": [
+     {
+      "monster": "mon_quedagato",
+      "level": 6,
+      "stufe": 2
+     },
+     {
+      "monster": "mon_actividachs",
+      "level": 6
+     }
+    ]
+   },
+   "npc_moreno": {
+    "fortunaBonus": 70,
+    "team": [
+     {
+      "monster": "mon_holamander",
+      "level": 6
+     },
+     {
+      "monster": "mon_serpiente",
+      "level": 7,
+      "stufe": 2
+     },
+     {
+      "monster": "mon_hablarabe",
+      "level": 8,
+      "stufe": 2
+     }
+    ]
+   }
+  }
+ },
+ "fragetypen": {
+  "_hinweis": "2.5: neue Fragetypen für Wörter aus Unidad 2. typen = Auswahl (luecke = Lückensatz, de_es = Umgekehrt, raetsel, baukasten, verbform). kampfU2 = Anteil neuer Typen im Kampf gegen ein Monster aus Unidad 2, kampfMisch = Anteil, wenn nur das eigene Monster Wörter aus Unidad 2 hat, fang = Anteil beim Fangen eines U2-Monsters, dojo = Anteil für U2-Wörter im Dojo. Baukasten: bis kurzBis Buchstaben einzelne Buchstaben, darüber Silben (plus ablenkSilben falsche Silben).",
+  "typen": [
+   "luecke",
+   "de_es",
+   "raetsel",
+   "baukasten",
+   "verbform"
+  ],
+  "kampfU2": 0.9,
+  "kampfMisch": 0.5,
+  "fang": 0.5,
+  "dojo": 0.6,
+  "kurzBis": 6,
+  "ablenkSilben": 1,
+  "maxLaenge": 14
+ },
+ "herausforderung": {
+  "_erklaerung": "2.9.1 (js/balance-291.js): Wildmonster wachsen mit. Bezug = Level des kämpfenden Monsters, aber höchstens abstandTop unter deinem stärksten. Level = Bezug + zufälliger Wert aus abstand (bis anfangBis: abstandAnfang), nie unter kampf.wildLevel, höchstens maxLevel; legendär Bezug + legendaerPlus. Stufe 2/3 nur, wenn dein Monster mindestens diese Stufe hat. Wildbonus: bonusProLevel × Level (höchstens bonusMax) als Anteil von werte.wortBonusMax. Konter: Antwort mit Wirkung unter abWirkung → nächster Gegnertreffer × faktor. Fortuna: zusätzlich Gegnerlevel × proLevel bei Sieg und Fang. Schalter #aus-balance.",
+  "wild": {
+   "abstandTop": 3,
+   "anfangBis": 4,
+   "abstandAnfang": [
+    -1,
+    0,
+    0
+   ],
+   "abstand": [
+    -1,
+    0,
+    0,
+    1
+   ],
+   "legendaerPlus": 1,
+   "maxLevel": 14,
+   "stufe2AbLevel": 6,
+   "stufe2Chance": 0.25,
+   "stufe3AbLevel": 10,
+   "stufe3Chance": 0.08,
+   "bonusProLevel": 0.02,
+   "bonusMax": 0.25
+  },
+  "konter": {
+   "abWirkung": 0.6,
+   "faktor": 1.5,
+   "text": "Konter!",
+   "float": "Konter!"
+  },
+  "fortuna": {
+   "proLevel": 1
+  }
+ },
+ "unidad3": {
+  "_erklaerung": [
+   "4.0: Unidad 3 „Mi familia“ (Campolindo, Granja). Braucht Unidad 2. aus: true = Unidad 3 und Story aus (wie #aus-u3). offen: true = Fahrkarte sofort (wie #u3-offen).",
+   "zugangAnteil (vorläufig): Anteil der Wörter von Unidad 2, der entdeckt sein muss, damit die dritte Postkarte kommt, Mamá Inma die Fahrkarte gibt und die Schranke am Südweg aufgeht.",
+   "ergaenzung: gilt nur mit Unidad 3 (wie bei Unidad 2). trainer: Team von Inspektor Polilla (Boss der Scheune, Texte und Regel in daten/v30.json)."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "zugangAnteil": 0.8,
+  "ergaenzung": {
+   "wildLevel": {
+    "mon_familion": 6,
+    "mon_adjetivaca": 6,
+    "mon_mascoton": 6,
+    "mon_tenertuga": 7
+   },
+   "themen": {
+    "mon_familion": "familie",
+    "mon_adjetivaca": "familie",
+    "mon_mascoton": "tiere",
+    "mon_tenertuga": "grammatik"
+   },
+   "hintergrund": [
+    {
+     "ort": "u3_granero",
+     "bild": "scheune"
+    },
+    {
+     "ort": "u3_casa",
+     "bild": "zuhause"
+    },
+    {
+     "ort": "u3_cuarto",
+     "bild": "zuhause"
+    },
+    {
+     "ort": "u3_estacion",
+     "bild": "dorf"
+    },
+    {
+     "ort": "u3_",
+     "bild": "granja"
+    }
+   ],
+   "trainer": {
+    "npc_polilla": {
+     "fortunaBonus": 80,
+     "reserve": "mon_tenertuga",
+     "team": [
+      {
+       "monster": "mon_mascoton",
+       "level": 9
+      },
+      {
+       "monster": "mon_adjetivaca",
+       "level": 10
+      },
+      {
+       "monster": "mon_familion",
+       "level": 11,
+       "stufe": 2
+      }
+     ]
+    }
+   }
+  },
+  "monster": [
+   "mon_familion",
+   "mon_adjetivaca",
+   "mon_mascoton",
+   "mon_tenertuga"
+  ]
+ }
+}

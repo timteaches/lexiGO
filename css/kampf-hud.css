@@ -1,0 +1,48 @@
+/* lexiGÓ 2.6 – Kampfoberfläche: Schilder, LP-Balken, Meldungen, Knöpfe, Einblenden (ergänzt css/kampf.css, wird danach geladen).
+   Nur im neuen Layout (.battle.lay2). Kein Weichzeichnen, keine Filter; Bewegung in Stufen (steps) wie der Rest des Spiels.
+   Berührungsflächen bleiben ≥ 44 px, Schrift im Kampf bleibt ≥ 20 px. */
+
+/* ----- Schilder: Pixelschatten, farbiger Kopfstreifen, Stufe als Abzeichen ----- */
+.battle.lay2 .bt-enemy,.battle.lay2 .bt-ally{box-shadow:inset 0 4px 0 var(--terra),4px 4px 0 rgba(15,42,47,.32);padding-top:9px}
+.battle.lay2 .bt-ally{box-shadow:inset 0 4px 0 var(--teal),4px 4px 0 rgba(15,42,47,.32)}
+.battle.lay2 .bt-row b{letter-spacing:.2px}
+.battle.lay2 .bt-row span:not(.wild){background:var(--ink);color:var(--sun-l);padding:2px 7px 1px;font-size:16px;line-height:1.1}
+.battle.lay2 .wild{box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+
+/* ----- LP-Balken: Glanzstreifen, Unterteilung, farbige Stufen, Warnblinken bei wenig LP ----- */
+.battle.lay2 .hp{background:#cfbf96;box-shadow:inset 0 3px 0 rgba(15,42,47,.18)}
+.battle.lay2 .hp b{background-image:linear-gradient(to bottom,rgba(255,255,255,.34) 0,rgba(255,255,255,.34) 3px,transparent 3px),repeating-linear-gradient(to right,transparent 0,transparent 15px,rgba(15,42,47,.16) 15px,rgba(15,42,47,.16) 16px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.battle.lay2 .hp b.low{animation:hudWarn 1s steps(2) infinite}
+.battle.lay2 .hp.low b{animation:hudWarn .7s steps(2) infinite}
+@keyframes hudWarn{50%{opacity:.55}}
+
+/* ----- Treffer: das Schild zuckt und blinkt kurz (Klasse „treffer“ setzt js/kampf-effekte.js) ----- */
+.battle.lay2 .bt-enemy.treffer,.battle.lay2 .bt-ally.treffer{animation:hudTreffer .42s steps(1) 1}
+@keyframes hudTreffer{0%{transform:translate(-4px,0);background:#fff}18%{transform:translate(4px,0);background:#ffd9cc}36%{transform:translate(-3px,0);background:#fff}54%{transform:translate(3px,0);background:#ffd9cc}72%{transform:translate(-1px,0);background:#fff}100%{transform:none}}
+.battle.lay2 .bt-ally.heilung{animation:hudHeil .6s steps(1) 1}
+@keyframes hudHeil{0%{background:#d8f8d8}33%{background:#fff}66%{background:#d8f8d8}100%{background:#fff}}
+
+/* ----- Meldungen und Zugmarke ----- */
+.battle.lay2 .bt-msg{box-shadow:3px 3px 0 rgba(15,42,47,.22),inset 0 -3px 0 rgba(224,204,158,.5)}
+.battle.lay2 .bt-turn{box-shadow:3px 3px 0 rgba(15,42,47,.3)}
+.battle.lay2 .bt-turn:not([hidden]){animation:hudZug .3s steps(3) 1}
+@keyframes hudZug{0%{transform:translateX(-12px);opacity:0}100%{transform:none;opacity:1}}
+
+/* ----- Aktionsknöpfe: sichtbarer Druckzustand, ruhiges Hervorheben beim Überfahren ----- */
+.battle.lay2 .bt-actions .btn:hover:not(:disabled){transform:translate(-1px,-1px)}
+.battle.lay2 .bt-actions .btn:active:not(:disabled){transform:translate(2px,2px)}
+.battle.lay2 .bt-actions .btn:disabled{opacity:.55}
+
+/* ----- Einblenden beim Kampfbeginn: Schilder gleiten ein, das Aufgabenfeld steigt auf (Klasse „auftritt“ setzt js/kampf-effekte.js nur einmal, damit nichts erneut abspielt) ----- */
+.battle.lay2 .bt-enemy.auftritt{animation:hudEinL .45s steps(6) 1 both}
+.battle.lay2 .bt-ally.auftritt{animation:hudEinR .45s steps(6) .1s 1 both}
+@keyframes hudEinL{0%{transform:translateX(-36px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes hudEinR{0%{transform:translateX(36px);opacity:0}100%{transform:none;opacity:1}}
+.battle.lay2 .bt-panel.auftritt{animation:hudPanel .45s steps(6) .05s 1 both}
+@keyframes hudPanel{0%{transform:translateY(28px);opacity:0}100%{transform:none;opacity:1}}
+
+/* Bewegung zurücknehmen, wenn das Gerät es wünscht */
+@media (prefers-reduced-motion:reduce){
+  .battle.lay2 .bt-enemy.auftritt,.battle.lay2 .bt-ally.auftritt,.battle.lay2 .bt-panel.auftritt,.battle.lay2 .bt-turn:not([hidden]){animation:none}
+  .battle.lay2 .bt-enemy.treffer,.battle.lay2 .bt-ally.treffer{animation:none;background:#ffd9cc}
+}

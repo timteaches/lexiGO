@@ -1,0 +1,11 @@
+/* lexiGÓ 2.7 – Ton-Knöpfe (Kopfzeile, Kampf) */
+.ton-x{display:none}
+.stumm .ton-wellen{display:none}
+.stumm .ton-x{display:inline}
+#tonBtn.stumm .lbl{opacity:.7}
+.ton-btn{position:absolute;z-index:6;top:8px;right:8px;width:44px;height:44px;padding:6px;border:0;border-radius:6px;cursor:pointer;
+  background:linear-gradient(180deg,#5d626b 0,#43464e 100%);box-shadow:0 0 0 2px #1b1c20,inset 0 2px 0 rgba(255,255,255,.18),0 3px 0 rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;opacity:.9;-webkit-tap-highlight-color:transparent}
+.ton-btn .hic{width:28px;height:28px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.ton-btn:active{transform:translateY(1px)}
+.ton-btn:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}

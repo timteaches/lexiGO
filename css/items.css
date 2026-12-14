@@ -1,0 +1,15 @@
+/* 2.9.1 – Items im Kampf (js/items-291.js) */
+.battle .bt-actions .btn.it-btn,.battle.lay2 .bt-actions .btn.it-btn{flex:1 1 0;min-width:0;width:auto;background:#fff4dc;color:var(--ink);border-color:#c98a12;font-size:18px}
+.it-panel{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 16px);overflow:auto;z-index:30;background:#fff7e8;border:3px solid var(--ink);border-radius:10px;padding:12px;box-shadow:0 6px 0 rgba(23,57,63,.25)}
+.it-panel[hidden]{display:none}
+.it-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.it-kopf b{font-size:24px}
+.it-info,.it-leer{margin:4px 0 8px;font-size:16px;color:var(--muted)}
+.it-zeile{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:2px dashed #e0cc9e}
+.it-zeile .iv-ic{width:48px;height:48px;image-rendering:pixelated;flex:0 0 auto}
+.it-t{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.it-t b{font-size:20px}
+.it-t small{font-size:16px;color:var(--muted)}
+.it-zeile .btn{min-height:44px;min-width:120px}
+.it-wirk{color:#1f8a86}
+.bt-float.konter291,b.konter291{color:#d4603a}

@@ -1,0 +1,153 @@
+/* lexiGÓ 3.0 · Schreibfragen, Tipp, Wörter im Satz, Notizbuch, Dojo-Abzeichen, Bosse (js/v30-*.js) */
+
+/* ---------- Schreibfrage (Kampf und Dojo) ---------- */
+.ansgrid.schreib{display:block;grid-template-columns:none}
+.sw-feld{display:flex;flex-direction:column;gap:8px}
+.sw-in{font:inherit;font-size:28px;line-height:1.2;min-height:52px;width:100%;box-sizing:border-box;padding:6px 12px;border:3px solid var(--ink);border-radius:0;background:#fffdf6;color:var(--terra-d);box-shadow:inset 3px 3px 0 rgba(15,42,47,.08);-webkit-appearance:none;appearance:none}
+.sw-in:focus{outline:3px solid var(--sun);outline-offset:1px}
+.sw-in::placeholder{color:#c9b07c}
+.sw-feld.ok .sw-in{border-color:var(--green);background:#eef8e8;color:var(--ink)}
+.sw-feld.no .sw-in{border-color:var(--red);background:#fdeeea;color:var(--red);text-decoration:line-through}
+.sw-tasten{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sw-k{font:inherit;font-size:24px;min-width:44px;min-height:44px;padding:0 6px;border:3px solid var(--ink);background:#fff;color:var(--terra-d);box-shadow:2px 2px 0 rgba(15,42,47,.25);cursor:pointer}
+.sw-k:active:not([disabled]){transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(15,42,47,.25)}
+.sw-k[disabled]{opacity:.35;box-shadow:none;cursor:default}
+.sw-loes{text-align:center;font-size:24px;font-weight:700;color:var(--green)}
+.sw-tipp{text-align:center;font-size:16px;color:var(--teal-d)}
+.battle.lay2 .d2 .sw-in,.battle.lay2 .d3 .sw-in,.battle.lay2 .d4 .sw-in{font-size:24px;min-height:48px;padding:4px 10px}
+.battle.lay2 .d3 .sw-feld,.battle.lay2 .d4 .sw-feld{gap:6px}
+.battle.lay2 .d3 .sw-k,.battle.lay2 .d4 .sw-k{font-size:20px}
+.dj-ov .ansgrid.schreib{margin-top:12px}
+
+/* ---------- Tipp ---------- */
+.bt-actions .btn.tipp-btn,.battle.lay2 .bt-actions .btn.tipp-btn{background:#e6f5f3;color:var(--teal-d);border-color:var(--teal)}
+.bt-actions .btn.tipp-btn[disabled]{opacity:.55}
+#btQ{position:relative}
+.tipp-q{position:absolute;right:-6px;top:-16px;z-index:2;min-width:56px;min-height:44px;padding:0 10px;font:inherit;font-size:16px;color:var(--teal-d);background:#e6f5f3;border:3px solid var(--teal);box-shadow:2px 2px 0 rgba(15,42,47,.3);cursor:pointer}
+.tipp-q[hidden]{display:none}
+.tipp-q[disabled]{opacity:.6;cursor:default}
+.ans.tipp-weg{opacity:.18;text-decoration:line-through}
+.sw-feld.ok .sw-tasten,.sw-feld.no .sw-tasten{display:none}
+
+/* ---------- Wörter im Satz ---------- */
+.ansgrid.bau.satz .ft-s,.ansgrid.bau.satz .ft-g{font-size:20px;min-height:44px;padding:4px 10px}
+.sl-text{font-size:20px!important;line-height:1.35!important;font-weight:400}
+.sl-text em.es,#btQw.sl-text em.es{font-style:normal;color:var(--terra-d);font-weight:700}
+.sl-luecke{display:inline-block;min-width:72px;border-bottom:4px solid var(--terra);color:var(--terra);letter-spacing:2px}
+.ansgrid.sl-wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ansgrid.sl-wahl .ans{min-height:48px;font-size:20px}
+.dj-ov .ansgrid.sl-wahl,.dj-ov .ansgrid.bau.satz{margin-top:12px}
+.dj2 .sl-text em.es{color:var(--sun-l)}
+
+/* ---------- Vokabel-Notizbuch ---------- */
+.nb-ov{z-index:40;background:rgba(37,38,42,.72);padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.nb-ov[hidden]{display:none}
+.nb{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);background:#fff7e8;border:4px solid #2a2c31;box-shadow:inset 0 0 0 3px var(--edge),6px 6px 0 rgba(0,0,0,.5)}
+.nb button{font-family:var(--font)}
+.nb-head{display:flex;align-items:center;gap:12px;padding:10px 12px 8px 16px;background:#34363c;border-bottom:3px solid var(--edge)}
+.nb-head h2{margin:0;font-size:28px;color:var(--sun-l);text-shadow:2px 2px 0 #000;flex:1}
+.nb-tabs{display:flex;gap:8px;padding:10px 12px 0}
+.nb-tabs .btn{flex:1 1 0;min-height:44px;font-size:20px}
+.nb-body{overflow:auto;padding:8px 12px 14px;-webkit-overflow-scrolling:touch}
+.nb-info{font-size:16px;color:var(--muted);margin:8px 4px}
+.nb-sitzung{margin:10px 0 4px}
+.nb-sk{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:4px 2px;border-bottom:2px solid var(--edge)}
+.nb-sk b{font-size:20px}
+.nb-sk small{font-size:16px;color:var(--muted)}
+.nb-liste{list-style:none;margin:0;padding:0}
+.nb-w{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:2px dashed #e7d4a8;cursor:pointer;min-height:44px}
+.nb-w.f{background:linear-gradient(90deg,rgba(200,67,46,.07),transparent)}
+.nb-bild{flex:0 0 48px;height:48px;display:grid;place-items:center}
+.nb-bild img{max-width:48px;max-height:48px;image-rendering:pixelated}
+.nb-t{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.nb-t b{font-size:20px;color:var(--terra-d)}
+.nb-t small{font-size:16px;color:var(--ink)}
+.nb-esel{font-style:normal;font-size:16px;color:var(--teal-d);margin-top:2px}
+.nb-esel i{font-style:normal;font-weight:700}
+.nb-esel em.es{font-style:normal;font-weight:700;color:var(--terra-d)}
+.nb-erg{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:16px}
+.nb-erg .ok{color:var(--green)}
+.nb-erg .no{color:var(--red)}
+.nb-erg small{font-size:12px;color:var(--muted)}
+.nb-st{font-style:normal;font-size:12px;padding:1px 6px;border:2px solid currentColor}
+.nb-st.neu{color:#5d6f6b}
+.nb-st.wackelig{color:#c98a12;background:#fff4d0}
+.nb-st.sicher{color:var(--green);background:#eef8e8}
+.nb-dojo{margin:12px auto 0;display:block;min-height:48px}
+/* Liste unter der Dojo-Auswertung (dunkler Hintergrund) */
+.dj2 .nb-sitzung{margin-top:12px;background:#fff7e8;color:var(--ink);padding:6px 8px;border:3px solid var(--edge)}
+.dj2 .nb-liste{max-height:240px;overflow:auto}
+@media (max-width:600px){.nb-head h2{font-size:24px}.nb-t b{font-size:18px}.ansgrid.sl-wahl{grid-template-columns:1fr}}
+
+/* ---------- Dojo-Abzeichen ---------- */
+.ds-gurt{width:32px;height:32px;display:block;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+.ds-gurt.gross{width:64px;height:64px}
+.ds-weg{margin:12px 0 4px;padding:10px 12px;border:3px solid #2a2c31;box-shadow:inset 0 0 0 2px #626671;background:#3a3c43;color:#f1ece0}
+.ds-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ds-k b{font-size:20px;color:var(--sun-l)}
+.ds-n{font-size:20px;color:#fff;padding:2px 8px;border:2px solid var(--sun-d);background:rgba(255,201,60,.12)}
+.ds-reihe{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.ds-st{display:grid;place-items:center;width:44px;height:44px;border:2px solid #4a4d55;background:#2b2d33}
+.ds-st.an{border-color:var(--sun-d);background:#3a3528}
+.ds-st.next{border:2px dashed var(--sun);animation:dsPuls 1.6s steps(2) infinite}
+@keyframes dsPuls{50%{background:#45401f}}
+.ds-info{margin:4px 0;font-size:16px;color:var(--soft,#c4c5c8)}
+.ds-info i{font-style:normal;color:var(--sun-l)}
+.ds-bed{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:16px;color:#d9d9db}
+.ds-bed span::before{content:'○ ';color:#8a8d94}
+.ds-bed span.ok{color:#9be28f}
+.ds-bed span.ok::before{content:'● ';color:#6cbf5a}
+.dj2-ende .ds-weg{margin-top:12px}
+.ds-neu{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;border:3px solid var(--sun);background:#fff4d0;color:var(--ink);animation:dsRein .5s steps(4)}
+.ds-neu b{display:block;font-size:20px}
+.ds-neu small{display:block;font-size:16px;color:var(--terra-d)}
+.ds-neu span{display:block;font-size:16px;color:var(--muted)}
+@keyframes dsRein{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.ds-chip{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:16px;color:#fff;white-space:nowrap}
+.ds-chip .ds-gurt{width:24px;height:24px}
+.dj2-head .ds-chip + .dj-serie{margin-left:8px}
+.ds-mb{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ds-mb .ds-gurt{width:24px;height:24px}
+@media (max-width:600px){.ds-chip span{display:none}}
+@media (max-height:420px){.ds-chip span{font-size:12px}.ds-reihe{margin:4px 0}.ds-st{width:44px;height:44px}}
+
+/* ---------- Bosse ---------- */
+.wild.boss{background:linear-gradient(180deg,#e8424a,#a52a2f);color:#ffe28a;letter-spacing:1px}
+.battle.lay2 .bt-row span.wild.boss{background:linear-gradient(180deg,#e8424a,#a52a2f);color:#ffe28a}
+.battle.bs-kampf .bt-enemy{box-shadow:inset 0 4px 0 #e8424a,4px 4px 0 rgba(15,42,47,.32),0 0 0 3px #ffc93c}
+.battle.bs-p2 .bt-enemy{animation:bsGlut 1.2s steps(2) infinite}
+@keyframes bsGlut{50%{box-shadow:inset 0 4px 0 #e8424a,4px 4px 0 rgba(15,42,47,.32),0 0 0 3px #e8424a}}
+.battle.bs-kampf .bt-enemy,.battle.lay2.bs-kampf .bt-enemy{overflow:visible}
+.bs-zeile{position:absolute;left:-3px;top:calc(100% + 6px);z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:calc(100% + 6px);box-sizing:border-box;padding:4px 8px;font-size:16px;line-height:1.2;background:#fff7e8;border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(15,42,47,.3);pointer-events:none}
+.bs-zeile:empty{display:none}
+.bs-p{display:flex;align-items:center;gap:6px;min-width:0}
+.bs-p b{font-size:16px;white-space:nowrap}
+.bs-pbar{display:inline-block;width:64px;height:8px;background:#d9cbb0;border:2px solid var(--ink)}
+.bs-pbar i{display:block;height:100%;background:var(--green)}
+.bs-p small{font-size:12px;color:var(--muted)}
+.bs-s{display:inline-flex;gap:3px;align-items:center}
+.bs-stein{display:inline-block;width:14px;height:14px;background:#5fd3c7;border:2px solid #14605d;transform:rotate(45deg);box-shadow:inset 2px 2px 0 rgba(255,255,255,.6)}
+.bs-stein.weg{background:transparent;border-style:dashed;opacity:.5}
+.bs-a{color:var(--terra-d);font-weight:700}
+.bs-bonus{font-size:12px;padding:1px 6px;border:2px solid var(--sun-d);background:#fff4d0;color:#7a5410;white-space:nowrap}
+.bs-bonus.aus{border-color:#9aa0a6;background:#eceae4;color:#6b6e76;text-decoration:line-through}
+.bt-float.heil{color:#8cf08a}
+/* Einblendung zum Start und für Phase 2 */
+.bs-intro{position:absolute;inset:0;z-index:25;display:grid;place-items:center;pointer-events:auto;background:radial-gradient(rgba(20,10,8,.35),rgba(20,10,8,.72));animation:bsAuf .35s steps(5) both;cursor:pointer}
+.bs-intro.kurz{pointer-events:none;background:radial-gradient(rgba(20,10,8,.1),rgba(20,10,8,.45))}
+.bs-intro.weg{animation:bsAb .25s steps(4) both}
+.bs-in{max-width:min(560px,90vw);padding:16px 20px;text-align:center;background:#2a2c31;color:#fff7e8;border:4px solid #ffc93c;box-shadow:0 0 0 4px #2a2c31,8px 8px 0 rgba(0,0,0,.45)}
+.bs-in small{display:block;font-size:16px;color:#ffc93c;letter-spacing:2px;text-transform:uppercase}
+.bs-in b{display:block;font-size:36px;line-height:1.1;margin:4px 0 6px;color:#ffe28a;text-shadow:3px 3px 0 #a52a2f}
+.bs-regel{display:inline-block;font-size:20px;padding:2px 10px;background:#e8424a;color:#fff}
+.bs-in p{margin:8px 0 0;font-size:16px;line-height:1.35}
+.bs-in p em.es{font-style:normal;color:#ffc93c}
+.bs-intro.kurz .bs-in b{font-size:28px}
+@keyframes bsAuf{0%{opacity:0;transform:scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes bsAb{100%{opacity:0}}
+@media (max-width:600px){.bs-in b{font-size:28px}.bs-in{padding:12px 14px}}
+.battle.lay2 .schmal .wild.boss,.battle.lay2 .mittel .wild.boss{display:inline-block;font-size:12px;padding:1px 4px}
+
+.battle.lay2 .schmal .bs-zeile,.battle.lay2 .mittel .bs-zeile{font-size:12px;gap:3px 6px;padding:2px 6px}
+.battle.lay2 .schmal .bs-p b,.battle.lay2 .mittel .bs-p b{font-size:12px}
+.battle.lay2 .schmal .bs-pbar{width:40px}

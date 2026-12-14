@@ -1,0 +1,25 @@
+/* lexiGÓ 2.5 · Neue Fragetypen (Rätsel, Wortbaukasten, Verbform) – Kampf und Dojo */
+#btQw.ft-lang,.bt-q b.ft-lang{font-size:24px!important;line-height:1.25}
+.battle.lay2 .d2 #btQw.ft-lang,.battle.lay2 .d3 #btQw.ft-lang{font-size:16px!important}
+/* Wortbaukasten: oben die gelegten Steine, darunter die freien */
+.ansgrid.bau{display:flex;flex-direction:column;gap:12px;grid-template-columns:none}
+.ft-zeile{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-height:60px;padding:8px 10px;background:#fffdf6;border:3px dashed #d9c49a}
+.ansgrid.bau.ok .ft-zeile{border:3px solid var(--green);background:#eef8e8}
+.ansgrid.bau.no .ft-zeile{border:3px solid var(--red);background:#fdeeea}
+.ft-art{font-size:24px;color:var(--muted);margin-right:4px}
+.ft-slots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ft-l{display:inline-block;min-width:44px;height:44px;border-bottom:4px solid var(--edge);font-style:normal;color:#c9b07c;text-align:center;line-height:44px;font-size:20px}
+.ft-slots.kurz .ft-l{min-width:36px}
+.ft-g,.ft-s{font:inherit;font-size:24px;font-weight:700;min-width:44px;min-height:48px;padding:4px 12px;border:3px solid var(--ink);background:#fff;color:var(--terra-d);box-shadow:3px 3px 0 rgba(15,42,47,.25);cursor:pointer;text-transform:none}
+.ft-g{background:var(--sun-l);min-height:44px}
+.ft-s.kurz,.ft-g{padding:4px 8px}
+.ft-s:hover:not([disabled]){transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(15,42,47,.3)}
+.ft-s[disabled]{opacity:.25;cursor:default;box-shadow:none}
+.ft-g[disabled]{cursor:default}
+.ft-steine{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ft-loes{text-align:center;font-size:20px;font-weight:700;color:var(--green)}
+.battle.lay2 .d2 .ft-zeile,.battle.lay2 .d3 .ft-zeile{min-height:48px;padding:4px 6px}
+.battle.lay2 .d2 .ft-g,.battle.lay2 .d2 .ft-s,.battle.lay2 .d3 .ft-g,.battle.lay2 .d3 .ft-s{font-size:20px;min-height:44px}
+.battle.lay2 .d2 .ansgrid.bau,.battle.lay2 .d3 .ansgrid.bau{gap:6px}
+/* Dojo */
+.dj-ov .ansgrid.bau{margin-top:12px}

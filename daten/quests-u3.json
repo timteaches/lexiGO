@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "_hinweis": "Aufträge von Unidad 3 (4.0), Format wie quests-u2.json (voraus, Typen besuche/finde/jagd/sammel). Fundorte der Spuren über u2quest in js/gebiete-u3.js.",
+ "quests": [
+  {
+   "id": "q3_familia",
+   "typ": "besuche",
+   "npc": "npc_reme",
+   "ort": "u3_casa",
+   "titel": "¿Quién es quién?",
+   "kurz": "Frag die Familie auf der Granja nach {zw}",
+   "ziel": {
+    "npcs": [
+     "npc_joaquin",
+     "npc_ramiro",
+     "npc_lupe",
+     "npc_alba",
+     "npc_ruben"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "{name}, hilf einer alten Frau. Ich weiß, dass jemand fehlt. Ich spüre es wie einen leeren Stuhl am Tisch.",
+     "Frag die anderen draußen auf dem Hof: deinen Opa, Ramiro, Lupe, Alba und Rubén. Vielleicht erinnert sich jeder an ein kleines Stück.",
+     "Aus vielen kleinen Stücken wird wieder ein ganzer Mensch. Das hoffe ich jedenfalls."
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} gefragt. Joaquín ist bei den Pferden, Ramiro beim Traktor, Lupe bei den Hühnern, Alba bei den Kaninchen und Rubén … überall."
+    ],
+    "besuch": {
+     "npc_joaquin": [
+      "Jemand, der fehlt? Hm … Da war jemand, der jeden Morgen mit mir zu Lucero ging. Ganz {{w_tranquilo|tranquil{z:o|a}}}, nie laut.",
+      "Lucero hat {z:ihn|sie} gemocht. Lucero mag nur ruhige Leute."
+     ],
+     "npc_ramiro": [
+      "Warte, warte … jemand hat über ALLE meine Witze gelacht. Sogar über die schlechten! So jemand war {{w_divertido|divertid{z:o|a}}}.",
+      "So jemanden vergisst man doch nicht! … Oder doch?"
+     ],
+     "npc_lupe": [
+      "Ich erinnere mich an jemanden, der mir mit den Hühnern geholfen hat. Ohne Murren. Sehr {{w_majo|maj{z:o|a}}}.",
+      "Jemand, der jedes Huhn beim Namen kannte. Sogar Doña Plumas."
+     ],
+     "npc_alba": [
+      "Da war jemand, der mehr Wörter kannte als ich. Viel mehr. {{w_inteligente}}, richtig {{w_inteligente}}.",
+      "Wir haben zusammen Bücher gelesen. Unter der Decke. Mit Taschenlampe."
+     ],
+     "npc_ruben": [
+      "Jemand hat mir Huckepack gegeben! Obwohl ich {{w_pesado}} bin. Und obwohl {z:er|sie} {{w_pequeno|pequeñ{z:o|a}}} ist!",
+      "{z:Er|Sie} war gar nicht so {{w_pequeno|pequeñ{z:o|a}}}. Nur ein bisschen. Ich bin kleiner."
+     ]
+    },
+    "abgabe": [
+     "Ruhig, lustig, nett, klug, klein … und trotzdem stark.",
+     "Jetzt sehe ich {z:ihn|sie} fast vor mir. {zw}! So heißt {z:er|sie}! Das Wort kommt zurück wie ein Vogel ins Nest."
+    ],
+    "danach": [
+     "{zw}. Ich sage den Namen jetzt jeden Abend, damit er nicht wieder wegfliegt."
+    ]
+   }
+  },
+  {
+   "id": "q3_retrato",
+   "typ": "sammel",
+   "npc": "npc_alba",
+   "ort": "u3_granja",
+   "titel": "Un retrato de {zw}",
+   "kurz": "Wörter für ein Bild von {zw} sammeln",
+   "voraus": [
+    "q3_familia"
+   ],
+   "ziel": {
+    "woerter": [
+     "w_tranquilo",
+     "w_divertido",
+     "w_majo",
+     "w_inteligente",
+     "w_pequeno",
+     "w_carinoso",
+     "w_fiel",
+     "w_que_adj"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Ich würde dir gern helfen, {name}. Aber erst muss Abuela wissen, wen wir suchen. Sprich mit ihr in der Küche."
+    ],
+    "auftrag": [
+     "{name}, ich habe eine Idee. Ich male ein Bild von {zw} – ein [[retrato]]. Wenn alle es sehen, erinnern sie sich wieder.",
+     "Aber dafür brauche ich die richtigen Wörter. Wie ist {zw}? Ruhig? Lustig? Zutraulich? Treu?",
+     "Sammle die Wörter auf dem Hof und im Haus. Dann teste ich dich, ob sie wirklich passen."
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} Wörtern für das Bild. Hör den anderen gut zu – und schau dir die Tiere an. Die Katzen sind zutraulich, Canelo ist treu …"
+    ],
+    "abgabe": [
+     "Du hast alle Wörter! Dann los: Ich male, du prüfst.",
+     "Aber erst ein kleiner Test. Ich will sicher sein, dass das Bild stimmt."
+    ],
+    "danach": [
+     "Das Bild hängt jetzt in der Küche, neben dem leeren Rahmen. Abuela schaut es ständig an."
+    ]
+   }
+  },
+  {
+   "id": "q3_spuren",
+   "typ": "finde",
+   "npc": "npc_joaquin",
+   "ort": "u3_granja",
+   "titel": "Las huellas – Die Spuren der Tiere",
+   "kurz": "Bei den Tieren die Zettel von {zw} finden",
+   "voraus": [
+    "q3_familia"
+   ],
+   "ziel": {
+    "flags": [
+     "u3_spur_caballo",
+     "u3_spur_gallina",
+     "u3_spur_conejo",
+     "u3_spur_conejillo",
+     "u3_spur_gatito"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Die Tiere sind unruhig, {name}. Aber sprich erst mit Abuela. Sie weiß, wie es anfängt."
+    ],
+    "auftrag": [
+     "{zw}. Jetzt weiß ich den Namen wieder. Und weißt du was? Die Tiere haben {z:ihn|sie} nie vergessen.",
+     "Tiere vergessen keine Freunde. Canelo bellt zur Scheune, Lucero schnaubt, die Hühner gackern nachts.",
+     "Ich glaube, {zw} hat bei den Tieren Spuren versteckt. Such beim Pferd, bei den Hühnern, bei den Kaninchen, bei Chispa – und bei Pelusas Kätzchen in der Küche.",
+     "Canelo hilft dir. Er läuft immer zur nächsten Spur. Folge ihm!"
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} Spuren. Achte auf Canelo – er bellt dort, wo noch etwas versteckt ist."
+    ],
+    "abgabe": [
+     "Zeig her … „Noche. Rosa. Escalera. Granero.“ Nacht, Rose, Leiter, Scheune.",
+     "{zw} war in der Nacht in der Scheune. Auf dem Heuboden, oben an der Leiter. Und dort ist jemand mit einer Rose.",
+     "Die Scheune ist seit Tagen von innen verriegelt. Ich gebe dir den Schlüssel. Sei vorsichtig, {name}."
+    ],
+    "danach": [
+     "Die Scheune ist offen. Ich bleibe hier bei Lucero. Wenn du rufst, komme ich."
+    ]
+   }
+  },
+  {
+   "id": "q3_jagd",
+   "typ": "jagd",
+   "npc": "npc_lupe",
+   "ort": "u3_granja",
+   "titel": "Ruhe im Hühnerhof",
+   "kurz": "Einen wilden Mascotón besiegen oder fangen",
+   "ziel": {
+    "gegner": "mon_mascoton",
+    "anzahl": 1
+   },
+   "texte": {
+    "auftrag": [
+     "{name}, ich brauche dich. Ein wildes Monster jagt meine [[gallinas]]. Ein Mascotón – groß, zottelig, mit einem Spielzeug im Maul.",
+     "Es versteckt sich in den Büschen und Heuhaufen. Besieg es oder fang es. Hauptsache, meine Hühner haben ihre Ruhe."
+    ],
+    "erinnerung": [
+     "Der Mascotón ist noch da. Schau in den Heuballen, in den Futtersäcken und im hohen Gras."
+    ],
+    "abgabe": [
+     "Die Hühner gackern wieder normal! Danke, {name}. Du bist streng – im guten Sinn. Wie ich."
+    ],
+    "danach": [
+     "Seit der Mascotón weg ist, legen die Hühner wieder Eier. Fast so viele wie früher."
+    ]
+   }
+  }
+ ]
+}

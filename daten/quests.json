@@ -1,0 +1,137 @@
+{
+ "questAlias": { "q_zorro": "q_gockel", "q_chatopo": "q_dachs" },
+ "schema": 1,
+ "_vorlaeufig": true,
+ "_erklaerung": [
+  "Aufträge (Phase 5b, neu in 1.9). typ: sammel = Wörter über Gespräche finden, danach eine kurze Abfrage beim Auftraggeber (Antworten mit Kontext quest:<id>); monster = einen Gegner (ziel.gegner) mit einem bestimmten Begleiter (ziel.mit) besiegen oder fangen.",
+  "npc + ort: Auftraggeber (NPC-ID und Raum/Gebiet; 'world' = Villapalabra). gegenstand: Belohnung aus gegenstaende.json. Fortuna und Monster-XP in lernlogik.quests.belohnung, Spieler-XP in lernlogik.spieler.xp.quest.",
+  "texte: auftrag (beim ersten Gespräch, danach ist der Auftrag aktiv), erinnerung ({a} von {b}), abgabe (vor der Abfrage bzw. Belohnung), danach (nach dem Erledigen). [[…]] = Spanisch, {name} = Spielfigur."
+ ],
+ "quests": [
+  {
+   "id": "q_pronomen",
+   "typ": "sammel",
+   "npc": "npc_vega",
+   "ort": "schule_klasse",
+   "titel": "Die gestempelten Pronomen",
+   "kurz": "Pronomen im Singular finden",
+   "ziel": {
+    "woerter": [
+     "w_yo",
+     "w_tu",
+     "w_el",
+     "w_ella"
+    ]
+   },
+   "gegenstand": "b_cuaderno",
+   "texte": {
+    "auftrag": [
+     "Ach, {name}, gut, dass du da bist. Ein grauer Herr hat heute früh mein Tafelbild abgestempelt.",
+     "Weg sind die vier Pronomen im Singular: ich, du, er und sie. Ohne sie kann niemand sagen, wer etwas tut.",
+     "Hilfst du mir? Im Lehrerzimmer übt gerade jemand genau diese kleinen Wörter. Hör gut zu und komm dann zu mir zurück."
+    ],
+    "erinnerung": [
+     "Wie steht es mit den Pronomen? Du hast {a} von {b} gefunden. Im Lehrerzimmer übt jemand genau diese Wörter."
+    ],
+    "abgabe": [
+     "Du hast alle vier? Wunderbar! Zeig mir kurz, dass du sie wirklich kennst."
+    ],
+    "danach": [
+     "Mein Tafelbild ist wieder vollständig: [[yo, tú, él, ella]]. ¡Muchas gracias, {name}!"
+    ]
+   }
+  },
+  {
+   "id": "q_ser",
+   "typ": "sammel",
+   "npc": "npc_luz",
+   "ort": "u1_eingang",
+   "titel": "ser im Singular",
+   "kurz": "Formen von ser (Singular) finden",
+   "ziel": {
+    "woerter": [
+     "w_soy",
+     "w_eres",
+     "w_es"
+    ]
+   },
+   "gegenstand": "b_medalla",
+   "texte": {
+    "auftrag": [
+     "{name}, warte kurz! Ser-piente ist das Monster des Verbs [[ser]] – sein.",
+     "Wer Ser-piente verstehen will, braucht zuerst die Formen im Singular: ich bin, du bist, er oder sie ist.",
+     "Du findest sie in der Schule: im Klassenzimmer sprechen zwei Neue darüber, und im Sekretariat schreibt jemand Ausweise. Komm danach zu mir."
+    ],
+    "erinnerung": [
+     "Schon {a} von {b} Formen von [[ser]] gefunden. Frag im Klassenzimmer und im Lehrerzimmer nach."
+    ],
+    "abgabe": [
+     "Du hast sie alle gefunden! Dann prüfen wir das gleich."
+    ],
+    "danach": [
+     "[[Soy, eres, es]] – jetzt hast du das Fundament von [[ser]]. Ser-piente wird dich respektieren."
+    ]
+   }
+  },
+  {
+   "id": "q_gockel",
+   "typ": "monster",
+   "npc": "npc_ramon",
+   "ort": "u1_eingang",
+   "titel": "Wildfang im Pausenhof",
+   "kurz": "Amigockel mit Holamander besiegen",
+   "ziel": {
+    "gegner": "mon_amigockel",
+    "mit": "mon_holamander",
+    "anzahl": 1
+   },
+   "gegenstand": "b_brujula",
+   "texte": {
+    "auftrag": [
+     "{name}! Ein wilder [[Amigockel]] scharrt in den Büschen im Pausenhof und verstreut mein Laub.",
+     "Holamander kennt sich mit Begrüßungen aus – Amigockel mit Freunden. Die beiden verstehen sich … oder streiten sich.",
+     "Besiege einen wilden Amigockel mit Holamander als Begleiter. Dann hab ich wieder Ruhe."
+    ],
+    "erinnerung": [
+     "Der Amigockel scharrt immer noch im Pausenhof. Nimm Holamander als Begleiter mit."
+    ],
+    "abgabe": [
+     "Ruhe im Pausenhof! Endlich kann ich wieder fegen. Das hast du dir verdient."
+    ],
+    "danach": [
+     "Der Pausenhof glänzt. [[¡Fenomenal!]]"
+    ]
+   }
+  },
+  {
+   "id": "q_dachs",
+   "typ": "monster",
+   "npc": "npc_carla",
+   "ort": "u1_park",
+   "titel": "Das Dachs-Video",
+   "kurz": "Actividachs mit Ser-piente besiegen",
+   "ziel": {
+    "gegner": "mon_actividachs",
+    "mit": "mon_serpiente",
+    "anzahl": 1
+   },
+   "gegenstand": "b_mapa",
+   "texte": {
+    "auftrag": [
+     "Ich hab’s im Internet gelesen: Dachse haben Angst vor Schlangen!",
+     "Am Teich lebt ein wilder [[Actividachs]] mit dicken Kopfhörern. Wenn du ihn mit einer Ser-piente besiegst, dreh ich das Video des Jahres.",
+     "Ser-pientes rascheln in den Büschen vor der Schule. Fang dir eine und nimm sie als Begleiter mit."
+    ],
+    "erinnerung": [
+     "Noch kein Video … Besiege den Actividachs am Teich mit Ser-piente als Begleiter."
+    ],
+    "abgabe": [
+     "Ich hab alles gefilmt! Das wird ein Hit. Hier, für dich."
+    ],
+    "danach": [
+     "Mein Video hat schon hundert Klicks. Na gut, zwölf. Aber es werden mehr!"
+    ]
+   }
+  }
+ ]
+}

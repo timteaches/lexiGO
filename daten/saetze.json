@@ -1,0 +1,408 @@
+{
+ "schema": 1,
+ "_erklaerung": "3.0: eigene einfache Sätze für das Satzbau-Puzzle (A5). Jeder Satz gehört zu einem Wort (wort) und kommt erst, wenn dieses Wort entdeckt ist. Die Steine sind die Wörter des Satzes (Satzzeichen bleiben am Wort).",
+ "saetze": [
+  {
+   "id": "s01",
+   "wort": "w_hola",
+   "es": "¡Hola, Inés! ¿Qué tal?",
+   "de": "Hallo, Inés! Wie geht's?"
+  },
+  {
+   "id": "s02",
+   "wort": "w_buenos_dias",
+   "es": "¡Buenos días, Marta!",
+   "de": "Guten Morgen, Marta!"
+  },
+  {
+   "id": "s03",
+   "wort": "w_buenas_noches",
+   "es": "¡Buenas noches! Hasta mañana.",
+   "de": "Gute Nacht! Bis morgen."
+  },
+  {
+   "id": "s04",
+   "wort": "w_adios",
+   "es": "¡Adiós, Leo! Buen viaje.",
+   "de": "Tschüss, Leo! Gute Reise."
+  },
+  {
+   "id": "s05",
+   "wort": "w_hasta_luego",
+   "es": "¡Hasta luego! Nos vemos en el recreo.",
+   "de": "Bis später! Wir sehen uns in der Pause."
+  },
+  {
+   "id": "s06",
+   "wort": "w_yo",
+   "es": "Yo soy Pedro.",
+   "de": "Ich bin Pedro."
+  },
+  {
+   "id": "s07",
+   "wort": "w_tu",
+   "es": "¿Tú eres Inés?",
+   "de": "Bist du Inés?"
+  },
+  {
+   "id": "s08",
+   "wort": "w_nosotros",
+   "es": "Nosotros somos amigos.",
+   "de": "Wir sind Freunde."
+  },
+  {
+   "id": "s09",
+   "wort": "w_vosotros",
+   "es": "¿Vosotros sois de Madrid?",
+   "de": "Seid ihr aus Madrid?"
+  },
+  {
+   "id": "s10",
+   "wort": "w_ellos",
+   "es": "Ellos son Leo y Nico.",
+   "de": "Sie sind Leo und Nico."
+  },
+  {
+   "id": "s11",
+   "wort": "w_eres",
+   "es": "Tú eres muy simpático.",
+   "de": "Du bist sehr nett."
+  },
+  {
+   "id": "s12",
+   "wort": "w_somos",
+   "es": "Nosotros somos de Sevilla.",
+   "de": "Wir sind aus Sevilla."
+  },
+  {
+   "id": "s13",
+   "wort": "w_como_te_llamas",
+   "es": "¿Cómo te llamas?",
+   "de": "Wie heißt du?"
+  },
+  {
+   "id": "s14",
+   "wort": "w_quien",
+   "es": "¿Quién es la chica?",
+   "de": "Wer ist das Mädchen?"
+  },
+  {
+   "id": "s15",
+   "wort": "w_chico",
+   "es": "El chico se llama Leo.",
+   "de": "Der Junge heißt Leo."
+  },
+  {
+   "id": "s16",
+   "wort": "w_amigo",
+   "es": "Nico es mi amigo.",
+   "de": "Nico ist mein Freund."
+  },
+  {
+   "id": "s17",
+   "wort": "w_nueva",
+   "es": "Marta es la nueva de la clase.",
+   "de": "Marta ist die Neue in der Klasse."
+  },
+  {
+   "id": "s18",
+   "wort": "w_profesor",
+   "es": "El profesor habla en la clase.",
+   "de": "Der Lehrer spricht in der Klasse."
+  },
+  {
+   "id": "s19",
+   "wort": "w_recreo",
+   "es": "En el recreo Ana habla con Julia.",
+   "de": "In der Pause spricht Ana mit Julia."
+  },
+  {
+   "id": "s20",
+   "wort": "w_espanol",
+   "es": "Ana habla español y alemán.",
+   "de": "Ana spricht Spanisch und Deutsch."
+  },
+  {
+   "id": "s21",
+   "wort": "w_hablo",
+   "es": "Yo hablo español.",
+   "de": "Ich spreche Spanisch."
+  },
+  {
+   "id": "s22",
+   "wort": "w_hablas",
+   "es": "Tú hablas alemán, ¿verdad?",
+   "de": "Du sprichst Deutsch, oder?"
+  },
+  {
+   "id": "s23",
+   "wort": "w_parque",
+   "es": "Ana y Julia hablan en el parque.",
+   "de": "Ana und Julia sprechen im Park."
+  },
+  {
+   "id": "s24",
+   "wort": "w_a_veces",
+   "es": "A veces Nico habla con Ana.",
+   "de": "Manchmal spricht Nico mit Ana."
+  },
+  {
+   "id": "s25",
+   "wort": "w_hoy",
+   "es": "Hoy Ana habla con Julia.",
+   "de": "Heute spricht Ana mit Julia."
+  },
+  {
+   "id": "s26",
+   "wort": "w_musica",
+   "es": "Julia escucha música.",
+   "de": "Julia hört Musik."
+  },
+  {
+   "id": "s27",
+   "wort": "w_video",
+   "es": "Nico busca el video en Internet.",
+   "de": "Nico sucht das Video im Internet."
+  },
+  {
+   "id": "s28",
+   "wort": "w_de_donde",
+   "es": "¿De dónde eres, Marta?",
+   "de": "Woher kommst du, Marta?"
+  },
+  {
+   "id": "s29",
+   "wort": "w_y",
+   "es": "Nico y Leo son amigos.",
+   "de": "Nico und Leo sind Freunde."
+  },
+  {
+   "id": "s30",
+   "wort": "w_o",
+   "es": "¿Hablas español o inglés?",
+   "de": "Sprichst du Spanisch oder Englisch?"
+  },
+  {
+   "id": "s31",
+   "wort": "w_con",
+   "es": "Ana habla con Julia.",
+   "de": "Ana spricht mit Julia."
+  },
+  {
+   "id": "s32",
+   "wort": "w_art_los",
+   "es": "Los chicos hablan español.",
+   "de": "Die Jungen sprechen Spanisch."
+  },
+  {
+   "id": "s33",
+   "wort": "w_habitacion",
+   "es": "Mi habitación es pequeña, pero me gusta.",
+   "de": "Mein Zimmer ist klein, aber ich mag es."
+  },
+  {
+   "id": "s34",
+   "wort": "w_piso",
+   "es": "Vivimos en un piso en la plaza.",
+   "de": "Wir wohnen in einer Wohnung am Platz."
+  },
+  {
+   "id": "s35",
+   "wort": "w_bano",
+   "es": "Mi hermano siempre está en el baño.",
+   "de": "Mein Bruder ist immer im Bad."
+  },
+  {
+   "id": "s36",
+   "wort": "w_cocina",
+   "es": "Mamá prepara la merienda en la cocina.",
+   "de": "Mama macht den Imbiss in der Küche."
+  },
+  {
+   "id": "s37",
+   "wort": "w_pared",
+   "es": "En la pared hay un póster.",
+   "de": "An der Wand hängt ein Poster."
+  },
+  {
+   "id": "s38",
+   "wort": "w_hermana",
+   "es": "Lucía es la hermana de Pablo.",
+   "de": "Lucía ist Pablos Schwester."
+  },
+  {
+   "id": "s39",
+   "wort": "w_cama",
+   "es": "Las revistas están debajo de la cama.",
+   "de": "Die Zeitschriften liegen unter dem Bett."
+  },
+  {
+   "id": "s40",
+   "wort": "w_armario",
+   "es": "Mi ropa está en el armario.",
+   "de": "Meine Kleidung ist im Schrank."
+  },
+  {
+   "id": "s41",
+   "wort": "w_escritorio",
+   "es": "Hago los deberes en el escritorio.",
+   "de": "Ich mache die Hausaufgaben am Schreibtisch."
+  },
+  {
+   "id": "s42",
+   "wort": "w_lampara",
+   "es": "La lámpara está encima del escritorio.",
+   "de": "Die Lampe steht auf dem Schreibtisch."
+  },
+  {
+   "id": "s43",
+   "wort": "w_sillon",
+   "es": "Papá lee en el sillón.",
+   "de": "Papa liest im Sessel."
+  },
+  {
+   "id": "s44",
+   "wort": "w_foto",
+   "es": "En la foto estamos en la playa.",
+   "de": "Auf dem Foto sind wir am Strand."
+  },
+  {
+   "id": "s45",
+   "wort": "w_revista",
+   "es": "¿Dónde están mis revistas?",
+   "de": "Wo sind meine Zeitschriften?"
+  },
+  {
+   "id": "s46",
+   "wort": "w_diario",
+   "es": "Escribo en mi diario todas las noches.",
+   "de": "Ich schreibe jeden Abend in mein Tagebuch."
+  },
+  {
+   "id": "s47",
+   "wort": "w_encima_de",
+   "es": "El gato está encima de la mesa.",
+   "de": "Die Katze ist auf dem Tisch."
+  },
+  {
+   "id": "s48",
+   "wort": "w_al_lado_de",
+   "es": "El baño está al lado de la cocina.",
+   "de": "Das Bad ist neben der Küche."
+  },
+  {
+   "id": "s49",
+   "wort": "w_aqui",
+   "es": "Estoy aquí, en el salón.",
+   "de": "Ich bin hier, im Wohnzimmer."
+  },
+  {
+   "id": "s50",
+   "wort": "w_merienda",
+   "es": "La merienda está en la cocina.",
+   "de": "Der Imbiss ist in der Küche."
+  },
+  {
+   "id": "s51",
+   "wort": "w_bocadillo",
+   "es": "Mi bocadillo es de queso.",
+   "de": "Mein Brötchen ist mit Käse."
+  },
+  {
+   "id": "s52",
+   "wort": "w_zumo",
+   "es": "Lili bebe un zumo de naranja.",
+   "de": "Lili trinkt einen Orangensaft."
+  },
+  {
+   "id": "s53",
+   "wort": "w_heladeria",
+   "es": "En la heladería hay helado de limón.",
+   "de": "In der Eisdiele gibt es Zitroneneis."
+  },
+  {
+   "id": "s54",
+   "wort": "w_plaza",
+   "es": "Mis amigos y yo quedamos en la plaza.",
+   "de": "Meine Freunde und ich treffen uns auf dem Platz."
+  },
+  {
+   "id": "s55",
+   "wort": "w_tele",
+   "es": "Por la tarde vemos la tele.",
+   "de": "Am Nachmittag sehen wir fern."
+  },
+  {
+   "id": "s56",
+   "wort": "w_movil",
+   "es": "¿Dónde está mi móvil?",
+   "de": "Wo ist mein Handy?"
+  },
+  {
+   "id": "s57",
+   "wort": "w_mensaje",
+   "es": "Escribo un mensaje a mi amiga.",
+   "de": "Ich schreibe meiner Freundin eine Nachricht."
+  },
+  {
+   "id": "s58",
+   "wort": "w_leo",
+   "es": "Por la tarde leo una revista.",
+   "de": "Am Nachmittag lese ich eine Zeitschrift."
+  },
+  {
+   "id": "s59",
+   "wort": "w_vivir",
+   "es": "Nosotros vivimos en Villapalabra.",
+   "de": "Wir wohnen in Villapalabra."
+  },
+  {
+   "id": "s60",
+   "wort": "w_hay",
+   "es": "En mi habitación hay un póster.",
+   "de": "In meinem Zimmer gibt es ein Poster."
+  },
+  {
+   "id": "s61",
+   "wort": "w_ahora",
+   "es": "¡Ven ahora, la merienda está lista!",
+   "de": "Komm jetzt, der Imbiss ist fertig!"
+  },
+  {
+   "id": "s62",
+   "wort": "w_desastre",
+   "es": "Mi habitación siempre es un desastre.",
+   "de": "Mein Zimmer ist immer ein Chaos."
+  },
+  {
+   "id": "s63",
+   "wort": "w_ventana",
+   "es": "Desde la ventana veo la calle.",
+   "de": "Vom Fenster aus sehe ich die Straße."
+  },
+  {
+   "id": "s64",
+   "wort": "w_nevera",
+   "es": "El zumo está en la nevera.",
+   "de": "Der Saft ist im Kühlschrank."
+  },
+  {
+   "id": "s65",
+   "wort": "w_sofa",
+   "es": "Tomi ve la tele en el sofá.",
+   "de": "Tomi sieht auf dem Sofa fern."
+  },
+  {
+   "id": "s66",
+   "wort": "w_planta",
+   "es": "La planta está al lado de la ventana.",
+   "de": "Die Pflanze steht neben dem Fenster."
+  },
+  {
+   "id": "s67",
+   "wort": "w_puerta",
+   "es": "La puerta de la casa es azul.",
+   "de": "Die Haustür ist blau."
+  }
+ ]
+}

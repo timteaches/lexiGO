@@ -1,0 +1,974 @@
+{
+ "schema": 1,
+ "_hinweis": "{{w_id}} fügt das Wort aus dem Lernstoff ein (farbig) und schaltet es frei; {{w_id:k}} klein geschrieben; {{w_id|Text}} zeigt einen anderen Text (z. B. 'Soy' statt 'soy'), schaltet aber dasselbe Wort frei. [[…]] = Spanisch ohne Freischalten. wer: NPC-ID des Raums/Gebiets, 'spieler' (nur geste), 'erzaehler', 'grauer'. emote: ausruf, frage, herz, sonne, zzz, wolke, note, winken, daumen. danach: Zeilen beim zweiten Gespräch. Spanische Sätze nur mit Wortschatz der Unidad, alles Weitere auf Deutsch.",
+ "dialoge": {
+  "dlg_hinweis_monster": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_marta",
+     "text": "¡Mira! Da, im Lichtfleck am Fenster!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Das ist ein Wortmonster: ein [[Holamander]]. Er liebt die Wörter, mit denen man sich begrüßt."
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Überall in der Welt lauern solche Wortmonster: in Büschen, in Nischen, an sonnigen Mauern."
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Man kann sie bekämpfen und einfangen. Gekämpft wird mit Wörtern: Jedes Wort, das du kennst, ist ein Angriff."
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Schwäche ihn mit seinen Wörtern, dann kannst du ihn fangen. Ein gefangenes Monster begleitet dich überallhin."
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Geh ruhig hin. Er beißt nicht … meistens."
+    }
+   ]
+  },
+  "dlg_gezaehmt": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_marta",
+     "text": "¡{{w_muy_bien}}! Holamander gehört jetzt zu dir.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Er läuft ab jetzt neben dir her und kämpft für dich gegen wilde Monster."
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Und schau mal, die Tür dort hinten! Sie leuchtet.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Dahinter beginnt die große Welt. ¡{{w_hasta_luego}}, {name}! Pass gut auf dich auf."
+    }
+   ]
+  },
+  "dlg_serpiente_start": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Hinter dem Durchgang ist es still. Viel zu still."
+    },
+    {
+     "wer": "grauer",
+     "text": "Halt. Dieser Bereich ist ab sofort geschlossen. Wörter sind hier genehmigungspflichtig."
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "grauer",
+     "text": "Keine Genehmigung? Dann wird beschlagnahmt. Ser-piente, zugreifen!"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Eine graue, gekettete [[Ser-piente]] schnellt hervor!"
+    }
+   ]
+  },
+  "dlg_serpiente_flucht": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Die Ketten klirren. Der graue Herr reißt Ser-piente zurück."
+    },
+    {
+     "wer": "grauer",
+     "text": "Abbruch! Das hat ein Nachspiel. Formular 12, in dreifacher Ausfertigung."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Er hastet mit Ser-piente davon. Zurück bleibt nur ein Stempelabdruck im Staub."
+    }
+   ]
+  },
+  "dlg_luz": {
+   "zeilen": [
+    {
+     "wer": "npc_luz",
+     "text": "¡{{w_hola}}! Alles in Ordnung? Ich habe alles gesehen.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Das war einer der grauen Herren. Man nennt sie [[los Ladrones de Palabras]]: die Wortdiebe."
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Sie stehlen Wörter und heften sie ab wie alte Akten. Darum fehlen hier allen die Worte. Dir auch, oder?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Mit ihren Ketten zwingen sie Wortmonster, für sie zu kämpfen. Ser-piente gehört nicht zu ihnen."
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Jedes Wort, das du findest, holst du zurück. Und wer genug Wörter kennt, kann auch ein gekettetes Monster befreien."
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Ich bin übrigens Señora Luz, Lehrerin an der Schule dort drüben. Die Wörter von Ser-piente lernt man bei uns."
+    },
+    {
+     "wer": "npc_luz",
+     "text": "Komm zur [[escuela]], {name}! Dort warten die nächsten Wörter auf dich.",
+     "emote": "sonne"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_luz",
+     "text": "Die Schule ist jetzt offen, {name}. Geh hinein und sprich mit allen, die du triffst."
+    }
+   ]
+  },
+  "dlg_marta": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_marta",
+     "text": "¡{{w_hola}}! Du bist neu hier, oder?",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Mit „¡{{w_hola}}!“ grüßt man hier alle: Freunde, Nachbarn, sogar den Bäcker."
+    },
+    {
+     "wer": "spieler",
+     "geste": "winken"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "Schön! Die Sonne geht gerade auf, und ich trinke meinen ersten Kaffee …",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_marta",
+     "text": "… also sage ich: ¡{{w_buenos_dias}}, {name}! So grüßt man am Morgen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_marta",
+     "text": "¡{{w_buenos_dias}}! Der Kaffee ist heute besonders gut."
+    }
+   ]
+  },
+  "dlg_nico_ines": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_nico",
+     "text": "¡{{w_hola}}, Inés! {{w_que_tal}}"
+    },
+    {
+     "wer": "npc_ines",
+     "text": "¡{{w_muy_bien}}! Heute ist ein richtig guter Tag.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_ines",
+     "text": "Und du, Nico? {{w_que_tal}}"
+    },
+    {
+     "wer": "npc_nico",
+     "text": "{{w_bien}}. Einfach gut.",
+     "emote": "note"
+    },
+    {
+     "wer": "npc_ines",
+     "text": "Oh, {name}! Mit „{{w_que_tal}}“ fragt man, wie es jemandem geht. Also: {{w_que_tal}}",
+     "emote": "frage"
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    },
+    {
+     "wer": "npc_ines",
+     "text": "Daumen hoch! Das heißt wohl: ¡{{w_muy_bien}}! Sehr gut."
+    },
+    {
+     "wer": "npc_nico",
+     "text": "Geht es nur gut, sagt man „{{w_bien}}“. Ist es super, dann „{{w_muy_bien}}“."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ines",
+     "text": "{{w_que_tal}}, {name}? Wir üben gerade, wie man sich begrüßt."
+    }
+   ]
+  },
+  "dlg_ruben": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_ruben",
+     "text": "Hmpf.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "Frag lieber nicht, wie es mir geht. Mir geht’s {{w_mal:k}}. Schlecht. Richtig schlecht."
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "… Na gut. Wenn du so freundlich lächelst, dann ist es eben {{w_regular:k}}."
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "Nicht gut, nicht schlecht: {{w_regular}}. So lala.",
+     "emote": "note"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ruben",
+     "text": "Immer noch {{w_regular:k}}. Aber besser als {{w_mal:k}}."
+    }
+   ]
+  },
+  "dlg_pilar": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_pilar",
+     "text": "¡{{w_buenas_tardes}}, {name}! So grüße ich am Nachmittag, wenn die Sonne warm durchs Fenster scheint.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_pilar",
+     "text": "Ich bin schon ganz müde vom Tag …",
+     "emote": "zzz"
+    },
+    {
+     "wer": "npc_pilar",
+     "text": "Wenn es Abend wird und ich schlafen gehe, sage ich: ¡{{w_buenas_noches}}!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_pilar",
+     "text": "Genau. „{{w_buenas_noches}}“ heißt „Guten Abend“ oder „Gute Nacht“."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pilar",
+     "text": "Zzz … ¡{{w_buenas_noches}}! …",
+     "emote": "zzz"
+    }
+   ]
+  },
+  "dlg_leo": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_leo",
+     "text": "Ich muss los, mein Bus kommt gleich!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_leo",
+     "text": "Wenn man geht, sagt man: ¡{{w_adios}}!"
+    },
+    {
+     "wer": "npc_leo",
+     "text": "Aber wir sehen uns ja heute noch. Dann passt besser: ¡{{w_hasta_luego}}! Bis später!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "winken"
+    },
+    {
+     "wer": "npc_leo",
+     "text": "¡{{w_hasta_luego}}, {name}!",
+     "emote": "winken"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_leo",
+     "text": "¡{{w_adios}}! … Ach nein, mein Bus hat Verspätung."
+    }
+   ]
+  },
+  "dlg_vds_sara_hugo": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_hugo",
+     "text": "¡Hola! Du bist neu hier, oder? ¿{{w_como_te_llamas|Cómo te llamas}}?",
+     "emote": "frage"
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "npc_sara",
+     "text": "Hugo will wissen, wie du heißt: „[[¿Cómo te llamas?]]“ Aber dir fehlen die Worte, stimmt’s? Dann sag ich es eben: Das ist {name}."
+    },
+    {
+     "wer": "npc_hugo",
+     "text": "Und du, Sara? [[¿Qué tal?]]"
+    },
+    {
+     "wer": "npc_sara",
+     "text": "Bien, {{w_gracias}}. {{w_y_tu}}"
+    },
+    {
+     "wer": "npc_hugo",
+     "text": "¡{{w_muy|Muy}} bien!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_sara",
+     "text": "„{{w_muy}}“ heißt „sehr“. Mit „[[gracias]]“ bedankt man sich, und mit „[[¿Y tú?]]“ gibt man die Frage einfach zurück."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_sara",
+     "text": "Hugo sagt immer „[[muy bien]]“. Sogar montags."
+    }
+   ]
+  },
+  "dlg_vds_pablo": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_pablo",
+     "text": "Frag lieber nicht, wie es mir geht.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_pablo",
+     "text": "Na gut, du fragst ja nicht. Ich sag’s trotzdem: ¡{{w_fatal|Fatal}}! Mies. Richtig mies."
+    },
+    {
+     "wer": "npc_pablo",
+     "text": "Ein grauer Herr hat mir heute Morgen ein Wort aus dem Heft gestempelt. Einfach weg. Formular 7, hat er gesagt."
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_pablo",
+     "text": "… Hm. Wenn du so lächelst, ist es vielleicht nur „{{w_mas_o_menos}}“. Geht so."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pablo",
+     "text": "Immer noch „[[más o menos]]“. Aber besser als „[[fatal]]“."
+    }
+   ]
+  },
+  "dlg_vds_ramon": {
+   "abschnitt": "b1_u1_acercate",
+   "zeilen": [
+    {
+     "wer": "npc_ramon",
+     "text": "Ich bin Don Ramón, der Hausmeister. Ich halte den Schulhof sauber."
+    },
+    {
+     "wer": "npc_ramon",
+     "text": "Wie es mir geht? Der Hof glänzt, die Sonne scheint: ¡{{w_fenomenal|Fenomenal}}! Toll, wunderbar!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    },
+    {
+     "wer": "npc_ramon",
+     "text": "Die Schule ist jetzt offen. Drinnen steckt jedes Zimmer voller Wörter. Sprich mit allen im Raum und schau dir die Dinge genau an."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ramon",
+     "text": "In der Schule gibt es viel zu entdecken. Sprich mit allen im Raum."
+    }
+   ]
+  },
+  "dlg_sf_ana_julia": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_julia",
+     "text": "„{{w_recreo|¡El recreo!}}“ Endlich Pause zwischen zwei Stunden!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_ana",
+     "text": "Julia, ¿{{w_quien|quién}} es?",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_julia",
+     "text": "Ana will wissen, wer du bist. Das ist {name}, neu hier an der Schule!"
+    },
+    {
+     "wer": "npc_julia",
+     "text": "Und {name}: „{{w_este_es|Esta es}} Ana.“ So stellt man jemanden vor. Ana ist meine beste Freundin: „{{w_amiga}}“, sagt man auf Spanisch."
+    },
+    {
+     "wer": "spieler",
+     "geste": "winken"
+    },
+    {
+     "wer": "npc_ana",
+     "text": "¡Hola, {name}! Julia {{w_y|y}} Ana – Julia und Ana. Uns sieht man nur zusammen.",
+     "emote": "herz"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_julia",
+     "text": "Im [[recreo]] ist der Hof immer voll. Sprich ruhig mit allen."
+    }
+   ]
+  },
+  "dlg_sf_nico": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_nico",
+     "text": "¡Hola! Ich bin Nico. Die zwei da drüben? Ana {{w_con|con}} Julia, Julia [[con]] Ana. Immer zusammen."
+    },
+    {
+     "wer": "npc_nico",
+     "text": "Ein Junge heißt „{{w_chico}}“, ein Mädchen „{{w_chica}}“."
+    },
+    {
+     "wer": "npc_nico",
+     "text": "Und alle zusammen? „{{w_chicos|¡Chicos!}}“ So ruft man eine ganze Gruppe.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_nico",
+     "text": "Ana ist Julias Freundin. Ich bin Julias Freund: „{{w_amigo}}“. Nur ein Freund, ehrlich!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_nico",
+     "text": "[[¡Chicos!]] Wer spielt mit?"
+    }
+   ]
+  },
+  "dlg_sk_vega": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_vega",
+     "text": "¡Hola! Willkommen. „{{w_clase}}“ heißt bei uns die Klasse, das Klassenzimmer und auch der Unterricht. Alles in einem Wort."
+    },
+    {
+     "wer": "npc_vega",
+     "text": "Mein Fach ist Spanisch: „{{w_espanol}}“. Montags gebe ich auch Englisch: „{{w_ingles}}“."
+    },
+    {
+     "wer": "npc_vega",
+     "text": "Sprachen schreibt man auf Spanisch übrigens klein."
+    },
+    {
+     "wer": "npc_vega",
+     "text": "Und das Wichtigste in meiner [[clase]]: „{{w_hablar}}“ – sprechen! Wer nicht spricht, lernt nichts.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "npc_vega",
+     "text": "Ach, dir fehlen die Worte? Dann sammle sie. Hier im Raum stecken noch einige."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_vega",
+     "text": "In meiner [[clase]] wird viel gesprochen. Sprich mit allen im Raum."
+    }
+   ]
+  },
+  "dlg_sk_mateo_lena": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_mateo",
+     "text": "Hey! Du bist auch neu? Ich bin hier „{{w_nuevo}}“, der Neue. Seit Montag."
+    },
+    {
+     "wer": "npc_lena",
+     "text": "Und ich bin „{{w_nueva}}“, die Neue. Seit heute!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_mateo",
+     "text": "Lena, ¿{{w_de_donde|de dónde}} {{w_eres}}?",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_lena",
+     "text": "{{w_soy|Soy}} de Leipzig."
+    },
+    {
+     "wer": "npc_mateo",
+     "text": "Leipzig liegt in Deutschland, {{w_verdad}}"
+    },
+    {
+     "wer": "npc_lena",
+     "text": "Genau. „[[¿Verdad?]]“ hängt man an, wenn man eine Bestätigung will. Und „[[soy]]“ heißt „ich bin“, „[[eres]]“ heißt „du bist“."
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_mateo",
+     "text": "Zwei Neue in einer Woche. [[¡Muy bien!]]"
+    }
+   ]
+  },
+  "dlg_sk_iker": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_iker",
+     "text": "Lena kommt aus Deutschland. Sie spricht „{{w_aleman}}“ – Deutsch!"
+    },
+    {
+     "wer": "npc_iker",
+     "text": "Ich sage: „{{w_hablo|Hablo}} español.“ Ich spreche Spanisch."
+    },
+    {
+     "wer": "npc_iker",
+     "text": "Zu Lena sage ich: „{{w_hablas|Hablas}} alemán.“ Du sprichst Deutsch."
+    },
+    {
+     "wer": "npc_iker",
+     "text": "Und über sie sage ich: „Lena {{w_habla}} alemán.“ Sie spricht Deutsch.",
+     "emote": "note"
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    },
+    {
+     "wer": "npc_iker",
+     "text": "[[Hablo]], [[hablas]], [[habla]] – alles kommt von [[hablar]]. Morgen schreiben wir einen Test."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_iker",
+     "text": "[[Hablo, hablas, habla …]] Ich übe für den Test."
+    }
+   ]
+  },
+  "dlg_sl_ruiz": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_ruiz",
+     "text": "Ah, Besuch im Lehrerzimmer! Ich bin hier „{{w_profesor}}“, der Lehrer für Mathe."
+    },
+    {
+     "wer": "npc_ruiz",
+     "text": "Señora Vega ist „{{w_profesora}}“, die Lehrerin. Ein Buchstabe Unterschied: -o für ihn, -a für sie."
+    },
+    {
+     "wer": "npc_ruiz",
+     "text": "Genauso bei den kleinen Wörtern davor: „{{w_art_el}}“ für ihn, „{{w_art_la}}“ für sie. [[El profesor, la profesora.]]"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_ruiz",
+     "text": "Und jetzt muss ich noch „{{w_estudiar}}“ – lernen. Auch Lehrer lernen nie aus.",
+     "emote": "zzz"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ruiz",
+     "text": "[[Estudiar]], [[estudiar]] … Ich lerne noch."
+    }
+   ]
+  },
+  "dlg_sl_weber": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_weber",
+     "text": "Hallo! Ich bin Nicos Mutter: „{{w_mama}}“, sagt Nico. Ich spreche Deutsch und ein bisschen Spanisch."
+    },
+    {
+     "wer": "npc_weber",
+     "text": "Ich übe gerade die kleinen Wörter: „{{w_yo}}“ heißt „ich“, „{{w_tu}}“ heißt „du“."
+    },
+    {
+     "wer": "npc_weber",
+     "text": "„{{w_el}}“ mit Akzent heißt „er“, zum Beispiel Nico. Und „{{w_ella}}“ heißt „sie“, zum Beispiel Señora Vega."
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_weber",
+     "text": "Gar nicht so schwer, oder? Nico lacht mich trotzdem aus."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_weber",
+     "text": "[[Yo, tú, él, ella]] … Ich übe weiter."
+    }
+   ]
+  },
+  "dlg_sl_paula": {
+   "abschnitt": "b1_u1_a",
+   "zeilen": [
+    {
+     "wer": "npc_paula",
+     "text": "Sekretariat, guten Tag. Ich schreibe gerade Schülerausweise."
+    },
+    {
+     "wer": "npc_paula",
+     "text": "Wenn ich nicht verstehe, was jemand will, frage ich: „{{w_que|¿Qué?}}“ – was?",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_paula",
+     "text": "Und für den Namen frage ich: „[[¿Cómo te llamas?]]“ Das „{{w_como}}“ darin heißt „wie?“."
+    },
+    {
+     "wer": "npc_paula",
+     "text": "Auf diesem Ausweis steht: „Nico {{w_es}} de Sevilla.“ Nico ist aus Sevilla."
+    },
+    {
+     "wer": "npc_paula",
+     "text": "„[[es]]“ heißt „ist“. Es kommt von „{{w_ser}}“ – sein. Das wichtigste Verb überhaupt!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "daumen"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_paula",
+     "text": "Ausweise, Ausweise … [[¿Qué?]] Ach, du bist es, {name}."
+    }
+   ]
+  },
+  "dlg_pq_felix": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_felix",
+     "text": "Psst! Ich höre Radio. „{{w_escuchar|Escuchar}}“ – etwas hören."
+    },
+    {
+     "wer": "npc_felix",
+     "text": "Am liebsten „{{w_musica}}“ – Musik! Flamenco, Pop, Jazz …",
+     "emote": "note"
+    },
+    {
+     "wer": "npc_felix",
+     "text": "Was genau? Ach, „{{w_de_todo}}“ – alles mögliche."
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_felix",
+     "text": "Ob ich auch tanze? „{{w_pues|Pues}} …“ – naja, also … früher vielleicht."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_felix",
+     "text": "[[Música]], [[música]] … Das Radio hat seine Worte noch."
+    }
+   ]
+  },
+  "dlg_pq_carla": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_carla",
+     "text": "Moment, ich muss kurz „{{w_chatear}}“ – chatten. Mit Julia."
+    },
+    {
+     "wer": "npc_carla",
+     "text": "Ich bin ständig im „{{w_internet}}“. Gerade suche ich ein „{{w_video}}“ über Wortmonster."
+    },
+    {
+     "wer": "npc_carla",
+     "text": "„{{w_buscar|Buscar}}“ heißt suchen. Ich suche „{{w_informacion}}“ – Informationen.",
+     "emote": "frage"
+    },
+    {
+     "wer": "npc_carla",
+     "text": "Angeblich verstecken sich hier im Park Monster in den Büschen. Am Teich soll sogar ein Dachs mit Kopfhörern sitzen!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_carla",
+     "text": "Kein Netz. Nicht mal ein [[video]] lädt."
+    }
+   ]
+  },
+  "dlg_pq_dani_pau": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_dani",
+     "text": "Pau, {{w_que_haces|¿qué haces?}}"
+    },
+    {
+     "wer": "npc_pau",
+     "text": "Nichts Besonderes. Wir plaudern nur. „{{w_charlar}}“ nennt man das."
+    },
+    {
+     "wer": "npc_dani",
+     "text": "Und ihr zwei, du und dein Monster? {{w_que_haceis}} – was macht ihr?",
+     "emote": "frage"
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "npc_pau",
+     "text": "Siehst du die Enten am Teich? „{{w_ellos|Ellos}} {{w_son|son}} Lolo y Lili.“ Das sind Lolo und Lili. Wir haben sie getauft."
+    },
+    {
+     "wer": "npc_dani",
+     "text": "„[[ellos]]“ heißt „sie“, wenn es mehrere sind. Und „[[son]]“ heißt „sie sind“."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pau",
+     "text": "Wir plaudern immer noch. [[Charlar]] kann man stundenlang."
+    }
+   ]
+  },
+  "dlg_pq_blas": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_blas",
+     "text": "Willkommen in der „{{w_cafeteria}}“ – der Cafeteria im Park!"
+    },
+    {
+     "wer": "npc_blas",
+     "text": "Was darf’s sein? Kakao {{w_o|o}} Limo? „[[O]]“ heißt „oder“."
+    },
+    {
+     "wer": "npc_blas",
+     "text": "Ob ich jeden Tag hier bin? ¡{{w_claro|Claro}}! Natürlich!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "spieler",
+     "geste": "winken"
+    },
+    {
+     "wer": "npc_blas",
+     "text": "Ich stehe immer hier, {{w_en|en}} {{w_parque}}. Im Park, bei jedem Wetter."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_blas",
+     "text": "[[¡Claro!]] Morgen wieder. Die [[cafetería]] macht nie zu."
+    }
+   ]
+  },
+  "dlg_pb_mateo_nico": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_mateo",
+     "text": "{name}! Wir wollen uns verabreden. „{{w_quedar}}“, sagt man dazu."
+    },
+    {
+     "wer": "npc_nico",
+     "text": "„{{w_hoy|¿Hoy?}}“ – heute? Ich kann aber erst „{{w_por_la_tarde}}“ – nachmittags."
+    },
+    {
+     "wer": "npc_mateo",
+     "text": "„{{w_vale|¡Vale!}}“ Okay, abgemacht!",
+     "emote": "daumen"
+    },
+    {
+     "wer": "npc_nico",
+     "text": "„{{w_entonces|Entonces}} …“ – also dann: heute Nachmittag. Aber wo?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "schulterzucken"
+    },
+    {
+     "wer": "npc_mateo",
+     "text": "Frag Ana und Julia. Die haben bestimmt eine Idee."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_mateo",
+     "text": "[[Hoy, por la tarde.]] Nicht vergessen!"
+    }
+   ]
+  },
+  "dlg_pb_ana_julia": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_ana",
+     "text": "Wir treffen uns „{{w_en_casa|en casa de}} Julia“ – bei Julia zu Hause!"
+    },
+    {
+     "wer": "npc_julia",
+     "text": "Meine „{{w_casa}}“, mein Haus, ist gleich hinter dem Park."
+    },
+    {
+     "wer": "npc_julia",
+     "text": "Am Nachmittag ist es dort am schönsten. „{{w_tarde}}“ heißt der Nachmittag.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_ana",
+     "text": "„{{w_a_veces|A veces}}“ – manchmal – backt Julias Oma Churros!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_julia",
+     "text": "„{{w_bueno|Bueno}}“ … okay, gut. Dann bis später, {name}!"
+    },
+    {
+     "wer": "spieler",
+     "geste": "winken"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_julia",
+     "text": "[[En casa de]] Julia. Ihr wisst ja, wo."
+    }
+   ]
+  },
+  "dlg_pb_gemelas": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_iria",
+     "text": "¡Hola! „{{w_nosotros|Nosotros}} {{w_somos|somos}} Iria y Noa.“ Wir sind Iria und Noa."
+    },
+    {
+     "wer": "npc_noa",
+     "text": "Zwillinge! Und ihr? „{{w_vosotros|¿Vosotros}} {{w_sois|sois}} amigos?“ Seid ihr Freunde?",
+     "emote": "frage"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_iria",
+     "text": "{Er|Sie} nickt! Also seid ihr Freunde, du und dein Monster."
+    },
+    {
+     "wer": "npc_noa",
+     "text": "Uns fragen alle: „{{w_quienes|¿Quiénes}} sois?“ – Wer seid ihr? Dann sagen wir einfach: Iria y Noa."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_noa",
+     "text": "[[Nosotros somos]] Iria y Noa. Immer noch."
+    }
+   ]
+  },
+  "dlg_pb_elvira": {
+   "abschnitt": "b1_u1_b",
+   "zeilen": [
+    {
+     "wer": "npc_elvira",
+     "text": "Wo habe ich nur meine Brille? Die Tauben sehen alle gleich aus …"
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_elvira",
+     "text": "Was zeigst du da? Meine Nase? … Ah, da sitzt sie ja! „{{w_ah_si}}“ – Ach ja!",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_elvira",
+     "text": "[[¡Ah, sí!]] Jetzt sehe ich die Tauben wieder. Alle einzeln."
+    }
+   ]
+  }
+ }
+}

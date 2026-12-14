@@ -1,0 +1,535 @@
+{
+ "schema": 1,
+ "_hinweis": "Dialoge von Unidad 3 (4.0). Format wie dialoge-u2.json. {zw} = Name des Zwillings, {z:a|b} = Form für Pedro|Sofía als Zwilling (js/story-40.js).",
+ "dialoge": {
+  "dlg_u3_anselmo": {
+   "zeilen": [
+    {
+     "wer": "npc_anselmo",
+     "text": "¡Buenos días! Ich bin Don Anselmo, der Bahnhofsvorsteher. Seit vierzig Jahren pfeife ich hier die Züge ab.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_anselmo",
+     "text": "Nach Campolindo willst du? Das ist ein kleines {{w_pueblo}} hinter den Hügeln. Zwei Stunden mit dem Bummelzug."
+    },
+    {
+     "wer": "npc_anselmo",
+     "text": "Dort ist alles {{w_en_el_campo}}: Felder, Pferde, Sonnenblumen. Und viel Ruhe."
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_anselmo",
+     "text": "Komisch nur: In letzter Zeit steigen dort Männer in grauen Anzügen aus. Mit Aktenkoffern. Wer fährt mit Akten aufs Land?"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_anselmo",
+     "text": "Der Zug nach Campolindo hält an diesem Bahnsteig. Sag Bescheid, wenn du einsteigen willst!"
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_paula": {
+   "zeilen": [
+    {
+     "wer": "npc_paula",
+     "text": "Hallo! Ich warte auf den Zug. Ich fahre zu meinen {{w_abuelos}} – zu Oma und Opa!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_paula",
+     "text": "Meine {{w_abuela}} macht die besten Churros der Welt. Ehrlich. Der ganzen Welt."
+    },
+    {
+     "wer": "spieler",
+     "geste": "laecheln"
+    },
+    {
+     "wer": "npc_paula",
+     "text": "Fährst du auch weg? Du siehst aus, als würdest du jemanden suchen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_paula",
+     "text": "Noch zehn Minuten … oder zwanzig. Züge auf dem Land haben ihre eigene Uhr."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_remedios": {
+   "zeilen": [
+    {
+     "wer": "npc_remedios",
+     "text": "Ah, ein Fahrgast! Ich bin Doña Remedios. Hier in Campolindo bin ich Bahnhofsvorsteherin, Schalterfrau und Gärtnerin in einer Person."
+    },
+    {
+     "wer": "npc_remedios",
+     "text": "Wenn du zurück nach Villapalabra willst, sag es mir. Kommt der Zug? {{w_seguro}}! Er kommt immer – nur nicht immer pünktlich."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_remedios",
+     "text": "Zurück nach Villapalabra? Sag einfach Bescheid."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_chelo": {
+   "zeilen": [
+    {
+     "wer": "npc_chelo",
+     "text": "¡Hola, guap{o|a}! Ich bin Chelo, das hier ist mein Kiosk. Zeitungen, Eis, Limonade, Klatsch.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_chelo",
+     "text": "Du bist neu hier, oder? Willst du etwas trinken? Ein Glas {{w_agua}}? Sag einfach: [[Un vaso de agua]], {{w_por_favor}}."
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    },
+    {
+     "wer": "npc_chelo",
+     "text": "Bitte sehr. Und? Campolindo ist {{w_genial}}, oder? {{w_que_adj|¡Qué}} pueblo tan bonito!"
+    },
+    {
+     "wer": "npc_chelo",
+     "text": "Sag mal … du siehst aus wie jemand, der neulich hier war. Mit vielen Fragen und einem Notizheft. Wer war das bloß?",
+     "emote": "frage"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_chelo",
+     "text": "Noch ein Glas {{w_agua}}? Bei der Hitze trinkt man nie genug."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_marga": {
+   "zeilen": [
+    {
+     "wer": "npc_marga",
+     "text": "Buenas tardes. Ich bin Doña Marga. Und das ist Trufa, meine {{w_perro|perra}}. Eine Hündin, ja.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_marga",
+     "text": "Trufa ist mein einziges {{w_mascota|Haustier}}. Eine [[mascota]] reicht mir – sie frisst für drei."
+    },
+    {
+     "wer": "npc_marga",
+     "text": "Ich habe keinen Garten. Aber ich {{w_tengo}} einen Hund. Und du? {{w_tienes}} ein Haustier?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "npc_marga",
+     "text": "Keine Katze? Ich {{w_tampoco}}. Ich bin nämlich gegen Katzen. Trufa {{w_tambien}}."
+    },
+    {
+     "wer": "npc_marga",
+     "text": "Ihr Name? Sie {{w_se_llama}} Trufa, weil sie so dunkel und rund ist wie eine Trüffel."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_marga",
+     "text": "Trufa will weiter. Sie {{w_se_llama}} Trufa – und sie hört nur, wenn sie will."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_jordi": {
+   "zeilen": [
+    {
+     "wer": "npc_jordi",
+     "text": "Hola! Ich bin Jordi. Ich komme aus {{w_barcelona}} – der großen Stadt am Meer.",
+     "emote": "winken"
+    },
+    {
+     "wer": "npc_jordi",
+     "text": "Im Sommer helfe ich auf den Höfen hier. Und nebenbei schreibe ich eine {{w_historia}} über Campolindo."
+    },
+    {
+     "wer": "npc_jordi",
+     "text": "Die Leute hier sind sehr {{w_majo|majos}}, sehr nett. Aber in letzter Zeit vergessen sie Dinge. Namen. Wörter. Ganze Geschichten."
+    },
+    {
+     "wer": "npc_jordi",
+     "text": "Warum? {{w_no_se}}. Ich weiß es nicht. Aber ich finde es {{w_interesante}}. Und ein bisschen unheimlich.",
+     "emote": "frage"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_jordi",
+     "text": "Meine {{w_historia}} wird immer länger. Kapitel drei: „Die grauen Männer kommen mit dem Zug“."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_eusebio": {
+   "zeilen": [
+    {
+     "wer": "npc_eusebio",
+     "text": "Mmh. Ich bin Eusebio, der Schäfer. Meine Schafe und ich, wir sind gern draußen {{w_en_el_campo}}."
+    },
+    {
+     "wer": "npc_eusebio",
+     "text": "Ein Schaf ist ein gutes {{w_animal}}. Es redet nicht viel. So wie ich."
+    },
+    {
+     "wer": "npc_eusebio",
+     "text": "Hier auf dem Land, auf dem {{w_campo}}, ist es {{w_tranquilo}}. Meistens."
+    },
+    {
+     "wer": "npc_eusebio",
+     "text": "Gestern Nacht war es {{w_bastante}} laut. Ein Zug. Um Mitternacht. Da fährt nie ein Zug.",
+     "emote": "wolke"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_eusebio",
+     "text": "Mmh. Die Schafe mögen dich. Das ist selten."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_ankunft_canelo": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Ein Hund mit zimtfarbenem Fell rennt über den Bahnsteig, direkt auf dich zu."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Er bellt, wedelt, springt an dir hoch – als würde er dich kennen. Am Halsband hängt eine Marke: CANELO · GRANJA LOS GIRASOLES."
+    },
+    {
+     "wer": "spieler",
+     "geste": "staunen"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Canelo packt deinen Ärmel und zieht. Dann rennt er los, bleibt stehen, schaut zurück. Folge ihm!"
+    }
+   ]
+  },
+  "dlg_u3_ankunft_reme": {
+   "zeilen": [
+    {
+     "wer": "npc_reme",
+     "text": "¿Sí? … Hallo. Wer bist du denn?",
+     "emote": "frage"
+    },
+    {
+     "wer": "spieler",
+     "geste": "zeigen"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Warte … du bist {name}! Natürlich! Ach, Kind, verzeih mir. Mein Kopf ist in letzter Zeit wie ein Sieb.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Ich bin deine {{w_abuela}}, Abuela Reme. Komm, lass dich drücken. Du bist so groß geworden!"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Du bist hier wegen … wegen … Hm. Da war doch noch jemand. Jemand, der hier war. Mit einem Koffer."
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Ich sehe ein Gesicht und finde den Namen nicht. Als hätte ihn jemand ausradiert.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Die Wortdiebe stehlen hier nicht nur Wörter. Sie stehlen die Erinnerung an {zw}. Du musst sie zurückholen."
+    }
+   ]
+  },
+  "dlg_u3_reme": {
+   "zeilen": [
+    {
+     "wer": "npc_reme",
+     "text": "Setz dich, {name}. Hier ist die Küche, das Herz der Granja. Hier isst die ganze {{w_familia}}."
+    },
+    {
+     "wer": "npc_reme",
+     "text": "{{w_mira}}! Dort an der Wand hängen unsere Fotos. Ich {{w_mirar|schaue}} sie jeden Abend an. [[Miro las fotos.]]"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "{{w_estos_son}} deine {{w_padres}}, bei ihrer Hochzeit. Inma und Andrés. Dein {{w_padre}} hatte damals noch Haare!"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Und dort ist dein Opa, mein Joaquín. Er ist draußen bei den Pferden – wie immer."
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Eins verstehe ich nicht: Da ist ein leerer Rahmen. Wer gehört da hinein? {{w_tu_tus|Tus}} Augen, {name} … ich kenne {{w_tu_tus|tus}} Augen doppelt. Komisch, oder?",
+     "emote": "frage"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_reme",
+     "text": "Iss etwas, {name}. Wer sucht, braucht Kraft. Das sagt mein Joaquín immer."
+    }
+   ],
+   "abschnitt": "b1_u3_acercate"
+  },
+  "dlg_u3_joaquin": {
+   "zeilen": [
+    {
+     "wer": "npc_joaquin",
+     "text": "¡Hombre, {name}! Ich bin dein {{w_abuelo}}. Komm her, aber langsam – Lucero erschrickt leicht.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_joaquin",
+     "text": "Lucero ist mein {{w_caballo}}. Zwanzig Jahre alt und immer noch der Schönste auf der ganzen {{w_granja}}."
+    },
+    {
+     "wer": "npc_joaquin",
+     "text": "Jeden Morgen bringe ich ihm frisches {{w_agua}}. Er trinkt nur, wenn ich dabei bin. Er {{w_querer|quiere}} Gesellschaft."
+    },
+    {
+     "wer": "npc_joaquin",
+     "text": "{{w_por_que}} er nicht allein trinkt? {{w_porque}} Pferde Herdentiere sind. Allein fühlen sie sich nicht sicher."
+    },
+    {
+     "wer": "npc_joaquin",
+     "text": "Und Canelo dort? Der ist {{w_fiel}}, treuer als jeder Mensch. Seit ein paar Nächten bellt er nur noch zur Scheune hin.",
+     "emote": "wolke"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_joaquin",
+     "text": "Lucero mag dich. Er schnaubt nur bei Leuten, die er mag. Und bei grauen Anzügen."
+    }
+   ],
+   "abschnitt": "b1_u3_a"
+  },
+  "dlg_u3_ramiro": {
+   "zeilen": [
+    {
+     "wer": "npc_ramiro",
+     "text": "¡Ta-taaa! Du kennst mich: Ich bin dein {{w_tio}} Ramiro, der Bruder deiner Mutter.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_ramiro",
+     "text": "Alle sagen, ich bin der {{w_payaso}} der Familie. Der Clown. Ich finde: Ich bin einfach sehr {{w_divertido}}!"
+    },
+    {
+     "wer": "npc_ramiro",
+     "text": "Lupe ist meine {{w_mujer}}. Meine Frau. Sie ist ein bisschen {{w_estricto|estricta}} – streng. Der Traktor ist für mich verboten."
+    },
+    {
+     "wer": "spieler",
+     "geste": "lachen"
+    },
+    {
+     "wer": "npc_ramiro",
+     "text": "Alba ist unsere {{w_hijo|hija}} und Rubén unser {{w_hijo}}. Beide klug, beide frech – ganz der Papa."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ramiro",
+     "text": "Psst. Wenn Lupe fragt: Ich habe den Traktor nur angeschaut. Nur angeschaut!"
+    }
+   ],
+   "abschnitt": "b1_u3_a"
+  },
+  "dlg_u3_lupe": {
+   "zeilen": [
+    {
+     "wer": "npc_lupe",
+     "text": "Ah, {name}. Gut, dass du da bist. Ich bin deine {{w_tia}} Lupe."
+    },
+    {
+     "wer": "npc_lupe",
+     "text": "Deine {{w_madre}} und ich sind wie Schwestern, seit ich Ramiro geheiratet habe. Grüß sie von mir."
+    },
+    {
+     "wer": "npc_lupe",
+     "text": "Diese {{w_gallina|gallinas}} hier sind meine Hühner. Jede hat einen Namen. Und jede gehorcht – fast."
+    },
+    {
+     "wer": "npc_lupe",
+     "text": "Ich bin {{w_un_poco}} streng, ich weiß. Aber auf einem Hof braucht man Regeln. Sonst fährt Ramiro Traktor.",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lupe",
+     "text": "Die Hühner legen weniger Eier, seit die grauen Männer hier waren. Sogar die Hühner haben Angst."
+    }
+   ],
+   "abschnitt": "b1_u3_a"
+  },
+  "dlg_u3_alba": {
+   "zeilen": [
+    {
+     "wer": "npc_alba",
+     "text": "Hallo, {name}. Ich bin Alba. Deine {{w_primo|prima}}. Wir haben uns ewig nicht gesehen!",
+     "emote": "winken"
+    },
+    {
+     "wer": "npc_alba",
+     "text": "{{w_cuantos_anos}} Ich {{w_tener_anos|tengo doce años}} – zwölf. Rubén ist acht. Und du?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "zeigen"
+    },
+    {
+     "wer": "npc_alba",
+     "text": "Das hier sind meine Tiere: zwei {{w_conejo|conejos}} und ein {{w_conejillo}} namens Chispa."
+    },
+    {
+     "wer": "npc_alba",
+     "text": "Kaninchen zu halten ist {{w_facil}}. Ein Meerschweinchen zu verstehen ist {{w_dificil}}. Chispa quiekt in mindestens zwanzig Sprachen."
+    },
+    {
+     "wer": "npc_alba",
+     "text": "Mama sagt, ich bin {{w_inteligente}}. Ich sage: Ich lese einfach viel."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_alba",
+     "text": "Chispa hat heute schon dreimal gequiekt. Das heißt: Sie hat Hunger. Oder Angst. Oder beides."
+    }
+   ],
+   "abschnitt": "b1_u3_a"
+  },
+  "dlg_u3_ruben": {
+   "zeilen": [
+    {
+     "wer": "npc_ruben",
+     "text": "Wer bist DU? Ah, {name}. Spielst du mit mir? Fangen? Verstecken? Fangen-Verstecken?",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "Alba sagt, ich bin {{w_pesado}}. Nervig. Dabei frage ich nur ganz viel. Warum ist das nervig?"
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "Ich {{w_no_tengo}} eine Katze, weil ich {{w_alergico}} bin. Hatschi! Ich {{w_querer|quiero}} einen Hund. Aber Canelo gehört allen."
+    },
+    {
+     "wer": "npc_ruben",
+     "text": "Ich {{w_tener|tengo}} aber ein {{w_juguete}}: eine Gummiente! Sie heißt Pato. Pato ist auch nervig.",
+     "emote": "herz"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ruben",
+     "text": "Fang mich! … Nein, warte, ich muss niesen. HATSCHI!"
+    }
+   ],
+   "abschnitt": "b1_u3_b"
+  },
+  "dlg_u3_boss_vor": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "In der Scheune ist es still. Zu still. Zwischen den Heuballen steht ein Schreibtisch – mitten im Stroh."
+    },
+    {
+     "wer": "polilla",
+     "text": "Sieh an. Die Spurensuche. Inspektor Polilla, Abteilung Familienangelegenheiten. Angenehm.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "polilla",
+     "text": "Sie suchen {zw}? Zu spät. Der Vorgang ist abgeschlossen. Alle Erinnerungen sind abgeheftet, Ordner für Ordner."
+    },
+    {
+     "wer": "polilla",
+     "text": "Ihre Großeltern, Ihr Onkel, Ihre Tante – niemand wird sich erinnern. Das ist ordentlich. Das ist sauber."
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "polilla",
+     "text": "Widerspruch? Dafür gibt es ein Formular. Ach nein, gibt es nicht. Dann eben so: Monster, antreten!"
+    }
+   ]
+  },
+  "dlg_u3_boss_nach": {
+   "zeilen": [
+    {
+     "wer": "polilla",
+     "text": "Unmöglich. Meine Akten … meine wunderbar sortierten Akten …",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Die Ordner auf dem Schreibtisch springen auf. Blätter fliegen durch die Scheune – und mit jedem Blatt kommt ein Name zurück."
+    },
+    {
+     "wer": "polilla",
+     "text": "Sie haben gewonnen. Diesmal. Aber {zw} ist längst nicht mehr hier. Der Jefe hat andere Pläne."
+    },
+    {
+     "wer": "polilla",
+     "text": "Er braucht jemanden, der die richtigen Wörter findet. Für SIE. Und {zw} findet jedes Wort."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Inspektor Polilla klemmt sich einen letzten Ordner unter den Arm und verschwindet durch die Heuluke."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Auf dem Schreibtisch bleibt ein Umschlag zurück. Grau. Mit einem Siegel aus goldenen Hörnern."
+    }
+   ]
+  },
+  "dlg_u3_finale_reme": {
+   "zeilen": [
+    {
+     "wer": "npc_reme",
+     "text": "{name}! Ich weiß es wieder. Alles. {zw}! {z:Mein Enkel|Meine Enkelin}, {z:der|die} jeden Morgen den ersten Pfannkuchen klaut.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Wie konnte ich {z:ihn|sie} vergessen? Wie konnte die ganze {{w_familia}} {z:ihn|sie} vergessen?"
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Nimm dieses Foto mit. Damit du {z:ihn|sie} nie vergisst – und wir auch nicht."
+    },
+    {
+     "wer": "npc_reme",
+     "text": "Und jetzt hol {z:ihn|sie} zurück, hörst du? Wir warten hier. Alle zusammen."
+    }
+   ]
+  }
+ }
+}
