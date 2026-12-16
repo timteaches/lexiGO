@@ -81,9 +81,9 @@ LX.Content = {
       sign: { x: 16, text: '¡ACÉRCATE!' },
       rug: [15, 7, 10, 7],
       // Die leuchtende Tür (ersetzt die Ausgänge A und B): erst betretbar, wenn Holamander gezähmt ist
-      tuer: { x: 21.5, ziel: 'u1_eingang', name: 'Leuchtende Tür',
-        zu: ['Die Tür schimmert in einem seltsamen Licht, lässt sich aber nicht öffnen.', 'Vielleicht brauchst du erst einen Begleiter.'],
-        offen: 'Die Tür leuchtet hell. Dahinter beginnt die große Welt.' },
+      tuer: { x: 21.5, ziel: 'u1_eingang', name: 'Tür nach draußen',
+        zu: ['Die Tür klemmt. Von draußen hört man leise Stimmen, aber sie lässt sich nicht öffnen.', 'Vielleicht brauchst du erst einen Begleiter.'],
+        offen: 'Die Tür steht offen. Draußen scheint die Sonne – dahinter beginnt die große Welt.' },
       objects: [
         { k: 'plant', x: 1.6, y: 5.4 }, { k: 'regal2', x: 24, y: 5.5 }, { k: 'kuebelpalme', x: 1.6, y: 14.6 }, { k: 'pflanze2', x: 24.4, y: 14.6 },
         { k: 'table', x: 5.6, y: 6.6, talk: { name: 'Tisch', at: [5.6, 7.2], r: 16, bubble: [5.6, 4.6], pages: ['Auf dem Tisch liegt ein Zettel mit einer Liste: Hola, Adiós, Gracias. Jemand übt hier fleißig.'] } }, { k: 'bed', x: 13.7, y: 6.4, talk: { name: 'Bett', at: [13.7, 7.0], r: 16, bubble: [13.7, 4.4], pages: ['Das Bett ist ordentlich gemacht. Auf dem Kissen sitzt ein Stoff-Stier mit einem Ohr.'] } }, { k: 'coatrack', x: 3.2, y: 12.2 }, { k: 'bench', x: 2.6, y: 9.4 },
@@ -512,7 +512,7 @@ LX.Content = {
       defaultArea: 'Unidad 1',
       // Durchgang zurück: nach dem Tutorial offen (1.6) → Zwischenraum ¡Acércate! → Villapalabra
       durchgang: { x: 17.5, y: 26, name: 'Durchgang',
-        zu: ['Der Durchgang hat sich geschlossen. Nur ein schwaches Leuchten ist noch zu sehen.'],
+        zu: ['Das Gartentor ist zugefallen. Ein Spalt lässt noch Licht aus der Stube herein.'],
         offen: { act: 'Hindurchgehen', r: [16.3, 24.2, 2.4, 0.9], ziel: { szene: 'room', id: 'raum_b1_u1_acercate', spawn: 'tuer' } } },
       // durch das offene Parktor nach Norden
       portale: [ { r: [16.4, 1.4, 2.2, 1.9], ziel: { szene: 'gebiet', id: 'u1_park', spawn: 'tor' }, nachTutorial: true } ],
@@ -555,7 +555,7 @@ LX.Content = {
       // Tutorial-Szene beim ersten Betreten: grauer Herr mit gefesselter Ser-piente
       tutorial: { grauer: [17.5, 15.4], serpiente: [17.5, 18], luzVon: [17.2, 12.6], luzNach: [15.6, 20.6], weg: [34, 12],
         start: 'dlg_serpiente_start', flucht: 'dlg_serpiente_flucht', erklaerung: 'dlg_luz',
-        schliesst: 'Hinter dir wird das Leuchten schwächer, doch der Durchgang bleibt offen. Durch ihn kommst du zurück zum Zwischenraum und nach Villapalabra.' },
+        schliesst: 'Hinter dir fällt das Gartentor ins Schloss, doch es bleibt unverriegelt. Durch die kleine Pforte kommst du zurück ins Haus und nach Villapalabra.' },
       // Holamander-Versteck an der sonnigen Schulmauer (erst nach dem Tutorial, sichtbar)
       holamander: { monster: 'mon_holamander', x: 12.6, y: 10.2, from: [14.8, 11.6], versteck: 'schulmauer', erscheint: 'erscheintWand' }
     },
@@ -745,7 +745,7 @@ LX.Content = {
               'Mit Wörtern ist es genauso, sagt meine Oma: Man muss sie pflegen, sonst welken sie.'] },
     { id: 'diego', name: 'Diego', look: 'diego', x: 7.7, y: 6.6, dir: 'left', looks: ['left', 'down'],
       pages: ['Hinter diesem Tor beginnt der Weg zu Unidad 1.',
-              'Der Schleier aus Buchstaben ist fort! Geh ruhig hinein, dort warten die ersten Wörter auf dich.'] },
+              'Das Tor steht offen! Geh ruhig hinein, dort warten die ersten Wörter auf dich.'] },
     { id: 'gato', name: 'Gato', look: 'cat', x: 29, y: 34.9, speed: 14, pause: 3200, path: [[29, 34.9], [34, 34.9]],
       pages: ['[[¡Miau!]]', 'Der Kater schnurrt zufrieden. Wenigstens er hat seine Stimme noch.'] }
   ]

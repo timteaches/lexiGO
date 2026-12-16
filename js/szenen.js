@@ -898,7 +898,7 @@ class RoomScene extends MapScene {
   /* ---------- leuchtende Tür ---------- */
   updateTuer(neu) {
     if (!this.tuer) return; const offen = this.gezaehmt();
-    if (offen) { this.tuer.play('tuer-glow', true); this.tuerIt.act = 'Hindurchgehen'; if (neu) { this.flash(); this.cameras.main.shake(200, 0.004); } }
+    if (offen) { this.tuer.play('tuer-glow', true); this.tuerIt.act = 'Hindurchgehen'; if (neu) { this.cameras.main.shake(140, 0.002); } }
     else { this.tuer.anims && this.tuer.anims.stop && this.tuer.anims.stop(); this.tuer.setFrame(0); this.tuerIt.act = 'Ansehen'; }
   }
   useTuer(done) {

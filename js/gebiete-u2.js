@@ -18,12 +18,12 @@ C.u2 = {
   torZiel: { szene: 'gebiet', id: 'casa_calle', spawn: 'tor' },
   wieder: 'Schon entdeckt',
   tor: { name: 'Tor · Casa de {name}',
-    zu: ['Hinter diesem Tor liegt die Calle del Sol – dort steht die Casa de {name}, dein Zuhause.', 'Ein Schleier aus Buchstaben hält das Tor noch zu. Entdecke erst mehr Wörter in Unidad 1: {a} von {b}.'],
-    offen: ['Das Tor leuchtet warm. Dahinter: die Calle del Sol und die Casa de {name}.', 'Unidad 2 · [[En mi casa]]'] },
+    zu: ['Hinter diesem Tor liegt die Calle del Sol – dort steht die Casa de {name}, dein Zuhause.', 'Das Holztor ist noch verriegelt, eine Kette hängt davor. Entdecke erst mehr Wörter in Unidad 1: {a} von {b}.'],
+    offen: ['Das Tor steht offen, der Weg dahinter liegt in der Sonne. Dahinter: die Calle del Sol und die Casa de {name}.', 'Unidad 2 · [[En mi casa]]'] },
   ruf: { name: 'Señora Luz', look: 'luz', toast: 'Das Tor „Unidad 2“ im Dorf ist offen – oben rechts, am Weg nach Norden.',
     zeilen: ['{name}! Warte kurz. Ich habe dir zugehört – du hast schon fast alle Wörter von hier zurückgeholt.',
       'Weißt du, wer dich vermisst? Deine Familie. Seit die grauen Herren da waren, ist es auch bei euch zu Hause so still.',
-      'Geh nach Hause, in die Casa de {name}. Das Tor im Dorf, am Weg nach Norden, leuchtet schon für dich.',
+      'Geh nach Hause, in die Casa de {name}. Das Tor im Dorf, am Weg nach Norden, habe ich dir schon aufgemacht.',
       'Dort warten neue Wörter: Zimmer, Möbel, wo etwas steht – und was man nach der Schule so macht. ¡Hasta luego!'] }
 };
 C.returns = C.returns || {};

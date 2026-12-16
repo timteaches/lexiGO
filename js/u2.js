@@ -144,9 +144,6 @@ const U = LX.U2 = {
       (scene.walls || []).forEach(z => { if (Math.abs(z.x - x) < 1.5 && Math.abs(z.y - (y - 11.5)) < 1.5 && z.body) { z.body.enable = false; z._u2weg = true; } });
       scene.addWall(x - 31, y - 50, 15, 49); scene.addWall(x + 16, y - 50, 15, 49);
       scene.portals.push({ x, y, ziel: Cn.u2.torZiel });
-      // Leuchten
-      if (LX.Art.u2Glow) { const gl = scene.add.image(x, y - 24, LX.Art.u2Glow(scene)).setDepth(y - 30).setAlpha(0.45);
-        scene.tweens.add({ targets: gl, alpha: 0.9, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); }
     });
   },
 
@@ -173,7 +170,7 @@ const U = LX.U2 = {
       // Leben: Geräusch-Blasen an Gegenständen und Personen, Lichtstaub, Fernseherlicht, Dampf
       (def.u2leben || []).forEach(L => this.lebenBauen(scene, ctl, L));
       // Vorhänge an den Fenstern bewegen sich leicht (über den gemalten Vorhängen)
-      (def.windows || []).forEach((w, i) => { const wx = Math.round(w.x * 16); [[wx - 20, false], [wx + 13, true]].forEach(([x, rechts]) => { const s = scene.add.sprite(x, 6, 'u2moebel', 'vorhang0').setOrigin(0, 0).setDepth(1).setFlipX(rechts);
+      (def.scheune ? [] : (def.windows || [])).forEach((w, i) => { const wx = Math.round(w.x * 16); [[wx - 20, false], [wx + 13, true]].forEach(([x, rechts]) => { const s = scene.add.sprite(x, 6, 'u2moebel', 'vorhang0').setOrigin(0, 0).setDepth(1).setFlipX(rechts);
         (ctl.vorhang = ctl.vorhang || []).push({ s, t: Math.random() * 3000 + i * 700, f: 0 }); }); });
       // erster Besuch: kurze Erzählzeile
       if (def.ankunft && SP() && !SP().flag('u2an_' + (scene.roomId || scene.gebietId))) {

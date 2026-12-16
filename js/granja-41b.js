@@ -19,13 +19,13 @@ Object.assign(LX.TYPES_EXTRA, {
   u3hundekorb: MIA(['hk0', 'hk1'], 1400, [-14, -6, 28, 5], { sw: 16 }), u3waschkorb: MI('waschkorb', [-9, -6, 18, 5], { sw: 10 }), u3truhe: MI('truhe', [-18, -9, 36, 8], { sw: 20 }),
   u3regal: MI('regal', [-17, -9, 34, 8], { sw: 18 }), u3schrank: MI('schrank', [-18, -9, 36, 8], { sw: 20 }), u3spielkiste: MI('spielkiste', [-15, -7, 30, 6], { sw: 16 }),
   u3globus: MI('globus', [-6, -4, 12, 3], { sw: 8 }), u3sitzsack: MI('sitzsack', [-13, -6, 26, 5], { sw: 15 }), u3spielbahn: MI('spielbahn', null, { sw: 0, flach: true }),
-  u3boxesel: MIA(['be0', 'be1', 'be2', 'be0', 'be3'], 520, [-22, -10, 44, 9], { sw: 26 }), u3huehnerkiste: MIA(['hh0', 'hh1', 'hh2'], 900, [-17, -7, 34, 6], { sw: 18 }),
+  u3boxesel: MIA(['be0', 'be1', 'be2', 'be0', 'be3'], 520, [-22, -10, 44, 9], { sw: 26 }), u3pferdebox: MI('bp', [-26, -10, 52, 9], { sw: 30 }), u3huehnerkiste: MIA(['hh0', 'hh1', 'hh2'], 900, [-17, -7, 34, 6], { sw: 18 }),
   u3wagenrad: MI('wagenrad', [-9, -5, 18, 4], { sw: 10 }), u3heugabeln: MI('heugabeln', [-8, -4, 16, 3], { sw: 9 }), u3eule: MIA(['eu0', 'eu0', 'eu0', 'eu1'], 900, null, { sw: 0 }), u3sackstapel: MI('sackstapel', [-18, -9, 36, 8], { sw: 20 }),
   u3futterkiste: MI('futterkiste', [-12, -6, 24, 5], { sw: 14 }), u3teppichrolle: MI('teppichrolle', [-9, -4, 18, 3], { sw: 10 }), u3melkschemel: MI('melkschemel', [-6, -3, 12, 2], { sw: 7 })
 });
 
 function atlas() {
-  const W = 512, { c, g } = cv(W, 420), frames = []; let cx = 0, cy = 0, rowH = 0;
+  const W = 512, { c, g } = cv(W, 480), frames = []; let cx = 0, cy = 0, rowH = 0;
   const F = (n, w, h, fn, ol = OUT) => { if (cx + w > W) { cx = 0; cy += rowH + 1; rowH = 0; } const x = cx, y = cy, P = pen(g, x, y), E = (ex, ey, rx, ry, col) => ell(g, ex, ey, rx, ry, col, x, y);
     fn(P.r, P.p, E, x, y); if (ol) outline(g, x, y, w, h, ol); frames.push([n, x, y, w, h]); cx += w + 1; rowH = Math.max(rowH, h); };
   /* Spüle aus Stein mit Wasserhahn, Schneidebrett, Geschirrständer */
@@ -90,19 +90,34 @@ function atlas() {
   F('spielbahn', 40, 18, (r, p, E) => { lin(r, 2, 12, 36, 12, '#8a8f9c'); lin(r, 2, 15, 36, 15, '#8a8f9c'); for (let i = 3; i < 36; i += 4) r(i, 11, 2, 5, '#6e4425'); r(14, 4, 20, 8, '#c8432e'); r(14, 4, 20, 1, '#e8604a'); r(28, 1, 6, 4, '#2a2a30'); r(20, 6, 3, 3, '#cfe8ef'); r(25, 6, 3, 3, '#cfe8ef'); r(8, 6, 6, 6, '#2d63b3'); r(8, 6, 6, 1, '#5a86d8'); E(16, 13, 2, 2, '#2a2a30'); E(32, 13, 2, 2, '#2a2a30'); E(10, 13, 2, 2, '#2a2a30'); p(30, 0, '#e8e8ee'); p(31, -1, '#e8e8ee'); }, null);
   /* Scheune: Eselbox (5 Bilder: Ohr, Ohr, Blinzeln, Muffeln), Hühnerkiste, Wagenrad, Heugabeln, Eule, Sackstapel */
   const box = (r, p, E) => { r(0, 14, 48, 42, '#6a3e22'); for (let i = 0; i < 48; i += 6) { r(i, 14, 1, 42, '#3a2012'); r(i + 1, 14, 1, 42, '#8a5a34'); } r(0, 14, 48, 3, '#4a2812'); r(0, 14, 48, 1, '#9a6438'); r(0, 54, 48, 2, '#2a1a10'); r(0, 8, 3, 48, '#8a5a34'); r(45, 8, 3, 48, '#8a5a34'); r(0, 8, 48, 8, '#8a5a34'); r(0, 8, 48, 1, '#b8803f'); r(2, 40, 44, 14, '#c8a040'); for (let k = 0; k < 20; k++) r(3 + (k * 9) % 40, 42 + (k % 5) * 2, 4, 1, '#e8cc6a'); };
-  [0, 1, 2, 3].forEach(f => F('be' + f, 48, 58, (r, p, E) => {
-    box(r, p, E); // Eselkopf schaut über die Halbtür
-    r(10, 18, 28, 36, '#c8c0b4'); r(10, 18, 28, 36, '#a89e92');
-    const ear = f === 1 ? -2 : 0, ear2 = f === 3 ? 1 : 0;
-    E(24, 30, 12, 15, '#9a8f84'); E(22, 28, 9, 11, '#b8ac9e'); r(15, 34, 18, 14, '#b8ac9e'); E(24, 44, 8, 5, '#e8e0d2'); E(24, 45, 5, 3, '#d8b8a0'); r(20, 44, 2, 2, '#4a3a34'); r(26, 44, 2, 2, '#4a3a34');
-    lin(r, 14, 22, 11 + ear, 4 + ear, '#9a8f84'); lin(r, 15, 22, 12 + ear, 4 + ear, '#9a8f84'); lin(r, 16, 22, 14 + ear, 5 + ear, '#9a8f84'); r(13, 8 + ear, 3, 10, '#8a7e72'); r(14, 7 + ear, 1, 10, '#d8b8a8'); lin(r, 34, 22, 37, 4 + ear2, '#9a8f84'); lin(r, 33, 22, 36, 4 + ear2, '#9a8f84'); r(33, 8 + ear2, 3, 10, '#8a7e72'); r(34, 7 + ear2, 1, 10, '#d8b8a8');
-    r(20, 14, 8, 8, '#4a4038'); for (let k = 0; k < 6; k++) r(19 + k * 2, 12 + (k % 2), 2, 8, '#3a3028');
-    const open = f !== 2; r(15, 28, 5, open ? 3 : 1, '#1a1a1a'); r(28, 28, 5, open ? 3 : 1, '#1a1a1a'); if (open) { p(16, 28, '#ffffff'); p(29, 28, '#ffffff'); }
-    if (f === 3) { r(21, 47, 6, 1, '#6a4a3a'); }
+  [0, 1, 2, 3].forEach(f => F('be' + f, 48, 58, (r, p, E, x, y) => {
+    box(r, p, E); // 4.5: Eselkopf in passender Größe (halb so hoch wie vorher), schaut über die Halbtür
+    r(8, 17, 32, 33, '#3a2c22');                                   // dunkler Stall dahinter
+    r(14, 24, 20, 26, '#7e746a'); r(14, 24, 3, 26, '#6a6158');     // Hals und Schulter
+    const ear = f === 1 ? 1 : 0, ear2 = f === 3 ? 1 : 0;
+    lin(r, 18, 27, 15 + ear, 17 + ear, '#9a8f84'); lin(r, 19, 27, 16 + ear, 17 + ear, '#9a8f84'); lin(r, 20, 27, 17 + ear, 18 + ear, '#8a7e72'); p(16 + ear, 18 + ear, '#d8b8a8'); p(17 + ear, 20 + ear, '#d8b8a8');
+    lin(r, 30, 27, 33, 17 + ear2, '#9a8f84'); lin(r, 29, 27, 32, 17 + ear2, '#9a8f84'); lin(r, 28, 27, 31, 18 + ear2, '#8a7e72'); p(32, 18 + ear2, '#d8b8a8'); p(31, 20 + ear2, '#d8b8a8');
+    E(24, 33, 8, 9, '#a89c90'); E(23, 31, 5.5, 6, '#b8ac9e'); r(20, 24, 8, 3, '#4a4038'); r(21, 22, 6, 3, '#3a3028');   // Kopf, Stirn, Mähne
+    E(24, 42, 5.5, 4, '#e8e0d2'); E(24, 43, 3.5, 2.4, '#d8b8a0'); p(21, 43, '#4a3a34'); p(26, 43, '#4a3a34');             // Maul, Nüstern
+    if (f === 2) { r(18, 32, 3, 1, '#1a1a1a'); r(27, 32, 3, 1, '#1a1a1a'); } else { r(18, 31, 3, 2, '#1a1a1a'); r(27, 31, 3, 2, '#1a1a1a'); p(18, 31, '#ffffff'); p(27, 31, '#ffffff'); }
+    if (f === 3) { r(22, 45, 4, 1, '#6a4a3a'); }
     r(0, 8, 48, 8, '#8a5a34'); r(0, 8, 48, 1, '#b8803f'); r(0, 15, 48, 1, '#4a2e18');
-    r(14, 44, 4, 2, '#c8a040'); // Heuhalm
+    r(20, 44, 4, 2, '#e8cc6a'); r(26, 46, 3, 1, '#c8a040');   // Heuhalme am Maul
     r(0, 50, 48, 8, '#6a3e22'); for (let i = 0; i < 48; i += 6) { r(i, 50, 1, 8, '#3a2012'); r(i + 1, 50, 1, 8, '#8a5a34'); } r(0, 50, 48, 2, '#4a2812'); r(0, 56, 48, 2, '#2a1a10'); r(18, 52, 3, 3, '#6a6e7a'); r(18, 52, 3, 1, '#9aa0ac'); r(30, 52, 3, 3, '#6a6e7a');
+    r(8, 9, 32, 7, '#e8d8b0'); r(8, 9, 32, 1, '#fff4d8'); r(8, 15, 32, 1, '#b8a070'); A.drawText(g, 'ESEL', x + 24 - (A.textWidth('ESEL') >> 1), y + 10, '#4a2e18');   // Namensschild
   }));
+  /* Pferdebox (Lucero ist auf dem Koppel): gleiche Bauart wie die Eselbox, aber breiter und höher, leer mit Halfter, Eimer und Heu */
+  F('bp', 56, 58, (r, p, E, x, y) => {
+    const W2 = 56; r(0, 14, W2, 42, '#6a3e22'); for (let i = 0; i < W2; i += 6) { r(i, 14, 1, 42, '#3a2012'); r(i + 1, 14, 1, 42, '#8a5a34'); }
+    r(0, 14, W2, 3, '#4a2812'); r(0, 8, 3, 48, '#8a5a34'); r(W2 - 3, 8, 3, 48, '#8a5a34');
+    r(3, 17, W2 - 6, 33, '#3a2c22'); for (let i = 5; i < W2 - 3; i += 6) { r(i, 17, 1, 33, '#2a1e16'); }
+    r(3, 38, W2 - 6, 12, '#c8a040'); for (let k = 0; k < 26; k++) r(4 + (k * 11) % 46, 38 + (k % 5) * 2, 5, 1, '#e8cc6a'); for (let k = 0; k < 9; k++) r(5 + (k * 7) % 44, 36 + (k % 3), 1, 3, '#e0bc58');
+    r(40, 22, 2, 2, '#2a2018'); lin(r, 41, 24, 41, 31, '#8a5a34'); lin(r, 41, 31, 37, 36, '#8a5a34'); r(35, 35, 6, 2, '#6e4425'); r(35, 35, 1, 5, '#6e4425'); r(40, 35, 1, 5, '#6e4425');   // Halfter an der Wand
+    r(9, 41, 9, 8, '#5a6474'); r(9, 41, 9, 1, '#9aa0ac'); r(9, 48, 9, 1, '#3a4254'); r(10, 42, 7, 2, '#5a86b0');   // Wassereimer
+    r(0, 8, W2, 8, '#8a5a34'); r(0, 8, W2, 1, '#b8803f'); r(0, 15, W2, 1, '#4a2e18');
+    r(0, 50, W2, 8, '#6a3e22'); for (let i = 0; i < W2; i += 6) { r(i, 50, 1, 8, '#3a2012'); r(i + 1, 50, 1, 8, '#8a5a34'); } r(0, 50, W2, 2, '#4a2812'); r(0, 56, W2, 2, '#2a1a10'); r(22, 52, 3, 3, '#6a6e7a'); r(22, 52, 3, 1, '#9aa0ac'); r(34, 52, 3, 3, '#6a6e7a');
+    r(10, 9, 36, 7, '#e8d8b0'); r(10, 9, 36, 1, '#fff4d8'); r(10, 15, 36, 1, '#b8a070'); A.drawText(g, 'LUCERO', x + 28 - (A.textWidth('LUCERO') >> 1), y + 10, '#4a2e18');   // Namensschild
+  });
   [0, 1, 2].forEach(f => F('hh' + f, 38, 26, (r, p, E) => {
     r(0, 12, 38, 12, '#8a5a34'); r(0, 12, 38, 2, '#b8803f'); for (let i = 4; i < 36; i += 8) r(i, 14, 1, 10, '#5e3a20'); r(0, 22, 38, 2, '#4a2e18'); for (let k = 0; k < 30; k++) r(1 + (k * 5) % 34, 9 + (k % 4), 4, 1, '#e8cc6a');
     [[9, 0], [25, 1]].forEach(([x, i]) => { const bob = (f + i) % 3 === 0 ? 1 : 0; E(x, 9, 7, 5, i ? '#e8d8b8' : '#c87a3a'); E(x - 1, 8, 5, 3, i ? '#f6ecd0' : '#e0985a'); r(x - 8, 4 + bob, 3, 3, i ? '#e8d8b8' : '#c87a3a'); r(x - 8, 3 + bob, 2, 2, '#d4302a'); p(x - 9, 5 + bob, '#e8902a'); p(x - 7, 4 + bob, '#1a1a1a'); r(x + 5, 5, 2, 4, i ? '#c8b898' : '#8a4a1a'); }); E(34, 10, 2.2, 2.8, '#f0e0c0'); p(33, 8, '#ffffff'); E(17, 11, 2, 2.4, '#f0e0c0');

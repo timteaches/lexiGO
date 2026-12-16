@@ -177,7 +177,7 @@ function atlas() {
     E(80, 46, 7, 7, '#3a2a22'); E(80, 46, 6, 6, '#fff7e8'); r(80, 41, 1, 5, '#2a2018'); r(80, 46, 4, 1, '#2a2018'); for (let k = 0; k < 12; k++) { const a = k * 0.5236; p(80 + Math.round(Math.cos(a) * 5), 46 + Math.round(Math.sin(a) * 5), '#6a4a3a'); }
     for (let i = 0; i < 12; i++) { const w = 26 - i * 2, y = 8 - i * 0.7 | 0; r(80 - w / 2 + 1, 12 - i, Math.max(2, w - 2), 1, i % 3 === 0 ? sh(dach, -24) : dach); if (w > 4) r(80 - w / 2 + 1, 12 - i, 2, 1, sh(dach, 26)); } r(79, -1, 2, 3, '#4a3a30'); r(77, 0, 6, 1, '#4a3a30');
     // Kirchenschiff: Giebel mit Rosette
-    for (let i = 0; i < 18; i++) { const half = 34 - i * 1.3; r(40 - half, 24 + i, half * 2, 1, i % 3 === 0 ? sh(dach, -24) : dach); }
+    for (let i = 0; i < 18; i++) { const half = 3 + i * 1.8; r(40 - half, 24 + i, half * 2, 1, i % 3 === 0 ? sh(dach, -24) : dach); if (half > 6) { r(40 - half, 24 + i, 2, 1, sh(dach, 22)); } }   // 4.5: Giebel spitz oben, breit unten (war umgekehrt)
     r(8, 42, 64, 3, sh(dach, -34)); r(6, 41, 68, 1, sh(dach, 20)); for (let i = 7; i < 73; i += 2) p(i, 42, i % 4 ? dach : sh(dach, -20));
     r(26, 46, 28, 3, putzS); r(39, 17, 2, 8, '#4a3a30'); r(36, 19, 8, 2, '#4a3a30');
     E(40, 56, 10, 10, '#4a3a30'); E(40, 56, 8.4, 8.4, '#3f6a98'); for (let k = 0; k < 8; k++) { const a = k * 0.785; lin(r, 40, 56, 40 + Math.cos(a) * 8, 56 + Math.sin(a) * 8, '#e8dcc0'); } E(40, 56, 2.4, 2.4, '#e9b941'); E(37, 53, 1.4, 1.4, '#9ad0f0'); E(43, 59, 2, 2, '#c8432e');
