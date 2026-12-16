@@ -249,19 +249,22 @@ A.U2_LOOKS = A.U2_LOOKS || {};
 Object.keys(U3_LOOKS).forEach(k => { if (!A.U2_LOOKS[k]) A.U2_LOOKS[k] = U3_LOOKS[k]; if (!A.LOOKS[k]) A.LOOKS[k] = U3_LOOKS[k]; });
 A.U3_LOOKS = U3_LOOKS;
 
-/* ---------- Mann mit der Stiermaske (wortlos, nur Zwischensequenz): 16×28, Bild 0 vorn mit Rose, Bild 1 von hinten ---------- */
+/* ---------- Mann mit der Stiermaske (4.5: Entwurf 3 „Mantel“, 27×50): Bild 0 vorn mit Rose, Bild 1 von hinten ---------- */
+// Pixeldaten: js/grafik-stier-45.js (automatisch aus werkzeuge/maske_vorschlaege.png). Von hinten: Maske und Knöpfe weg, Naht in der Mitte, gespiegelt (Rose auf der anderen Seite).
 A.u3Maske = function () {
-  const { c, g } = cv(32, 28), { r, p } = pen(g);
-  for (let f = 0; f < 2; f++) { const o = f * 16, R = (x, y, w, h, col) => r(o + x, y, w, h, col), P = (x, y, col) => p(o + x, y, col);
-    R(5, 26, 2, 2, '#151418'); R(9, 26, 2, 2, '#151418'); R(5, 18, 6, 8, '#1f1f26'); R(7, 18, 1, 8, '#2b2b34');
-    R(3, 10, 10, 9, '#24242c'); R(4, 10, 8, 1, '#3a3a44'); R(2, 11, 2, 7, '#1f1f26'); R(12, 11, 2, 7, '#1f1f26');
-    if (!f) { R(7, 10, 2, 4, '#eceff3'); R(7, 11, 2, 3, '#8a1a28'); }
-    R(4, 2, 8, 8, '#151418'); R(5, 3, 6, 6, '#24242c');
-    R(1, 1, 3, 2, '#e9b941'); R(0, 0, 2, 1, '#fff0a8'); R(12, 1, 3, 2, '#e9b941'); R(14, 0, 2, 1, '#fff0a8');
-    if (!f) { P(6, 5, '#e9b941'); P(9, 5, '#e9b941'); R(6, 8, 4, 1, '#3a3a44'); R(7, 9, 2, 1, '#e9b941'); }
-    if (!f) { R(12, 12, 1, 6, '#3f8f3c'); P(11, 14, '#5fae4c'); R(11, 9, 3, 3, '#c8243a'); P(12, 9, '#ff6a7a'); }
-  }
-  outline(g, 0, 0, 32, 28, '#0c0a10'); return c;
+  const D = A.STIER_45, B = D ? D.b : 27, Hh = D ? D.h : 50, { c, g } = cv(B * 2, Hh);
+  if (!D) { g.fillStyle = '#151418'; g.fillRect(8, 8, 12, 40); g.fillRect(B + 8, 8, 12, 40); return c; }
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const creme = new Set(['#fffaf0', '#e8e0cc', '#fff0a8', '#fff4b0']), gold = new Set(['#e9b941', '#b8862a', '#ffc83c', '#7a4a10']);
+  const id = g.createImageData(B * 2, Hh), put = (x, y, col) => { const [r, gg, b] = hex(col), k = (y * B * 2 + x) * 4; id.data[k] = r; id.data[k + 1] = gg; id.data[k + 2] = b; id.data[k + 3] = 255; };
+  D.zeilen.forEach((z, y) => { for (let x = 0; x < B; x++) { const ch = z[x]; if (!ch || ch === '.') continue; const col = D.farben[ch];
+    put(x, y, col);                                           // vorn
+    const sx = B - 1 - x; let rk = col;                        // hinten (gespiegelt)
+    if (creme.has(col)) rk = (x + y) % 5 === 0 ? '#34343f' : '#2c2c38';
+    else if (gold.has(col)) rk = (y < 14 && (x < 7 || x > 19)) ? col : (y < 17 ? '#2c2c38' : '#1e1e27');
+    put(B + sx, y, rk); } });
+  for (let y = 19; y < Hh - 6; y++) { const x = B + 13; put(x, y, '#0c0b10'); }   // Rückennaht
+  g.putImageData(id, 0, 0); return c;
 };
 
 /* ---------- Registrierung beim ersten Betreten ---------- */
@@ -272,7 +275,7 @@ A.u3Texturen = function (scene) {
   if (!tx.exists('u3-scheune')) tx.addCanvas('u3-scheune', scheune());
   ['villa', 'campo'].forEach(v => { if (!tx.exists('u3-bahnhof-' + v)) tx.addCanvas('u3-bahnhof-' + v, bahnhof(v)); });
   const C = LX.Content; Object.values(C.gebiete || {}).concat(Object.values(C.rooms || {})).filter(d => d.u3).forEach(d => (d.objects || []).forEach(o => { if (o.k === 'u3zaunv' && !tx.exists('u3zaunv-' + o.w)) tx.addCanvas('u3zaunv-' + o.w, zaunV(o.w)); }));
-  if (!tx.exists('u3maske')) { const t = tx.addCanvas('u3maske', A.u3Maske()); t.add(0, 0, 0, 0, 16, 28); t.add(1, 0, 16, 0, 16, 28); }
+  if (!tx.exists('u3maske')) { const t = tx.addCanvas('u3maske', A.u3Maske()); const B = A.STIER_45 ? A.STIER_45.b : 16, Hh = A.STIER_45 ? A.STIER_45.h : 28; t.add(0, 0, 0, 0, B, Hh); t.add(1, 0, B, 0, B, Hh); }
 };
 // Für Villapalabra (Schranke und Schild am Südweg): nur der Atlas
 A.u3Atlas = function (scene) { if (!scene.textures.exists('u3obj')) { const at = atlas(), t = scene.textures.addCanvas('u3obj', at.canvas); at.frames.forEach(([n, x, y, w, h]) => t.add(n, 0, x, y, w, h)); } };

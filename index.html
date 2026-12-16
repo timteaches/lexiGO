@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <!--
-  lexiGÓ – Welt 1 · Version 4.4 (Basis 4.3)
+  lexiGÓ – Welt 1 · Version 4.5 (Basis 4.4)
+  NEU IN 4.5 „Raum und Zeit“: Legendäre Monster (Prepositum = Raum, Chronologia = Zeit) bekommen Vollbild-Auftritte und Angriffe mit Rissen über den
+    ganzen Bildschirm, Uhren, Sog, Glitch und Ortswörtern (js/legende-45.js, js/attacken-6.js; Schalter #aus-legende), Ton legende.mp3.
+    Chronologia in Unidad 3: Questreihe (Uhren finden, Uhrzeit-Wörter, Zeitwächter-Jagd, Begegnung am Kirchenportal), 20 eigene Uhrzeit-Wörter,
+    Evo-Effekte Zeitschild / Rückspulen / Zeitsegen (js/effekte-45.js). Stiermann als Mantel-Variante (js/grafik-stier-45.js).
+    Postkarten neu gemalt (js/postkarten-45.js, Schrift Caveat in fonts/), Mappe als Polaroids. Neu: css/v45.css
+  --- 4.4
   NEU IN 4.4 „Neue Monster“: Datortuga (Wochentage und Jahreszeiten, 11 neue Wörter), Familiameise, Mascotiger, Adjetivari mit eigenen Bildern,
     Animationen, Attacken und Evo-Effekten; Chronologia (legendär, Uhrzeit) als Schattenriss im Monsterbuch für später. Prepositum bekommt
     Evo-Effekte (Volltreffer, Wachsen). Titelbildschirm mit kleineren Schildern.
@@ -203,7 +209,7 @@
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>lexiGÓ – Welt 1 · 4.4</title>
+<title>lexiGÓ – Welt 1 · 4.5</title>
 <meta name="claude:search" content="Ein Pixel-Rollenspiel zum Spanischlernen: Man läuft mit Pedro oder Sofía durch ein spanisches Dorf, sammelt Wörter und kämpft mit Wort-Monstern, indem man Vokabeln zuordnet, selbst schreibt und Sätze baut. Mit Zugfahrt aufs Land, Bauernhof voller Tiere, Postkarten und einer Familiengeschichte. Retro-Grafik im Stil klassischer Monster-Sammelspiele mit Monsterbuch, Dojo, Notizbuch, Bossen und Evolution.">
 <link rel="stylesheet" href="css/schrift.css?v=2.6">
 <link rel="stylesheet" href="css/stil.css?v=2.6">
@@ -217,10 +223,11 @@
 <link rel="stylesheet" href="css/ton.css?v=2.7">
 <link rel="stylesheet" href="css/items.css?v=2.9.1">
 <link rel="stylesheet" href="css/v30.css?v=3.0">
-<link rel="stylesheet" href="css/v31.css?v=4.4">
+<link rel="stylesheet" href="css/v31.css?v=4.5">
 <link rel="stylesheet" href="css/v32.css?v=3.2">
-<link rel="stylesheet" href="css/v40.css?v=4.0">
-<link rel="stylesheet" href="css/titel-43.css?v=4.4">
+<link rel="stylesheet" href="css/v40.css?v=4.5">
+<link rel="stylesheet" href="css/titel-43.css?v=4.5">
+<link rel="stylesheet" href="css/v45.css?v=4.5">
 </head>
 <body>
 <div id="game"></div>
@@ -424,7 +431,7 @@
       <div>Im Kampf: <span class="kb">1</span>–<span class="kb">4</span> Antwort wählen (Zuordnung: erst links, dann rechts), <span class="kb">Enter</span> prüfen</div>
       <div>Touch: Joystick laufen, E-Knopf sprechen, Personen antippen</div>
     </div>
-    <p class="small">Esc schließt das Menü · lexiGÓ Version 4.4</p>
+    <p class="small">Esc schließt das Menü · lexiGÓ Version 4.5</p>
   </div>
 </div>
 
@@ -473,17 +480,17 @@
   <button class="abtn" id="abtn" aria-label="Interagieren">E</button>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="js/titel-43.js?v=4.4"></script>
+<script src="js/titel-43.js?v=4.5"></script>
 
 <script src="js/darstellung.js"></script>
 <script src="js/u2.js"></script>
-<script src="js/u3.js?v=4.4"></script>
+<script src="js/u3.js?v=4.5"></script>
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', 'laeuft');</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', window.Phaser ? 'ok' : 'fehler'); window.LX && LX.StartLog && LX.StartLog.schritt('skripte', 'Skripte', 'laeuft');</script>
 <script src="js/gebiete.js"></script>
 <script src="js/gebiete-u2.js"></script>
-<script src="js/gebiete-u3.js?v=4.4"></script>
+<script src="js/gebiete-u3.js?v=4.5"></script>
 <script src="js/grafik-welt.js"></script>
 <script src="js/grafik-monster.js"></script>
 <script src="js/grafik-leben.js"></script>
@@ -500,16 +507,18 @@
 <script src="js/fx-kern.js?v=2.6"></script>
 <script src="js/fx-muster.js?v=2.6"></script>
 <script src="js/fx-muster2.js?v=2.6"></script>
-<script src="js/fx-muster3.js?v=4.4"></script>
+<script src="js/fx-muster3.js?v=4.5"></script>
 <script src="js/attacken.js?v=2.6"></script>
 <script src="js/attacken-1.js?v=2.6"></script>
 <script src="js/attacken-2.js?v=2.6"></script>
 <script src="js/attacken-3.js?v=2.6"></script>
 <script src="js/attacken-4.js?v=2.6"></script>
-<script src="js/attacken-5.js?v=4.4"></script>
+<script src="js/attacken-5.js?v=4.5"></script>
+<script src="js/attacken-6.js?v=4.5"></script>
 <script src="js/arena-bild.js?v=2.6"></script>
 <script src="js/arena.js?v=2.6"></script>
 <script src="js/kampf-effekte.js?v=2.6"></script>
+<script src="js/legende-45.js?v=4.5"></script>
 <script src="js/grafik-haus.js"></script>
 <script src="js/grafik-platzhalter.js"></script>
 <script src="js/grafik-29.js?v=2.9"></script>
@@ -517,17 +526,18 @@
 <script src="js/welt-29-draussen.js?v=2.9"></script>
 <script src="js/gras-29.js?v=2.9"></script>
 <script src="js/trainer-29.js?v=2.9.1"></script>
-<script src="js/grafik-u3.js?v=4.0"></script>
-<script src="js/bahnhof-41.js?v=4.1"></script>
-<script src="js/bahnhof-41b.js?v=4.1"></script>
-<script src="js/granja-41.js?v=4.1"></script>
-<script src="js/granja-41b.js?v=4.1"></script>
-<script src="js/granja-41c.js?v=4.1"></script>
-<script src="js/zugfilm-41.js?v=4.1"></script>
-<script src="js/zugfilm-41b.js?v=4.1"></script>
+<script src="js/grafik-stier-45.js?v=4.5"></script>
+<script src="js/grafik-u3.js?v=4.5"></script>
+<script src="js/bahnhof-41.js?v=4.5"></script>
+<script src="js/bahnhof-41b.js?v=4.5"></script>
+<script src="js/granja-41.js?v=4.5"></script>
+<script src="js/granja-41b.js?v=4.5"></script>
+<script src="js/granja-41c.js?v=4.5"></script>
+<script src="js/zugfilm-41.js?v=4.5"></script>
+<script src="js/zugfilm-41b.js?v=4.5"></script>
 <script src="js/logik.js?v=2.6"></script>
 <script src="js/lernen.js"></script>
-<script src="js/effekte.js?v=4.4"></script>
+<script src="js/effekte.js?v=4.5"></script>
 <script src="js/evolution.js?v=2.7"></script>
 <script src="js/team.js?v=2.6"></script>
 <script src="js/teamkampf.js?v=2.9.1"></script>
@@ -535,7 +545,7 @@
 <script src="js/heilung.js"></script>
 <script src="js/inventar.js"></script>
 <script src="js/quests.js"></script>
-<script src="js/sammlung.js?v=4.4"></script>
+<script src="js/sammlung.js?v=4.5"></script>
 <script src="js/woerterbuch.js?v=2.6"></script>
 <script src="js/szenen.js?v=2.9.1"></script>
 <script src="js/balance-291.js?v=2.9.1"></script>
@@ -547,13 +557,15 @@
 <script src="js/v30-notizbuch.js?v=3.0"></script>
 <script src="js/v30-dojo.js?v=3.0"></script>
 <script src="js/v30-boss.js?v=3.0"></script>
-<script src="js/effekte-31.js?v=4.4"></script>
-<script src="js/effekte-44.js?v=4.4"></script>
-<script src="js/groesse-32.js?v=4.4"></script>
+<script src="js/effekte-31.js?v=4.5"></script>
+<script src="js/effekte-44.js?v=4.5"></script>
+<script src="js/effekte-45.js?v=4.5"></script>
+<script src="js/groesse-32.js?v=4.5"></script>
 <script src="js/quests-32.js?v=3.2"></script>
-<script src="js/tiere-40.js?v=4.0"></script>
-<script src="js/story-40.js?v=4.0"></script>
-<script src="js/zug-40.js?v=4.0"></script>
+<script src="js/tiere-40.js?v=4.5"></script>
+<script src="js/postkarten-45.js?v=4.5"></script>
+<script src="js/story-40.js?v=4.5"></script>
+<script src="js/zug-40.js?v=4.5"></script>
 <script>
 /* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
    Jeder Schritt steht im Startprotokoll; nichts wartet unbegrenzt. */
@@ -561,7 +573,7 @@
   const L = (id, t, st) => { try { LX.StartLog.schritt(id, t, st); } catch (e) {} };
   L('skripte', 'Skripte', LX.UI && LX.Game && LX.Art && LX.Art.ladeMonsterSprites ? 'ok' : 'fehler');
   window.addEventListener('error', e => { try { LX.UI.toast('Fehler: ' + e.message, 6000); } catch (_) {} });
-  const V = '4.4', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
+  const V = '4.5', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
   let geladen = 0; const DATEIEN = ['lernstoff', 'lernlogik', 'dialoge', 'gegenstaende', 'quests'];
   // 2.0: Unidad 2 lädt nebenher und ist freiwillig – fehlt eine Datei, läuft das Spiel wie 1.9.6.2
   const U2 = window.LX && LX.U2, holU2 = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => r.ok ? r.json() : null).catch(e => { console.warn('Unidad 2:', n, e); return null; });

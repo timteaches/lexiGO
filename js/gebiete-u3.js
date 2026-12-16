@@ -24,15 +24,15 @@ C.u3 = {
 C.returns = C.returns || {};
 C.returns.u3_estacion = { x: 26.5, y: 35.2, dir: 'up', name: 'Südweg' };
 Object.assign(C.themen, { familie: 'Familie', tiere: 'Tiere und Bauernhof', zeit: 'Zeit und Kalender' });
-Object.assign(C.quest.npcNamen, { npc_reme: 'Abuela Reme', npc_joaquin: 'Abuelo Joaquín', npc_alba: 'Alba', npc_lupe: 'Tía Lupe', npc_ramiro: 'Tío Ramiro', npc_ruben: 'Rubén' });
+Object.assign(C.quest.npcNamen, { npc_reme: 'Abuela Reme', npc_joaquin: 'Abuelo Joaquín', npc_alba: 'Alba', npc_lupe: 'Tía Lupe', npc_ramiro: 'Tío Ramiro', npc_ruben: 'Rubén', npc_chelo: 'Chelo', npc_jordi: 'Jordi', npc_eusebio: 'Señor Eusebio' });
 Object.assign(C.gruppen, { familie: 'Familie', adjektiv: 'Eigenschaften', person: 'Personen', tier: 'Tiere', ort: 'Orte', verbform: 'Formen von tener',
-  begleiter: 'Begleiter', vergleich: 'Vergleich', menge: 'Wie viel?', gespraech: 'Gesprächswörter', frage: 'Fragen', ausdruck: 'Ausdrücke', sache: 'Sachen', wochentag: 'Wochentage', jahreszeit: 'Jahreszeiten' });
+  begleiter: 'Begleiter', vergleich: 'Vergleich', menge: 'Wie viel?', gespraech: 'Gesprächswörter', frage: 'Fragen', ausdruck: 'Ausdrücke', sache: 'Sachen', wochentag: 'Wochentage', jahreszeit: 'Jahreszeiten', uhr: 'Uhr', uhrzeit: 'Uhrzeit', tageszeit: 'Tageszeiten' });
 if (C.sammelbuch) C.sammelbuch.hinweis = Object.assign({}, C.sammelbuch.hinweis || {}, {
   mon_familiameise: 'Krabbelt in den Heuhaufen von Campolindo und rund um die Granja der Großeltern. Wo eine ist, sind die anderen nicht weit.',
   mon_adjetivari: 'Schleicht durch das hohe Gras an der Kuhweide der Granja. Du siehst nur die Maske – dann nichts mehr.',
   mon_mascotiger: 'Lauert in den Büschen am Dorfrand und jagt Tía Lupes Hühner. Achte auf die Flamme am Schwanz.',
   mon_datortuga: 'Sitzt am liebsten im Schilf am Ententeich der Granja und wartet auf die nächste Jahreszeit.',
-  mon_chronologia: 'Ein legendäres Monster, das die Uhrzeit kennt. Seine Stunde hat noch nicht geschlagen: Es zeigt sich erst in einem späteren Kapitel.' });
+  mon_chronologia: 'Ein legendäres Monster, das die Zeit zusammenhält. Es wacht im Kirchturm von Campolindo und zeigt sich nur, wenn du die Uhren des Dorfes verstanden hast. Frag Chelo am Kiosk.' });
 Object.assign(C.versteck, {
   u3heurund: { name: 'Heuballen', act: 'Durchwühlen', leer: ['Heu kitzelt in der Nase. Hatschi! Kein Monster.', 'Nur Heu und ein verlorener Strohhut.'] },
   u3saecke: { name: 'Futtersäcke', act: 'Nachsehen', leer: ['Säcke voller Körner. Eine Maus huscht davon.', 'Hier ist nur Hühnerfutter.'] }
@@ -120,10 +120,25 @@ const GEB = {
     objects: [
       O('u3bahnhof', 8, 10.6, { v: 'campo' }),
       R('u2leer', 8, 10.7, 'Bahnhof Campolindo', ['Ein winziger Bahnhof mit grünen Fensterläden. Über der Tür: CAMPOLINDO.', 'Drinnen ist es dunkel. Der Schalter hat heute geschlossen.'], 3.4),
-      O('u3schild', 15, 4.9, { v: 'campo' }), O('u3uhr', 24, 4.9), O('bench', 21, 6), O('u3prellbock', 0.8, 4.6), O('u3signal', 38.6, 4.7),
+      O('u3schild', 15, 4.9, { v: 'campo' }),
+      R('u3uhr', 24, 4.9, 'Bahnhofsuhr', ['Die Uhr am Bahnhof von Campolindo. Ein großes {{w_reloj|reloj}} auf einem Eisenpfosten.', 'Die Zeiger zeigen eine {{w_hora|hora}} an. Ob sie stimmt, weiß hier niemand so genau.'], 2.6,
+        { u2quest: { quest: 'q3_uhren', flag: 'u3_uhr_bahnhof', vorher: ['Die Uhr am Bahnhof von Campolindo. Ein großes {{w_reloj|reloj}} auf einem Eisenpfosten.', 'Die Zeiger zeigen eine {{w_hora|hora}} an. Ob sie stimmt, weiß hier niemand so genau.'],
+          fund: ['Du schaust zur Bahnhofsuhr hinauf. Das Glas ist gesprungen wie Eis, aber die Zeiger stehen deutlich da: Der große zeigt auf die neun, der kleine fast auf die zwölf.', '[[Son las doce menos cuarto.]] {{w_son_las|Son las}} … {{w_menos_cuarto|menos cuarto}}: Viertel vor zwölf.', 'Unter der Uhr klebt ein Zettel in einer kindlichen Schrift: „¿{{w_que_hora_es|Qué hora es?}} Keiner weiß es mehr.“'],
+          danach: ['Die Bahnhofsuhr zeigt immer noch: {{w_son_las|Son las}} doce {{w_menos_cuarto|menos cuarto}}. Viertel vor zwölf.', 'Wie ein stehengebliebener Atemzug.'] } }),
+      R('u3fahrplan', 18.8, 4.9, 'Aushang am Bahnhof', ['Der Fahrplan von Campolindo, mit Kreide auf eine Tafel geschrieben: „¿{{w_a_que_hora|A qué hora}} sale el tren? – {{w_a_las|A las}} ocho de {{w_manana|la mañana}}.“', 'Darunter, mit Bleistift: „Der Zug ist {{w_puntual|puntual}}.“ Das Wort „nie“ ist davor gekritzelt.', '„Heute zehn {{w_minuto|minutos}} Verspätung.“ Auch das ist durchgestrichen, und daneben steht: „Der Nachtzug fährt wieder!“'], 1.8),
+      O('bench', 21, 6), O('u3prellbock', 0.8, 4.6), O('u3signal', 38.6, 4.7),
       R('fountain', 20.5, 16.2, 'Dorfbrunnen', ['Ein alter Brunnen. Auf dem Stein steht: [[Campolindo – un {{w_pueblo}} con mucha {{w_historia}}]].', 'Ein Dorf mit viel Geschichte. Das Wasser ist eiskalt.'], 2.6),
       O('house', 3.6, 19.8, { v: 0 }), O('house', 14.6, 25.4, { v: 2, rauch: false }), O('house', 27, 25.6, { v: 1 }),
-      O('u3kirche', 34.4, 13.2), O('u3kapelle', 38.8, 13.4), O('u3domino', 31.4, 17.4),
+      O('u3kirche', 34.4, 13.2), O('u3kapelle', 38.8, 13.4),
+      R('u2leer', 36.9, 13.8, 'Kirchturmuhr', ['Hoch oben am Turm hängt die Uhr der Kirche. Im Dorf heißt es: Sie schlägt zweimal am Tag zwölf, {{w_mediodia|al mediodía}} und {{w_medianoche|a medianoche}}.'], 2.6,
+        { u2quest: { quest: 'q3_uhren', flag: 'u3_uhr_kirche', vorher: ['Hoch oben am Turm hängt die Uhr der Kirche. Im Dorf heißt es: Sie schlägt zweimal am Tag zwölf, {{w_mediodia|al mediodía}} und {{w_medianoche|a medianoche}}.'],
+          fund: ['Du legst den Kopf in den Nacken. Auf dem Zifferblatt stehen beide Zeiger genau oben: [[Son las doce en punto.]]', '{{w_en_punto|En punto}} – auf den Punkt genau. Aber es ist doch hell! Dann dürfte es nicht {{w_medianoche|medianoche}} sein.', 'Im Glockenstuhl summt etwas, tief und rund wie eine Stimmgabel. Die Tauben sind verschwunden.'],
+          danach: ['Die Kirchturmuhr zeigt zwölf, {{w_en_punto|en punto}}. Mitten am Tag steht dort {{w_medianoche|la medianoche}}.', 'Im Turm summt es leise weiter.'] } }),
+      R('u2leer', 34.4, 13.7, 'Kirchenportal', ['Das schwere Portal der Kirche ist geschlossen. Dahinter ist es ruhig. Nur einmal meint man, ein Ticken zu hören, sehr tief und sehr langsam.'], 2.6,
+        { u2begegnung: { quest: 'q3_chronologia', monster: 'mon_chronologia', y: 13.5,
+          auftritt: ['Die Glocke im Turm schlägt einmal. Dann nicht mehr. Der Wind bleibt mitten in der Luft stehen, die Tauben hängen reglos vor dem Himmel.', 'Über dem Portal flimmert die Luft, und etwas Uraltes tritt aus der Zeit hervor: [[Chronologia]]!'],
+          rueckzug: ['Chronologia löst sich in goldene Sandkörner auf. Es hat sich nur zurückgezogen. Am Kirchenportal wird es sich wieder zeigen.'],
+          flucht: ['Chronologia sieht dich lange an. Dann dreht es die Zeit einen Schritt zurück, und du stehst wieder vor dem geschlossenen Portal. Es wird wiederkommen, wenn du bereit bist.'] } }), O('u3domino', 31.4, 17.4),
       O('u3stand0', 10.9, 18.3), O('u3stand1', 14.2, 18.3), O('u3stand2', 17.5, 18.3),
       R('u3tafel', 29.0, 12.9, 'Kreidetafel', ['Der Wochenplan der Plaza, mit bunter Kreide: Am {{w_lunes|lunes}} gibt es frisches Brot, am {{w_martes|martes}} kommt der Fischwagen.', 'Am {{w_miercoles|miércoles}} spielen die Opas Domino, und am {{w_jueves|jueves}} ist Markttag.', 'Ganz unten steht: „Der Rest der Woche? Frag den Kalender!“ Daneben ist eine Schildkröte gemalt.'], 2.2), O('u3kuebel', 15.6, 12.9), O('u3kuebel', 18.6, 13.0), O('u3kuebel', 22.6, 13.0), O('u3topfreihe', 6.7, 19.9), O('u3gartenbank', 22.3, 22.6),
       O('u3kiosk', 26.8, 11.8),
@@ -255,7 +270,11 @@ const ROOMS = {
       R('u3tisch', 12, 9.2, 'Esstisch', ['Ein langer Tisch für die ganze {{w_familia}}. Acht Stühle – und an einem hängt eine Jacke, die dir bekannt vorkommt.', 'Die Jacke von {zw}. Abuela hat sie noch nicht weggeräumt.'], 1.6),
       O('u3bank', 12, 8.2), O('u3bank', 12, 10.7),
       R('kamin', 19.8, 6.6, 'Kamin', ['Im Sommer ist der Kamin kalt. Auf dem Sims stehen Fotos in Silberrahmen.', '[[Estos son]] los primos: Alba und Rubén mit Zahnlücke.'], 2.2),
-      O('sessel', 17.6, 8.8), O('standuhr', 24.6, 7), O('regal2', 9.4, 6.4), O('pflanze2', 1.4, 12),
+      O('sessel', 17.6, 8.8),
+      R('standuhr', 24.6, 7, 'Standuhr', ['Die Standuhr der Großeltern. Abuela sagt, in diesem Haus hat die {{w_hora|hora}} immer geschlagen.', 'Heute Morgen hat sie nicht mehr geschlagen. Das Pendel hängt still.'], 2.6,
+        { u2quest: { quest: 'q3_uhren', flag: 'u3_uhr_standuhr', vorher: ['Die Standuhr der Großeltern. Abuela sagt, in diesem Haus hat die {{w_hora|hora}} immer geschlagen.', 'Heute Morgen hat sie nicht mehr geschlagen. Das Pendel hängt still.'],
+          fund: ['Das Pendel hängt reglos in der Luft. Du beugst dich vor: Der große Zeiger steht auf der drei, der kleine auf der zwölf. [[Son las doce y cuarto.]]', '{{w_y_cuarto|Y cuarto}}: Viertel nach zwölf. Am Gehäuse hängt ein grauer Faden, wie von einem Anzug.', 'Aus dem Uhrenkasten tickt es leise. Rückwärts.'],
+          danach: ['Die Standuhr zeigt {{w_y_cuarto|y cuarto}}: Viertel nach zwölf. Am Gehäuse hängt der graue Faden.'] } }), O('regal2', 9.4, 6.4), O('pflanze2', 1.4, 12),
       O('u3spuele', 13.0, 6.5), O('u3arbeit', 16.3, 6.5), O('u3holzkiste', 22.7, 6.5), O('u3schaukel', 21.7, 9.3), O('u3stiefel', 16.6, 12.6), O('u3waschkorb', 9.8, 12.3), O('u3truhe', 6.4, 12.4),
       R('u3katzenkorb', 22.6, 11.6, 'Katzenkorb', ['Im Korb liegt Pelusa, die Katze, mit drei winzigen Kätzchen.'], 1.4,
         { u2quest: { quest: 'q3_spuren', flag: 'u3_spur_gatito', vorher: ['Pelusa schnurrt. Ein {{w_gatito}} schläft auf dem Rücken, die Pfoten in der Luft.', '{{w_que_adj|¡Qué}} {{w_precioso|precioso}}!'],
@@ -275,10 +294,13 @@ const ROOMS = {
     spawn: { x: 8, y: 10, dir: 'up' }, spawns: { casa: { x: 8, y: 10, dir: 'up' } },
     exit: { x: 8, name: 'Zurück in die Wohnküche', ziel: { szene: 'room', id: 'u3_casa', spawn: 'cuarto' } },
     teppiche: [{ r: [5.4, 7.2, 5.2, 2.4], v: 1 }],
-    deko: [ { k: 'u3zeichnungen', x: 3.0 }, { k: 'u3kalender', x: 12.6, talk: { name: 'Kalender', pages: ['Der Kalender von {zw}. Am {{w_viernes|viernes}} steht: „Heu holen mit Tío Ramiro“. Am {{w_sabado|sábado}}: „Reiten!!!“', 'Der {{w_domingo|domingo}} ist rot eingekreist. Daneben, ganz klein: „Der Mann war wieder da.“'] } }, { k: 'u41_dino', x: 14.8 }, { k: 'u41_landkarte', x: 5.6 } ],
+    deko: [ { k: 'u3zeichnungen', x: 3.0 }, { k: 'u3kalender', x: 12.6, talk: { name: 'Kalender', pages: ['Der Kalender von {zw}. Am {{w_viernes|viernes}} steht: „Heu holen mit Tío Ramiro“. Am {{w_sabado|sábado}}: „Reiten!!!“', 'Der {{w_domingo|domingo}} ist rot eingekreist. Daneben, ganz klein: „Der Mann war wieder da.“', 'Auf der Rückseite hat {zw} einen Tagesplan notiert: „{{w_por_la_manana|Por la mañana}}: Pferd füttern. {{w_por_la_noche|Por la noche}}: Sterne zählen.“', 'Und darunter: „Die {{w_manana|mañana}} beginnt auf der Granja sehr {{w_temprano|temprano}}. Opa steht auf, wenn der Hahn noch schläft. Die {{w_noche|noche}} ist besser: Dann kommt Abuela mit heißer Milch.“'] } }, { k: 'u41_dino', x: 14.8 }, { k: 'u41_landkarte', x: 5.6 } ],
     objects: [
       R('u2bett', 2.4, 7.6, 'Bett', ['Das Bett ist ordentlich gemacht. Zu ordentlich. {zw} macht {z:sein|ihr} Bett nie.', 'Auf dem Kissen liegt eine einzelne rote Rosenblüte.'], 2.6),
-      R('u2schreibtisch', 8, 6, 'Schreibtisch', ['Auf dem Schreibtisch liegen Hefte und Buntstifte. Ein Heft heißt: „Meine {{w_historia}} von Campolindo“.', 'Darunter, in großer Schrift: „Das Leben auf dem Land ist nicht {{w_aburrido}}. Es ist {{w_interesante}}!“'], 1.6),
+      R('u2schreibtisch', 8, 6, 'Schreibtisch', ['Auf dem Schreibtisch liegen Hefte und Buntstifte. Ein Heft heißt: „Meine {{w_historia}} von Campolindo“.', 'Darunter, in großer Schrift: „Das Leben auf dem Land ist nicht {{w_aburrido}}. Es ist {{w_interesante}}!“'], 1.6,
+        { u2quest: { quest: 'q3_uhren', flag: 'u3_uhr_wecker', vorher: ['Auf dem Schreibtisch liegen Hefte und Buntstifte. Ein Heft heißt: „Meine {{w_historia}} von Campolindo“.', 'Darunter, in großer Schrift: „Das Leben auf dem Land ist nicht {{w_aburrido}}. Es ist {{w_interesante}}!“', 'Daneben steht ein kleiner {{w_despertador|despertador}} mit zwei Glocken.'],
+          fund: ['Zwischen den Heften steht ein kleiner {{w_despertador|despertador}} mit zwei Glocken. Er tickt nicht mehr. [[Son las doce y media.]]', '{{w_y_media|Y media}}: halb eins. Auf einem Zettel daneben steht in {zw}s Schrift: „Der Wecker hat mitten in der {{w_noche|noche}} geklingelt. Ich bin aufgestanden. Draußen war alles still, und die Uhr im Dorf hat zurückgezählt.“', 'Darunter: „Alle Uhren zeigen dasselbe, nur jede ein Stück verschoben. Das ist kein Zufall.“'],
+          danach: ['Der {{w_despertador|despertador}} zeigt {{w_y_media|y media}}: halb eins, mitten in der Nacht. Der Zettel liegt noch daneben.'] } }),
       R('u3koffer', 13, 7.6, 'Koffer', ['Der Koffer von {zw}, halb ausgepackt. Ein T-Shirt mit Dino, Socken, ein Wörterbuch.', 'Auf einem Gepäckanhänger steht: „Si encuentras esta maleta: es de {zw}. ¡Gracias!“'], 1.4),
       R('kommode', 13.2, 5.8, 'Kommode', ['Auf der Kommode: ein Foto von dir und {zw}. Ihr seid gleich groß – nein, {zw} ist ein kleines bisschen größer.', 'Daneben ein Zettel: „{name} ist {{w_como_wie}} ich. Nur ein {{w_un_poco}} langsamer beim Frühstück.“'], 2),
       R('u2leer', 8, 5.2, 'Fenster', ['Vom Fenster sieht man die rote Scheune. Der Riegel am Fenster ist offen.', 'Auf dem Fensterbrett: Kratzspuren. Und ein grauer Faden, wie von einem Anzug.'], 2.6, { flachTalk: true }),

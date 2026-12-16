@@ -23,7 +23,8 @@
      "netz_granja",
      "netz_tener",
      "netz_charla",
-     "netz_fechas"
+     "netz_fechas",
+     "netz_hora"
     ]
    },
    {
@@ -54,7 +55,8 @@
      "netz_retrato",
      "netz_tener",
      "netz_charla",
-     "netz_fechas"
+     "netz_fechas",
+     "netz_hora"
     ]
    }
   ]
@@ -122,10 +124,13 @@
   },
   {
    "id": "netz_hora",
-   "titel": "Die Uhrzeit (kommt später)",
+   "titel": "Die Uhrzeit",
    "art": "T",
    "monster": "mon_chronologia",
-   "abschnitte": []
+   "abschnitte": [
+    "b1_u3_acercate",
+    "b1_u3_b"
+   ]
   }
  ],
  "monster": [
@@ -621,11 +626,10 @@
    "implementiert": true,
    "legendaer": true,
    "selten": true,
-   "spaeter": true,
    "basis": {
-    "atk": 15,
-    "def": 14,
-    "lp": 40
+    "atk": 17,
+    "def": 16,
+    "lp": 45
    },
    "angriff": "hält die Zeit an und trifft, bevor du blinzelst",
    "evolutionsart": "wortnetz",
@@ -710,6 +714,39 @@
        0.35
       ],
       "schlaege": 3
+     }
+    ]
+   },
+   "effekte": {
+    "1": [
+     {
+      "typ": "ignoriereSchaedlich",
+      "chance": 0.1
+     }
+    ],
+    "2": [
+     {
+      "typ": "ignoriereSchaedlich",
+      "chance": 0.1
+     },
+     {
+      "typ": "rueckspulen",
+      "chance": 0.2
+     }
+    ],
+    "3": [
+     {
+      "typ": "ignoriereSchaedlich",
+      "chance": 0.1
+     },
+     {
+      "typ": "rueckspulen",
+      "chance": 0.2
+     },
+     {
+      "typ": "heilenNachSerie",
+      "jede": 3,
+      "prozent": 50
      }
     ]
    }
@@ -1726,6 +1763,289 @@
    "hinweis": "invierno – da friert das Innere: in-VIER-no.",
    "raetsel": "Die kälteste Jahreszeit, mit Schnee in den Bergen.",
    "lueckeLoesung": "invierno"
+  },
+  {
+   "id": "w_hora",
+   "es": "la hora",
+   "de": "die Uhrzeit, die Stunde",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhr",
+   "luecke": "La ___ de la comida es a las dos.",
+   "kontext": "Der Moment, den die Uhr anzeigt",
+   "hinweis": "hora – das h ist stumm, gesprochen wird „ora“. Im Englischen heißt es „hour“.",
+   "raetsel": "Eine Stunde hat sechzig Minuten – und so nennt man auch die Uhrzeit."
+  },
+  {
+   "id": "w_reloj",
+   "es": "el reloj",
+   "de": "die Uhr",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhr",
+   "luecke": "El ___ de la iglesia da las doce.",
+   "kontext": "Ein Gerät mit Zeigern oder Ziffern",
+   "hinweis": "reloj – das j klingt wie ein raues ch: „re-LOCH“. Die Betonung liegt auf dem o.",
+   "raetsel": "Du trägst sie am Handgelenk, oder sie hängt am Kirchturm."
+  },
+  {
+   "id": "w_minuto",
+   "es": "el minuto",
+   "de": "die Minute",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhr",
+   "luecke": "Espera un ___, por favor.",
+   "kontext": "Ein ganz kleines Stück Zeit",
+   "hinweis": "minuto – wie „Minute“, nur mit o am Ende. Männlich: el minuto.",
+   "raetsel": "Sechzig davon sind eine Stunde."
+  },
+  {
+   "id": "w_despertador",
+   "es": "el despertador",
+   "de": "der Wecker",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhr",
+   "luecke": "El ___ suena a las siete de la mañana.",
+   "kontext": "Das Gerät, das dich aus dem Schlaf klingelt",
+   "hinweis": "despertar heißt aufwecken – der despertador ist der „Aufwecker“.",
+   "raetsel": "Er klingelt morgens, und man will ihn sofort ausschalten."
+  },
+  {
+   "id": "w_que_hora_es",
+   "es": "¿Qué hora es?",
+   "de": "Wie spät ist es?",
+   "wortnetz": "netz_hora",
+   "gruppe": "frage",
+   "luecke": "¿___ hora es? – Es la una.",
+   "kontext": "Nach der Uhrzeit fragen",
+   "hinweis": "Wörtlich: „Was für eine Stunde ist es?“ Man fragt nach der hora, nicht nach der „Zeit“.",
+   "raetsel": "Diese Frage stellst du, wenn du keine Uhr dabeihast.",
+   "lueckeLoesung": "Qué",
+   "lueckeOptionen": [
+    "Qué",
+    "Cuál",
+    "Cómo",
+    "Dónde"
+   ]
+  },
+  {
+   "id": "w_son_las",
+   "es": "Es la una. / Son las …",
+   "de": "Es ist … Uhr.",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "___ las dos de la tarde.",
+   "kontext": "Die Uhrzeit nennen",
+   "hinweis": "Nur bei eins heißt es es la una. Ab zwei Uhr sind es mehrere Stunden: son las dos, son las tres …",
+   "raetsel": "So beginnt jede Antwort auf „¿Qué hora es?“.",
+   "lueckeLoesung": "Son",
+   "lueckeOptionen": [
+    "Son",
+    "Es",
+    "Está",
+    "Hay"
+   ]
+  },
+  {
+   "id": "w_en_punto",
+   "es": "en punto",
+   "de": "genau, Punkt …",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "Son las nueve ___.",
+   "kontext": "Die volle Stunde, kein bisschen mehr",
+   "hinweis": "en punto = „auf dem Punkt“. Auch „pünktlich“ trägt einen Punkt in sich.",
+   "raetsel": "Wenn der große Zeiger genau oben steht, sagt man es."
+  },
+  {
+   "id": "w_y_cuarto",
+   "es": "y cuarto",
+   "de": "Viertel nach",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "Son las tres ___. (3:15)",
+   "kontext": "Eine Viertelstunde nach der vollen Stunde",
+   "hinweis": "y = und, cuarto = Viertel: „drei und ein Viertel“. Wie ein Viertel Pizza.",
+   "raetsel": "Fünfzehn Minuten nach der vollen Stunde.",
+   "lueckeLoesung": "y cuarto",
+   "lueckeOptionen": [
+    "y cuarto",
+    "menos cuarto",
+    "y media",
+    "en punto"
+   ]
+  },
+  {
+   "id": "w_y_media",
+   "es": "y media",
+   "de": "halb (nach der vollen Stunde)",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "Son las cuatro ___. (4:30)",
+   "kontext": "Eine halbe Stunde nach der vollen Stunde",
+   "hinweis": "Wörtlich: „vier und halb“ – es sind also 4:30. Im Deutschen heißt dasselbe „halb fünf“. Nicht verwechseln!",
+   "raetsel": "Dreißig Minuten nach der vollen Stunde.",
+   "lueckeLoesung": "y media",
+   "lueckeOptionen": [
+    "y media",
+    "y cuarto",
+    "menos cuarto",
+    "en punto"
+   ]
+  },
+  {
+   "id": "w_menos_cuarto",
+   "es": "menos cuarto",
+   "de": "Viertel vor",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "Son las seis ___. (5:45)",
+   "kontext": "Eine Viertelstunde vor der nächsten vollen Stunde",
+   "hinweis": "menos = weniger: „sechs weniger ein Viertel“. Die Uhr zählt rückwärts auf die volle Stunde zu.",
+   "raetsel": "Fünfzehn Minuten, bevor die nächste Stunde beginnt.",
+   "lueckeLoesung": "menos cuarto",
+   "lueckeOptionen": [
+    "menos cuarto",
+    "y cuarto",
+    "y media",
+    "en punto"
+   ]
+  },
+  {
+   "id": "w_a_que_hora",
+   "es": "¿A qué hora …?",
+   "de": "Um wie viel Uhr …?",
+   "wortnetz": "netz_hora",
+   "gruppe": "frage",
+   "luecke": "¿___ sale el tren? – A las ocho.",
+   "kontext": "Nach dem Zeitpunkt eines Ereignisses fragen",
+   "hinweis": "a qué hora = „zu welcher Stunde“. Das a am Anfang gehört dazu.",
+   "raetsel": "So fragst du, wann der Zug abfährt.",
+   "lueckeLoesung": "A qué hora",
+   "lueckeOptionen": [
+    "A qué hora",
+    "Qué hora",
+    "Cuántos años",
+    "De dónde"
+   ]
+  },
+  {
+   "id": "w_a_las",
+   "es": "a las …",
+   "de": "um … Uhr",
+   "wortnetz": "netz_hora",
+   "gruppe": "uhrzeit",
+   "luecke": "El tren sale ___ ocho de la mañana.",
+   "kontext": "Den Zeitpunkt eines Ereignisses nennen",
+   "hinweis": "a las = um. Nur bei eins heißt es a la una (weil es nur „eine“ Stunde ist).",
+   "raetsel": "Mit diesen zwei Wörtern sagst du, wann etwas passiert.",
+   "lueckeLoesung": "a las",
+   "lueckeOptionen": [
+    "a las",
+    "a la",
+    "en las",
+    "por las"
+   ]
+  },
+  {
+   "id": "w_mediodia",
+   "es": "el mediodía",
+   "de": "der Mittag",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "Al ___ el sol está muy alto.",
+   "kontext": "Zwölf Uhr, die Sonne steht ganz oben",
+   "hinweis": "medio = Mitte, día = Tag: die Mitte des Tages.",
+   "raetsel": "Die Mitte des Tages: Dann wird gegessen."
+  },
+  {
+   "id": "w_medianoche",
+   "es": "la medianoche",
+   "de": "die Mitternacht",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "El reloj de la iglesia suena a ___.",
+   "kontext": "Zwölf Uhr in der Nacht",
+   "hinweis": "media = Mitte, noche = Nacht: die Mitte der Nacht. Man sagt a medianoche.",
+   "raetsel": "Dann endet ein Tag und der nächste beginnt."
+  },
+  {
+   "id": "w_manana",
+   "es": "la mañana",
+   "de": "der Morgen, der Vormittag",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "A las siete de la ___ suena el despertador.",
+   "kontext": "Die ersten Stunden des Tages",
+   "hinweis": "la mañana = der Morgen. Ohne Artikel bedeutet mañana „morgen“, also den nächsten Morgen.",
+   "raetsel": "Dann steht man auf und frühstückt."
+  },
+  {
+   "id": "w_noche",
+   "es": "la noche",
+   "de": "die Nacht, der Abend",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "La luna brilla en la ___.",
+   "kontext": "Wenn es dunkel ist",
+   "hinweis": "noche – wie in „Nocturne“, dem Nachtstück in der Musik.",
+   "raetsel": "Dann sind die Sterne zu sehen."
+  },
+  {
+   "id": "w_por_la_manana",
+   "es": "por la mañana",
+   "de": "morgens, vormittags",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "___ tomo leche con cereales.",
+   "kontext": "Jeden Morgen",
+   "hinweis": "por la mañana, por la tarde, por la noche – drei Tageszeiten, drei Mal por la.",
+   "raetsel": "So sagst du, was du jeden Morgen tust.",
+   "lueckeLoesung": "Por la mañana",
+   "lueckeOptionen": [
+    "Por la mañana",
+    "Por la noche",
+    "Por la tarde",
+    "A la mañana"
+   ]
+  },
+  {
+   "id": "w_por_la_noche",
+   "es": "por la noche",
+   "de": "nachts, abends",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "___ las estrellas brillan en el cielo.",
+   "kontext": "Wenn es dunkel ist",
+   "hinweis": "por la noche = nachts oder abends. Dazu passt por la mañana.",
+   "raetsel": "So sagst du, was nachts geschieht.",
+   "lueckeLoesung": "Por la noche",
+   "lueckeOptionen": [
+    "Por la noche",
+    "Por la mañana",
+    "Por la tarde",
+    "A la noche"
+   ]
+  },
+  {
+   "id": "w_temprano",
+   "es": "temprano",
+   "de": "früh",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "Mi abuelo se levanta muy ___.",
+   "kontext": "Lange vor der Zeit",
+   "hinweis": "temprano ist das Gegenteil von tarde (spät). Wie bei Frühaufsteher und Langschläfer.",
+   "raetsel": "Das Gegenteil von spät."
+  },
+  {
+   "id": "w_puntual",
+   "es": "puntual",
+   "de": "pünktlich",
+   "wortnetz": "netz_hora",
+   "gruppe": "tageszeit",
+   "luecke": "Mi abuela siempre llega ___ a la cena: ni un minuto tarde.",
+   "kontext": "Genau zur richtigen Zeit",
+   "hinweis": "puntual – wie „punktuell“: auf den Punkt genau.",
+   "raetsel": "Wer es ist, kommt weder zu früh noch zu spät."
   }
  ],
  "monsterAlias": {

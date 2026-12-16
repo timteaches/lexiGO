@@ -200,12 +200,13 @@ FX.ausweichen = function (BB) {
   if (!r && F.blind > 0 && z() < (F.blindV || 0.5)) { r = true; M.blindMiss = true; }
   if (r) { M.doppel = 0; return r; }
   if (M.doppel) { teile.push(tx(t.kDoppel, { monster: name(BB) })); fl(BB, t.fDoppel, 'fx-biss', 'ally', 700); pt('biss', 'ally', 380); }
+  const ign = () => !!(FX.ignoriert && FX.ignoriert(BB, teile, 560));   // 4.5: Zeitschild (Chronologia)
   const vb = hat(F.eff, 'verbrennen');
-  if (vb && !A.brand && z() < vb.chance) { A.brand = true; A.brandProzent = vb.prozentProRunde || 5; teile.push(tx(t.kVerbrannt, { monster: aname(BB) })); fl(BB, t.fBrand, 'fx-brand', 'ally', 520); pt('brand', 'ally', 480); }
+  if (vb && !A.brand && z() < vb.chance && !ign()) { A.brand = true; A.brandProzent = vb.prozentProRunde || 5; teile.push(tx(t.kVerbrannt, { monster: aname(BB) })); fl(BB, t.fBrand, 'fx-brand', 'ally', 520); pt('brand', 'ally', 480); }
   const g = hat(F.eff, 'gift');
-  if (g && z() < g.chance) { A.gift.push({ r: g.runden, p: g.prozent }); teile.push(tx(A.gift.length > 1 ? t.kGiftMehr : t.kGift, { monster: aname(BB), n: A.gift.length })); fl(BB, t.fGift, 'fx-gift', 'ally', 600); pt('gift', 'ally', 560); }
+  if (g && z() < g.chance && !ign()) { A.gift.push({ r: g.runden, p: g.prozent }); teile.push(tx(A.gift.length > 1 ? t.kGiftMehr : t.kGift, { monster: aname(BB), n: A.gift.length })); fl(BB, t.fGift, 'fx-gift', 'ally', 600); pt('gift', 'ally', 560); }
   const b = hat(F.eff, 'blindheit');
-  if (b && z() < b.chance) { A.blind = Math.max(A.blind, b.zuege || 2); A.blindV = b.verfehlen || 0.5; teile.push(tx(t.kBlind, { monster: aname(BB) })); fl(BB, t.fBlind, 'fx-blind', 'ally', 680); pt('blind', 'ally', 640); }
+  if (b && z() < b.chance && !ign()) { A.blind = Math.max(A.blind, b.zuege || 2); A.blindV = b.verfehlen || 0.5; teile.push(tx(t.kBlind, { monster: aname(BB) })); fl(BB, t.fBlind, 'fx-blind', 'ally', 680); pt('blind', 'ally', 640); }
   const hl = hat(F.eff, 'heilen');
   if (hl && F.verlust > 0 && BB.foe.lp < BB.foe.lpMax) { const n = Math.min(BB.foe.lpMax - BB.foe.lp, Math.max(1, Math.round(F.verlust * hl.prozent / 100))); BB.foe.lp += n; teile.push(tx(t.kHeilen, { monster: name(BB), n })); fl(BB, '+' + n + ' LP', 'fx-heil', 'foe', 300); pt('heilen', 'foe', 300); }
   if (F.runde > 1 && hat(F.eff, 'atkProRunde')) teile.push(tx(t.kStaerker, { monster: name(BB), p: Math.round(hat(F.eff, 'atkProRunde').prozent * (F.runde - 1)) }));

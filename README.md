@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.4
+# lexiGÓ – Welt 1 · Version 4.5
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -25,8 +25,14 @@ Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localh
 | `daten/` | Lernstoff, Dialoge, Aufträge, Lernlogik (JSON) |
 | `grafik/monster/` | Monster-Sprites |
 | `audio/` | Musik und Klänge |
-| `fonts/` | Tiny5 (SIL OFL) |
+| `fonts/` | Tiny5 und Caveat (SIL OFL) |
 | `werkzeuge/` | Python-Hilfsskripte (werden vom Spiel nicht geladen): `monster_44.py` schneidet Monster-Bögen zu Sprites |
+
+## Neu in 4.5
+
+- **Legendäre Monster** (Prepositum = Raum, Chronologia = Zeit): Vollbild-Auftritt, Aura und Angriffe mit Rissen über den ganzen Bildschirm, Sog, Uhren, Glitch, Ortswörtern. Immer mit `audio/legende.mp3`. Abschaltbar mit `#aus-legende`.
+- **Chronologia in Unidad 3**: Questreihe (Chelo → Jordi → Eusebio → Kirchenportal), 20 Uhrzeit-Wörter, Basiswerte 17/16/45, Evo-Effekte Zeitschild (10 % schädliche Effekte ignorieren), Rückspulen (20 % letzten Schaden und schädliche Effekte rückgängig), Zeitsegen (jede 3. richtige Antwort in Folge heilt 50 % der zuletzt verlorenen LP).
+- **Stiermann** als Mantel-Variante, **Postkarten** neu gemalt (Fotokarte, Luftpost-Rückseite, Schreibschrift Caveat), Mappe als Polaroids.
 
 ## Neu in 4.4
 

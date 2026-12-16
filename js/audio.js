@@ -326,6 +326,7 @@ function verkabeln() {
       const ok = sicher('Legende', () => {
         if (scene.foe) scene.foe.setAlpha(0);
         const tr = A.treffer.legende != null ? A.treffer.legende : 0.71;
+        if (LX.Legende && LX.Legende.auftritt) sicher('Legende-Film', () => LX.Legende.auftritt(scene, art, tr));   // 4.5: Vorspiel, Risse, Glitch auf dem Schlag
         scene.cameras.main.fadeIn(Math.max(200, Math.round((tr - CFG.landung) * 1000)), 8, 4, 20);
         A.auftrittLegende(scene,
           () => { if (scene.sys && scene.sys.isActive()) o.call(K, scene); },
@@ -372,10 +373,11 @@ function kampfSzeneVerkabeln(scene) {
   }
   const AA = LX.AngriffAnim;
   if (AA && AA.spiele && !AA.spiele.__ton) {
-    const o = AA.spiele; AA.spiele = function () { const h = o.apply(this, arguments), marke = A._angriff;
+    const o = AA.spiele; AA.spiele = function () { const h = o.apply(this, arguments), marke = A._angriff, opt = arguments[1], leg = legendaer(opt && opt.angreiferInfo && opt.angreiferInfo.art);
       sicher('Punch planen', () => { const pl = h && h.plan; if (!pl || typeof h.tick !== 'function' || !marke) return; marke.geplant = true;
         const tr = (pl.treffer && pl.treffer.length ? pl.treffer : [pl.schaden]).slice(), tick = h.tick; let los = false;
-        h.tick = function () { if (!los) { los = true; sicher('Punch', () => A.punch(tr)); } return tick.apply(this, arguments); }; });
+        // 4.5: legendäre Monster – der Ton schwillt an und schlägt beim ersten Treffer ein (legende.mp3), weitere Treffer klingen wie sonst
+        h.tick = function () { if (!los) { los = true; sicher('Punch', () => { if (leg && A.puffer.legende && ctx) { const t0 = jetzt(); A.spiele('legende', { treffenUm: t0 + tr[0] / 1000, pegel: 0.9 }); A.punch(tr.slice(1).map(x => x)); } else A.punch(tr); }); } return tick.apply(this, arguments); }; });
       return h; }; AA.spiele.__ton = true;
   }
   if (BS && !BS.prototype.wechselFoe.__ton) {

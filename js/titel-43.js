@@ -43,7 +43,7 @@ box.innerHTML = `
   </div>
 </div>
 <p class="ti-ton" aria-hidden="true">Tippen für Musik</p>
-<p class="ti-ver">v4.4</p>`;
+<p class="ti-ver">v4.5</p>`;
 document.body.appendChild(box);
 document.body.classList.add('ti-offen');
 

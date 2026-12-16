@@ -91,6 +91,7 @@ S.KARTEN = KARTEN; S.DOKS = DOKS;
 /* ---------- Bilder (Vorderseiten, Briefmarke, Siegel) ---------- */
 const A = LX.Art;
 function motiv(name) {
+  if (A.PK) { const u = A.PK.motiv(name); if (u) return u; }
   const W = 160, H = 100, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   const r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }, E = (x, y, rx, ry, col) => A.ell(g, x, y, rx, ry, col);
   const himmel = name === 'abend' ? ['#ffb36a', '#ffd89a', '#ffeccb'] : name === 'dorf' ? ['#3a4a7a', '#6a6a9a', '#9a8aa8'] : ['#7fc6ee', '#a8daf2', '#d2eef8'];
@@ -114,6 +115,7 @@ function motiv(name) {
   return c.toDataURL();
 }
 function marke() {
+  if (A.PK) return A.PK.marke();
   const c = document.createElement('canvas'); c.width = 22; c.height = 26; const g = c.getContext('2d'), r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   r(0, 0, 22, 26, '#ffffff'); for (let k = 0; k < 22; k += 3) { g.clearRect(k, 0, 1, 1); g.clearRect(k, 25, 1, 1); } for (let k = 0; k < 26; k += 3) { g.clearRect(0, k, 1, 1); g.clearRect(21, k, 1, 1); }
   r(2, 2, 18, 22, '#e8c86a'); r(3, 14, 16, 9, '#7cc35a'); A.ell(g, 11, 9, 4, 4, '#fff2b0'); r(6, 12, 9, 4, '#6e3e22'); r(5, 9, 3, 4, '#6e3e22'); r(6, 16, 1, 3, '#4a2814'); r(13, 16, 1, 3, '#4a2814'); A.drawText(g, '25', 13, 3, '#b8402e');
@@ -134,7 +136,7 @@ function dokMini(art) {
   if (art === 'rose') { r(0, 0, 64, 40, '#2a2430'); for (let k = 0; k < 26; k++) r(18 + k, 26 - Math.round(k * 0.2), 1, 1, '#3f8f3c'); A.ell(g, 46, 19, 6, 5, '#a81c30'); A.ell(g, 45, 18, 4, 3, '#c8243a'); r(44, 16, 2, 2, '#ff6a7a'); }
   return c.toDataURL();
 }
-function maskeBild() { const c = document.createElement('canvas'); c.width = 16; c.height = 28; const g = c.getContext('2d'); if (A.u3Maske) g.drawImage(A.u3Maske(), 0, 0, 16, 28, 0, 0, 16, 28); return c.toDataURL(); }
+function maskeBild() { if (A.PK && A.u3Maske) { const u = A.PK.kritzelMaske(); if (u) return u; } const c = document.createElement('canvas'); c.width = 16; c.height = 28; const g = c.getContext('2d'); if (A.u3Maske) g.drawImage(A.u3Maske(), 0, 0, 16, 28, 0, 0, 16, 28); return c.toDataURL(); }
 
 /* ---------- Oberfläche: Karte, Dokument, Mappe, Frage ---------- */
 let ov = null;
@@ -167,12 +169,15 @@ S._aktion = (a, b) => {
 // Postkarte: Vorderseite (Motiv) und Rückseite (Text, Briefmarke, Stempel, Adresse); antippen = umdrehen
 S.karte = function (id, fertig, ausMappe) {
   const K = KARTEN[id]; if (!K) { if (fertig) fertig(); return; }
-  const rueck = `<div class="sy-text${K.leer ? ' sy-leer' : ''}">${K.text.map(t => `<p>${verblasst(tx(t))}</p>`).join('')}<p class="sy-gruss">${verblasst(tx(K.gruss))}</p>${K.maske ? `<img class="sy-maske" src="${maskeBild()}" alt="Zeichnung einer Maske mit Hörnern">` : ''}</div>
-    <div class="sy-rechts"><img class="sy-marke" src="${marke()}" alt=""><div class="sy-poststempel">${verblasst(tx(K.datum))}</div>
-    <div class="sy-adresse"><span>Para:</span><b>${esc(tx('{name}'))}</b><span>Casa de ${esc(tx('{name}'))}</span><span>Calle del Sol</span><span>Villapalabra</span></div></div>`;
-  S._zeigen(`<div class="sy-titel">${esc(tx(K.titel))}</div><div class="sy-karte" data-sy="drehen" title="${T.umdrehen}"><div class="sy-seite sy-vorn"><img src="${motiv(K.motiv)}" alt="${esc(tx(K.titel))}"></div><div class="sy-seite sy-hinten-s">${rueck}</div></div><div class="sy-tipp">Tippe auf die Karte, um sie umzudrehen.</div>`,
+  const ring = (K.leer ? 'CAMPO\u00b7LINDO\u00b7 CORREOS \u00b7' : 'CAMPOLINDO \u00b7 CORREOS \u00b7 CAMPOLINDO \u00b7'), sid = 'sy-ring-' + id;
+  const stempel = `<div class="sy-poststempel${K.leer ? ' sy-poststempel-leer' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${sid}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="9.5" letter-spacing="1.6" fill="currentColor"><textPath href="#${sid}" startOffset="0">${ring}</textPath></text></svg><span>${verblasst(tx(K.datum))}</span><i class="sy-wellen"></i></div>`;
+  const rueck = `<div class="sy-luftrand"></div><div class="sy-kopf"><b>TARJETA POSTAL</b><small>CORREO A\u00c9REO \u00b7 PAR AVION</small></div>
+    <div class="sy-text${K.leer ? ' sy-leer' : ''}">${K.text.map(t => `<p>${verblasst(tx(t))}</p>`).join('')}<p class="sy-gruss">${verblasst(tx(K.gruss))}</p>${K.maske ? `<img class="sy-maske" src="${maskeBild()}" alt="Zeichnung einer Maske mit H\u00f6rnern">` : ''}</div>
+    <div class="sy-rechts"><div class="sy-marken"><img class="sy-marke" src="${marke()}" alt="">${stempel}</div>
+    <div class="sy-adresse"><span class="sy-para">Para:</span><b>${esc(tx('{name}'))}</b><span>Casa de ${esc(tx('{name}'))}</span><span>Calle del Sol</span><span>Villapalabra</span></div></div>`;
+  S._zeigen(`<div class="sy-titel">${esc(tx(K.titel))}</div><div class="sy-karte sy-k-${id}" data-sy="drehen" title="${T.umdrehen}"><div class="sy-seite sy-vorn"><img src="${motiv(K.motiv)}" alt="${esc(tx(K.titel))}"><i class="sy-glanz"></i></div><div class="sy-seite sy-hinten-s">${rueck}</div></div><div class="sy-tipp">Tippe auf die Karte, um sie umzudrehen.</div>`,
     [['drehen', T.umdrehen], ausMappe ? ['mappe', 'Zur Mappe'] : null, ['zu', T.schliessen, true]].filter(Boolean), 'zu', fertig);
-  if (!ausMappe) setTimeout(() => { const k = ov.querySelector('.sy-karte'); if (k && !k.classList.contains('sy-hinten')) k.classList.add('sy-hinten'); }, 1700);
+  if (!ausMappe) setTimeout(() => { const k = ov.querySelector('.sy-karte'); if (k && !k.classList.contains('sy-hinten')) k.classList.add('sy-hinten'); }, 2100);
 };
 S.dokument = function (id, fertig, ausMappe) {
   const D = DOKS[id]; if (!D) { if (fertig) fertig(); return; }
@@ -193,7 +198,7 @@ S.dokument = function (id, fertig, ausMappe) {
 // Sammelmappe
 S.mappe = function () {
   const ks = Object.keys(KARTEN).filter(k => hat('karten', k)), ds = Object.keys(DOKS).filter(k => hat('dokumente', k));
-  const eintrag = (a, id, titel, bild) => `<button class="sy-eintrag" data-sy="${a}:${id}"><span class="sy-mini${bild ? '' : ' sy-mini-dok'}">${bild ? `<img src="${bild}" alt="">` : '✉'}</span><span>${esc(tx(titel))}</span></button>`;
+  const eintrag = (a, id, titel, bild) => `<button class="sy-eintrag sy-e-${a}" data-sy="${a}:${id}"><span class="sy-mini${bild ? '' : ' sy-mini-dok'}">${bild ? `<img src="${bild}" alt="">` : '✉'}</span><span>${esc(tx(titel))}</span></button>`;
   const liste = ks.map(k => eintrag('k', k, KARTEN[k].titel, motiv(KARTEN[k].motiv))).concat(ds.map(d => eintrag('d', d, DOKS[d].titel, dokMini(DOKS[d].art)))).join('');
   S._zeigen(`<div class="sy-titel">${esc(T.mappe)}</div><div class="sy-mappe">${liste || `<p class="sy-leer-t">${esc(T.mappeLeer)}</p>`}</div>`, [['zu', T.schliessen, true]], 'zu');
 };

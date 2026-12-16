@@ -106,7 +106,7 @@ const Z = LX.Zug = {
   maske(scene, Zd, fertig) {
     sicher('Maske', () => {
       setFlag('u3Maske'); if (LX.Art.u3Texturen) LX.Art.u3Texturen(scene);
-      const x = tp(Zd.halt + 9.5), y = tp(Zd.tuer[1] - 0.6), m = scene.add.image(x, y, 'u3maske', 0).setOrigin(0.5, 1).setDepth(y).setAlpha(0);
+      const x = tp(Zd.halt + 8.4), y = tp(Zd.tuer[1] - 0.6), m = scene.add.image(x, y, 'u3maske', 0).setOrigin(0.5, 1).setDepth(y).setAlpha(0);
       const sh = scene.add.image(x, y - 1, 'misc', 'shadow').setDepth(1).setAlpha(0);
       camZu(scene, x - 40, y - 20, 900);
       scene.tweens.add({ targets: [m, sh], alpha: 1, duration: 600, delay: 300 });
