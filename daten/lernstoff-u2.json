@@ -153,7 +153,21 @@
  "monster": [
   {
    "id": "mon_casaki",
-   "effekte": {"2": [{"typ": "cleanse", "chance": 0.3}], "3": [{"typ": "cleanse", "chance": 0.5, "bonus": 1.5}]},
+   "effekte": {
+    "2": [
+     {
+      "typ": "cleanse",
+      "chance": 0.3
+     }
+    ],
+    "3": [
+     {
+      "typ": "cleanse",
+      "chance": 0.5,
+      "bonus": 1.5
+     }
+    ]
+   },
    "name": "Casaki",
    "sprite": "casaki",
    "wortnetz": "netz_casa",
@@ -226,7 +240,24 @@
   },
   {
    "id": "mon_habitacioninja",
-   "effekte": {"2": [{"typ": "blindheit", "chance": 0.2, "zuege": 2, "verfehlen": 0.5}], "3": [{"typ": "blindheit", "chance": 0.3, "zuege": 2, "verfehlen": 0.5}]},
+   "effekte": {
+    "2": [
+     {
+      "typ": "blindheit",
+      "chance": 0.2,
+      "zuege": 2,
+      "verfehlen": 0.5
+     }
+    ],
+    "3": [
+     {
+      "typ": "blindheit",
+      "chance": 0.3,
+      "zuege": 2,
+      "verfehlen": 0.5
+     }
+    ]
+   },
    "name": "Habitacióninja",
    "sprite": "habitacioninja",
    "wortnetz": "netz_moebel",
@@ -379,11 +410,46 @@
     ]
    },
    "legendaer": true,
-   "betaeuben": 0.05
+   "betaeuben": 0.05,
+   "effekte": {
+    "2": [
+     {
+      "typ": "zuordnungStun",
+      "garantie": 3
+     }
+    ],
+    "3": [
+     {
+      "typ": "zuordnungStun",
+      "garantie": 3
+     },
+     {
+      "typ": "werteProRichtig",
+      "prozent": 3
+     }
+    ]
+   }
   },
   {
    "id": "mon_hobbee",
-   "effekte": {"2": [{"typ": "gift", "chance": 0.3, "runden": 2, "prozent": 3}], "3": [{"typ": "gift", "chance": 0.5, "runden": 3, "prozent": 3}]},
+   "effekte": {
+    "2": [
+     {
+      "typ": "gift",
+      "chance": 0.3,
+      "runden": 2,
+      "prozent": 3
+     }
+    ],
+    "3": [
+     {
+      "typ": "gift",
+      "chance": 0.5,
+      "runden": 3,
+      "prozent": 3
+     }
+    ]
+   },
    "name": "Hobbee",
    "sprite": "hobbee",
    "wortnetz": "netz_tarde",

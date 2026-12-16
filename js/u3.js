@@ -36,6 +36,7 @@ const U = LX.U3 = {
     (L.lehrwerke || []).forEach(lw => (lw.baende || []).forEach(bd => { const i = bd.einheiten.findIndex(e => e.id === N.einheit.id);
       if (i >= 0) bd.einheiten[i] = Object.assign({}, bd.einheiten[i], N.einheit); else if (bd.id === 'apuntate_b1') bd.einheiten.push(N.einheit); }));
     (N.wortnetze || []).forEach(n => { if (!has(L.wortnetze, n.id)) L.wortnetze.push(n); });
+    L.monsterAlias = Object.assign({}, L.monsterAlias || {}, N.monsterAlias || {});   // 4.4: Platzhalter-Monster aus 4.0 → neue Namen
     (N.monster || []).forEach(m => { if (!has(L.monster, m.id)) L.monster.push(m); });
     (N.woerter || []).forEach(w => { if (!has(L.woerter, w.id)) L.woerter.push(w); else console.warn('U3: Wort-ID schon vorhanden', w.id); });
     const LL = d.lernlogik || {}, E = (LL.unidad3 || {}).ergaenzung || {};

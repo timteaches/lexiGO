@@ -12,7 +12,7 @@
 (function () {
 const VORGABE = {
   uebersicht: 'Alle Monster', uebersichtSub: 'Tippe auf ein Monster', zurueckDetail: 'Zurück zum Monster',
-  einheit1: 'Unidad 1 · Villapalabra', einheit2: 'Unidad 2 · En mi casa', einheitAnzahl: '{a} / {b}',
+  einheit1: 'Unidad 1 · Villapalabra', einheit2: 'Unidad 2 · En mi casa', einheit3: 'Unidad 3 · Mi familia', einheit4: 'Kommt später', spaeter: 'Kommt später', einheitAnzahl: '{a} / {b}',
   tabs: { evo: 'Entwicklung', netz: 'Wortnetz', werte: 'Werte' },
   stufeVon: 'Stufe {a} von {b}', xpZeile: '{a} / {b} XP', xpBis: 'noch {n} XP bis Level {l}',
   netzEntdeckt: 'entdeckt', netzKraft: 'Wortkraft', netzKraftSub: 'wächst, wenn du im Dojo übst', netzBoxen: 'Leitner-Boxen',
@@ -55,7 +55,9 @@ const SB = LX.Sammelbuch = {
   arten() { return LS().raw.monster.filter(m => m.implementiert); },
   eintrag(art) { return SP().team().find(e => e.art === art) || null; },
   nr(art) { return String(this.arten().findIndex(m => m.id === art) + 1).padStart(2, '0'); },
-  einheit(art) { const U2 = LX.U2, l = (LX.Lernlogik && LX.Lernlogik.unidad2 && LX.Lernlogik.unidad2.monster) || []; return U2 && U2.an && U2.an() && l.includes(art) ? 2 : 1; },
+  // 4.4: Unidad 3 und Monster, die noch nirgends zu treffen sind (Lernstoff: spaeter)
+  einheit(art) { const m = LS().monster(art) || {}; if (m.spaeter && !MO().gefangen(art)) return 4; const l3 = (LX.Lernlogik && LX.Lernlogik.unidad3 && LX.Lernlogik.unidad3.monster) || []; if (l3.includes(art)) return 3; return this.einheit12(art); },
+  einheit12(art) { const U2 = LX.U2, l = (LX.Lernlogik && LX.Lernlogik.unidad2 && LX.Lernlogik.unidad2.monster) || []; return U2 && U2.an && U2.an() && l.includes(art) ? 2 : 1; },
 
   open(art) {
     this.bind(); this.offen = true; $('monsters').hidden = false; this.ansicht = 'detail';
@@ -75,22 +77,23 @@ const SB = LX.Sammelbuch = {
   },
   renderKopf() {
     const T = SB_T(), arten = this.arten(), team = SP().team();
-    const gef = arten.filter(m => MO().gefangen(m.id)).length, faenge = team.reduce((s, e) => s + (e.gefangenGesamt || 1), 0);
+    const zaehlt = arten.filter(m => !m.spaeter || MO().gefangen(m.id)), gef = zaehlt.filter(m => MO().gefangen(m.id)).length, faenge = team.reduce((s, e) => s + (e.gefangenGesamt || 1), 0);
     const bereit = team.filter(e => { try { return MO().evoStatus(e.uid).moeglich; } catch (x) { return false; } }).length;
-    $('mbProg').textContent = tx(T.fortschritt, { a: gef, b: arten.length });
-    $('mbProgBar').style.width = pct(gef, arten.length) + '%';
+    $('mbProg').textContent = tx(T.fortschritt, { a: gef, b: zaehlt.length });
+    $('mbProgBar').style.width = pct(gef, zaehlt.length) + '%';
     $('mbMeta').innerHTML = `<span>${esc(tx(T.faenge, { n: faenge }))}</span>` + (bereit ? `<span class="bk-evo-n">${esc(tx(T.evoBereit, { n: bereit }))}</span>` : '');
     const gb = $('mbGridBtn'); gb.classList.toggle('on', this.ansicht === 'grid'); gb.setAttribute('aria-label', this.ansicht === 'grid' ? T.zurueckDetail : T.uebersicht); gb.setAttribute('aria-pressed', this.ansicht === 'grid' ? 'true' : 'false');
   },
 
   /* ---------- Übersicht aller Monster ---------- */
   renderGrid() {
-    const T = SB_T(), bg = SP().begleiter(), arten = this.arten(), gruppen = [1, 2].map(n => ({ n, arten: arten.filter(m => this.einheit(m.id) === n) })).filter(g => g.arten.length);
+    const T = SB_T(), bg = SP().begleiter(), arten = this.arten(), gruppen = [1, 2, 3, 4].map(n => ({ n, arten: arten.filter(m => this.einheit(m.id) === n) })).filter(g => g.arten.length);
     const kachel = m => {
       const e = this.eintrag(m.id), w = e && MO().werte(e.uid), max = MO().maxStufe(m.id), evo = e && MO().evoStatus(e.uid);
       const pips = Array.from({ length: max }, (_, i) => `<i class="${e && i < w.stufe ? 'on' : ''}"></i>`).join('');
       let unten;
       if (e) unten = `<span class="bk-lvchip">${esc(T.lv)} ${w.level}</span><span class="bk-pips">${pips}</span>`;
+      else if (m.spaeter) unten = `<span class="bk-lvchip">${esc(T.spaeter)}</span>`;
       else { const wo = MO().woerter(m.id), f = MO().fangSchwelle(m.id); unten = `<span class="bk-fangbar"><i style="width:${pct(wo.gefunden, f)}%"></i></span>`; }
       const badges = (m.legendaer && e ? `<b class="bk-b-leg" title="${esc(T.legendaer)}"><b class="bk-krone mini"></b></b>` : '') + (e && bg && bg.uid === e.uid ? `<b class="bk-stern" title="${esc(T.begleiter)}"></b>` : '') + (evo && evo.moeglich ? `<b class="bk-b-evo">${esc(T.bereit)}</b>` : '') + (e && e.material ? `<b class="bk-b-mat"><i></i>${e.material}</b>` : '');
       return `<button class="bk-tile${e ? '' : ' leer'}${m.id === this.sel ? ' sel' : ''}" style="${farben(m.id, !!e)}" data-art="${esc(m.id)}" aria-label="${esc(e ? m.name : T.unbekannt)}">
@@ -100,7 +103,7 @@ const SB = LX.Sammelbuch = {
     $('mbBody').className = 'bk-body grid';
     $('mbBody').innerHTML = `<div class="bk-gridwrap" id="mbGrid">${gruppen.map(g => {
       const n = g.arten.filter(m => MO().gefangen(m.id)).length;
-      return `<section class="bk-gsec"><h3><span>${esc(g.n === 2 ? T.einheit2 : T.einheit1)}</span><small>${esc(tx(T.einheitAnzahl, { a: n, b: g.arten.length }))}</small></h3><div class="bk-grid">${g.arten.map(kachel).join('')}</div></section>`;
+      return `<section class="bk-gsec"><h3><span>${esc(T['einheit' + g.n])}</span>${g.n === 4 ? '' : `<small>${esc(tx(T.einheitAnzahl, { a: n, b: g.arten.length }))}</small>`}</h3><div class="bk-grid">${g.arten.map(kachel).join('')}</div></section>`;
     }).join('')}<p class="bk-gridhint">${esc(T.uebersichtSub)}</p></div>`;
     $('mbBody').querySelectorAll('canvas[data-spr]').forEach((cv, i) => this.sprite(cv, cv.dataset.spr, +cv.dataset.st, !!cv.dataset.schatten, i * 1.7));
     const s = $('mbBody').querySelector('.bk-tile.sel'); if (s) { try { s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest' }); } catch (x) {} }
@@ -122,7 +125,7 @@ const SB = LX.Sammelbuch = {
     } else {
       const wo = MO().woerter(m.id), f = MO().fangSchwelle(m.id);
       unten = `<div class="bk-lvrow"><span class="bk-lv leer"><small>${esc(T.lv)}</small>?</span>
-          <div class="bk-xp"><div class="bk-xpbar fang"><i style="width:${pct(wo.gefunden, f)}%"></i></div><span>${Math.min(wo.gefunden, f)} / ${f} ${esc(T.fangKurz)}</span></div></div>
+          <div class="bk-xp"><div class="bk-xpbar fang"><i style="width:${m.spaeter ? 0 : pct(wo.gefunden, f)}%"></i></div><span>${m.spaeter ? esc(T.spaeter) : `${Math.min(wo.gefunden, f)} / ${f} ${esc(T.fangKurz)}`}</span></div></div>
         <div class="bk-tags"><span class="bk-tag">${esc(T.ungefangen)}</span>${m.legendaer ? `<span class="bk-tag leg"><b class="bk-krone mini"></b>${esc(T.legendaer)}</span>` : m.selten ? `<span class="bk-tag gold">${esc(T.selten)}</span>` : ''}</div>`;
     }
     const motes = Array.from({ length: 9 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 92 + 4}%;--d:${(i * 0.9).toFixed(1)}s;--s:${5 + (i % 3) * 1.5}s"></i>`).join('');
@@ -165,8 +168,8 @@ const SB = LX.Sammelbuch = {
     const T = SB_T(), wo = MO().woerter(m.id), f = MO().fangSchwelle(m.id), hw = (U().hinweis || {})[m.id] || (T.hinweis || {})[m.id] || '', ok = wo.gefunden >= f, max = MO().maxStufe(m.id);
     let kette = ''; for (let s = 1; s <= max; s++) { if (s > 1) kette += `<span class="bk-pfeil"><i></i></span>`; kette += `<span class="bk-st lock"><span class="bk-st-c"><canvas data-spr="${esc(m.id)}" data-st="${s}" data-schatten="1" data-still="1"></canvas></span><small>${esc(tx(T.stufe, { n: s }))}</small></span>`; }
     return `<div class="bk-card bk-hinw"><h4><b class="bk-ico lupe"></b>${esc(T.fangTitel)}</h4><p>${esc(tx(hw, { n: MO().erscheintAb(m.id), f, g: wo.gesamt }))}</p></div>
-      <div class="bk-card${ok ? ' ok' : ''}"><h4><b class="bk-ico wort"></b>${esc(T.fangWoerter)}<span class="bk-num">${Math.min(wo.gefunden, f)} / ${f}</span></h4>
-        <div class="bk-bar"><i style="width:${pct(wo.gefunden, f)}%"></i></div>${ok ? `<p class="bk-ok">${esc(T.fangBereit)}</p>` : ''}</div>
+      ${m.spaeter ? '' : `<div class="bk-card${ok ? ' ok' : ''}"><h4><b class="bk-ico wort"></b>${esc(T.fangWoerter)}<span class="bk-num">${Math.min(wo.gefunden, f)} / ${f}</span></h4>
+        <div class="bk-bar"><i style="width:${pct(wo.gefunden, f)}%"></i></div>${ok ? `<p class="bk-ok">${esc(T.fangBereit)}</p>` : ''}</div>`}
       <div class="bk-chain dim">${kette}</div>${LX.Effekte ? LX.Effekte.faehigkeitenHtml(m.id, 0) : ''}`;
   },
 

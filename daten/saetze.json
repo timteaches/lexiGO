@@ -403,6 +403,36 @@
    "wort": "w_puerta",
    "es": "La puerta de la casa es azul.",
    "de": "Die Haustür ist blau."
+  },
+  {
+   "id": "s68",
+   "wort": "w_lunes",
+   "es": "Hoy es lunes y hay clase.",
+   "de": "Heute ist Montag und es ist Unterricht."
+  },
+  {
+   "id": "s69",
+   "wort": "w_sabado",
+   "es": "El sábado no hay clase.",
+   "de": "Am Samstag ist kein Unterricht."
+  },
+  {
+   "id": "s70",
+   "wort": "w_domingo",
+   "es": "El domingo estoy en casa.",
+   "de": "Am Sonntag bin ich zu Hause."
+  },
+  {
+   "id": "s71",
+   "wort": "w_verano",
+   "es": "En verano estoy en la granja.",
+   "de": "Im Sommer bin ich auf dem Bauernhof."
+  },
+  {
+   "id": "s72",
+   "wort": "w_invierno",
+   "es": "En invierno leo en mi habitación.",
+   "de": "Im Winter lese ich in meinem Zimmer."
   }
  ]
 }

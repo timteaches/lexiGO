@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "13.12.2026 (Version 4.0)",
+ "stand": "16.12.2026 (Version 4.4)",
  "_hinweis": "Unidad 3 „Mi familia“ (Buch 1, S. 178–180). Nur Vokabeln und deutsche Bedeutung aus der Liste; Lückensätze, Kontexte, Merkhilfen und Rätsel sind eigene Sätze. Wird von js/u3.js zum Lernstoff dazugeladen (außer mit #aus-u3).",
- "_monsterHinweis": "4.0: Die vier Monster sind VORSCHLÄGE (vorschlag: true) mit Platzhalter-Bildern aus werkzeuge/monster_u3.py. Namen, Optik und Werte legt der Nutzer später fest.",
+ "_monsterHinweis": "4.4: Datortuga, Familiameise, Mascotiger, Adjetivari und Chronologia (Namen, Bilder und Evo-Effekte vom Nutzer). Die Platzhalter aus 4.0 stehen unter monsterAlias und werden in alten Spielständen umbenannt. anim.stufen = Bewegungsprofil je Stufe (Anteile am fertigen Bild). spaeter: true = im Monsterbuch als Schattenriss, noch nirgends zu treffen (Chronologia, Uhrzeit).",
  "einheit": {
   "id": "b1_u3",
   "typ": "unidad",
@@ -22,7 +22,8 @@
      "netz_familia",
      "netz_granja",
      "netz_tener",
-     "netz_charla"
+     "netz_charla",
+     "netz_fechas"
     ]
    },
    {
@@ -52,7 +53,8 @@
      "netz_granja",
      "netz_retrato",
      "netz_tener",
-     "netz_charla"
+     "netz_charla",
+     "netz_fechas"
     ]
    }
   ]
@@ -62,7 +64,7 @@
    "id": "netz_familia",
    "titel": "Familie: wer gehört zu wem?",
    "art": "T",
-   "monster": "mon_familion",
+   "monster": "mon_familiameise",
    "abschnitte": [
     "b1_u3_acercate",
     "b1_u3_a"
@@ -72,7 +74,7 @@
    "id": "netz_retrato",
    "titel": "Wie ist jemand? Eigenschaften",
    "art": "T",
-   "monster": "mon_adjetivaca",
+   "monster": "mon_adjetivari",
    "abschnitte": [
     "b1_u3_a",
     "b1_u3_b"
@@ -82,7 +84,7 @@
    "id": "netz_granja",
    "titel": "Tiere und Bauernhof",
    "art": "T",
-   "monster": "mon_mascoton",
+   "monster": "mon_mascotiger",
    "abschnitte": [
     "b1_u3_acercate",
     "b1_u3_b"
@@ -92,7 +94,7 @@
    "id": "netz_tener",
    "titel": "Haben, wollen, wie alt?",
    "art": "G",
-   "monster": "mon_tenertuga",
+   "monster": null,
    "abschnitte": [
     "b1_u3_a",
     "b1_u3_b"
@@ -107,231 +109,93 @@
     "b1_u3_acercate",
     "b1_u3_b"
    ]
+  },
+  {
+   "id": "netz_fechas",
+   "titel": "Wochentage und Jahreszeiten",
+   "art": "T",
+   "monster": "mon_datortuga",
+   "abschnitte": [
+    "b1_u3_acercate",
+    "b1_u3_b"
+   ]
+  },
+  {
+   "id": "netz_hora",
+   "titel": "Die Uhrzeit (kommt später)",
+   "art": "T",
+   "monster": "mon_chronologia",
+   "abschnitte": []
   }
  ],
  "monster": [
   {
-   "id": "mon_familion",
-   "name": "Familión",
-   "sprite": "familion",
+   "id": "mon_familiameise",
+   "name": "Familiameise",
+   "sprite": "familiameise",
    "wortnetz": "netz_familia",
    "implementiert": true,
    "basis": {
     "atk": 12,
     "def": 10,
-    "lp": 31
+    "lp": 30
    },
-   "angriff": "schüttelt seine Mähne voller Familienfotos und brüllt alle Namen auf einmal",
+   "angriff": "ruft die ganze Verwandtschaft und beißt in Kolonne zu",
    "begegnung": {
     "abschnitt": "b1_u3_acercate"
    },
    "evolutionsart": "wortnetz",
    "anim": {
-    "gang": "trotten",
-    "cut": 0.58,
-    "tail": 0.72,
-    "amp": 1,
-    "tyMax": 0.82,
-    "mitte": 0.5
-   },
-   "platzhalter": {
-    "farbe": "#e8a83a",
-    "kuerzel": "FAM",
-    "form": "blob"
-   },
-   "effekte": {
-    "2": [
-     {
-      "typ": "heilen",
-      "prozent": 8
-     }
-    ],
-    "3": [
-     {
-      "typ": "heilen",
-      "prozent": 10
-     },
-     {
-      "typ": "teamAura",
-      "lpProzent": 20,
-      "atkProzent": 5
-     }
-    ]
-   },
-   "stufen": [
-    {
-     "stufe": 1
-    },
-    {
-     "stufe": 2
-    },
-    {
-     "stufe": 3
-    }
-   ],
-   "vorschlag": true,
-   "angriffAnim": {
-    "farbe": "#f0b53c",
-    "mund": [
-     0.14,
-     0.42
-    ],
-    "stufen": [
-     {
-      "ausholen": "ducken",
-      "bewegung": "rammen",
-      "effekt": "welle",
-      "groesse": 1
-     },
-     {
-      "ausholen": "ducken",
-      "bewegung": "rammen",
-      "effekt": "welle",
-      "groesse": 2,
-      "schlaege": 2
-     },
-     {
-      "ausholen": "zurueck",
-      "bewegung": "sprung",
-      "effekt": "welle",
-      "groesse": 3,
-      "schlaege": 2,
-      "extra": "stampfen"
-     }
-    ]
-   }
-  },
-  {
-   "id": "mon_adjetivaca",
-   "name": "Adjetivaca",
-   "sprite": "adjetivaca",
-   "wortnetz": "netz_retrato",
-   "implementiert": true,
-   "basis": {
-    "atk": 10,
-    "def": 12,
-    "lp": 33
-   },
-   "angriff": "lässt ihre Flecken wandern – mal groß, mal klein, mal lustig",
-   "begegnung": {
-    "abschnitt": "b1_u3_acercate"
-   },
-   "evolutionsart": "wortnetz",
-   "anim": {
-    "gang": "trotten",
-    "cut": 0.55,
-    "tail": 0.7,
-    "amp": 1,
-    "tyMax": 0.85,
-    "mitte": 0.5
-   },
-   "platzhalter": {
-    "farbe": "#f4efe4",
-    "kuerzel": "ADJ",
-    "form": "blob"
-   },
-   "effekte": {
-    "2": [
-     {
-      "typ": "blindheit",
-      "chance": 0.15,
-      "zuege": 2,
-      "verfehlen": 0.5
-     }
-    ],
-    "3": [
-     {
-      "typ": "blindheit",
-      "chance": 0.25,
-      "zuege": 2,
-      "verfehlen": 0.5
-     }
-    ]
-   },
-   "stufen": [
-    {
-     "stufe": 1
-    },
-    {
-     "stufe": 2
-    },
-    {
-     "stufe": 3
-    }
-   ],
-   "vorschlag": true,
-   "angriffAnim": {
-    "farbe": "#ff8fb1",
-    "mund": [
-     0.14,
-     0.42
-    ],
-    "stufen": [
-     {
-      "ausholen": "ducken",
-      "bewegung": "rammen",
-      "effekt": "staub",
-      "groesse": 1
-     },
-     {
-      "ausholen": "ducken",
-      "bewegung": "rammen",
-      "effekt": "staub",
-      "groesse": 2,
-      "schlaege": 2
-     },
-     {
-      "ausholen": "zurueck",
-      "bewegung": "rammen",
-      "effekt": "funke",
-      "groesse": 3,
-      "schlaege": 2,
-      "extra": "stampfen"
-     }
-    ]
-   }
-  },
-  {
-   "id": "mon_mascoton",
-   "name": "Mascotón",
-   "sprite": "mascoton",
-   "wortnetz": "netz_granja",
-   "implementiert": true,
-   "basis": {
-    "atk": 13,
-    "def": 8,
-    "lp": 29
-   },
-   "angriff": "schüttelt ein zerkautes Spielzeug und springt dich schwanzwedelnd um",
-   "begegnung": {
-    "abschnitt": "b1_u3_acercate"
-   },
-   "evolutionsart": "wortnetz",
-   "anim": {
-    "gang": "huepfen",
-    "cut": 0.56,
+    "gang": "laufen",
+    "cut": 0.66,
     "tail": 0.7,
     "amp": 1,
     "tyMin": 0.3,
-    "tyMax": 0.88,
-    "mitte": 0.5
-   },
-   "platzhalter": {
-    "farbe": "#c8843a",
-    "kuerzel": "MAS",
-    "form": "blob"
+    "tyMax": 0.75,
+    "mitte": 0.5,
+    "stufen": [
+     {
+      "cut": 0.74,
+      "tail": 0.55,
+      "tyMin": 0.48,
+      "tyMax": 0.78,
+      "amp": 1
+     },
+     {
+      "cut": 0.74,
+      "tail": 0.72,
+      "tyMin": 0.45,
+      "tyMax": 0.74,
+      "amp": 1
+     },
+     {
+      "cut": 0.76,
+      "tail": 0.76,
+      "tyMin": 0.45,
+      "tyMax": 0.76,
+      "amp": 1
+     }
+    ]
    },
    "effekte": {
     "2": [
      {
-      "typ": "doppelbiss",
-      "chance": 0.12
+      "typ": "gift",
+      "chance": 0.1,
+      "runden": 2,
+      "prozent": 3
      }
     ],
     "3": [
      {
-      "typ": "doppelbiss",
-      "chance": 0.22
+      "typ": "gift",
+      "chance": 0.15,
+      "runden": 3,
+      "prozent": 3
+     },
+     {
+      "typ": "atkProzent",
+      "prozent": 15
      }
     ]
    },
@@ -346,25 +210,153 @@
      "stufe": 3
     }
    ],
-   "vorschlag": true,
    "angriffAnim": {
-    "farbe": "#e8424a",
+    "farbe": "#e8542a",
     "mund": [
-     0.14,
-     0.42
+     0.34,
+     0.76
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "biss",
+      "groesse": 1,
+      "mund": [
+       0.34,
+       0.76
+      ]
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "biss",
+      "groesse": 2,
+      "mund": [
+       0.2,
+       0.72
+      ],
+      "schlaege": 2
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "rammen",
+      "effekt": "biss",
+      "groesse": 3,
+      "mund": [
+       0.2,
+       0.73
+      ],
+      "schlaege": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_adjetivari",
+   "name": "Adjetivari",
+   "sprite": "adjetivari",
+   "wortnetz": "netz_retrato",
+   "implementiert": true,
+   "basis": {
+    "atk": 12,
+    "def": 8,
+    "lp": 28
+   },
+   "angriff": "wechselt die Maske – mal nett, mal nervig, mal genial – und schlägt aus dem Nichts zu",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "schleichen",
+    "cut": 0.7,
+    "tail": 0.66,
+    "amp": 1,
+    "tyMin": 0.2,
+    "tyMax": 0.72,
+    "mitte": 0.5,
+    "stufen": [
+     {
+      "cut": 0.8,
+      "tail": 0.64,
+      "tyMin": 0.4,
+      "tyMax": 0.76,
+      "amp": 1
+     },
+     {
+      "cut": 0.68,
+      "tail": 0.64,
+      "tyMin": 0.1,
+      "tyMax": 0.62,
+      "amp": 2
+     },
+     {
+      "cut": 0.65,
+      "tail": 0.58,
+      "tyMin": 0.02,
+      "tyMax": 0.46,
+      "amp": 2
+     }
+    ]
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "ausweichen",
+      "chance": 0.1
+     }
+    ],
+    "3": [
+     {
+      "typ": "ausweichen",
+      "chance": 0.15
+     },
+     {
+      "typ": "blindheit",
+      "chance": 0.3,
+      "zuege": 2,
+      "verfehlen": 0.5
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#f5ac2c",
+    "mund": [
+     0.33,
+     0.77
     ],
     "stufen": [
      {
       "ausholen": "ducken",
       "bewegung": "sprung",
-      "effekt": "biss",
-      "groesse": 1
+      "effekt": "kralle",
+      "groesse": 1,
+      "mund": [
+       0.33,
+       0.77
+      ]
      },
      {
       "ausholen": "ducken",
       "bewegung": "sprung",
-      "effekt": "biss",
+      "effekt": "kralle",
       "groesse": 2,
+      "mund": [
+       0.19,
+       0.66
+      ],
       "schlaege": 2
      },
      {
@@ -372,56 +364,80 @@
       "bewegung": "sprung",
       "effekt": "kralle",
       "groesse": 3,
+      "mund": [
+       0.25,
+       0.42
+      ],
       "schlaege": 3
      }
     ]
    }
   },
   {
-   "id": "mon_tenertuga",
-   "name": "Tenertuga",
-   "sprite": "tenertuga",
-   "wortnetz": "netz_tener",
+   "id": "mon_mascotiger",
+   "name": "Mascotiger",
+   "sprite": "mascotiger",
+   "wortnetz": "netz_granja",
    "implementiert": true,
    "basis": {
-    "atk": 9,
-    "def": 14,
-    "lp": 34
+    "atk": 13,
+    "def": 8,
+    "lp": 29
    },
-   "angriff": "zieht alles aus ihrem Panzer, was sie HAT – und wirft es",
+   "angriff": "springt dich mit brennenden Pranken an",
    "begegnung": {
     "abschnitt": "b1_u3_acercate"
    },
    "evolutionsart": "wortnetz",
    "anim": {
-    "gang": "schleichen",
-    "cut": 0.5,
-    "tail": 0.66,
+    "gang": "laufen",
+    "cut": 0.68,
+    "tail": 0.72,
     "amp": 1,
-    "tyMin": 0.4,
-    "tyMax": 0.9,
-    "mitte": 0.5
-   },
-   "platzhalter": {
-    "farbe": "#5fae6a",
-    "kuerzel": "TEN",
-    "form": "igel"
+    "tyMin": 0.15,
+    "tyMax": 0.7,
+    "mitte": 0.5,
+    "stufen": [
+     {
+      "cut": 0.78,
+      "tail": 0.67,
+      "tyMin": 0.38,
+      "tyMax": 0.76,
+      "amp": 1
+     },
+     {
+      "cut": 0.7,
+      "tail": 0.68,
+      "tyMin": 0.1,
+      "tyMax": 0.56,
+      "amp": 2
+     },
+     {
+      "cut": 0.71,
+      "tail": 0.72,
+      "tyMin": 0.06,
+      "tyMax": 0.52,
+      "amp": 2
+     }
+    ]
    },
    "effekte": {
     "2": [
      {
-      "typ": "lpProzent",
-      "prozent": 20
+      "typ": "verbrennen",
+      "chance": 0.4,
+      "prozentProRunde": 5
      }
     ],
     "3": [
      {
-      "typ": "lpProzent",
-      "prozent": 30
+      "typ": "verbrennen",
+      "chance": 0.4,
+      "prozentProRunde": 5
      },
      {
-      "typ": "atkProRunde",
-      "prozent": 3
+      "typ": "betaeuben",
+      "chance": 0.1
      }
     ]
    },
@@ -436,32 +452,264 @@
      "stufe": 3
     }
    ],
-   "vorschlag": true,
    "angriffAnim": {
-    "farbe": "#7fd36a",
+    "farbe": "#ff8a1e",
     "mund": [
-     0.14,
-     0.42
+     0.22,
+     0.74
+    ],
+    "stufen": [
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 1,
+      "mund": [
+       0.22,
+       0.74
+      ]
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 2,
+      "mund": [
+       0.19,
+       0.53
+      ],
+      "schlaege": 2
+     },
+     {
+      "ausholen": "ducken",
+      "bewegung": "sprung",
+      "effekt": "kralle",
+      "groesse": 3,
+      "mund": [
+       0.13,
+       0.38
+      ],
+      "schlaege": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_datortuga",
+   "name": "Datortuga",
+   "sprite": "datortuga",
+   "wortnetz": "netz_fechas",
+   "implementiert": true,
+   "basis": {
+    "atk": 9,
+    "def": 14,
+    "lp": 34
+   },
+   "angriff": "lässt Frühling, Sommer, Herbst und Winter auf einmal losstürmen",
+   "begegnung": {
+    "abschnitt": "b1_u3_acercate"
+   },
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "trotten",
+    "cut": 0.7,
+    "tail": 0.6,
+    "amp": 1,
+    "tyMin": 0.1,
+    "tyMax": 0.5,
+    "mitte": 0.5,
+    "stufen": [
+     {
+      "cut": 0.8,
+      "tail": 0.48,
+      "tyMin": 0.4,
+      "tyMax": 0.66,
+      "amp": 1
+     },
+     {
+      "cut": 0.76,
+      "tail": 0.6,
+      "tyMin": 0.1,
+      "tyMax": 0.46,
+      "amp": 1
+     },
+     {
+      "cut": 0.74,
+      "tail": 0.66,
+      "tyMin": 0.05,
+      "tyMax": 0.4,
+      "amp": 1
+     }
+    ]
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "betaeuben",
+      "chance": 0.1
+     }
+    ],
+    "3": [
+     {
+      "typ": "betaeuben",
+      "chance": 0.15
+     },
+     {
+      "typ": "lpProzent",
+      "prozent": 20
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#8ac84e",
+    "mund": [
+     0.25,
+     0.8
     ],
     "stufen": [
      {
       "ausholen": "aufladen",
       "bewegung": "schnellen",
       "effekt": "strahl",
-      "groesse": 1
+      "groesse": 1,
+      "mund": [
+       0.25,
+       0.8
+      ]
      },
      {
       "ausholen": "aufladen",
       "bewegung": "schnellen",
       "effekt": "strahl",
-      "groesse": 2
+      "groesse": 2,
+      "mund": [
+       0.14,
+       0.69
+      ],
+      "schlaege": 2
      },
      {
       "ausholen": "aufladen",
       "bewegung": "schnellen",
       "effekt": "strahl",
       "groesse": 3,
-      "extra": "stampfen"
+      "mund": [
+       0.07,
+       0.64
+      ],
+      "schlaege": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon_chronologia",
+   "name": "Chronologia",
+   "sprite": "chronologia",
+   "wortnetz": "netz_hora",
+   "implementiert": true,
+   "legendaer": true,
+   "selten": true,
+   "spaeter": true,
+   "basis": {
+    "atk": 15,
+    "def": 14,
+    "lp": 40
+   },
+   "angriff": "hält die Zeit an und trifft, bevor du blinzelst",
+   "evolutionsart": "wortnetz",
+   "anim": {
+    "gang": "trotten",
+    "cut": 0.7,
+    "tail": 0.75,
+    "amp": 1,
+    "tyMin": 0.3,
+    "tyMax": 0.8,
+    "mitte": 0.5,
+    "stufen": [
+     {
+      "cut": 0.78,
+      "tail": 0.72,
+      "tyMin": 0.5,
+      "tyMax": 0.86,
+      "amp": 1
+     },
+     {
+      "cut": 0.68,
+      "tail": 0.8,
+      "tyMin": 0.25,
+      "tyMax": 0.64,
+      "amp": 2
+     },
+     {
+      "cut": 0.68,
+      "tail": 0.8,
+      "tyMin": 0.3,
+      "tyMax": 0.74,
+      "amp": 2
+     }
+    ]
+   },
+   "stufen": [
+    {
+     "stufe": 1
+    },
+    {
+     "stufe": 2
+    },
+    {
+     "stufe": 3
+    }
+   ],
+   "angriffAnim": {
+    "farbe": "#ffd23f",
+    "mund": [
+     0.22,
+     0.65
+    ],
+    "stufen": [
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 1,
+      "mund": [
+       0.22,
+       0.65
+      ]
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 2,
+      "mund": [
+       0.19,
+       0.44
+      ],
+      "schlaege": 2
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 3,
+      "mund": [
+       0.16,
+       0.35
+      ],
+      "schlaege": 3
      }
     ]
    }
@@ -1346,6 +1594,144 @@
    "kontext": "Etwas, das man erzählt",
    "hinweis": "historia – Geschichte, auch das Schulfach.",
    "raetsel": "Etwas, das jemand erzählt – wahr oder erfunden."
+  },
+  {
+   "id": "w_lunes",
+   "es": "el lunes",
+   "de": "der Montag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Después del domingo viene el ___.",
+   "kontext": "Der erste Tag der Woche",
+   "hinweis": "lunes kommt von luna, dem Mond: Mond-Tag, also Montag.",
+   "raetsel": "An diesem Tag beginnt die Schulwoche.",
+   "lueckeLoesung": "lunes"
+  },
+  {
+   "id": "w_martes",
+   "es": "el martes",
+   "de": "der Dienstag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Hoy es lunes, mañana es ___.",
+   "kontext": "Der zweite Tag der Woche",
+   "hinweis": "martes – der Tag des Kriegsgottes Mars.",
+   "raetsel": "Der Tag direkt nach dem ersten Schultag der Woche.",
+   "lueckeLoesung": "martes"
+  },
+  {
+   "id": "w_miercoles",
+   "es": "el miércoles",
+   "de": "der Mittwoch",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Después del martes viene el ___.",
+   "kontext": "Die Mitte der Woche",
+   "hinweis": "miércoles – der Tag des Gottes Merkur (Mercurio). Akzent auf dem é.",
+   "raetsel": "Dieser Tag liegt genau in der Mitte der Arbeitswoche.",
+   "lueckeLoesung": "miércoles"
+  },
+  {
+   "id": "w_jueves",
+   "es": "el jueves",
+   "de": "der Donnerstag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Hoy es miércoles, mañana es ___.",
+   "kontext": "Der vierte Tag der Woche",
+   "hinweis": "jueves – der Tag des Jupiter (Júpiter).",
+   "raetsel": "Noch einmal schlafen, dann ist der letzte Schultag der Woche.",
+   "lueckeLoesung": "jueves"
+  },
+  {
+   "id": "w_viernes",
+   "es": "el viernes",
+   "de": "der Freitag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Después del jueves viene el ___.",
+   "kontext": "Der letzte Schultag vor dem Wochenende",
+   "hinweis": "viernes – der Tag der Venus. Das V hilft: viernes, Venus.",
+   "raetsel": "Nach der letzten Stunde beginnt heute das Wochenende.",
+   "lueckeLoesung": "viernes"
+  },
+  {
+   "id": "w_sabado",
+   "es": "el sábado",
+   "de": "der Samstag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Hoy es viernes, mañana es ___.",
+   "kontext": "Der erste Tag vom Wochenende",
+   "hinweis": "sábado – wie Sabbat. Akzent auf dem ersten a.",
+   "raetsel": "Keine Schule – und morgen auch nicht.",
+   "lueckeLoesung": "sábado"
+  },
+  {
+   "id": "w_domingo",
+   "es": "el domingo",
+   "de": "der Sonntag",
+   "wortnetz": "netz_fechas",
+   "gruppe": "wochentag",
+   "luecke": "Después del sábado viene el ___.",
+   "kontext": "Der letzte Tag der Woche",
+   "hinweis": "domingo – der Tag des Herrn (lateinisch dominus).",
+   "raetsel": "Keine Schule – aber morgen geht es wieder los.",
+   "lueckeLoesung": "domingo"
+  },
+  {
+   "id": "w_primavera",
+   "es": "la primavera",
+   "de": "der Frühling",
+   "wortnetz": "netz_fechas",
+   "gruppe": "jahreszeit",
+   "luecke": "En ___ el campo tiene muchas flores.",
+   "kontext": "Nach dem Winter: Alles blüht",
+   "hinweis": "primavera – die „prima“ Zeit: prima heißt „die erste“. Im Spanischen weiblich!",
+   "raetsel": "Die Bäume bekommen Blüten, und es wird langsam wärmer.",
+   "lueckeLoesung": "primavera"
+  },
+  {
+   "id": "w_verano",
+   "es": "el verano",
+   "de": "der Sommer",
+   "wortnetz": "netz_fechas",
+   "gruppe": "jahreszeit",
+   "luecke": "En ___ no hay clase, ¡y hace mucho calor!",
+   "kontext": "Die heißeste Zeit im Jahr",
+   "hinweis": "verano – da machst du auf der Veranda Pause.",
+   "raetsel": "Die heißeste Jahreszeit, mit den langen Ferien.",
+   "lueckeLoesung": "verano"
+  },
+  {
+   "id": "w_otono",
+   "es": "el otoño",
+   "de": "der Herbst",
+   "wortnetz": "netz_fechas",
+   "gruppe": "jahreszeit",
+   "luecke": "En ___ los árboles tienen colores: rojo, naranja y marrón.",
+   "kontext": "Die Blätter werden bunt und fallen",
+   "hinweis": "otoño mit ñ: o-TO-njo. Verwandt mit dem englischen autumn.",
+   "raetsel": "Die Blätter werden bunt und fallen von den Bäumen.",
+   "lueckeLoesung": "otoño"
+  },
+  {
+   "id": "w_invierno",
+   "es": "el invierno",
+   "de": "der Winter",
+   "wortnetz": "netz_fechas",
+   "gruppe": "jahreszeit",
+   "luecke": "En ___ hay nieve en la sierra.",
+   "kontext": "Die kälteste Zeit im Jahr",
+   "hinweis": "invierno – da friert das Innere: in-VIER-no.",
+   "raetsel": "Die kälteste Jahreszeit, mit Schnee in den Bergen.",
+   "lueckeLoesung": "invierno"
   }
- ]
+ ],
+ "monsterAlias": {
+  "mon_familion": "mon_familiameise",
+  "mon_adjetivaca": "mon_adjetivari",
+  "mon_mascoton": "mon_mascotiger",
+  "mon_tenertuga": "mon_datortuga"
+ }
 }

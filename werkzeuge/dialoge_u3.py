@@ -1,3 +1,4 @@
+# ACHTUNG (4.4): überholt. Die Daten in daten/*-u3.json wurden seitdem von Hand weitergepflegt (neue Monster, Wochentage und Jahreszeiten) – nicht mehr ausführen.
 # Erzeugt daten/dialoge-u3.json und daten/quests-u3.json (Unidad 3, Version 4.0). Eigene Texte.
 import json
 D = {}

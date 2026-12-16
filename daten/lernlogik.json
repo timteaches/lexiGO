@@ -686,16 +686,17 @@
   "zugangAnteil": 0.8,
   "ergaenzung": {
    "wildLevel": {
-    "mon_familion": 6,
-    "mon_adjetivaca": 6,
-    "mon_mascoton": 6,
-    "mon_tenertuga": 7
+    "mon_familiameise": 6,
+    "mon_adjetivari": 6,
+    "mon_mascotiger": 6,
+    "mon_datortuga": 7
    },
    "themen": {
-    "mon_familion": "familie",
-    "mon_adjetivaca": "familie",
-    "mon_mascoton": "tiere",
-    "mon_tenertuga": "grammatik"
+    "mon_familiameise": "familie",
+    "mon_adjetivari": "familie",
+    "mon_mascotiger": "tiere",
+    "mon_datortuga": "zeit",
+     "mon_chronologia": "zeit"
    },
    "hintergrund": [
     {
@@ -722,18 +723,18 @@
    "trainer": {
     "npc_polilla": {
      "fortunaBonus": 80,
-     "reserve": "mon_tenertuga",
+     "reserve": "mon_datortuga",
      "team": [
       {
-       "monster": "mon_mascoton",
+       "monster": "mon_mascotiger",
        "level": 9
       },
       {
-       "monster": "mon_adjetivaca",
+       "monster": "mon_adjetivari",
        "level": 10
       },
       {
-       "monster": "mon_familion",
+       "monster": "mon_familiameise",
        "level": 11,
        "stufe": 2
       }
@@ -742,10 +743,11 @@
    }
   },
   "monster": [
-   "mon_familion",
-   "mon_adjetivaca",
-   "mon_mascoton",
-   "mon_tenertuga"
+   "mon_familiameise",
+   "mon_adjetivari",
+   "mon_mascotiger",
+   "mon_datortuga",
+   "mon_chronologia"
   ]
  }
 }

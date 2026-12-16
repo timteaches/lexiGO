@@ -150,7 +150,8 @@ const FX = LX.Effekte = {
     } else if (B.ally) {
       if (B.allyBetaeubt) out.push(ic('betaeubt', t.titel.betaeubt, '', 'an'));
       S.eff.forEach(e => {
-        if (e.typ === 'lpProzent') return;   // dauerhaft, steckt schon in den LP
+        if (e.typ === 'lpProzent' || e.typ === 'atkProzent') return;   // dauerhaft, steckt schon in den Werten
+        if (e.typ === 'werteProRichtig') { out.push(ic('atk', t.titel.werteProRichtig + ': ' + this.beschreibung(e), S.plus44 ? '+' + S.plus44 + '%' : '')); return; }   // 4.4 Prepositum
         if (e.typ === 'vergeben') out.push(ic('feder', t.titel.vergeben + ': ' + this.beschreibung(e), S.vergebenRest, S.vergebenRest ? '' : 'leer'));
         else if (e.typ === 'atkProRunde') out.push(ic('atk', t.titel.atkProRunde + ': ' + this.beschreibung(e), S.atkPlus ? '+' + Math.round(e.prozent * Math.max(0, S.runde - 1)) + '%' : ''));
         else out.push(ic(this.symbol(e.typ), t.titel[e.typ] + ': ' + this.beschreibung(e), e.chance != null ? pz(e.chance) + '%' : ''));

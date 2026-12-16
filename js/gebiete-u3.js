@@ -23,15 +23,16 @@ C.u3 = {
 };
 C.returns = C.returns || {};
 C.returns.u3_estacion = { x: 26.5, y: 35.2, dir: 'up', name: 'Südweg' };
-Object.assign(C.themen, { familie: 'Familie', tiere: 'Tiere und Bauernhof' });
+Object.assign(C.themen, { familie: 'Familie', tiere: 'Tiere und Bauernhof', zeit: 'Zeit und Kalender' });
 Object.assign(C.quest.npcNamen, { npc_reme: 'Abuela Reme', npc_joaquin: 'Abuelo Joaquín', npc_alba: 'Alba', npc_lupe: 'Tía Lupe', npc_ramiro: 'Tío Ramiro', npc_ruben: 'Rubén' });
 Object.assign(C.gruppen, { familie: 'Familie', adjektiv: 'Eigenschaften', person: 'Personen', tier: 'Tiere', ort: 'Orte', verbform: 'Formen von tener',
-  begleiter: 'Begleiter', vergleich: 'Vergleich', menge: 'Wie viel?', gespraech: 'Gesprächswörter', frage: 'Fragen', ausdruck: 'Ausdrücke', sache: 'Sachen' });
+  begleiter: 'Begleiter', vergleich: 'Vergleich', menge: 'Wie viel?', gespraech: 'Gesprächswörter', frage: 'Fragen', ausdruck: 'Ausdrücke', sache: 'Sachen', wochentag: 'Wochentage', jahreszeit: 'Jahreszeiten' });
 if (C.sammelbuch) C.sammelbuch.hinweis = Object.assign({}, C.sammelbuch.hinweis || {}, {
-  mon_familion: 'Döst in den Heuhaufen von Campolindo und schleicht um die Granja der Großeltern.',
-  mon_adjetivaca: 'Grast im hohen Gras an der Kuhweide der Granja.',
-  mon_mascoton: 'Tobt durch die Büsche am Dorfrand und jagt Tía Lupes Hühner.',
-  mon_tenertuga: 'Sitzt am liebsten im Schilf am Ententeich der Granja.' });
+  mon_familiameise: 'Krabbelt in den Heuhaufen von Campolindo und rund um die Granja der Großeltern. Wo eine ist, sind die anderen nicht weit.',
+  mon_adjetivari: 'Schleicht durch das hohe Gras an der Kuhweide der Granja. Du siehst nur die Maske – dann nichts mehr.',
+  mon_mascotiger: 'Lauert in den Büschen am Dorfrand und jagt Tía Lupes Hühner. Achte auf die Flamme am Schwanz.',
+  mon_datortuga: 'Sitzt am liebsten im Schilf am Ententeich der Granja und wartet auf die nächste Jahreszeit.',
+  mon_chronologia: 'Ein legendäres Monster, das die Uhrzeit kennt. Seine Stunde hat noch nicht geschlagen: Es zeigt sich erst in einem späteren Kapitel.' });
 Object.assign(C.versteck, {
   u3heurund: { name: 'Heuballen', act: 'Durchwühlen', leer: ['Heu kitzelt in der Nase. Hatschi! Kein Monster.', 'Nur Heu und ein verlorener Strohhut.'] },
   u3saecke: { name: 'Futtersäcke', act: 'Nachsehen', leer: ['Säcke voller Körner. Eine Maus huscht davon.', 'Hier ist nur Hühnerfutter.'] }
@@ -113,7 +114,7 @@ const GEB = {
     decals29: [['gleise', 0, 2.8, 40, 1.9], ['bahnsteig', 1, 4.75, 26, 0.6], ['kies', 0, 4.7, 40, 0.4], ['blumenfeld', 30, 6, 6, 3], ['blumenfeld', 24, 21, 6, 3], ['erde', 33, 20, 5, 3],
       ['bluetenwiese', 0.8, 12.4, 2.4, 2], ['bluetenwiese', 9, 9.6, 2.4, 1.6], ['bluetenwiese', 24.6, 22.4, 3, 2], ['rayuela', 19.7, 21.0, 2, 3.4], ['pfuetze', 22.8, 20.4, 2, 1.2], ['radspur', 29, 14.8, 10, 1.2], ['scharrspur', 16, 14.4, 6, 3]],
     beds: [[12, 10.2, 3, 1], [25, 10.2, 3, 1]],
-    gras: [{ r: [30, 18, 9, 7], monster: ['mon_mascoton', 'mon_familion'] }, { r: [13, 21, 5, 4], monster: ['mon_familion'] }, { r: [33, 6, 6, 5], monster: ['mon_mascoton'] }],
+    gras: [{ r: [30, 18, 9, 7], monster: ['mon_mascotiger', 'mon_familiameise'] }, { r: [13, 21, 5, 4], monster: ['mon_familiameise'] }, { r: [33, 6, 6, 5], monster: ['mon_mascotiger'] }],
     areas: [ { name: 'Bahnhof', r: [0, 0, 40, 9] }, { name: 'Plaza', r: [0, 9, 30, 17] }, { name: 'Weg zur Granja', r: [30, 9, 10, 17] } ],
     portale: [ { r: [39, 13.6, 1, 3.4], ziel: ZUR_GRANJA('pueblo') } ],
     objects: [
@@ -124,7 +125,7 @@ const GEB = {
       O('house', 3.6, 19.8, { v: 0 }), O('house', 14.6, 25.4, { v: 2, rauch: false }), O('house', 27, 25.6, { v: 1 }),
       O('u3kirche', 34.4, 13.2), O('u3kapelle', 38.8, 13.4), O('u3domino', 31.4, 17.4),
       O('u3stand0', 10.9, 18.3), O('u3stand1', 14.2, 18.3), O('u3stand2', 17.5, 18.3),
-      O('u3tafel', 29.0, 12.9), O('u3kuebel', 15.6, 12.9), O('u3kuebel', 18.6, 13.0), O('u3kuebel', 22.6, 13.0), O('u3topfreihe', 6.7, 19.9), O('u3gartenbank', 22.3, 22.6),
+      R('u3tafel', 29.0, 12.9, 'Kreidetafel', ['Der Wochenplan der Plaza, mit bunter Kreide: Am {{w_lunes|lunes}} gibt es frisches Brot, am {{w_martes|martes}} kommt der Fischwagen.', 'Am {{w_miercoles|miércoles}} spielen die Opas Domino, und am {{w_jueves|jueves}} ist Markttag.', 'Ganz unten steht: „Der Rest der Woche? Frag den Kalender!“ Daneben ist eine Schildkröte gemalt.'], 2.2), O('u3kuebel', 15.6, 12.9), O('u3kuebel', 18.6, 13.0), O('u3kuebel', 22.6, 13.0), O('u3topfreihe', 6.7, 19.9), O('u3gartenbank', 22.3, 22.6),
       O('u3kiosk', 26.8, 11.8),
       O('u3tische', 24.6, 18), O('schirm', 26.6, 17.6),
       R('u3wegweiser', 30.4, 13.6, 'Wegweiser', ['→ [[Granja Los Girasoles]] · 800 m', '← [[Estación]]'], 2.4),
@@ -140,7 +141,7 @@ const GEB = {
       { id: 'npc_eusebio', name: 'Señor Eusebio', look: 'u3eusebio', x: 34.2, y: 17.2, dir: 'left', looks: ['left', 'down'], dialog: 'dlg_u3_eusebio' },
       { id: 'npc_remedios', name: 'Doña Remedios', look: 'u3remedios', x: 12.4, y: 6.4, dir: 'down', looks: ['down', 'right'], dialog: 'dlg_u3_remedios', zug: 'zurueck' }
     ],
-    verstecke: [ { id: 'vs_pueblo_heu', monster: ['mon_familion'], k: 'u3heurund', x: 35, y: 22.6 }, { id: 'vs_pueblo_busch1', monster: ['mon_mascoton'], k: 'bush', x: 37.8, y: 24 }, { id: 'vs_pueblo_busch2', monster: ['mon_mascoton', 'mon_familion'], k: 'bush', x: 1.4, y: 11.6, v: 1 } ],
+    verstecke: [ { id: 'vs_pueblo_heu', monster: ['mon_familiameise'], k: 'u3heurund', x: 35, y: 22.6 }, { id: 'vs_pueblo_busch1', monster: ['mon_mascotiger'], k: 'bush', x: 37.8, y: 24 }, { id: 'vs_pueblo_busch2', monster: ['mon_mascotiger', 'mon_familiameise'], k: 'bush', x: 1.4, y: 11.6, v: 1 } ],
     leben: { voegel: [[19, 15.6, 'taube'], [22, 16.6, 'taube'], [16, 8.6], [36, 20], [5, 24.6]], falter: [[33, 7], [26, 22], [4, 21]], eidechsen: [[32.2, 11.3, 11.2]] },
     tiere: { schafe: { r: [31, 19, 7, 5], n: 3 }, katzen: [[8.8, 17.4], [28.4, 10.6]] },
     u2leben: [ { k: 'blase', npc: 'npc_chelo', emote: 'sonne', min: 6000, max: 11000 }, { k: 'blase', npc: 'npc_jordi', emote: 'note', min: 7000, max: 12000 } ],
@@ -159,7 +160,7 @@ const GEB = {
       ['radspur', 13, 15.6, 26, 1.3], ['radspur', 3, 22.0, 9, 1.2], ['trittsteine', 12.6, 12.3, 3.2, 1], ['pfuetze', 18.8, 17.9, 2.6, 1.4], ['pfuetze', 33.6, 17.4, 3, 1.5], ['pfuetze', 8.6, 22.6, 2.4, 1.2], ['scharrspur', 22, 11.6, 6, 3.2], ['moos', 19, 30, 2, 1.2],
       ['bluetenwiese', 11, 3.6, 4, 2.6]],
     beds: [[10, 10.4, 2.6, 1], [16.6, 10.4, 2.6, 1]],
-    gras: [{ r: [40, 13, 9, 7], monster: ['mon_adjetivaca'] }, { r: [1, 25, 9, 8], monster: ['mon_mascoton', 'mon_familion'] }, { r: [27, 25, 3, 4], monster: ['mon_tenertuga'] }],
+    gras: [{ r: [40, 13, 9, 7], monster: ['mon_adjetivari'] }, { r: [1, 25, 9, 8], monster: ['mon_mascotiger', 'mon_familiameise'] }, { r: [27, 25, 3, 4], monster: ['mon_datortuga'] }],
     areas: [ { name: 'Hof', r: [8, 10, 34, 13] }, { name: 'Gemüsegarten', r: [0, 0, 10, 11] }, { name: 'Gehege', r: [0, 13, 12, 9] }, { name: 'Koppel', r: [31, 22, 19, 12] },
       { name: 'Kuhweide', r: [40, 12, 10, 10] }, { name: 'Sonnenblumenfeld', r: [0, 24, 18, 10] }, { name: 'Ententeich', r: [18, 23, 10, 10] }, { name: 'Schweinestall', r: [42, 0, 8, 12] } ],
     portale: [ { r: [0, 20.6, 0.8, 3.6], ziel: { szene: 'gebiet', id: 'u3_pueblo', spawn: 'granja' } } ],
@@ -207,10 +208,10 @@ const GEB = {
       R('bench', 18.4, 20.6, 'Bank', ['Die Bank unter dem Olivenbaum. Von hier sieht man den ganzen Hof.'], 1.6, { rast: true }),
       O('bienen', 26.4, 6.4), O('u3heurund', 44, 31),
       // --- 4.1: Hof belebt – Laube, Holz, Silo, Obstwiese, Ziegengehege, Teichsteg, Beete
-      O('u3laube', 25.2, 23.6), O('u3steg', 23.0, 28.4), O('u3entenhaus', 17.4, 27.6), O('u3holzstapel', 21.4, 11.2), O('u3schubkarre', 12.6, 14.4), O('u3zwerg', 12.6, 12.9),
-      O('u3milchstand', 12.9, 20.7), O('u3silo', 27.9, 9.7), O('u3heuwagen', 37.8, 18.8), O('u3pflug', 3.6, 13.3), O('u3heuhaufen', 45.4, 21.3),
-      O('u3topfreihe', 10.9, 11.7), O('u3topfreihe', 17.1, 11.7), O('u3taubenschlag', 30.0, 10.0),
-      O('u3apfelbaum', 19.6, 7.2), O('u3apfelbaum', 22.2, 8.9), O('u3gartenbank', 20.0, 8.2),
+      O('u3laube', 25.2, 23.6), O('u3steg', 23.0, 28.4), O('u3entenhaus', 17.4, 27.6), R('u3holzstapel', 21.4, 11.2, 'Holzstapel', ['Sauber gestapeltes Brennholz. Abuelo hackt es jetzt schon – für den {{w_invierno|invierno}}.', 'Im Winter liegt hier manchmal Schnee bis zur Haustür, sagt er.'], 1.8), O('u3schubkarre', 12.6, 14.4), O('u3zwerg', 12.6, 12.9),
+      O('u3milchstand', 12.9, 20.7), O('u3silo', 27.9, 9.7), R('u3heuwagen', 37.8, 18.8, 'Heuwagen', ['Der Wagen ist voll mit frischem Heu. Im {{w_verano|verano}} wird gemäht, dann duftet der ganze Hof.'], 2), O('u3pflug', 3.6, 13.3), O('u3heuhaufen', 45.4, 21.3),
+      R('u3topfreihe', 10.9, 11.7, 'Blumentöpfe', ['Geranien in allen Farben. Abuela pflanzt sie jede {{w_primavera|primavera}} neu, sobald die ersten Bienen summen.'], 1.4), O('u3topfreihe', 17.1, 11.7), O('u3taubenschlag', 30.0, 10.0),
+      O('u3apfelbaum', 19.6, 7.2), R('u3apfelbaum', 22.2, 8.9, 'Apfelbaum', ['Die Äpfel sind noch grün und klein. Im {{w_otono|otoño}} sind sie reif, dann backt Abuela Apfelkuchen.', 'Im Herbst hilft die ganze Familie beim Pflücken.'], 3), O('u3gartenbank', 20.0, 8.2),
       O('u3ziegenhaus', 46.6, 27.6), O('u3futtertrog', 42.4, 29.4),
       O('u3bohnen', 7.6, 5.4), O('u3bohnen', 7.6, 8.5), O('u3tomaten2', 2.6, 5.4), O('u3kohl', 2.8, 8.2), O('u3kuerbisse', 3.0, 9.6), O('u3kohl', 8.4, 10.2), O('u3zwerg', 9.4, 4.1),
       O('u3weizen', 30.4, 27.2), O('u3weizen', 31.2, 29.6), O('u3weizen', 30.4, 31.8), O('u3weizen', 28.4, 31.7), O('u3weizen', 29.4, 31.2), O('u3weizen', 31.4, 25.8),
@@ -224,9 +225,9 @@ const GEB = {
       { id: 'npc_alba', name: 'Alba', look: 'u3alba', x: 7.6, y: 18, dir: 'left', looks: ['left', 'down', 'right'], dialog: 'dlg_u3_alba' },
       { id: 'npc_ruben', name: 'Rubén', look: 'u3ruben', x: 16.4, y: 17.6, speed: 34, pause: 1400, path: [[16.4, 17.6], [24.4, 18.8], [16.4, 19.6]], dialog: 'dlg_u3_ruben' }
     ],
-    verstecke: [ { id: 'vs_granja_heu1', monster: ['mon_familion', 'mon_mascoton'], k: 'u3heurund', x: 29, y: 11.6 }, { id: 'vs_granja_heu2', monster: ['mon_adjetivaca'], k: 'u3heurund', x: 44, y: 31 },
-      { id: 'vs_granja_saecke', monster: ['mon_mascoton'], k: 'u3saecke', x: 19.6, y: 9.8 }, { id: 'vs_granja_busch1', monster: ['mon_tenertuga'], k: 'bush', x: 27.8, y: 29.6, v: 1 },
-      { id: 'vs_granja_busch2', monster: ['mon_familion'], k: 'bush', x: 13.6, y: 24, v: 1 } ],
+    verstecke: [ { id: 'vs_granja_heu1', monster: ['mon_familiameise', 'mon_mascotiger'], k: 'u3heurund', x: 29, y: 11.6 }, { id: 'vs_granja_heu2', monster: ['mon_adjetivari'], k: 'u3heurund', x: 44, y: 31 },
+      { id: 'vs_granja_saecke', monster: ['mon_mascotiger'], k: 'u3saecke', x: 19.6, y: 9.8 }, { id: 'vs_granja_busch1', monster: ['mon_datortuga'], k: 'bush', x: 27.8, y: 29.6, v: 1 },
+      { id: 'vs_granja_busch2', monster: ['mon_familiameise'], k: 'bush', x: 13.6, y: 24, v: 1 } ],
     leben: { huehner: [[23, 12.4], [27, 13.2], [25.6, 14.6], [21.6, 14.2], [28.4, 12.2], [16.6, 14.6], [34.6, 16.6]], voegel: [[5, 4.4], [16, 22], [44, 26], [31, 30]], falter: [[6, 8], [12, 27], [44, 31], [22, 22]], libellen: [[23, 27]], eidechsen: [[30.6, 3.7, 3.6]] },
     teich: { enten: 4 },
     tiere: { koppel: { r: [33, 23.6, 15, 9], pferde: ['lucero', 'pony'] }, kuehe: { r: [41.4, 13.4, 7.4, 5.4], n: 2 }, schweine: { r: [43.4, 4, 5.4, 5.4], n: 2 },
@@ -262,7 +263,7 @@ const ROOMS = {
           danach: ['Das {{w_gatito}} hat ein neues Spielzeug: deinen Schnürsenkel.'] } })
     ],
     npcs: [ { id: 'npc_reme', name: 'Abuela Reme', look: 'u3reme', x: 5.6, y: 8.2, dir: 'down', looks: ['down', 'left', 'right'], dialog: 'dlg_u3_reme' } ],
-    verstecke: [ { id: 'vs_casa_u3_saecke', monster: ['mon_tenertuga'], k: 'u3saecke', x: 1.6, y: 9.6 } ],
+    verstecke: [ { id: 'vs_casa_u3_saecke', monster: ['mon_datortuga'], k: 'u3saecke', x: 1.6, y: 9.6 } ],
     u2leben: [ { k: 'dampf', x: 2.6, y: 4.6, tempo: 0.9, alpha: 0.6 }, { k: 'blase', npc: 'npc_reme', emote: 'herz', min: 6000, max: 10000 }, { k: 'staub', r: [16.6, 4.4, 4, 3.6], n: 5 }, { k: 'blase', x: 22.6, y: 11.6, hoch: 10, emote: 'zzz', min: 4000, max: 7000 } ],
     stammbaum: { x: 12 }
   },
@@ -274,7 +275,7 @@ const ROOMS = {
     spawn: { x: 8, y: 10, dir: 'up' }, spawns: { casa: { x: 8, y: 10, dir: 'up' } },
     exit: { x: 8, name: 'Zurück in die Wohnküche', ziel: { szene: 'room', id: 'u3_casa', spawn: 'cuarto' } },
     teppiche: [{ r: [5.4, 7.2, 5.2, 2.4], v: 1 }],
-    deko: [ { k: 'u3zeichnungen', x: 3.0 }, { k: 'u3kalender', x: 12.6 }, { k: 'u41_dino', x: 14.8 }, { k: 'u41_landkarte', x: 5.6 } ],
+    deko: [ { k: 'u3zeichnungen', x: 3.0 }, { k: 'u3kalender', x: 12.6, talk: { name: 'Kalender', pages: ['Der Kalender von {zw}. Am {{w_viernes|viernes}} steht: „Heu holen mit Tío Ramiro“. Am {{w_sabado|sábado}}: „Reiten!!!“', 'Der {{w_domingo|domingo}} ist rot eingekreist. Daneben, ganz klein: „Der Mann war wieder da.“'] } }, { k: 'u41_dino', x: 14.8 }, { k: 'u41_landkarte', x: 5.6 } ],
     objects: [
       R('u2bett', 2.4, 7.6, 'Bett', ['Das Bett ist ordentlich gemacht. Zu ordentlich. {zw} macht {z:sein|ihr} Bett nie.', 'Auf dem Kissen liegt eine einzelne rote Rosenblüte.'], 2.6),
       R('u2schreibtisch', 8, 6, 'Schreibtisch', ['Auf dem Schreibtisch liegen Hefte und Buntstifte. Ein Heft heißt: „Meine {{w_historia}} von Campolindo“.', 'Darunter, in großer Schrift: „Das Leben auf dem Land ist nicht {{w_aburrido}}. Es ist {{w_interesante}}!“'], 1.6),

@@ -1,3 +1,4 @@
+# ACHTUNG (4.4): überholt. Die Daten in daten/*-u3.json wurden seitdem von Hand weitergepflegt (neue Monster, Wochentage und Jahreszeiten) – nicht mehr ausführen.
 # Erzeugt daten/lernstoff-u3.json (Unidad 3 „Mi familia“). Nur Vokabeln + deutsche Bedeutung aus der Liste;
 # Lückensätze, Kontexte, Merkhilfen und Rätsel sind eigene Sätze.
 import json

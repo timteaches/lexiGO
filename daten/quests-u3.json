@@ -149,24 +149,24 @@
    "npc": "npc_lupe",
    "ort": "u3_granja",
    "titel": "Ruhe im Hühnerhof",
-   "kurz": "Einen wilden Mascotón besiegen oder fangen",
+   "kurz": "Einen wilden Mascotiger besiegen oder fangen",
    "ziel": {
-    "gegner": "mon_mascoton",
+    "gegner": "mon_mascotiger",
     "anzahl": 1
    },
    "texte": {
     "auftrag": [
-     "{name}, ich brauche dich. Ein wildes Monster jagt meine [[gallinas]]. Ein Mascotón – groß, zottelig, mit einem Spielzeug im Maul.",
+     "{name}, ich brauche dich. Ein wildes Monster jagt meine [[gallinas]]. Ein Mascotiger – gestreift wie ein Tiger, und an seinem Schwanz brennt ein Feuer!",
      "Es versteckt sich in den Büschen und Heuhaufen. Besieg es oder fang es. Hauptsache, meine Hühner haben ihre Ruhe."
     ],
     "erinnerung": [
-     "Der Mascotón ist noch da. Schau in den Heuballen, in den Futtersäcken und im hohen Gras."
+     "Der Mascotiger ist noch da. Schau in den Heuballen, in den Futtersäcken und im hohen Gras."
     ],
     "abgabe": [
      "Die Hühner gackern wieder normal! Danke, {name}. Du bist streng – im guten Sinn. Wie ich."
     ],
     "danach": [
-     "Seit der Mascotón weg ist, legen die Hühner wieder Eier. Fast so viele wie früher."
+     "Seit der Mascotiger weg ist, legen die Hühner wieder Eier. Fast so viele wie früher."
     ]
    }
   }

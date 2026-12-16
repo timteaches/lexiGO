@@ -33,7 +33,7 @@ const TXT = {
 };
 const T = () => { const t = LX.Content.effekte || (LX.Content.effekte = {}); Object.keys(TXT).forEach(k => { if (t[k] == null) t[k] = TXT[k]; });
   t.titel = Object.assign({}, TXT.titel, t.titel || {}); return t; };
-const GEGNER_TYPEN = ['verbrennen', 'doppelbiss', 'ausweichen', 'heilen', 'atkProRunde', 'lpProzent', 'gift', 'blindheit', 'cleanse'];
+const GEGNER_TYPEN = ['verbrennen', 'doppelbiss', 'ausweichen', 'heilen', 'atkProRunde', 'lpProzent', 'gift', 'blindheit', 'cleanse', 'betaeuben', 'atkProzent'];   // 4.4: Betäuben und Stärke
 
 /* ---------- Symbole (12 × 12 Pixel) ---------- */
 const COL = { k: '#14262a', g: '#7ccf4a', G: '#3f8a2a', v: '#9b5de5', V: '#5e2f99', w: '#ffffff', c: '#9fe8ff', C: '#3fb7d8', y: '#ffe28a', e: '#f4f1e8', r: '#e8443a' };
@@ -72,6 +72,8 @@ function foeInit(BB) {
     S.foe.eff = FX.von(BB.foe.art, BB.foe.stufe).filter(e => GEGNER_TYPEN.includes(e.typ));
   const lpP = hat(S.foe.eff, 'lpProzent');
   if (lpP && !BB.foe.s31Lp) { const plus = Math.round(BB.foe.lpMax * lpP.prozent / 100); BB.foe.lpMax += plus; BB.foe.lp += plus; BB.foe.s31Lp = true; S.foe.lpRef = BB.foe.lp; }
+  const atkP = hat(S.foe.eff, 'atkProzent');   // 4.4: Familiameise
+  if (atkP && !BB.foe.s44Atk) { BB.foe.atk += Math.max(1, Math.round(BB.foe.atk * atkP.prozent / 100)); BB.foe.s44Atk = true; }
 }
 const open = B.open;
 B.open = function () {
@@ -101,7 +103,7 @@ FX.icons = function (BB, wer) {
   if (wer === 'ally' && st.brand) out.push(ic('brand', t.titel.brand || 'verbrannt', '', 'an'));
   if (st.gift.length) out.push(ic('gift', t.titel.vergiftet, st.gift.length > 1 ? '×' + st.gift.length : '', 'an'));
   if (st.blind > 0) out.push(ic('blind', t.titel.geblendet, st.blind, 'an'));
-  if (wer === 'foe') (st.eff || []).forEach(e => { if (e.typ !== 'lpProzent') out.push(ic(FX.symbol(e.typ), t.gegnerFaehig + ' – ' + (t.titel[e.typ] || e.typ) + ': ' + FX.beschreibung(e), e.chance != null ? pz(e.chance) + '%' : '', 'gegner')); });
+  if (wer === 'foe') (st.eff || []).forEach(e => { if (e.typ !== 'lpProzent' && e.typ !== 'atkProzent') out.push(ic(FX.symbol(e.typ), t.gegnerFaehig + ' – ' + (t.titel[e.typ] || e.typ) + ': ' + FX.beschreibung(e), e.chance != null ? pz(e.chance) + '%' : '', 'gegner')); });
   if (!out.length) return h;
   return h ? h.replace('</span>', out.join('') + '</span>') : `<span class="st-row">${out.join('')}</span>`;
 };
