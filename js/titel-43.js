@@ -21,10 +21,16 @@ box.innerHTML = `
 <canvas class="ti-cv" width="384" height="216"></canvas>
 <h1 class="ti-logo">lexiG<span>Ó</span></h1>
 <p class="ti-sub">Welt 1 · Mi familia</p>
+<p class="ti-press">Tippe zum Starten</p>
 <div class="ti-menu" role="menu">
-  <button class="ti-sg gross on" data-t="weiter" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Weiter</b><small class="ti-info"></small></button>
-  <button class="ti-sg" data-t="laden" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spiel laden</b></button>
-  <button class="ti-sg rot" data-t="reset" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spielstand zurücksetzen</b></button>
+  <div class="ti-card" aria-hidden="true"></div>
+  <div class="ti-liste">
+    <button class="ti-sg on" data-t="weiter" role="menuitem"><span class="ti-ar">▶</span><b class="ti-lb">Weiter</b><small class="ti-info"></small></button>
+    <button class="ti-sg" data-t="opt" role="menuitem"><span class="ti-ar">▶</span><b class="ti-lb">Optionen</b></button>
+    <button class="ti-sg" data-t="laden" role="menuitem" hidden><span class="ti-ar">▶</span><b class="ti-lb">Spiel laden</b></button>
+    <button class="ti-sg" data-t="reset" role="menuitem" hidden><span class="ti-ar">▶</span><b class="ti-lb">Zurücksetzen</b></button>
+    <button class="ti-sg" data-t="opt-zu" role="menuitem" hidden><span class="ti-ar">▶</span><b class="ti-lb">Zurück</b></button>
+  </div>
 </div>
 <div class="ti-panel" id="tiLaden" hidden>
   <div class="ti-brett" role="dialog" aria-label="Spiel laden">
@@ -49,8 +55,15 @@ document.body.classList.add('ti-offen');
 
 const $ = s => box.querySelector(s);
 const cv = $('.ti-cv'), g = cv.getContext('2d');
-const btns = () => [...box.querySelectorAll('.ti-menu .ti-sg')];
-let wahl = 0, offen = true, panel = null;
+const btns = () => [...box.querySelectorAll('.ti-menu .ti-sg')].filter(b => !b.hidden);
+let wahl = 0, offen = true, panel = null, phase = 'press';
+/* 4.8-Demo: erst „Tippe zum Starten“, dann kleines Menü im Textkasten (Optionen enthalten Laden/Zurücksetzen) */
+function setPhase(p) { phase = p; box.classList.toggle('ti-press-an', p === 'press'); }
+function optionen(an) {
+  box.querySelectorAll('.ti-menu .ti-sg').forEach(b => { const sub = ['laden', 'reset', 'opt-zu'].includes(b.dataset.t); b.hidden = an ? !sub : sub; });
+  box.classList.toggle('ti-opt', !!an); markiere(0);
+}
+setPhase('press');
 
 /* ---------- Spielstand lesen ---------- */
 const bereit = () => !!(LX.UI && LX.UI.el && LX.Spielstand && LX.Spielstand.daten);
@@ -62,12 +75,16 @@ function fortschritt() {
 function info() {
   const f = fortschritt(), lb = $('[data-t="weiter"] .ti-lb'), inf = $('.ti-info');
   if (!f) { lb.textContent = 'Weiter'; inf.textContent = 'lädt …'; return; }
+  box.classList.toggle('ti-neu', !!f.neu);
   if (f.neu) { lb.textContent = 'Neues Spiel'; inf.textContent = ''; inf.hidden = true; return; }
   let lv = ''; try { lv = LX.Spieler ? ' · Lv ' + LX.Spieler.level() : ''; } catch (e) {}
   lb.textContent = 'Weiter'; inf.hidden = false;
   // 4.6: „Weiter“ startet an der letzten Stelle (js/rhythmus-46.js) und nennt sie
   let wo = ''; try { const p = LX.Spielstand.daten.v46 && LX.Spielstand.daten.v46.pos; if (p && LX.V46 && LX.V46.an('weiter')) wo = ' · ' + LX.V46.ortName(p.id); } catch (e) {}
   inf.textContent = (LX.State ? LX.State.name : '') + wo + ' · ' + f.n + (f.n === 1 ? ' Wort' : ' Wörter') + lv;
+  const card = $('.ti-card'); card.innerHTML = '';
+  [[(LX.State ? LX.State.name : '') || 'Pedro', ''], ['Wörter', String(f.n)], lv ? ['Level', lv.replace(' · Lv ', '')] : null, wo ? ['Ort', wo.replace(' · ', '')] : null]
+    .filter(Boolean).forEach(([a, b]) => { const r = document.createElement('p'); const x = document.createElement('span'); x.textContent = a; r.appendChild(x); if (b) { const y = document.createElement('b'); y.textContent = b; r.appendChild(y); } else r.className = 'kopf'; card.appendChild(r); });
 }
 
 /* ---------- Auswahl und Tasten ---------- */
@@ -89,7 +106,7 @@ function schliessen() {
 }
 function oeffnen() {
   if (offen) return; offen = true; box.hidden = false; void box.offsetWidth; box.classList.remove('weg');
-  document.body.classList.add('ti-offen'); zeigePanel(null); markiere(0); info(); los();
+  document.body.classList.add('ti-offen'); zeigePanel(null); setPhase('press'); optionen(false); info(); los();
 }
 function tu(t) {
   if (t === 'weiter') wennBereit(() => {
@@ -97,6 +114,8 @@ function tu(t) {
     if (f && f.neu) return;                         // Figurenwahl (alter Startbildschirm) liegt darunter
     LX.UI.start();
   });
+  else if (t === 'opt') optionen(true);
+  else if (t === 'opt-zu') optionen(false);
   else if (t === 'laden') zeigePanel('tiLaden');
   else if (t === 'reset') zeigePanel('tiReset');
   else if (t === 'zurueck') { zeigePanel(null); markiere(wahl); }
@@ -118,7 +137,7 @@ function tu(t) {
     });
   });
 }
-box.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.closest('.ti-menu')) markiere(btns().indexOf(b)); tu(b.dataset.t); });
+box.addEventListener('click', e => { if (phase === 'press' && !panel) { setPhase('menu'); markiere(0); return; } const b = e.target.closest('[data-t]'); if (!b) return; if (b.closest('.ti-menu')) markiere(btns().indexOf(b)); tu(b.dataset.t); });
 box.addEventListener('pointerover', e => { const b = e.target.closest('.ti-menu .ti-sg'); if (b && !panel && e.pointerType === 'mouse') markiere(btns().indexOf(b)); });
 window.addEventListener('keydown', e => {
   if (!offen) return;
@@ -128,6 +147,8 @@ window.addEventListener('keydown', e => {
     else if (k === 'Enter' && panel === 'tiLaden' && !e.shiftKey) { e.preventDefault(); tu('code-laden'); }
     e.stopImmediatePropagation(); return;
   }
+  if (phase === 'press') { if (!['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(k)) { e.preventDefault(); setPhase('menu'); markiere(0); } e.stopImmediatePropagation(); return; }
+  if (k === 'Escape' && box.classList.contains('ti-opt')) { e.preventDefault(); optionen(false); e.stopImmediatePropagation(); return; }
   if (['ArrowDown', 's', 'S'].includes(k)) { e.preventDefault(); markiere(wahl + 1); }
   else if (['ArrowUp', 'w', 'W'].includes(k)) { e.preventDefault(); markiere(wahl - 1); }
   else if (['Enter', ' ', 'e', 'E'].includes(k)) { e.preventDefault(); if (!e.repeat) tu(btns()[wahl].dataset.t); }

@@ -1,0 +1,20 @@
+/* lexiGÓ 4.8 (Demo) – Titel: erst „Tippe zum Starten“, dann Menü im Textkasten wie in den alten Handheld-Spielen. */
+.ti-press{position:absolute;left:0;right:0;bottom:8%;margin:0;padding:calc(var(--u)*1.6) 0 calc(var(--u)*2);background:rgba(23,18,40,.62);border-top:calc(var(--u)*.5) solid #ffc93c;border-bottom:calc(var(--u)*.5) solid #ffc93c;text-align:center;font-size:max(20px,calc(var(--u)*5.6));color:#fff7e8;letter-spacing:calc(var(--u)*.3);
+  text-shadow:calc(var(--u)*.6) 0 #17393f,calc(var(--u)*-.6) 0 #17393f,0 calc(var(--u)*.6) #17393f,0 calc(var(--u)*-.6) #17393f,calc(var(--u)*.6) calc(var(--u)*.6) #17393f,calc(var(--u)*-.6) calc(var(--u)*.6) #17393f,calc(var(--u)*.6) calc(var(--u)*-.6) #17393f,calc(var(--u)*-.6) calc(var(--u)*-.6) #17393f,0 calc(var(--u)*1.4) #17393f;
+  animation:ti-bl 1.2s steps(2) infinite;pointer-events:none}
+.ti:not(.ti-press-an) .ti-press{display:none}
+.ti.ti-press-an .ti-menu{display:none}
+.ti .ti-menu{top:auto;bottom:6%;left:50%;width:calc(var(--u)*46);min-width:230px;max-width:86vw;gap:calc(var(--u)*1.6);align-items:stretch}
+.ti-card,.ti-liste{background:#fff7e8;color:#1d1d28;border:calc(var(--u)*.9) solid #1d1d28;box-shadow:inset 0 0 0 calc(var(--u)*.5) #fff7e8,inset 0 0 0 calc(var(--u)*1) #8a8aa0,0 calc(var(--u)*1.2) 0 rgba(23,18,40,.55)}
+.ti-liste{padding:calc(var(--u)*1.6) calc(var(--u)*1.2)}
+.ti-card{padding:calc(var(--u)*2.2) calc(var(--u)*3.4);font-size:max(14px,calc(var(--u)*3.4));line-height:1.35}
+.ti-card p{margin:0;display:flex;justify-content:space-between;gap:calc(var(--u)*2)}
+.ti-card p.kopf{font-size:max(16px,calc(var(--u)*4));color:#d4603a;margin-bottom:calc(var(--u)*.6)}
+.ti-card b{font-weight:400}
+.ti.ti-neu .ti-card,.ti.ti-opt .ti-card{display:none}
+.ti .ti-menu .ti-sg,.ti .ti-menu .ti-sg.on,.ti .ti-menu .ti-sg.rot:not(.on){background:none;border:0;box-shadow:none;text-shadow:none;transform:none;color:#1d1d28;text-align:left;min-height:44px;font-size:max(18px,calc(var(--u)*4.6));padding:calc(var(--u)*.8) calc(var(--u)*2) calc(var(--u)*.8) calc(var(--u)*8);display:block}
+.ti .ti-menu .ti-sg::before,.ti .ti-menu .ti-sg::after{display:none}
+.ti .ti-menu .ti-sg[hidden]{display:none}
+.ti .ti-menu .ti-ar{left:calc(var(--u)*2.6);top:50%;transform:translateY(-50%);color:#d4603a}
+.ti .ti-menu .ti-info{display:none}
+@media (prefers-reduced-motion:reduce){.ti-press{animation:none}}
