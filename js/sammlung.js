@@ -15,7 +15,7 @@ const VORGABE = {
   einheit1: 'Unidad 1 · Villapalabra', einheit2: 'Unidad 2 · En mi casa', einheit3: 'Unidad 3 · Mi familia', einheit4: 'Kommt später', spaeter: 'Kommt später', einheitAnzahl: '{a} / {b}',
   tabs: { evo: 'Entwicklung', netz: 'Wortnetz', werte: 'Werte' },
   stufeVon: 'Stufe {a} von {b}', xpZeile: '{a} / {b} XP', xpBis: 'noch {n} XP bis Level {l}',
-  netzEntdeckt: 'entdeckt', netzKraft: 'Wortkraft', netzKraftSub: 'wächst, wenn du im Dojo übst', netzBoxen: 'Leitner-Boxen',
+  netzEntdeckt: 'entdeckt', netzKraft: 'Wortkraft', netzKraftSub: 'wächst, wenn du im Stall fütterst', netzBoxen: 'Leitner-Boxen',
   netzFaellig: '{n} heute fällig', netzKeinFaellig: 'nichts fällig', netzTippen: 'Tippe auf ein Wort: Aussprache, Merkhilfe und Box.',
   netzVerblasst: 'verblasst', netzFaelligTag: 'fällig', netzBox: 'Box {b}', netzNeu: 'neu', netzGruppe: '{a} / {b}',
   netzUnbekannt: 'Noch nicht entdeckt – sprich mit Leuten und sieh dir Dinge an.', btnKarte: 'Als Karte ansehen',

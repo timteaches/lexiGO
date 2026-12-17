@@ -12,11 +12,11 @@ const V = LX.V30, B = LX.Battle, D = LX.Dojo, SP = () => LX.Spielstand, LS = () 
 const esc = V.esc, tx = V.tx;
 const T = {
   titel: 'Vokabel-Notizbuch', menu: 'Vokabel-Notizbuch', btn: 'Notizbuch', btnN: 'Notizbuch ({n})',
-  zuletzt: 'Zuletzt geübt', wackelig: 'Wackelig ({n})', leer: 'Noch nichts geübt. Nach jedem Kampf und jeder Dojo-Runde steht hier, welche Wörter dran waren.',
-  leerWackelig: 'Keine wackeligen Wörter – stark!', kampf: 'Kampf gegen {name}', boss: 'Boss: {name}', dojo: 'Dojo-Runde',
-  richtig: '{n}× richtig', falsch: '{n}× falsch', merk: 'Eselsbrücke', ueben: 'Im Dojo üben', zu: 'Schließen',
+  zuletzt: 'Zuletzt geübt', wackelig: 'Wackelig ({n})', leer: 'Noch nichts geübt. Nach jedem Kampf und jeder Stallrunde steht hier, welche Wörter dran waren.',
+  leerWackelig: 'Keine wackeligen Wörter – stark!', kampf: 'Kampf gegen {name}', boss: 'Boss: {name}', dojo: 'Füttern',
+  richtig: '{n}× richtig', falsch: '{n}× falsch', merk: 'Eselsbrücke', ueben: 'Im Stall füttern', zu: 'Schließen',
   sub: '{a} Wörter · {b} richtig · {c} falsch', stand: { neu: 'neu', wackelig: 'wackelig', sicher: 'sicher' },
-  wackeligInfo: 'Diese Wörter kommen in Kämpfen und im Dojo öfter dran, bis sie sicher sitzen.', geuebt: 'Geübt in dieser Runde',
+  wackeligInfo: 'Diese Wörter kommen in Kämpfen und im Stall öfter dran, bis sie sicher sitzen.', geuebt: 'Geübt in dieser Runde',
   akzent: 'Akzent vergessen'
 };
 LX.Notizbuch = { T };

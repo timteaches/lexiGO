@@ -54,7 +54,7 @@ function umrechnen(m, id) {
 
 // --- Bodenschatten: so breit wie das verkleinerte Monster ---
 // 4.4: Die Bilder der Unidad-3-Monster sind schon in Zielgröße gezeichnet – hier nur die Breite für den Schatten
-const SCHATTEN = { adjetivari: [0.66, 0.88, 0.86], mascotiger: [0.66, 0.9, 1], chronologia: [0.64, 0.86, 0.96], datortuga: [0.68, 0.94, 1.04], familiameise: [0.62, 0.92, 1.02] };
+const SCHATTEN = { adjetivari: [0.66, 0.88, 0.86], mascotiger: [0.66, 0.9, 1], chronologia: [0.64, 0.86, 0.96], datortuga: [0.68, 0.94, 1.04], familiameise: [0.62, 0.92, 1.02], erizir: [0.5, 0.66, 0.84] };
 const sf = (art, stufe) => { const t = SCHATTEN[sauber(art)]; return t ? t[Math.max(0, Math.min(2, (stufe || 1) - 1))] : f(art, stufe); };
 const sch = A.kampfSchatten;
 A.kampfSchatten = function (scene, w, art, stufe) { return sch.call(this, scene, art ? Math.round(w * sf(art, stufe)) : w); };

@@ -1,0 +1,32 @@
+{
+ "_erklaerung": "4.7 Monsterstall: alle Zahlen. woerter: Happen je Mahlzeit · zielBoxen: so viele Monster füttern = Tagesziel (höchstens so viele, wie es Boxen gibt) · punkte: Herzpunkte je richtigem Happen, für das Lieblingswort, für eine fertige Mahlzeit, für die erste Mahlzeit einer Tageszeit, für einen neuen Gegenstand · tagesGrenze: Herzpunkte je Monster und Tag · stufen: Punkte für 1 bis 5 Herzen · geschenke: je Herz (fortuna, item, training, karte) · mahlzeiten: ab Stunde · plaetze: Monster, die im begehbaren Stall zu sehen sind (füttern kann man immer alle) · ausbau: Preis in Fortuna, sichtbar im Stall.",
+ "_vorlaeufig": true,
+ "woerter": 3,
+ "zielBoxen": 4,
+ "punkte": { "richtig": 1, "liebling": 3, "fertig": 2, "puenktlich": 1, "ausbau": 1 },
+ "tagesGrenze": 15,
+ "stufen": [6, 18, 40, 75, 120],
+ "geschenke": [{ "art": "fortuna", "n": 30 }, { "art": "item" }, { "art": "fortuna", "n": 80 }, { "art": "training" }, { "art": "karte", "n": 150 }],
+ "mahlzeiten": [
+  { "ab": 5, "id": "desayuno", "es": "el desayuno", "de": "das Frühstück" },
+  { "ab": 12, "id": "comida", "es": "la comida", "de": "das Mittagessen" },
+  { "ab": 16, "id": "merienda", "es": "la merienda", "de": "die Zwischenmahlzeit" },
+  { "ab": 20, "id": "cena", "es": "la cena", "de": "das Abendessen" },
+  { "ab": 23, "id": "noche", "es": "un bocado de noche", "de": "ein Nachthappen" }
+ ],
+ "plaetze": [6, 10, 16],
+ "ausbau": [
+  { "id": "heno", "es": "el heno", "de": "das Heu", "preis": 40 },
+  { "id": "cubo", "es": "el cubo", "de": "der Eimer", "preis": 50 },
+  { "id": "pelota", "es": "la pelota", "de": "der Ball", "preis": 60 },
+  { "id": "manta", "es": "la manta", "de": "die Decke", "preis": 70 },
+  { "id": "carteles", "es": "los carteles", "de": "die Namensschilder", "preis": 80 },
+  { "id": "lampara", "es": "la lámpara", "de": "die Lampe", "preis": 90 },
+  { "id": "flores", "es": "las flores", "de": "die Blumen", "preis": 100 },
+  { "id": "reloj", "es": "el reloj", "de": "die Uhr", "preis": 120, "info": "zeigt die echte Uhrzeit" },
+  { "id": "alfombra", "es": "la alfombra", "de": "der Teppich", "preis": 140 },
+  { "id": "guitarra", "es": "la guitarra", "de": "die Gitarre", "preis": 160 },
+  { "id": "sitio1", "es": "más sitio", "de": "mehr Platz", "preis": 150, "info": "10 Monster laufen im Stall herum", "platz": 1 },
+  { "id": "sitio2", "es": "el establo grande", "de": "der große Stall", "preis": 300, "info": "16 Monster laufen im Stall herum", "platz": 2, "nach": "sitio1" }
+ ]
+}

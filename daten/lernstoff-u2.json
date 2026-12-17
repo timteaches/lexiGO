@@ -531,18 +531,22 @@
     "def": 10,
     "lp": 29
    },
-   "angriff": "rollt sich zusammen und schießt Stacheln mit -er und -ir",
+   "angriff": "lässt seine Splitter kreisen und schießt sie mit -er und -ir ab",
    "begegnung": {
     "abschnitt": "b1_u2_b"
    },
    "evolutionsart": "wortnetz",
    "anim": {
-    "gang": "trotten"
+    "gang": "huepfen",
+    "cut": 1,
+    "tail": 1,
+    "amp": 0,
+    "mitte": 0.5
    },
    "platzhalter": {
-    "farbe": "#d23a6e",
+    "farbe": "#1fa8a0",
     "kuerzel": "ERI",
-    "form": "igel"
+    "form": "wuerfel"
    },
    "stufen": [
     {
@@ -556,7 +560,62 @@
     }
    ],
    "angriffAnim": {
-    "farbe": "#d23a6e"
+    "farbe": "#1fa8a0",
+    "mund": [
+     0.4,
+     0.55
+    ],
+    "stufen": [
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 1,
+      "schlaege": 1,
+      "glow": [
+       0,
+       1
+      ]
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 2,
+      "schlaege": 2,
+      "glow": [
+       0,
+       1
+      ]
+     },
+     {
+      "ausholen": "aufladen",
+      "bewegung": "schnellen",
+      "effekt": "blitz",
+      "groesse": 3,
+      "schlaege": 3,
+      "glow": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "effekte": {
+    "2": [
+     {
+      "typ": "splitterschild",
+      "chance": 0.2,
+      "prozent": 50
+     }
+    ],
+    "3": [
+     {
+      "typ": "splitterschild",
+      "chance": 0.35,
+      "prozent": 50
+     }
+    ]
    }
   }
  ],

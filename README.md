@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.6
+# lexiGÓ – Welt 1 · Version 4.7
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -27,6 +27,16 @@ Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localh
 | `audio/` | Musik und Klänge |
 | `fonts/` | Tiny5 und Caveat (SIL OFL) |
 | `werkzeuge/` | Python-Hilfsskripte (werden vom Spiel nicht geladen): `monster_44.py` schneidet Monster-Bögen zu Sprites |
+
+## Neu in 4.7 („Monsterstall“)
+
+- **Der Stall ersetzt das Dojo** (`js/stall-*-47.js`, `css/v47.css`, Zahlen in `daten/v47.json`). Jedes Monster mag die Wörter seines Wortnetzes, Füttern ist die Übung: drei Happen je Monster oder eine Stallrunde mit zehn. Leitner-Boxen, XP, Wortkraft, Serie und Gürtel laufen unverändert darunter. Wörter ohne gefangenes Monster liegen im großen Trog.
+- **Näpfe** für el/la und los/las (ziehen oder tippen), **Herzen** in fünf Stufen mit Geschenken, **Lieblingswort** je Monster, **Mahlzeiten** nach echter Uhrzeit, **Ausbau** für Fortuna.
+- **Begehbar**: Das Dojo-Gebäude im Dorf ist jetzt eine Scheune (Raum `stall`). Der Knopf oben öffnet den Stall von überall.
+- Keine Strafe fürs Wegbleiben: Herzen gehen nie verloren, kein Monster wird krank oder traurig.
+- **Erizír** hat Bilder, eine eigene Attacke und den Effekt Splitterschild (`js/erizir-47.js`, `werkzeuge/erizir_47.py`).
+
+Schalter: `#aus-stall` zeigt das alte Dojo. Der Spielstand bleibt bei Schema 5, neu ist nur `v47`.
 
 ## Neu in 4.6 („Sog“)
 

@@ -106,8 +106,8 @@ const Z = LX.Ziele = {
     const o = this.ortMitWoertern(), hin = o ? ' In „' + on(o.id) + '“ ' + (o.n === 1 ? 'ist noch 1 Wort' : 'sind noch ' + o.n + ' Wörter') + ' versteckt.' : '';
     if (t) return { text: (t.n === 1 ? 'Noch 1 Wort' : 'Noch ' + t.n + ' Wörter') + ' bis ' + t.name + '.' + hin, a: t.a, b: t.b };
     if (o) return { text: 'Such weiter nach Wörtern.' + hin };
-    const due = LX.Leitner ? LX.Leitner.badge() : 0; if (due) return { text: (due === 1 ? '1 Wort wartet' : due + ' Wörter warten') + ' im Dojo auf dich.' };
-    const z = this.liste()[0]; return z ? { text: z.text + '.', a: z.a, b: z.b } : { text: 'Alles entdeckt! Fordere Trainer heraus oder mach Wörter im Dojo sicher.' };
+    const due = LX.Leitner ? LX.Leitner.badge() : 0; if (due) return { text: (due === 1 ? '1 Wort wartet' : due + ' Wörter warten') + ' im Monsterstall auf dich.' };
+    const z = this.liste()[0]; return z ? { text: z.text + '.', a: z.a, b: z.b } : { text: 'Alles entdeckt! Fordere Trainer heraus oder mach Wörter im Monsterstall sicher.' };
   },
   schrittHtml() { const s = V.sicher('Nächster Schritt', () => this.naechster(), null); if (!s) return ''; return `<div class="z46-schritt"><small>${esc(T.schritt)}</small><p>${LX.richText(s.text)}</p>${s.b ? `<div class="z46-z">${balken(s.a, s.b)}<b>${s.a}/${s.b}</b></div>` : ''}</div>`; },
   zielHtml(z) { return `<div class="z46-ziel z-${z.art}"><span>${esc(z.text)}</span><div class="z46-z">${balken(z.a, z.b, z.art)}<b>${z.art === 'level' ? pct(z.a, z.b) + ' %' : z.a + '/' + z.b}</b></div></div>`; },

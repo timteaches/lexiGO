@@ -12,7 +12,7 @@ const V = {
   filter: { alle: 'Alle', entdeckt: 'Entdeckt', offen: 'Noch offen', faellig: 'Heute fällig' },
   leer: 'Hier ist (noch) nichts.', leerSuche: 'Kein entdecktes Wort passt zu „{q}“.', unbekannt: 'noch nicht entdeckt',
   tipp: 'Tippe auf ein Wort: Aussprache, Merkhilfe, Box.', box: 'Box {b} von 5', beispiel: 'Beispiel', netz: 'Wortnetz', ohneMonster: 'ohne Monster',
-  gesperrt: 'Noch nicht freigeschaltet: {liste}', ueben: 'Im Dojo üben'
+  gesperrt: 'Noch nicht freigeschaltet: {liste}', ueben: 'Im Stall füttern'
 };
 const T = () => { const t = LX.Content.woerterbuch || (LX.Content.woerterbuch = {}); Object.keys(V).forEach(k => { if (t[k] == null) t[k] = V[k]; }); return t; };
 const esc = s => LX.esc(String(s == null ? '' : s)), tx = (s, o) => LX.Text.with(s || '', o || {}), LS = () => LX.Lernstoff, $ = id => document.getElementById(id);

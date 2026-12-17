@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <!--
-  lexiGÓ – Welt 1 · Version 4.6 (Basis 4.5)
+  lexiGÓ – Welt 1 · Version 4.7 (Basis 4.6)
+  NEU IN 4.7 „Monsterstall“: Das Dojo ist jetzt ein Stall (Schalter #aus-stall = altes Dojo). Monster mit Wörtern füttern, Näpfe el/la, Herzen,
+    Lieblingswort, Geschenke, Ausbau für Fortuna, Mahlzeiten nach Uhrzeit, begehbarer Raum „stall“. js/stall-{kern,grafik,raum,fuettern}-47.js,
+    css/v47.css, daten/v47.json. Erizír hat Bilder (werkzeuge/erizir_47.py), eigene Attacke und Splitterschild (js/erizir-47.js).
+  --- 4.6
   NEU IN 4.6 „Sog“ (Spielspaß ohne Druck; Zahlen in daten/v46.json, Schalter #aus-46 und einzeln, siehe js/v46-kern.js):
     Wortnetz-Album mit Silhouetten (js/album-46.js), Fortschrittsbalken, Nächster Schritt, Meilensteine mit Urkunde (js/ziele-46.js),
     Shinys (js/shiny-46.js), goldene Büsche, Schatzkisten, Händler Don Vicente (js/schatz-46.js), Glückstreffer, eskalierende Serie,
@@ -218,7 +222,7 @@
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>lexiGÓ – Welt 1 · 4.6</title>
+<title>lexiGÓ – Welt 1 · 4.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -244,7 +248,8 @@
 <link rel="stylesheet" href="css/v40.css?v=4.5">
 <link rel="stylesheet" href="css/titel-43.css?v=4.5">
 <link rel="stylesheet" href="css/v45.css?v=4.6">
-<link rel="stylesheet" href="css/v46.css?v=4.6">
+<link rel="stylesheet" href="css/v46.css?v=4.7">
+<link rel="stylesheet" href="css/v47.css?v=4.7">
 </head>
 <body>
 <div id="game"></div>
@@ -448,7 +453,7 @@
       <div>Im Kampf: <span class="kb">1</span>–<span class="kb">4</span> Antwort wählen (Zuordnung: erst links, dann rechts), <span class="kb">Enter</span> prüfen</div>
       <div>Touch: Joystick laufen, E-Knopf sprechen, Personen antippen</div>
     </div>
-    <p class="small">Esc schließt das Menü · lexiGÓ Version 4.6</p>
+    <p class="small">Esc schließt das Menü · lexiGÓ Version 4.7</p>
   </div>
 </div>
 
@@ -489,7 +494,7 @@
   </div>
   <p class="err" id="engineErr" hidden>Die Spiel-Engine konnte nicht geladen werden. Bitte prüfe die Internetverbindung und lade die Seite neu.</p>
   <p class="err" id="dataErr" hidden>Die Spieldaten konnten nicht geladen werden. Bitte öffne das Spiel über seinen Link (nicht als einzelne Datei) und lade die Seite neu.</p>
-  <p class="ver">Version 4.6 · Welt 1 · Mi familia</p>
+  <p class="ver">Version 4.7 · Welt 1 · Mi familia</p>
 </section>
 
 <div id="touch" hidden>
@@ -497,7 +502,7 @@
   <button class="abtn" id="abtn" aria-label="Interagieren">E</button>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="js/titel-43.js?v=4.6"></script>
+<script src="js/titel-43.js?v=4.7"></script>
 
 <script src="js/darstellung.js"></script>
 <script src="js/u2.js"></script>
@@ -505,8 +510,8 @@
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', 'laeuft');</script>
 <script src="js/lib/phaser-3.80.1.min.js"></script>
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', window.Phaser ? 'ok' : 'fehler'); window.LX && LX.StartLog && LX.StartLog.schritt('skripte', 'Skripte', 'laeuft');</script>
-<script src="js/gebiete.js"></script>
-<script src="js/gebiete-u2.js"></script>
+<script src="js/gebiete.js?v=4.7"></script>
+<script src="js/gebiete-u2.js?v=4.7"></script>
 <script src="js/gebiete-u3.js?v=4.6"></script>
 <script src="js/grafik-welt.js"></script>
 <script src="js/grafik-monster.js"></script>
@@ -562,8 +567,8 @@
 <script src="js/heilung.js"></script>
 <script src="js/inventar.js?v=4.6"></script>
 <script src="js/quests.js"></script>
-<script src="js/sammlung.js?v=4.6"></script>
-<script src="js/woerterbuch.js?v=2.6"></script>
+<script src="js/sammlung.js?v=4.7"></script>
+<script src="js/woerterbuch.js?v=4.7"></script>
 <script src="js/szenen.js?v=4.6"></script>
 <script src="js/balance-291.js?v=2.9.1"></script>
 <script src="js/items-291.js?v=2.9.1"></script>
@@ -571,28 +576,33 @@
 <script src="js/v30-kern.js?v=3.0"></script>
 <script src="js/v30-schreiben.js?v=3.0"></script>
 <script src="js/v30-satz.js?v=3.0"></script>
-<script src="js/v30-notizbuch.js?v=3.0"></script>
-<script src="js/v30-dojo.js?v=3.0"></script>
+<script src="js/v30-notizbuch.js?v=4.7"></script>
+<script src="js/v30-dojo.js?v=4.7"></script>
 <script src="js/v30-boss.js?v=3.0"></script>
 <script src="js/effekte-31.js?v=4.6"></script>
 <script src="js/effekte-44.js?v=4.6"></script>
 <script src="js/effekte-45.js?v=4.6"></script>
-<script src="js/groesse-32.js?v=4.6"></script>
+<script src="js/groesse-32.js?v=4.7"></script>
+<script src="js/erizir-47.js?v=4.7"></script>
 <script src="js/quests-32.js?v=3.2"></script>
 <script src="js/tiere-40.js?v=4.6"></script>
 <script src="js/postkarten-45.js?v=4.6"></script>
 <script src="js/tore-45.js?v=4.6"></script>
 <script src="js/story-40.js?v=4.6"></script>
 <script src="js/zug-40.js?v=4.6"></script>
-<script src="js/v46-kern.js?v=4.6"></script>
+<script src="js/v46-kern.js?v=4.7"></script>
 <script src="js/shiny-46.js?v=4.6"></script>
-<script src="js/ziele-46.js?v=4.6"></script>
+<script src="js/ziele-46.js?v=4.7"></script>
 <script src="js/album-46.js?v=4.6"></script>
 <script src="js/kampf-46.js?v=4.6"></script>
 <script src="js/postkarten-46.js?v=4.6"></script>
 <script src="js/schatz-46.js?v=4.6"></script>
-<script src="js/rhythmus-46.js?v=4.6"></script>
-<script src="js/offline-46.js?v=4.6"></script>
+<script src="js/rhythmus-46.js?v=4.7"></script>
+<script src="js/stall-kern-47.js?v=4.7"></script>
+<script src="js/stall-grafik-47.js?v=4.7"></script>
+<script src="js/stall-raum-47.js?v=4.7"></script>
+<script src="js/stall-fuettern-47.js?v=4.7"></script>
+<script src="js/offline-46.js?v=4.7"></script>
 <script>
 /* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
    Jeder Schritt steht im Startprotokoll; nichts wartet unbegrenzt. */
@@ -600,7 +610,7 @@
   const L = (id, t, st) => { try { LX.StartLog.schritt(id, t, st); } catch (e) {} };
   L('skripte', 'Skripte', LX.UI && LX.Game && LX.Art && LX.Art.ladeMonsterSprites ? 'ok' : 'fehler');
   window.addEventListener('error', e => { try { LX.UI.toast('Fehler: ' + e.message, 6000); } catch (_) {} });
-  const V = '4.6', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
+  const V = '4.7', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
   let geladen = 0; const DATEIEN = ['lernstoff', 'lernlogik', 'dialoge', 'gegenstaende', 'quests'];
   // 2.0: Unidad 2 lädt nebenher und ist freiwillig – fehlt eine Datei, läuft das Spiel wie 1.9.6.2
   const U2 = window.LX && LX.U2, holU2 = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => r.ok ? r.json() : null).catch(e => { console.warn('Unidad 2:', n, e); return null; });

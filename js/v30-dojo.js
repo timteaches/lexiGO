@@ -11,9 +11,9 @@
 const V = LX.V30, D = LX.Dojo, SP = () => LX.Spielstand; if (!V || !D) return;
 const esc = V.esc, tx = V.tx;
 const T = {
-  fortschritt: 'Dojo {a} von {b}', weg: 'Dein Dojo-Weg', naechste: 'Nächstes Abzeichen: {name}', fertig: 'Alle Gürtel geschafft – du bist ein Dojo-Meister!',
+  fortschritt: 'Gürtel {a} von {b}', weg: 'Dein Gürtel-Weg', naechste: 'Nächstes Abzeichen: {name}', fertig: 'Alle Gürtel geschafft – du bist ein Stallmeister!',
   neu: 'Neues Abzeichen: {name}!', neuEs: '[[{es}]]', b: { runden: 'Runden', sicher: 'sichere Wörter', geschrieben: 'geschrieben', saetze: 'Sätze', perfekt: 'Runden ohne Fehler', serie: 'Tage Serie' },
-  menu: 'Dojo · {a} von {b}'
+  menu: 'Monsterstall · Gürtel {a} von {b}'
 };
 LX.DojoStufen = { T };
 const an = () => V.an('dojostufen');

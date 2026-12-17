@@ -266,7 +266,7 @@ LX.Content = {
     mergeHinweis: 'Fange weitere {monster}: Jedes zusätzliche Exemplar wird zu Merge-Material.',
     max: 'Höchste Stufe erreicht!', maxSub: 'Weitere Exemplare werden als Reserve aufbewahrt.', reserve: 'Reserve: {n}',
     mergeFertig: 'Verschmolzen! {monster} ist jetzt Stufe {n}.',
-    lp: 'LP', xp: 'XP', bisLevel: 'bis Level {n}', xpMax: 'Höchstes Level', kraft: 'Wortkraft', kraftSub: 'steigt, wenn du die Wörter im Dojo übst',
+    lp: 'LP', xp: 'XP', bisLevel: 'bis Level {n}', xpMax: 'Höchstes Level', kraft: 'Wortkraft', kraftSub: 'steigt, wenn du die Wörter im Stall fütterst',
     herkunft: 'Grund {b} · Level +{l} · Wortkraft +{w} · Stufe +{s}', angriff: 'Angriff', seit: 'Im Team seit {d}',
     netzSub: '{a} von {b} Wörtern entdeckt', btnKarte: 'Wortnetz-Karte öffnen',
     schliessen: 'Schließen', zurueck: 'Vorheriges Monster', weiter: 'Nächstes Monster', bereit: 'EVO'
@@ -280,7 +280,7 @@ LX.Content = {
     fragewoerter: 'Fragewörter', antworten: 'Antworten' },
   netzKarte: { titel: 'Wortnetz von {monster}', sub: '{a} von {b} Wörtern entdeckt · Wortkraft {p} %', leer: 'noch nicht entdeckt',
     tippen: 'Tippe auf ein Wort.', box: 'Box {b} von 5', faellig: 'heute fällig', faelligIn: 'fällig in {n} Lerntagen', faelligIn1: 'fällig morgen (nächster Lerntag)',
-    verblasst: 'verblasst – übe es im Dojo', unbekannt: 'Dieses Wort hast du noch nicht entdeckt.', legende: 'Box 1 bis 5 · blass = verblasst · leer = noch nicht entdeckt' },
+    verblasst: 'verblasst – füttere es im Stall', unbekannt: 'Dieses Wort hast du noch nicht entdeckt.', legende: 'Box 1 bis 5 · blass = verblasst · leer = noch nicht entdeckt' },
 
   // Dojo (1.6): 5-Minuten-Runde mit Leitner-Boxen
   dojo: {
@@ -291,7 +291,7 @@ LX.Content = {
     frage: { es_de: 'Was bedeutet das?', de_es: 'Wie heißt das auf Spanisch?', luecke: 'Welches Wort passt in die Lücke?', genus: 'Welcher Artikel gehört dazu?', zuordnung: 'Ordne die Paare zu.' },
     richtig: ['¡Muy bien!', 'Richtig!', '¡Fenomenal!'], falsch: 'Richtig wäre: {antwort}', boxHoch: '{wort}: Box {a} → {b}', boxRunter: '{wort}: zurück in Box {b}',
     wortkraft: 'Mehr Wortkraft für {monster}!', weiter: 'Weiter', pruefen: 'Prüfen', beenden: 'Runde beenden', nochmal: 'Noch eine Runde', schliessen: 'Schließen',
-    ende: 'Runde geschafft!', endeZeile: '{r} von {n} richtig · {h} Wörter eine Box höher', xp: '{monster} +{n} XP', xpLimit: '{monster}: Tageslimit für Dojo-XP erreicht',
+    ende: 'Runde geschafft!', endeZeile: '{r} von {n} richtig · {h} Wörter eine Box höher', xp: '{monster} +{n} XP', xpLimit: '{monster}: Tageslimit für Stall-XP erreicht',
     level: '{monster} erreicht Level {n}!', zeit: 'Die 5 Minuten sind um. Gut gemacht!'
   },
   ferien: { an: 'Ferienmodus: an', aus: 'Ferienmodus: aus', info: 'Für Ferien, Krankheit oder andere Pausen. Fälligkeit, Schonfrist, Verblassen und Serie ruhen. Wochenenden zählen nie.', toastAn: 'Ferienmodus ist an. Erhol dich gut!', toastAus: 'Ferienmodus ist aus. Willkommen zurück!' },
@@ -429,7 +429,7 @@ LX.Content = {
 
   // Texte für Begegnung und Kampf ({name}, {monster}, {ally}, {antwort}, {n}, {i}, {a}, {b} werden ersetzt)
   battle: {
-    verblasst: 'Ein Teil der Wörter ist verblasst und wirkt schwächer. Im Dojo frischst du sie auf.',
+    verblasst: 'Ein Teil der Wörter ist verblasst und wirkt schwächer. Im Monsterstall frischst du sie auf.',
     erscheint: 'Ein Rascheln am Fenster … Ein wilder [[Holamander]] sonnt sich im Lichtfleck!',
     erscheintWand: 'An der sonnigen Schulmauer blitzt etwas auf: ein wilder [[Holamander]]!',
     talkName: '{monster} (wild)',

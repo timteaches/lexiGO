@@ -38,7 +38,7 @@ Object.assign(C.gruppen, { dinge: 'Dinge im Haus', zuhause: 'Zuhause', raeume: '
 if (C.sammelbuch) C.sammelbuch.hinweis = Object.assign({}, C.sammelbuch.hinweis || {}, {
   mon_casaki: 'Turnt durch die Casa de {name}: Mauernische im Flur, Kisten oben.', mon_habitacioninja: 'Versteckt sich in Schränken und Kartons im ersten Stock.',
   mon_prepositum: 'Ein legendäres Monster. Es versteckt sich nirgends: Es zeigt sich nur dem, der in der Casa alle Aufträge bis zum Ende erledigt – Don Fermín auf der Dachterrasse weiß mehr.', mon_hobbee: 'Summt in den Büschen im Garten und auf der Dachterrasse.',
-  mon_erizir: 'Raschelt im Laub im Garten und in den Büschen an der Straße.' });
+  mon_erizir: 'Schwebt lautlos zwischen den Büschen an der Straße und im Laub des Gartens. Man sieht zuerst nur die Splitter funkeln.' });
 
 /* ---------- Versteck-Arten im Haus ---------- */
 Object.assign(C.versteck, {
