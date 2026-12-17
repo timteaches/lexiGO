@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.5
+# lexiGÓ – Welt 1 · Version 4.6
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -11,7 +11,7 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 - Output Directory: leer lassen (bzw. `.`)
 - Install Command: leer lassen
 
-Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 kommt vom CDN (cdnjs). Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
+Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
 
@@ -27,6 +27,18 @@ Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localh
 | `audio/` | Musik und Klänge |
 | `fonts/` | Tiny5 und Caveat (SIL OFL) |
 | `werkzeuge/` | Python-Hilfsskripte (werden vom Spiel nicht geladen): `monster_44.py` schneidet Monster-Bögen zu Sprites |
+
+## Neu in 4.6 („Sog“)
+
+Spielspaß ohne Druck: keine Strafe fürs Wegbleiben, keine Serien, die man verlieren kann, keine Kauf-Lotterie. Alle Zahlen stehen in `daten/v46.json`, der Kern in `js/v46-kern.js`.
+
+- **Ziele sichtbar** (`ziele-46.js`, `album-46.js`): Wortnetz-Album mit Silhouetten, Balken auf Wortkarten, nach Kämpfen und im Menü, „Nächster Schritt“, Meilensteine bei 25, 50, 100 … gekannten Wörtern, druckbare Urkunde.
+- **Überraschungen** (`shiny-46.js`, `schatz-46.js`): Shinys (1 zu 60, nur Aussehen), goldene Büsche, Schatzkisten, Don Vicente zieht jeden Tag an einen anderen Ort (Hinweis an der Anschlagtafel). Sechs seltene Kleidungsstücke nur dort (`"nur": "schatz"`).
+- **Kampfgefühl** (`kampf-46.js`): Serie steigert sich in vier Stufen, Glückstreffer ab 3 richtigen Antworten, „Knapp!“ mit Bonus-XP, „Wort zurückerobert“ (kurz beim ersten Mal, große Szene, wenn das Wort sicher ist).
+- **Story und Rhythmus** (`rhythmus-46.js`, `postkarten-46.js`): drei Kapitelenden mit Andeutungen, 12 Postkarten aus Spanien von Vera für gemeisterte Wortnetze, „Schluss für heute“ am Lagerfeuer, Willkommen zurück nach einer Pause, „Weiter“ startet an der letzten Stelle.
+- **Home-Bildschirm und offline** (`offline-46.js`, `sw.js`, `manifest.webmanifest`, `icons/`): Mit Netz lädt immer die neueste Fassung, ohne Netz die gespeicherte. Phaser liegt jetzt in `js/lib/`. Die App auf dem Home-Bildschirm hat einen eigenen Speicher, der Spielstand kommt per Code hinüber.
+
+Schalter: `#aus-46` schaltet alles ab. Einzelne Schalter stehen oben in `js/v46-kern.js`. Der Spielstand bleibt bei Schema 5, neu ist nur `v46`.
 
 ## Neu in 4.5
 

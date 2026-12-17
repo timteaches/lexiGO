@@ -1,0 +1,23 @@
+{
+ "_erklaerung": [
+  "4.6 „Sog“: alle Zahlen der neuen Version. Nichts davon steht fest im Code (Ersatzwerte in js/v46-kern.js).",
+  "netz.meister: Ein Wortnetz ist gemeistert, wenn alle Wörter entdeckt sind und mindestens anteilSicher davon den Lernstand „sicher“ haben.",
+  "meilensteine: Zahl der gekannten Wörter (schon einmal richtig beantwortet), bei der es eine kleine Feier und eine Urkunde gibt. „alle“ kommt automatisch dazu.",
+  "shiny.chance: 1 zu chance je Begegnung mit einem wilden Monster. shiny.wiederChance: Ist ein Shiny entwischt, kommt dieselbe Art mit 1 zu wiederChance wieder als Shiny, bis es gefangen ist.",
+  "schatz: buschChance/kisteChance je Betreten eines Gebiets, pauseMin = Minuten bis zum nächsten möglichen Schatz. inhalt: Gewichte.",
+  "haendler: rabatt auf Kampf- und Trainingsitems, kartenPreis = Fortuna für eine Postkarte. Angebot und Ort wechseln mit dem Datum (für alle Spieler gleich).",
+  "glueck: bei jeder jede-ten richtigen Antwort in Folge mit chance ein Bonus. gewichte: volltreffer (Schaden × schaden), fortuna (doppelte Fortuna im Kampf), item.",
+  "knapp: Sieg mit höchstens maxLp LP → xp Bonus-XP.",
+  "heute.angebotMin: Nach so vielen Minuten Spielzeit am Tag kommt einmal der leise Hinweis „Gut für heute“. zurueck.tage: ab so vielen Tagen Pause kommt die Willkommen-zurück-Szene, geschenk = Fortuna."
+ ],
+ "netz": { "anteilSicher": 0.7 },
+ "meilensteine": [25, 50, 100, 150, 200, 250, 500],
+ "shiny": { "chance": 60, "wiederChance": 6 },
+ "schatz": { "buschChance": 0.14, "kisteChance": 0.14, "pauseMin": 6, "fortuna": [25, 60],
+  "inhalt": { "fortuna": 50, "item": 25, "karte": 8, "kleidung": 11, "training": 6 } },
+ "haendler": { "rabatt": 0.25, "kartenPreis": 90 },
+ "glueck": { "jede": 3, "chance": 0.35, "schaden": 1.5, "gewichte": { "volltreffer": 55, "fortuna": 33, "item": 12 } },
+ "knapp": { "maxLp": 3, "xp": 8 },
+ "heute": { "angebotMin": 20 },
+ "zurueck": { "tage": 3, "geschenk": 40 }
+}

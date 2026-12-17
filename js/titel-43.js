@@ -22,7 +22,7 @@ box.innerHTML = `
 <h1 class="ti-logo">lexiG<span>Ó</span></h1>
 <p class="ti-sub">Welt 1 · Mi familia</p>
 <div class="ti-menu" role="menu">
-  <button class="ti-sg on" data-t="weiter" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spiel fortführen</b><small class="ti-info"></small></button>
+  <button class="ti-sg gross on" data-t="weiter" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Weiter</b><small class="ti-info"></small></button>
   <button class="ti-sg" data-t="laden" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spiel laden</b></button>
   <button class="ti-sg rot" data-t="reset" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spielstand zurücksetzen</b></button>
 </div>
@@ -43,7 +43,7 @@ box.innerHTML = `
   </div>
 </div>
 <p class="ti-ton" aria-hidden="true">Tippen für Musik</p>
-<p class="ti-ver">v4.5</p>`;
+<p class="ti-ver">v4.6</p>`;
 document.body.appendChild(box);
 document.body.classList.add('ti-offen');
 
@@ -61,11 +61,13 @@ function fortschritt() {
 }
 function info() {
   const f = fortschritt(), lb = $('[data-t="weiter"] .ti-lb'), inf = $('.ti-info');
-  if (!f) { lb.textContent = 'Spiel fortführen'; inf.textContent = 'lädt …'; return; }
+  if (!f) { lb.textContent = 'Weiter'; inf.textContent = 'lädt …'; return; }
   if (f.neu) { lb.textContent = 'Neues Spiel'; inf.textContent = ''; inf.hidden = true; return; }
   let lv = ''; try { lv = LX.Spieler ? ' · Lv ' + LX.Spieler.level() : ''; } catch (e) {}
-  lb.textContent = 'Spiel fortführen'; inf.hidden = false;
-  inf.textContent = (LX.State ? LX.State.name : '') + ' · ' + f.n + (f.n === 1 ? ' Wort' : ' Wörter') + lv;
+  lb.textContent = 'Weiter'; inf.hidden = false;
+  // 4.6: „Weiter“ startet an der letzten Stelle (js/rhythmus-46.js) und nennt sie
+  let wo = ''; try { const p = LX.Spielstand.daten.v46 && LX.Spielstand.daten.v46.pos; if (p && LX.V46 && LX.V46.an('weiter')) wo = ' · ' + LX.V46.ortName(p.id); } catch (e) {}
+  inf.textContent = (LX.State ? LX.State.name : '') + wo + ' · ' + f.n + (f.n === 1 ? ' Wort' : ' Wörter') + lv;
 }
 
 /* ---------- Auswahl und Tasten ---------- */

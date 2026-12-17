@@ -1,0 +1,20 @@
+{
+  "name": "lexiGÓ – Pedro und die verlorene Sprache",
+  "short_name": "lexiGÓ",
+  "description": "Pixel-Rollenspiel zum Spanischlernen: Wörter entdecken, Wort-Monster fangen, die verlorene Sprache zurückholen.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#3e3a6e",
+  "theme_color": "#3e3a6e",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

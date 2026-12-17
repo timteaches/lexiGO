@@ -444,7 +444,7 @@ class MapScene extends Phaser.Scene {
     if (this.player) this.player.body.setVelocity(0, 0); this.transitioning = true; LX.UI.setHint(null);
     this.flash(); this.battleInfo = o;
     this.time.delayedCall(320, () => { this.scene.sleep(); this.scene.run('battle', { monster: o.monster, mode: o.mode, from: this.sceneKey, outdoor: !!o.outdoor, ort: this.ortId ? this.ortId() : this.sceneKey,
-      team: o.team || null, gegner: o.gegner || null, stufe: o.stufe || 1, level: o.level || 0, korrupt: o.korrupt });   // 2.5: Teamkampf (Gegnerteam, Trainer)
+      team: o.team || null, gegner: o.gegner || null, stufe: o.stufe || 1, level: o.level || 0, korrupt: o.korrupt, shiny: !!o.shiny });   // 2.5: Teamkampf (Gegnerteam, Trainer)
     });
   }
   onBattleWake(d) {
@@ -1161,7 +1161,8 @@ class BattleScene extends Phaser.Scene {
     }
     this.platFoe = this.add.image(0, 0, 'bt-foe').setDepth(1);
     this.platAlly = this.add.image(0, 0, 'bt-ally').setDepth(1);
-    const fKor = data.korrupt != null ? !!data.korrupt : mode === 'tutorial', fSt = data.stufe || 1;   // 2.5: Gegner mit Stufe (Trainer) und gekettete Monster der grauen Herren
+    const fKor = data.shiny ? 's' : data.korrupt != null ? !!data.korrupt : mode === 'tutorial', fSt = data.stufe || 1;   // 4.6: 's' = Shiny-Farben (js/shiny-46.js)
+      // 2.5: Gegner mit Stufe (Trainer) und gekettete Monster der grauen Herren
     if (LX.Art.sicherKampfTextur) LX.Art.sicherKampfTextur(this, data.monster, fSt, fKor);
     const fk = LX.Art.kampfKey(data.monster, fSt, fKor);
     if (LX.Art.kampfAnim) LX.Art.kampfAnim(this, data.monster, fSt, fKor);
@@ -1170,15 +1171,16 @@ class BattleScene extends Phaser.Scene {
     const gLook = mode === 'tutorial' ? 'grauer' : (data.gegner && data.gegner.look);   // Gegnerfigur rechts neben dem Monster (grauer Herr, Trainer)
     if (gLook && this.textures.exists('chr-' + gLook)) {
       this.grauer = this.add.image(0, 0, 'chr-' + gLook, 4).setOrigin(0.5, 1).setDepth(4).setScale(2);
-      if (fKor) this.kette = this.add.image(0, 0, 'kette').setOrigin(0, 0.5).setDepth(4.5);
+      if (fKor === true) this.kette = this.add.image(0, 0, 'kette').setOrigin(0, 0.5).setDepth(4.5);
     }
     const fig = LX.Art.outfitKey(this, LX.State.figur, (LX.Spielstand.daten || {}).outfit, id => LX.Gegenstaende.get(id)), b = mode !== 'zaehmen' ? (data.team && LX.Teamkampf && LX.Teamkampf.startUid() ? LX.Monster.werte(LX.Teamkampf.startUid()) : LX.Monster.begleiter()) : null;
     this.allyInfo = null;
     if (b) {
-      const k = LX.Art.kampfKey(b.art, b.stufe, false);
-      if (LX.Art.kampfAnim) LX.Art.kampfAnim(this, b.art, b.stufe, false);
+      const sh = LX.Shiny ? LX.Shiny.k(b.art) : false, k = LX.Art.kampfKey(b.art, b.stufe, sh);   // 4.6: eigenes Shiny
+      if (sh) LX.Art.sicherKampfTextur(this, b.art, b.stufe, sh);
+      if (LX.Art.kampfAnim) LX.Art.kampfAnim(this, b.art, b.stufe, sh);
       this.ally = this.add.sprite(0, 0, k, 0).setOrigin(0.5, 1).setDepth(6).setFlipX(true).play(k + '-idle');
-      this.allyInfo = { art: b.art, stufe: b.stufe || 1, korrupt: false, key: k };
+      this.allyInfo = { art: b.art, stufe: b.stufe || 1, korrupt: sh, key: k };
       this.kid = this.add.image(0, 0, 'chr-' + fig, 12).setOrigin(0.5, 1).setDepth(7).setScale(2);
     } else { this.ally = this.add.image(0, 0, 'chr-' + fig, 12).setOrigin(0.5, 1).setDepth(6).setScale(2); this.kid = null; }
     if (this.lay2) {
@@ -1196,7 +1198,7 @@ class BattleScene extends Phaser.Scene {
     this.scale.on('resize', this.layout, this); this.events.once('shutdown', () => { this.scale.off('resize', this.layout, this); if (this.angriff) this.angriff.abbrechen(); if (this.arena) { try { this.arena.zerstoeren(); } catch (e) {} this.arena = null; } if (LX.Kampfeffekte) { try { LX.Kampfeffekte.weg(this); } catch (e) {} } if (LX.Battle.platziere) LX.Battle.platziere(null); });
     this.layout(this.scale.gameSize);
     LX.Game.active = this;
-    LX.Battle.open({ monster: data.monster, mode, scene: this, ort: data.ort, team: data.team, gegner: data.gegner, stufe: fSt, level: data.level, korrupt: data.korrupt });
+    LX.Battle.open({ monster: data.monster, mode, scene: this, ort: data.ort, team: data.team, gegner: data.gegner, stufe: fSt, level: data.level, korrupt: data.korrupt, shiny: data.shiny });
     if (this.lay2 && LX.Battle.platziere) LX.Battle.platziere(this.L);
     if (this.keAn) LX.Darstellung.sicher('Kampfauftritt (2.6)', () => LX.Kampfeffekte.intro(this), null);
   }
@@ -1272,7 +1274,7 @@ class BattleScene extends Phaser.Scene {
   // 2.6: Restzeit der laufenden Attacke (ms); 0 bei der alten Animation – der Kampf wartet mindestens so lange
   angriffRest() { try { return this.angriff && this.angriff.rest ? Math.round(this.angriff.rest()) : 0; } catch (e) { return 0; } }
   // 2.5 Teamkampf: eigenes Monster bzw. Gegner austauschen (neues Bild, Schatten, Layout); done nach dem Einblenden
-  wechselAlly(art, stufe, done) { this.wechselBild('ally', art, stufe || 1, false, done); }
+  wechselAlly(art, stufe, done) { this.wechselBild('ally', art, stufe || 1, LX.Shiny ? LX.Shiny.k(art) : false, done); }
   wechselFoe(art, stufe, korrupt, done) { this.wechselBild('foe', art, stufe || 1, !!korrupt, done); }
   wechselBild(wer, art, stufe, korrupt, done) {
     if (this.angriff) this.angriff.ende();
@@ -1282,8 +1284,8 @@ class BattleScene extends Phaser.Scene {
     const fertig = () => {
       if (alt && alt.active) alt.destroy();
       const sp = this.add.sprite(0, 0, k, 0).setOrigin(0.5, 1).setDepth(wer === 'ally' ? 6 : 5).play(k + '-idle').setAlpha(0);
-      if (wer === 'ally') { sp.setFlipX(true); this.ally = sp; this.allyInfo = { art, stufe, korrupt: false, key: k }; }
-      else { this.foe = sp; this.foeInfo = { art, stufe, korrupt, key: k }; if (this.kette) this.kette.setVisible(korrupt); }
+      if (wer === 'ally') { sp.setFlipX(true); this.ally = sp; this.allyInfo = { art, stufe, korrupt, key: k }; }
+      else { this.foe = sp; this.foeInfo = { art, stufe, korrupt, key: k }; if (this.kette) this.kette.setVisible(korrupt === true); }
       const sch = wer === 'ally' ? this.schAlly : this.schFoe;
       if (sch && this.lay2) { const neu = LX.Darstellung.sicher('Schatten', () => LX.Art.kampfSchatten(this, sp.width || 80, art, stufe), null); if (neu) sch.setTexture(neu); }
       this.layout(this.scale.gameSize);

@@ -12,7 +12,8 @@ const OUT = '#2b1d1f';
 // Zeichnet ein Kleidungsstück in einen 16×24-Rahmen. dir: down | left | up; y = Kopfversatz (0 Stand, 1 Schritt/Atmen)
 const TEILE = {
   kopf(r, p, it, dir, y) {
-    if (it.id === 'k_sombrero') { r(5, 0 + y, 6, 1, it.farbe); r(4, 1 + y, 8, 2, it.farbe); r(4, 3 + y, 8, 1, it.band || it.farbeS); r(1, 4 + y, 14, 2, it.farbeS); r(2, 4 + y, 12, 1, it.farbe); p(6, 1 + y, shade(it.farbe, 30)); return true; }
+    if (it.form === 'boina') { r(5, 1 + y, 6, 1, it.farbe); r(3, 2 + y, 10, 2, it.farbe); r(2, 4 + y, 11, 1, it.farbeS); p(8, 0 + y, it.farbeS); p(5, 2 + y, shade(it.farbe, 40)); p(6, 2 + y, shade(it.farbe, 40)); return true; }   // 4.6
+    if (it.id === 'k_sombrero' || it.form === 'sombrero') { r(5, 0 + y, 6, 1, it.farbe); r(4, 1 + y, 8, 2, it.farbe); r(4, 3 + y, 8, 1, it.band || it.farbeS); r(1, 4 + y, 14, 2, it.farbeS); r(2, 4 + y, 12, 1, it.farbe); p(6, 1 + y, shade(it.farbe, 30)); return true; }
     r(4, 1 + y, 8, 1, it.farbe); r(3, 2 + y, 10, 3, it.farbe); p(5, 2 + y, shade(it.farbe, 40));
     if (dir === 'down') { r(2, 5 + y, 12, 1, it.farbeS); p(7, 3 + y, '#ffd23f'); p(8, 3 + y, '#ffd23f'); }
     else if (dir === 'left') { r(1, 5 + y, 6, 1, it.farbeS); p(8, 3 + y, '#ffd23f'); }

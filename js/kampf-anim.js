@@ -32,7 +32,7 @@ function cvs(w, h) { const c = document.createElement('canvas'); c.width = w; c.
 function mischen(hex, f) { const n = parseInt(String(hex).slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => v * f); }
 const cache = {};
 A.angriffFrames = function (art, stufe, korrupt) {
-  const k = [art, stufe, korrupt ? 1 : 0].join(':'); if (cache[k]) return cache[k];
+  const k = [art, stufe, korrupt === 's' ? 's' : korrupt ? 1 : 0].join(':'); if (cache[k]) return cache[k];
   const src = A.monsterBild(art, stufe, 0, false, korrupt), w = src.width, h = src.height, m = Math.ceil(w * 0.1), W = w + 2 * m;
   const d = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, P = profil(art, stufe);
   const bild = (fn) => { const { c, g } = cvs(W, h), od = g.createImageData(W, h), o = od.data;

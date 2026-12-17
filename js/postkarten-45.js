@@ -68,7 +68,7 @@ function neu(w, h) {
   const w0 = () => c.width; return T;
 }
 
-function banner(T, text, farbe) { const A = LX.Art; if (!A || !A.drawText) return; const tw = A.textWidth(text), x = Math.round(W / 2 - tw / 2); T.r(x - 6, 6, tw + 12, 13, '#fffaf0', 0.92); T.r(x - 6, 6, tw + 12, 1, farbe); T.r(x - 6, 18, tw + 12, 1, farbe); T.r(x - 8, 9, 2, 7, farbe); T.r(x + tw + 6, 9, 2, 7, farbe); A.drawText(T.g, text, x, 9, farbe); }
+function banner(T, text, farbe, mitte) { const A = LX.Art; if (!A || !A.drawText) return; const tw = A.textWidth(text), x = Math.round((mitte || W / 2) - tw / 2); T.r(x - 6, 6, tw + 12, 13, '#fffaf0', 0.92); T.r(x - 6, 6, tw + 12, 1, farbe); T.r(x - 6, 18, tw + 12, 1, farbe); T.r(x - 8, 9, 2, 7, farbe); T.r(x + tw + 6, 9, 2, 7, farbe); A.drawText(T.g, text, x, 9, farbe); }
 
 /* ---------- Motiv 1: Abendsonne über der Granja ---------- */
 function abend() {
@@ -189,6 +189,7 @@ function kritzelRose() {
   return T.c.toDataURL();
 }
 
-const PK = { motiv: n => { try { return ({ abend, feld, dorf })[n || 'abend']().toDataURL(); } catch (e) { console.warn('Postkarte', e); return ''; } }, marke, kritzelMaske, kritzelRose, W, H };
+const MOTIVE = { abend, feld, dorf }, fertig = {};   // 4.6: weitere Motive hängen sich in PK.motive ein (js/postkarten-46.js)
+const PK = { motive: MOTIVE, werkzeug: { neu, rnd, hell, dunkel, mix, banner }, motiv: n => { n = n || 'abend'; try { return fertig[n] || (fertig[n] = MOTIVE[n]().toDataURL()); } catch (e) { console.warn('Postkarte', e); return ''; } }, marke, kritzelMaske, kritzelRose, W, H };
 LX.Art = LX.Art || {}; LX.Art.PK = PK;
 })();

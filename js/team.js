@@ -22,8 +22,8 @@ const STD = {
 const T = () => Object.assign({}, STD, (LX.Content && LX.Content.team) || {});
 const bildCache = {};
 function portrait(art, stufe) {
-  const k = art + '/' + stufe; if (bildCache[k]) return bildCache[k];
-  try { const c = LX.Art.monsterBild(art, stufe, 0, false); return (bildCache[k] = c.toDataURL()); } catch (e) { return ''; }
+  const sh = LX.Shiny ? LX.Shiny.k(art) : false, k = art + '/' + stufe + (sh || ''); if (bildCache[k])   /* 4.6: Shiny-Farben */ return bildCache[k];
+  try { const c = LX.Art.monsterBild(art, stufe, 0, false, sh); return (bildCache[k] = c.toDataURL()); } catch (e) { return ''; }
 }
 
 const TM = LX.Team = {

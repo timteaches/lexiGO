@@ -190,7 +190,7 @@ const SH = LX.Shop = {
     const T = C().shop, TI = C().inventar, f = SP().fortuna(), o = INV.d().outfit;
     this.el.stand.textContent = tx(T.stand, { n: f }); this.el.sub.textContent = T.sub;
     let h = `<div class="wgroup">${esc(TI.kleidung)}</div>`;
-    h += G.art('kleidung').map(g => {
+    h += G.art('kleidung').filter(g => !g.nur || INV.hat(g.id)).map(g => {   // 4.6: seltene Stücke (nur) verkauft Carmen nicht
       const hat = INV.hat(g.id), an = o[g.slot] === g.id;
       const knopf = !hat ? `<button class="btn small primary" data-kaufen="${esc(g.id)}"${f < g.preis ? ' disabled' : ''}>${esc(tx(T.kaufen, { n: g.preis }))}</button>`
         : `<button class="btn small" data-${an ? 'ablegen' : 'anziehen'}="${esc(g.id)}">${esc(an ? TI.ablegen : TI.anziehen)}</button>`;

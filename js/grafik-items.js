@@ -47,7 +47,8 @@ const ZEICHEN = {
   g_goma(w) { w.poly([[2, 9], [9, 4], [14, 7], [7, 12]], '#ef8fa6'); w.poly([[7, 12], [14, 7], [14, 9], [7, 14]], '#3f7fc0'); w.poly([[2, 9], [7, 12], [7, 14], [2, 11]], '#2f5f9a'); },
   g_limon(w) { w.o(8, 8.5, 6, 4.5, '#f4d21a'); w.poly([[1, 8], [3, 6], [3, 11]], '#f4d21a'); w.poly([[15, 9], [13, 6], [13, 11]], '#f4d21a'); w.p(5, 6, '#fff8b0'); w.p(6, 6, '#fff8b0'); w.poly([[9, 4], [12, 1], [12, 4]], '#3f9a4a'); },
   kleidung_kopf(w, f, id) {
-    if (id === 'k_sombrero') { w.o(8, 11, 7, 2.6, f); w.r(5, 4, 6, 7, f); w.r(5, 9, 6, 2, '#c8432e'); w.p(6, 5, '#fff8d8'); return; }
+    if (/^k_sombrero/.test(id)) { w.o(8, 11, 7, 2.6, f); w.r(5, 4, 6, 7, f); w.r(5, 9, 6, 2, '#c8432e'); w.p(6, 5, '#fff8d8'); return; }
+    if (id === 'k_boina') { w.o(8, 8, 6.6, 4, f); w.r(4, 11, 8, 2, '#741a20'); w.r(7, 3, 2, 2, '#741a20'); w.p(5, 6, '#e87a80'); return; }   // 4.6
     w.o(8, 9, 5.5, 5, f); g_clear(w, 2, 10, 12, 6); w.r(8, 9, 7, 2, f); w.r(7, 3, 2, 1, '#ffffff'); w.p(5, 6, '#ffffff');
   },
   k_gafas(w, f) { w.o(4.5, 8.5, 3, 2.6, f); w.o(11.5, 8.5, 3, 2.6, f); w.r(7, 7, 2, 1, f); w.r(0, 6, 2, 1, f); w.r(14, 6, 2, 1, f); w.p(3, 7, '#8fa9c0'); w.p(10, 7, '#8fa9c0'); },
@@ -74,6 +75,7 @@ const ZEICHEN = {
   // Fortuna: Münze mit Sonne (HUD)
   fortuna(w) { w.o(8, 8, 6.4, 6.4, '#e8a91a'); w.o(8, 8, 4.6, 4.6, '#ffc93c'); w.o(8, 8, 2.2, 2.2, '#d4603a');
     [[8, 3.2], [8, 12.8], [3.2, 8], [12.8, 8]].forEach(([x, y]) => w.p(Math.round(x - .5), Math.round(y - .5), '#d4603a')); w.p(5, 4, '#fff6c8'); w.p(4, 5, '#fff6c8'); },
+  k_gafas_rojas(w, f) { ZEICHEN.k_gafas(w, f); w.r(3, 7, 3, 2, '#dff3ff'); w.r(10, 7, 3, 2, '#dff3ff'); },   // 4.6
   beutel(w) { w.o(8, 10, 5.5, 4.8, '#b07a4a'); w.r(6, 3, 4, 3, '#b07a4a'); w.r(5, 5, 6, 1, '#7a4a22'); w.p(6, 8, '#d9a877'); }
 };
 function g_clear(w, x, y, ww, hh) { w.g.clearRect(x, y, ww, hh); }

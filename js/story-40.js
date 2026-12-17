@@ -169,7 +169,7 @@ S._aktion = (a, b) => {
 // Postkarte: Vorderseite (Motiv) und Rückseite (Text, Briefmarke, Stempel, Adresse); antippen = umdrehen
 S.karte = function (id, fertig, ausMappe) {
   const K = KARTEN[id]; if (!K) { if (fertig) fertig(); return; }
-  const ring = (K.leer ? 'CAMPO\u00b7LINDO\u00b7 CORREOS \u00b7' : 'CAMPOLINDO \u00b7 CORREOS \u00b7 CAMPOLINDO \u00b7'), sid = 'sy-ring-' + id;
+  const ring = K.ring || (K.leer ? 'CAMPO\u00b7LINDO\u00b7 CORREOS \u00b7' : 'CAMPOLINDO \u00b7 CORREOS \u00b7 CAMPOLINDO \u00b7'), sid = 'sy-ring-' + id;
   const stempel = `<div class="sy-poststempel${K.leer ? ' sy-poststempel-leer' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${sid}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="9.5" letter-spacing="1.6" fill="currentColor"><textPath href="#${sid}" startOffset="0">${ring}</textPath></text></svg><span>${verblasst(tx(K.datum))}</span><i class="sy-wellen"></i></div>`;
   const rueck = `<div class="sy-luftrand"></div><div class="sy-kopf"><b>TARJETA POSTAL</b><small>CORREO A\u00c9REO \u00b7 PAR AVION</small></div>
     <div class="sy-text${K.leer ? ' sy-leer' : ''}">${K.text.map(t => `<p>${verblasst(tx(t))}</p>`).join('')}<p class="sy-gruss">${verblasst(tx(K.gruss))}</p>${K.maske ? `<img class="sy-maske" src="${maskeBild()}" alt="Zeichnung einer Maske mit H\u00f6rnern">` : ''}</div>
@@ -197,10 +197,10 @@ S.dokument = function (id, fertig, ausMappe) {
 };
 // Sammelmappe
 S.mappe = function () {
-  const ks = Object.keys(KARTEN).filter(k => hat('karten', k)), ds = Object.keys(DOKS).filter(k => hat('dokumente', k));
+  const ks = Object.keys(KARTEN).filter(k => hat('karten', k) && !KARTEN[k].spanien), es = Object.keys(KARTEN).filter(k => KARTEN[k].spanien), ds = Object.keys(DOKS).filter(k => hat('dokumente', k));
   const eintrag = (a, id, titel, bild) => `<button class="sy-eintrag sy-e-${a}" data-sy="${a}:${id}"><span class="sy-mini${bild ? '' : ' sy-mini-dok'}">${bild ? `<img src="${bild}" alt="">` : '✉'}</span><span>${esc(tx(titel))}</span></button>`;
   const liste = ks.map(k => eintrag('k', k, KARTEN[k].titel, motiv(KARTEN[k].motiv))).concat(ds.map(d => eintrag('d', d, DOKS[d].titel, dokMini(DOKS[d].art)))).join('');
-  S._zeigen(`<div class="sy-titel">${esc(T.mappe)}</div><div class="sy-mappe">${liste || `<p class="sy-leer-t">${esc(T.mappeLeer)}</p>`}</div>`, [['zu', T.schliessen, true]], 'zu');
+  S._zeigen(`<div class="sy-titel">${esc(T.mappe)}</div><div class="sy-mappe">${liste || `<p class="sy-leer-t">${esc(T.mappeLeer)}</p>`}</div>` + (es.length ? `<div class="sy-titel sy-zwei">Postkarten aus Spanien · ${es.filter(k => hat('karten', k)).length} von ${es.length}</div><div class="sy-mappe sy-spanien">${es.map(k => hat('karten', k) ? eintrag('k', k, KARTEN[k].kurz, motiv(KARTEN[k].motiv)) : `<span class="sy-eintrag sy-fehlt"><span class="sy-mini">?</span><span>Wortnetz meistern</span></span>`).join('')}</div>` : ''), [['zu', T.schliessen, true]], 'zu');
 };
 // Frage mit zwei Antworten (Zug)
 S.wahl = function (frage, ja, nein, cb) { S._wahl = cb; S._zeigen(`<div class="sy-frage">${html(tx(frage))}</div>`, [['w:nein', nein], ['w:ja', ja, true]], 'w:ja', null); };

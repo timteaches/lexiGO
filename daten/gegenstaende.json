@@ -5,6 +5,7 @@
   "preis: Fortuna (vorläufig). fundText: Text beim Fund, [[…]] = Spanisch. hinweis: Merkhilfe im Inventar.",
   "Gegenstände zählen (vorläufig) nicht zu den 97 Wörtern der Unidad 1, nicht zum Wortzähler und nicht zum Dojo.",
   "art belohnung (1.9): Gegenstände, die es nur als Quest-Belohnung gibt.",
+  "4.6: nur: \"schatz\" = gibt es nicht im Mercado, nur in Schatzkisten, goldenen Büschen und beim wandernden Händler. form = Zeichnung (sombrero, boina).",
   "2.9.1: art kampf = Kampf-Items (im Mercado, teuer, höchstens maxImBesitz Stück; im Kampf über den Knopf „Items“, kostet die Runde, höchstens kampfItems.maxProKampf je Kampf). wirkung.typ: heilen (anteil der LP), atk (anteil mehr ATK bis Kampfende), schutz (anteil weniger Schaden bis Kampfende), netz (Fangen schon unter fangLpUnter, fangAufgabenWeniger Aufgaben weniger; nur Wildkämpfe). Trainingsitems wirken dauerhaft auf den Begleiter: plus je Benutzung, höchstens max je Monster."
  ],
  "_vorlaeufig": true,
@@ -186,6 +187,78 @@
    "slot": "oberteil",
    "preis": 35,
    "farbe": "#3f9a4a"
+  },
+  {
+   "id": "k_boina",
+   "es": "la boina",
+   "de": "die Baskenmütze",
+   "art": "kleidung",
+   "slot": "kopf",
+   "form": "boina",
+   "nur": "schatz",
+   "preis": 70,
+   "farbe": "#a5282e",
+   "farbeS": "#741a20",
+   "hinweis": "Aus dem Baskenland, darum: Baskenmütze."
+  },
+  {
+   "id": "k_sombrero_negro",
+   "es": "el sombrero negro",
+   "de": "der schwarze Hut",
+   "art": "kleidung",
+   "slot": "kopf",
+   "form": "sombrero",
+   "nur": "schatz",
+   "preis": 80,
+   "farbe": "#3a3a46",
+   "farbeS": "#24242e",
+   "band": "#c8432e",
+   "hinweis": "negro = schwarz."
+  },
+  {
+   "id": "k_gafas_rojas",
+   "es": "las gafas rojas",
+   "de": "die rote Brille",
+   "art": "kleidung",
+   "slot": "augen",
+   "nur": "schatz",
+   "preis": 60,
+   "farbe": "#c8323a",
+   "hinweis": "las gafas steht immer im Plural."
+  },
+  {
+   "id": "k_bufanda_azul",
+   "es": "la bufanda azul",
+   "de": "der blaue Schal",
+   "art": "kleidung",
+   "slot": "hals",
+   "nur": "schatz",
+   "preis": 50,
+   "farbe": "#2d63b3",
+   "farbeS": "#ffffff",
+   "hinweis": "azul = blau, für el und la gleich."
+  },
+  {
+   "id": "k_camiseta_amarilla",
+   "es": "la camiseta amarilla",
+   "de": "das gelbe T-Shirt",
+   "art": "kleidung",
+   "slot": "oberteil",
+   "nur": "schatz",
+   "preis": 60,
+   "farbe": "#f0b92a",
+   "hinweis": "amarillo, amarilla = gelb."
+  },
+  {
+   "id": "k_camiseta_negra",
+   "es": "la camiseta negra",
+   "de": "das schwarze T-Shirt",
+   "art": "kleidung",
+   "slot": "oberteil",
+   "nur": "schatz",
+   "preis": 60,
+   "farbe": "#3a3a46",
+   "hinweis": "negro, negra = schwarz."
   },
   {
    "id": "i_tirita",
