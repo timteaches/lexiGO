@@ -21,8 +21,8 @@ const STD = {
 };
 const T = () => Object.assign({}, STD, (LX.Content && LX.Content.team) || {});
 const bildCache = {};
-function portrait(art, stufe) {
-  const sh = LX.Shiny ? LX.Shiny.k(art) : false, k = art + '/' + stufe + (sh || ''); if (bildCache[k])   /* 4.6: Shiny-Farben */ return bildCache[k];
+function portrait(art, stufe, uid) {
+  const sh = LX.Shiny ? (LX.Shiny.kE && uid ? LX.Shiny.kE(uid) : LX.Shiny.k(art)) : false, k = art + '/' + stufe + (sh || ''); if (bildCache[k])   /* 4.6: Shiny-Farben */ return bildCache[k];
   try { const c = LX.Art.monsterBild(art, stufe, 0, false, sh); return (bildCache[k] = c.toDataURL()); } catch (e) { return ''; }
 }
 
@@ -120,7 +120,7 @@ const TM = LX.Team = {
       if (!w) { h += `<div class="tm-slot leer${sel}"><i class="tm-nr">${i + 1}</i><b>${esc(T0.slotLeer)}</b><small>${esc(T0.slotLeerHilfe)}</small></div>`; continue; }
       const ko = w.lp <= 0;
       h += `<div class="tm-slot${sel}${ko ? ' ko' : ''}"><button class="tm-wahl" data-tm="slot" data-i="${i}" aria-pressed="${this.auswahl === i}" aria-label="Platz ${i + 1}: ${esc(w.name)}">
-          <i class="tm-nr">${i + 1}</i><img alt="" src="${portrait(w.art, w.stufe)}"><b>${esc(w.name)}</b><small>Lv ${w.level} · Stufe ${w.stufe}${ko ? ' · ' + esc(T0.erschoepft) : ''}</small>${this.lpBalken(w)}</button>
+          <i class="tm-nr">${i + 1}</i><img alt="" src="${portrait(w.art, w.stufe, w.uid)}"><b>${esc(w.name)}${LX.Shiny && LX.Shiny.kE && LX.Shiny.kE(w.uid) ? ' <span class="s491-st">✦</span>' : ''}</b><small>Lv ${w.level} · Stufe ${w.stufe}${ko ? ' · ' + esc(T0.erschoepft) : ''}</small>${this.lpBalken(w)}</button>
         <div class="tm-knoepfe"><button data-tm="links" data-i="${i}" aria-label="${esc(T0.links)}"${i === 0 ? ' disabled' : ''}>◀</button><button data-tm="raus" data-i="${i}" aria-label="${esc(T0.raus)}"${a.length <= 1 ? ' disabled' : ''}>✕</button><button data-tm="rechts" data-i="${i}" aria-label="${esc(T0.rechts)}"${i >= a.length - 1 ? ' disabled' : ''}>▶</button></div></div>`;
     }
     this.el.slots.innerHTML = h;
@@ -129,7 +129,7 @@ const TM = LX.Team = {
     this.el.liste.innerHTML = alle.map(w => {
       const i = a.indexOf(w.uid), ko = w.lp <= 0;
       return `<button class="tm-mon${i >= 0 ? ' drin' : ''}${ko ? ' ko' : ''}" data-tm="mon" data-uid="${esc(w.uid)}" aria-pressed="${i >= 0}">
-        <img alt="" src="${portrait(w.art, w.stufe)}"><span class="tm-mt"><b>${esc(w.name)}</b><small>Lv ${w.level} · Stufe ${w.stufe}</small>${this.lpBalken(w)}</span>
+        <img alt="" src="${portrait(w.art, w.stufe, w.uid)}"><span class="tm-mt"><b>${esc(w.name)}${LX.Shiny && LX.Shiny.kE && LX.Shiny.kE(w.uid) ? ' <span class="s491-st">✦</span>' : ''}</b><small>Lv ${w.level} · Stufe ${w.stufe}</small>${this.lpBalken(w)}</span>
         ${i >= 0 ? `<em class="tm-tag">${esc(tx(T0.imTeam, { n: i + 1 }))}</em>` : ko ? `<em class="tm-tag ko">${esc(T0.erschoepft)}</em>` : ''}</button>`;
     }).join('');
   }

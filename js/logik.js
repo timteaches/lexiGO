@@ -111,7 +111,7 @@ const S = LX.Spielstand = {
       d.team = d.team.filter(e => !raus.includes(e));
       raus.forEach(e => { gemeldet.push(e.art); (d.vorgaenge = d.vorgaenge || []).push({ t: jetzt(), k: 'spielstand', typ: 'monster_entfernt', art: e.art, xp: e.xp || 0, stufe: e.stufe || 1, material: e.material || 0 }); });
     }
-    const gruppen = {}; d.team.forEach(e => (gruppen[e.art] = gruppen[e.art] || []).push(e));
+    const gruppen = {}; d.team.forEach(e => { const k = e.art + (e.shiny ? '#s' : ''); (gruppen[k] = gruppen[k] || []).push(e); });   // 4.9.1: Shinys sind eigene Monster
     if (Object.values(gruppen).some(g => g.length > 1)) {
       d.team = Object.keys(gruppen).map(art => { const g = gruppen[art]; if (g.length === 1) return g[0];
         g.sort((a, b) => ((b.stufe || 1) - (a.stufe || 1)) || ((b.uid === d.begleiter) - (a.uid === d.begleiter)) || ((b.xp || 0) - (a.xp || 0)));

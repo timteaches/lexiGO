@@ -1176,7 +1176,7 @@ class BattleScene extends Phaser.Scene {
     const fig = LX.Art.outfitKey(this, LX.State.figur, (LX.Spielstand.daten || {}).outfit, id => LX.Gegenstaende.get(id)), b = mode !== 'zaehmen' ? (data.team && LX.Teamkampf && LX.Teamkampf.startUid() ? LX.Monster.werte(LX.Teamkampf.startUid()) : LX.Monster.begleiter()) : null;
     this.allyInfo = null;
     if (b) {
-      const sh = LX.Shiny ? LX.Shiny.k(b.art) : false, k = LX.Art.kampfKey(b.art, b.stufe, sh);   // 4.6: eigenes Shiny
+      const sh = LX.Shiny ? (LX.Shiny.kE ? LX.Shiny.kE(b.uid) : LX.Shiny.k(b.art)) : false, k = LX.Art.kampfKey(b.art, b.stufe, sh);   // 4.6: eigenes Shiny
       if (sh) LX.Art.sicherKampfTextur(this, b.art, b.stufe, sh);
       if (LX.Art.kampfAnim) LX.Art.kampfAnim(this, b.art, b.stufe, sh);
       this.ally = this.add.sprite(0, 0, k, 0).setOrigin(0.5, 1).setDepth(6).setFlipX(true).play(k + '-idle');
@@ -1274,7 +1274,7 @@ class BattleScene extends Phaser.Scene {
   // 2.6: Restzeit der laufenden Attacke (ms); 0 bei der alten Animation – der Kampf wartet mindestens so lange
   angriffRest() { try { return this.angriff && this.angriff.rest ? Math.round(this.angriff.rest()) : 0; } catch (e) { return 0; } }
   // 2.5 Teamkampf: eigenes Monster bzw. Gegner austauschen (neues Bild, Schatten, Layout); done nach dem Einblenden
-  wechselAlly(art, stufe, done) { this.wechselBild('ally', art, stufe || 1, LX.Shiny ? LX.Shiny.k(art) : false, done); }
+  wechselAlly(art, stufe, done) { const al = LX.Battle && LX.Battle.ally; this.wechselBild('ally', art, stufe || 1, LX.Shiny ? (LX.Shiny.kE && al && al.art === art ? LX.Shiny.kE(al.uid) : LX.Shiny.k(art)) : false, done); }
   wechselFoe(art, stufe, korrupt, done) { this.wechselBild('foe', art, stufe || 1, !!korrupt, done); }
   wechselBild(wer, art, stufe, korrupt, done) {
     if (this.angriff) this.angriff.ende();

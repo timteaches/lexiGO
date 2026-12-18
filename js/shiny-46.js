@@ -4,7 +4,7 @@
    Technik: Überall, wo die Bildfunktionen „korrupt“ als Parameter haben, heißt 's' = Shiny-Fassung (Schlüssel mit Endung „s“).
    Chance: daten/v46.json shiny.chance (1 zu 60) je wilder Begegnung. Entwischt eins, merkt sich das Spiel die Art
      (daten.v46.shinyOffen) und sie kommt mit 1 zu wiederChance wieder – so geht ein Shiny nie endgültig verloren.
-   Gefangen: daten.v46.shiny[art] = { am, an }. Im Monsterbuch umschaltbar (an = Shiny-Farben zeigen).
+   Gefangen: daten.v46.shiny[art] = { am } (Sammlung). 4.9.1: Das Shiny ist ein eigenes Monster im Team (shiny: true), js/shiny-491.js.
    Schalter #aus-shiny. Test: LX.V46.shinyTest = true → nächste Begegnung ist ein Shiny.
    ===================================================================== */
 (function () {
@@ -38,9 +38,15 @@ A.shinyWelt = (scene, art, st) => { const key = A.weltKey(art, 's', st); if (!sc
 const S = LX.Shiny = {
   T, umfaerben,
   hat(art) { return !!((V.d().shiny || {})[art]); },
-  // eigenes Monster in Shiny-Farben zeigen?
-  zeigt(art) { const e = (V.d().shiny || {})[art]; return !!(e && e.an !== false && V.an('shiny')); },
+  // 4.9.1: Shinys sind eigene Monster (Team-Eintrag mit shiny: true). Ohne genaueres Exemplar zählt der Vertreter der Art:
+  //   der Begleiter, sonst das normale Exemplar, sonst das Shiny. S.mit(uid, fn) / S.zwang legen das Exemplar für ein Bild fest.
+  zwang: null,
+  vertreter(art) { const bg = SP().begleiter && SP().begleiter(); if (bg && bg.art === art) return bg; const l = SP().team().filter(e => e.art === art); return l.find(e => !e.shiny) || l[0] || null; },
+  shinyEintrag(art) { return SP().team().find(e => e.art === art && e.shiny) || null; },
+  zeigt(art) { if (!V.an('shiny')) return false; const z = this.zwang; if (z && z.art === art) return !!z.sh; const e = this.vertreter(art); return !!(e && e.shiny); },
   k(art) { return this.zeigt(art) ? 's' : false; },
+  kE(uid) { const e = SP().eintrag(uid); return e && e.shiny && V.an('shiny') ? 's' : false; },
+  mit(uid, fn) { const e = SP().eintrag(uid), alt = this.zwang; this.zwang = e ? { art: e.art, sh: !!e.shiny } : alt; try { return fn(); } finally { this.zwang = alt; } },
   wuerfeln(art) {
     if (V.aus('shiny') || !LX.Lernstoff.monster(art)) return false; if (V.shinyTest) { V.shinyTest = false; return true; }
     const C = V.cfg('shiny'), n = (V.d().shinyOffen || {})[art] ? C.wiederChance : C.chance; return V.zufall() < 1 / Math.max(1, n);
@@ -73,6 +79,6 @@ const eigen = fn => function () { const a0 = A.animFrames, m0 = A.monsterBild; A
 S.eigen = eigen;
 const huelle = (o, n) => { if (o && typeof o[n] === 'function') o[n] = eigen(o[n]); };
 huelle(LX.Sammelbuch, 'sprite'); huelle(LX.Sammelbuch, 'grossesBild'); huelle(LX.Woerterbuch, 'mini'); huelle(LX.Teamkampf, 'bild'); huelle(LX.Arzt, 'render'); huelle(LX.Evo, 'play');
-const rd = LX.Sammelbuch && LX.Sammelbuch.renderDetail; if (rd) LX.Sammelbuch.renderDetail = function () { const r = rd.apply(this, arguments); V.sicher('Monsterbuch Shiny', () => { if (!S.hat(this.sel)) return; const st = document.getElementById('mbStage'), tg = document.querySelector('#mbHero .bk-tags'); if (st) st.insertAdjacentHTML('beforeend', '<span class="bk-shiny" aria-hidden="true"><i></i><i></i><i></i><i></i></span>');
-  if (tg) { const an = S.zeigt(this.sel), b = document.createElement('button'); b.className = 'bk-tag shiny46-b'; b.textContent = an ? T.farben : T.farbenN; b.setAttribute('aria-label', T.chip + ' – ' + b.textContent); b.addEventListener('click', e => { e.stopPropagation(); const s = V.d().shiny[this.sel]; s.an = s.an === false; SP().speichern(); this.render(); if (LX.Game) LX.Game.refreshBuddy(); }); tg.prepend(b); } }); return r; };
+const rd = LX.Sammelbuch && LX.Sammelbuch.renderDetail; if (rd) LX.Sammelbuch.renderDetail = function () { const r = rd.apply(this, arguments); V.sicher('Monsterbuch Shiny', () => { if (!this.shinySeite) return; const st = document.getElementById('mbStage'), tg = document.querySelector('#mbHero .bk-tags'); if (st) st.insertAdjacentHTML('beforeend', '<span class="bk-shiny" aria-hidden="true"><i></i><i></i><i></i><i></i></span>');
+  if (tg) tg.insertAdjacentHTML('afterbegin', '<span class="bk-tag shiny46-b">✦ Shiny</span>'); }); return r; };
 })();

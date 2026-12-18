@@ -49,7 +49,7 @@ if (LX.Art) LX.Art.sicherKampfTextur = function (scene, art, stufe, korrupt) {
 const TK = LX.Teamkampf = {
   cfg() { return (LX.Lernlogik && LX.Lernlogik.teamkampf) || {}; },
   txt(k) { return T()[k] || k; },
-  bild(art, stufe) { try { return LX.Art.monsterBild(art, stufe, 0, false).toDataURL(); } catch (e) { return ''; } },
+  bild(art, stufe, uid) { const f = () => { try { return LX.Art.monsterBild(art, stufe, 0, false).toDataURL(); } catch (e) { return ''; } }; return uid && LX.Shiny && LX.Shiny.mit ? LX.Shiny.mit(uid, f) : f(); },
   normal(f) { return { monster: f.monster, level: f.level || 1, stufe: f.stufe || 1, korrupt: !!f.korrupt, bonus: !!f.bonus, anteil: f.anteil || 0 }; },
   gegnerName(B) { return (B.gegner && B.gegner.name) || 'Der Gegner'; },
   // erstes eigenes Monster im Teamkampf: Platz 1, sonst das nächste kampfbereite im Team, sonst der Begleiter
@@ -84,7 +84,7 @@ const TK = LX.Teamkampf = {
       const w = MO().werte(uid); if (!w) return '';
       const jetzt = uid === B.ally.uid, lp = jetzt ? B.ally.lp : w.lp, max = jetzt ? B.ally.lpMax : w.lpMax, ko = lp <= 0;
       const info = jetzt ? this.txt('aktiv') : ko ? this.txt('erschoepft') : 'LP ' + lp + ' / ' + max;
-      return `<button class="ans tm-w" data-wechsel="${esc(uid)}"${jetzt || ko ? ' disabled' : ''}><img alt="" src="${this.bild(w.art, w.stufe)}"><span><b>${esc(w.name)} · Lv ${w.level}</b><small>${esc(info)}</small></span></button>`;
+      return `<button class="ans tm-w" data-wechsel="${esc(uid)}"${jetzt || ko ? ' disabled' : ''}><img alt="" src="${this.bild(w.art, w.stufe, uid)}"><span><b>${esc(w.name)} · Lv ${w.level}</b><small>${esc(info)}</small></span></button>`;
     }).join('');
     B.actions(erzwungen ? [] : [['wahlZurueck', this.txt('btnZurueck')]]);
     B.say(erzwungen ? '' : this.txt('wechselHinweis'));
