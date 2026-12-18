@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.9.1
+# lexiGÓ – Welt 1 · Version 4.9.2
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,13 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 4.9.2
+
+- **Neues App-Icon:** gekachelte Sonne (`icons/`, erzeugt mit `werkzeuge/icon_491.py`). Auf dem iPad muss die App dafür einmal vom Home-Bildschirm entfernt und neu hinzugefügt werden.
+- **Kopfzeile ohne Unschärfe:** iPadOS 26 legt hinter fest verankerte, breite Elemente am oberen Rand automatisch einen Unschärfe-Verlauf. Die Kopfzeile ist jetzt `position:absolute` und sitzt 8 px tiefer (`css/v492.css`, Schalter `#aus-oben492`).
+- **Spielfläche und Kamera** (`js/ansicht-492.js`): Die Spielfläche wird bei Drehen, Statusleisten- und Fenster-Änderungen und alle 1,5 s mit dem sichtbaren Bereich abgeglichen. Verliert die Kamera Pedro, wird sie nach 0,3 s wieder an ihn gebunden (Schalter `#aus-kamera492`).
+- **Menü neu geordnet** (`js/menue-492.js`): zwei Spalten (Spielerkarte, „Nächster Schritt“, Fortschritt | Kacheln in Spielen, Sammlung, Einstellungen, Spielstand), „Spielstand zurücksetzen“ klein am Ende, Diagnosezeile mit Anzeige-, Spielflächen- und Kameragröße. Schalter `#aus-menue492`.
 
 ## Aufbau
 
