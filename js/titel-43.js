@@ -90,6 +90,7 @@ function schliessen() {
 function oeffnen() {
   if (offen) return; offen = true; box.hidden = false; void box.offsetWidth; box.classList.remove('weg');
   document.body.classList.add('ti-offen'); zeigePanel(null); markiere(0); info(); los();
+  try { if (LX.Titel48) LX.Titel48.geoeffnet(); } catch (e) {}
 }
 function tu(t) {
   if (t === 'weiter') wennBereit(() => {
@@ -122,6 +123,7 @@ box.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if 
 box.addEventListener('pointerover', e => { const b = e.target.closest('.ti-menu .ti-sg'); if (b && !panel && e.pointerType === 'mouse') markiere(btns().indexOf(b)); });
 window.addEventListener('keydown', e => {
   if (!offen) return;
+  try { if (LX.Titel48 && LX.Titel48.taste(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; } } catch (x) {}   // 4.8
   const k = e.key;
   if (panel) {
     if (k === 'Escape') { e.preventDefault(); tu('zurueck'); }
@@ -302,7 +304,7 @@ function pedroBild(k) {
 const FLAGGEN = ['#d4603a', '#ffc93c', '#1f8a86', '#e8876a', '#fff7e8', '#8a5a8c'];
 function wolke(x, y) { R(x, y + 4, 30, 5, '#f6c8b0'); R(x + 4, y + 1, 12, 4, '#fbe0c8'); R(x + 14, y - 1, 10, 5, '#fbe0c8'); R(x + 5, y + 2, 6, 1, '#fff3e2'); R(x + 15, y, 5, 1, '#fff3e2'); R(x, y + 8, 30, 1, '#d89a90'); R(x + 22, y + 2, 6, 3, '#f6c8b0'); }
 function bild() {
-  if (!offen) { lauf = false; return; }
+  if (!offen || box.classList.contains('ti48')) { lauf = false; return; }   // 4.8: neuer Titel (js/titel-48.js) zeichnet selbst
   t++; ctx = g;
   g.drawImage(A, 0, 0);
   wolken.forEach(c => { c.x += 0.05 * c.s; if (c.x > W + 10) c.x = -40; wolke(c.x, c.y); });
@@ -337,5 +339,5 @@ markiere(0); info(); los();
 // Sobald Spielstand und Oberfläche bereit sind: Knopf beschriften
 const warte = setInterval(() => { if (bereit()) { clearInterval(warte); info(); } }, 200);
 
-LX.Titel = { oeffnen, schliessen, get offen() { return offen; } };
+LX.Titel = { oeffnen, schliessen, info, markiere, fortschritt, get offen() { return offen; }, box };
 })();

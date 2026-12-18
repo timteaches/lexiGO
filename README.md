@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.7
+# lexiGÓ – Welt 1 · Version 4.8
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -20,7 +20,7 @@ Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localh
 | Ordner | Inhalt |
 |---|---|
 | `index.html` | Gerüst, Lader, Versionshistorie im Kopfkommentar |
-| `js/` | Spiellogik, Grafik (alles im Code gezeichnet), Szenen, Titel: `titel-43.js`, neu: `effekte-44.js`, `fx-muster3.js`, `attacken-5.js` |
+| `js/` | Spiellogik, Grafik (alles im Code gezeichnet), Szenen, Titel: `titel-43.js` + `titel-48.js`, 4.8: `v48-kern.js`, `heute-48.js`, `begegnung-48.js`, `welt-48.js`, `orden-48.js`, `kampf-48.js`, `kurz-48.js`, `u3-48.js` |
 | `css/` | Oberfläche |
 | `daten/` | Lernstoff, Dialoge, Aufträge, Lernlogik (JSON) |
 | `grafik/monster/` | Monster-Sprites |

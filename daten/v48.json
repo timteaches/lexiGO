@@ -1,0 +1,14 @@
+{
+ "_erklaerung": [
+  "4.8 „Rhythmus und Bindung“: Zahlen der neuen Version. Ersatzwerte stehen in js/v48-kern.js.",
+  "gast.chance: Anteil der Begegnungen, in denen statt eines heimischen Monsters ein Gast aus einer anderen, schon besuchten Unidad kommt.",
+  "mdt: Monster des Tages. chance = wie oft es dort, wo es wohnt, statt der anderen kommt; xpFaktor = XP-Bonus.",
+  "wetter.block: Stunden pro Wetterlage. gewichte: Häufigkeit der Wetterlagen (Nebel nur bis 11 Uhr). boost: Gewicht passender Arten. monster: welche Arten bei Nacht, Regen, Nebel, Sonne öfter kommen.",
+  "kiste: Tageskiste nach drei Tageszielen. fortuna = [von, bis], extra = Gewichte für das Extra."
+ ],
+ "gast": { "chance": 0.25 },
+ "mdt": { "chance": 0.3, "xpFaktor": 1.5 },
+ "wetter": { "block": 3, "gewichte": { "sonne": 55, "wolken": 22, "regen": 14, "nebel": 9 }, "boost": 3,
+  "monster": { "nacht": ["mon_quedagato", "mon_hablarabe", "mon_habitacioninja"], "regen": ["mon_serpiente", "mon_datortuga", "mon_casaki"], "nebel": ["mon_habitacioninja", "mon_hobbee"], "sonne": ["mon_holamander", "mon_mascotiger", "mon_actividachs"] } },
+ "kiste": { "fortuna": [40, 70], "extra": { "item": 45, "kleidung": 20, "training": 15, "karte": 20 } }
+}

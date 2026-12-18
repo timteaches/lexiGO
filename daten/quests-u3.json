@@ -324,6 +324,46 @@
      "Es ist [[las cinco y media]], und ich habe zum ersten Mal seit einer Woche genau Zeit für ein Eis. ¿Quieres uno?"
     ]
    }
+  },
+  {
+   "id": "q48_zeugen",
+   "typ": "finde",
+   "npc": "npc_ruben",
+   "ort": "u3_granja",
+   "titel": "Los testigos – Die Zeugen",
+   "kurz": "Die Tiere befragen: Kuh, Schwein, Esel und Eule in der Scheune",
+   "voraus": [
+    "q3_spuren"
+   ],
+   "ziel": {
+    "flags": [
+     "u48_zeuge_vaca",
+     "u48_zeuge_cerdo",
+     "u48_zeuge_burro",
+     "u48_zeuge_buho"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Abuelo sucht gerade Spuren bei den Tieren. Hilf ihm zuerst, {name}! Dann erzähle ich dir ein Geheimnis."
+    ],
+    "auftrag": [
+     "Psst, {name}! Ich verrate dir was: Die Tiere hier reden. Ehrlich! Aber nur Spanisch.",
+     "Die Kuh an der Weide, das Schwein im Matsch, der Esel und die Eule in der Scheune – die waren alle wach in der Nacht, als {zw} verschwunden ist.",
+     "Frag sie! Hör gut zu, was sie sagen. Wenn du sie verstehst, wissen wir, was passiert ist."
+    ],
+    "erinnerung": [
+     "Du hast {a} von {b} Tieren befragt. Die Kuh steht an der Weide, das Schwein hinten im Gehege, Esel und Eule sind in der Scheune."
+    ],
+    "abgabe": [
+     "Und? Was haben sie gesagt? … Ein großer Mann. Eine rote Rose. Um Mitternacht. Eine ganz ruhige Stimme.",
+     "Und dann sind sie zum Bahnhof gegangen. Und der Zug kam.",
+     "Der Zug um Mitternacht? Aber der fährt doch gar nicht mehr! Das hat Doña Remedios gesagt. Oder … doch?"
+    ],
+    "danach": [
+     "Ich schreibe alles auf, was die Tiere gesagt haben. Detektiv Rubén und Detektiv {name}!"
+    ]
+   }
   }
  ]
 }

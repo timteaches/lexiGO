@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <!--
-  lexiGÓ – Welt 1 · Version 4.7 (Basis 4.6)
+  lexiGÓ – Welt 1 · Version 4.8 (Basis 4.7)
+  NEU IN 4.8 „Rhythmus und Bindung“ (Zahlen in daten/v48.json, Kern js/v48-kern.js, Aussehen css/v48.css, Schalter #aus-48 und einzeln):
+    Neuer Titelbildschirm in drei Entwürfen (js/titel-48.js, css/titel-48.css; #titel-a Bühne, #titel-b Horizont, #titel-c Karte, #titel-alt = Dorfplatz).
+    Knopf „Heute“: drei Tagesziele mit Tageskiste, Monster des Tages, Wetter, Erholung (js/heute-48.js). Gast-Monster aus besuchten Unidades,
+    Monster des Tages, Wetter- und Nachtmonster (js/begegnung-48.js). Licht nach Uhrzeit, Regen, Nebel, Wolken (js/welt-48.js).
+    Orden, Titel, Profilkarte zum Teilen (js/orden-48.js). Kampf-Rückblick mit schweren Wörtern (js/kampf-48.js). Kurze Runde (js/kurz-48.js).
+    Unidad 3: Rückweg deutlicher, Tierärztin Doctora Inés in Campolindo, Auftrag „Los testigos“ bei Rubén (js/u3-48.js, daten/quests-u3.json).
+  --- 4.7
   NEU IN 4.7 „Monsterstall“: Das Dojo ist jetzt ein Stall (Schalter #aus-stall = altes Dojo). Monster mit Wörtern füttern, Näpfe el/la, Herzen,
     Lieblingswort, Geschenke, Ausbau für Fortuna, Mahlzeiten nach Uhrzeit, begehbarer Raum „stall“. js/stall-{kern,grafik,raum,fuettern}-47.js,
     css/v47.css, daten/v47.json. Erizír hat Bilder (werkzeuge/erizir_47.py), eigene Attacke und Splitterschild (js/erizir-47.js).
@@ -222,7 +229,7 @@
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>lexiGÓ – Welt 1 · 4.7</title>
+<title>lexiGÓ – Welt 1 · 4.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -250,6 +257,8 @@
 <link rel="stylesheet" href="css/v45.css?v=4.6">
 <link rel="stylesheet" href="css/v46.css?v=4.7">
 <link rel="stylesheet" href="css/v47.css?v=4.7">
+<link rel="stylesheet" href="css/titel-48.css?v=4.8">
+<link rel="stylesheet" href="css/v48.css?v=4.8">
 </head>
 <body>
 <div id="game"></div>
@@ -502,7 +511,8 @@
   <button class="abtn" id="abtn" aria-label="Interagieren">E</button>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="js/titel-43.js?v=4.7"></script>
+<script src="js/titel-43.js?v=4.8"></script>
+<script src="js/titel-48.js?v=4.8"></script>
 
 <script src="js/darstellung.js"></script>
 <script src="js/u2.js"></script>
@@ -602,6 +612,14 @@
 <script src="js/stall-grafik-47.js?v=4.7"></script>
 <script src="js/stall-raum-47.js?v=4.7"></script>
 <script src="js/stall-fuettern-47.js?v=4.7"></script>
+<script src="js/v48-kern.js?v=4.8"></script>
+<script src="js/begegnung-48.js?v=4.8"></script>
+<script src="js/welt-48.js?v=4.8"></script>
+<script src="js/heute-48.js?v=4.8"></script>
+<script src="js/orden-48.js?v=4.8"></script>
+<script src="js/kampf-48.js?v=4.8"></script>
+<script src="js/kurz-48.js?v=4.8"></script>
+<script src="js/u3-48.js?v=4.8"></script>
 <script src="js/offline-46.js?v=4.7"></script>
 <script>
 /* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
@@ -610,7 +628,7 @@
   const L = (id, t, st) => { try { LX.StartLog.schritt(id, t, st); } catch (e) {} };
   L('skripte', 'Skripte', LX.UI && LX.Game && LX.Art && LX.Art.ladeMonsterSprites ? 'ok' : 'fehler');
   window.addEventListener('error', e => { try { LX.UI.toast('Fehler: ' + e.message, 6000); } catch (_) {} });
-  const V = '4.7', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
+  const V = '4.8', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
   let geladen = 0; const DATEIEN = ['lernstoff', 'lernlogik', 'dialoge', 'gegenstaende', 'quests'];
   // 2.0: Unidad 2 lädt nebenher und ist freiwillig – fehlt eine Datei, läuft das Spiel wie 1.9.6.2
   const U2 = window.LX && LX.U2, holU2 = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => r.ok ? r.json() : null).catch(e => { console.warn('Unidad 2:', n, e); return null; });
