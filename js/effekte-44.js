@@ -43,7 +43,7 @@ const stun = B.betaeubtJetzt; B.betaeubtJetzt = function (art) {
   const gegner = this.phase === 'monster';
   if (!gegner && this._zuStun) { this._zuStun = false; return true; }
   const e = hat(gegner ? this.s31 && this.s31.foe && this.s31.foe.eff : this.fx && this.fx.eff, 'betaeuben');
-  if (e && FX.z() < e.chance) return true;
+  if (e) return FX.z() < e.chance;   // 4.9: die Chance steht jetzt je Stufe in den Daten (Prepositum ab Stufe 1); der alte Grundwert würde sonst ein zweites Mal würfeln
   return stun.apply(this, arguments);
 };
 

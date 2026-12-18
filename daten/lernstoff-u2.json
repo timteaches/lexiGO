@@ -335,9 +335,9 @@
    "implementiert": true,
    "selten": true,
    "basis": {
-    "atk": 15,
-    "def": 15,
-    "lp": 40
+    "atk": 17,
+    "def": 16,
+    "lp": 45
    },
    "angriff": "greift von oben, unten und hinten gleichzeitig an",
    "begegnung": {
@@ -412,13 +412,27 @@
    "legendaer": true,
    "betaeuben": 0.05,
    "effekte": {
+    "1": [
+     {
+      "typ": "betaeuben",
+      "chance": 0.05
+     }
+    ],
     "2": [
+     {
+      "typ": "betaeuben",
+      "chance": 0.05
+     },
      {
       "typ": "zuordnungStun",
       "garantie": 3
      }
     ],
     "3": [
+     {
+      "typ": "betaeuben",
+      "chance": 0.05
+     },
      {
       "typ": "zuordnungStun",
       "garantie": 3

@@ -1,8 +1,8 @@
 /* =====================================================================
-   lexiGÓ 4.7 – Monsterstall, Teil 1: Spielstand, Herzen, Lieblingswort, Mahlzeiten, Geschenke, Ausbau
+   lexiGÓ 4.7 – Monsterstall, Teil 1: Spielstand, Bindung (Pfoten, intern „herz“), Lieblingswort, Mahlzeiten, Geschenke, Ausbau
    Der Stall ersetzt das Dojo. Die Lernlogik darunter (Leitner-Boxen, Wortkraft, XP, Serie, Gürtel) bleibt genau gleich; jedes Monster mag die Wörter
    seines Wortnetzes, Füttern ist die Übung. Wörter ohne eigenes Monster (oder noch nicht gefangen) liegen im großen Trog ("trog").
-   Leitplanke: Kein Monster wird krank, traurig oder verliert Herzen. Wer wegbleibt, wird erwartet, nicht bestraft.
+   Leitplanke: Kein Monster wird krank, traurig oder verliert Bindung. Wer wegbleibt, wird erwartet, nicht bestraft.
    Spielstand (additiv, Schema 5): daten.v47 = { herz: { art: Punkte }, geschenk: { art: Stufe }, lieb: { art: true (entdeckt) }, ausbau: [id],
      tag, fed: { art: Happen }, punkte: { art: n }, mahl: { mahlzeit: [art] }, teil: Happen bis zur nächsten Gürtel-Runde, gruss }
    Tagesziel erreicht: daten.dojo.tage[Tag].stall = true (zählt für die Serie wie das alte Wörter-Ziel).
@@ -25,7 +25,7 @@ const ST = LX.Stall = {
   eintrag(art) { const bg = SP().begleiter(); if (bg && bg.art === art) return bg; return SP().team().filter(e => e.art === art).sort((a, b) => (b.stufe || 1) - (a.stufe || 1) || b.xp - a.xp)[0] || null; },
   boxen() {
     const due = LT.faelligeListe(), v = this.d(), g = {}, arten = [...new Set(SP().team().map(e => e.art))].filter(a => LS().monster(a));
-    arten.forEach(a => { g[a] = { art: a, name: LS().monster(a).name, e: this.eintrag(a), ids: [], due: 0 }; });
+    arten.forEach(a => { g[a] = { art: a, name: (LX.V49 ? LX.V49.anzeige(a) : LS().monster(a).name), e: this.eintrag(a), ids: [], due: 0 }; });
     this.entdeckt().forEach(id => { const a = this.wessen(LS().wort(id)); (g[a] = g[a] || { art: a, name: 'Der große Trog', e: null, ids: [], due: 0 }).ids.push(id); });
     due.forEach(id => { const a = this.wessen(LS().wort(id)); if (g[a]) g[a].due++; });
     const bg = SP().begleiter(), L = Object.values(g); L.forEach(b => { b.fed = v.fed[b.art] || 0; b.p = v.herz[b.art] || 0; b.stufe = this.stufe(b.art); });
@@ -36,7 +36,7 @@ const ST = LX.Stall = {
   naechste(ausser) { const B = this.boxen().filter(b => b.ids.length && b.art !== ausser); return B.find(b => b.due && !b.fed) || B.find(b => !b.fed) || B.find(b => b.due) || null; },
   ziel() { const B = this.boxen().filter(b => b.ids.length), soll = Math.min(this.Z.zielBoxen, B.length), ist = B.filter(b => b.fed).length; return { ist, soll, voll: soll > 0 && ist >= soll }; },
 
-  /* ---------- Herzen ---------- */
+  /* ---------- Bindung (4.9: Pfoten statt Herzen; die Schlüssel im Spielstand heißen weiter herz) ---------- */
   stufe(art) { const p = this.d().herz[art] || 0; return this.Z.stufen.filter(x => p >= x).length; },
   fort(art) { const p = this.d().herz[art] || 0, s = this.stufe(art), S = this.Z.stufen, a = s ? S[s - 1] : 0, b = S[s]; return b == null ? { s, anteil: 1, rest: 0 } : { s, anteil: (p - a) / (b - a), rest: b - p }; },
   plus(art, n) { if (art === this.TROG || !LX.Monster.gefangen(art)) return 0; const v = this.d(), frei = Math.max(0, this.Z.tagesGrenze - (v.punkte[art] || 0)), k = Math.min(n, frei); if (k > 0) { v.punkte[art] = (v.punkte[art] || 0) + k; v.herz[art] = (v.herz[art] || 0) + k; } return k; },
@@ -77,7 +77,7 @@ const ST = LX.Stall = {
     V.zeige({ name: 'Geschenk', klasse: 'v46-schatz s47-geschenk', html: `<div class="panel px s46-fund"><div class="s47-gh">${this.herzen(a.stufe, true)}</div><h2 lang="es">¡Un regalo!</h2><p class="sub">el regalo = das Geschenk</p><p>${esc(a.stufe >= 5 ? m.name + ' ist jetzt dein bester Freund. [[¡Mejores amigos!]]'.replace(/\[\[|\]\]/g, '') : m.name + ' mag dich immer mehr und hat etwas für dich gefunden:')}</p>${was}</div>`, knoepfe: [['zu', art === 'karte' ? 'Ansehen' : '¡Gracias!', true]],
       auf: () => { V.klang(V.KL.feier); V.funken(innerWidth / 2, innerHeight / 2 - 70, 'glanz', 26, 190); if (g) LX.Speech.speak(g.es); }, zu: () => { if (art === 'karte') LX.Postkarten46.geben(null, true); } });
   },
-  herzen(n, gross) { return `<span class="s47-herzen${gross ? ' gross' : ''}" role="img" aria-label="${n} von 5 Herzen">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'an' : ''}"></i>`).join('')}</span>`; },
+  herzen(n, gross) { return `<span class="s47-herzen${gross ? ' gross' : ''}" role="img" aria-label="Bindung ${n} von 5 Pfoten">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'an' : ''}"></i>`).join('')}</span>`; },
 
   /* ---------- Ausbau ---------- */
   plaetze() { const k = this.Z.ausbau.filter(a => a.platz && this.hat(a.id)).map(a => a.platz); return this.Z.plaetze[Math.max(0, ...k)] || 6; },

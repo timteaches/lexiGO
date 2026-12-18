@@ -1,0 +1,134 @@
+/* lexiGÓ 4.9 „Zuhause“ – Benennen, Auftrag erledigt, Mercado-Hinweise, Stall-Feinschliff */
+
+/* ====================== Monster benennen ====================== */
+.n49-ov{background:radial-gradient(ellipse at 50% 40%,rgba(255,226,138,.18),rgba(15,22,30,.82) 62%)}
+.n49{width:min(440px,100%);text-align:center;position:relative}
+.n49-kopf h2{font-size:26px;margin:0 0 8px;line-height:1.1}
+.n49-bild{position:relative;width:148px;height:132px;margin:2px auto 0;display:grid;place-items:center}
+.n49-bild canvas{width:112px;height:112px;image-rendering:pixelated;position:relative;z-index:2;animation:n49-hopp 1.6s steps(8) infinite}
+.n49-glanz{position:absolute;inset:6px 10px 14px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,138,.95),rgba(255,226,138,0) 68%);animation:n49-atem 2.4s ease-in-out infinite}
+.n49-sch{position:absolute;left:28px;right:28px;bottom:8px;height:12px;border-radius:50%;background:rgba(15,42,47,.28);z-index:1}
+@keyframes n49-hopp{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-8px)}86%{transform:translateY(0)}92%{transform:translateY(-3px)}}
+@keyframes n49-atem{50%{transform:scale(1.12);opacity:.75}}
+.n49-art{margin:2px 0 10px;color:var(--muted);font-size:16px;letter-spacing:.04em}
+.n49-feld{display:block;position:relative}
+.n49-feld input{width:100%;box-sizing:border-box;height:60px;padding:0 54px 0 14px;font:600 28px var(--font);text-align:center;color:var(--ink);background:#fffdf4;border:4px solid var(--ink);box-shadow:inset 3px 3px 0 rgba(15,42,47,.14);border-radius:0;outline:none;-webkit-user-select:text;user-select:text}
+.n49-feld input:focus{border-color:var(--terra);box-shadow:inset 3px 3px 0 rgba(15,42,47,.14),0 0 0 3px var(--sun)}
+.n49-feld small{position:absolute;right:10px;top:50%;margin-top:-8px;font-size:12px;color:var(--muted)}
+.n49-bang{animation:n49-wackel .4s steps(8)}
+@keyframes n49-wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.n49-vor{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.n49-chip{min-height:44px;padding:0 14px;font:600 18px var(--font);color:var(--ink);background:#fffaf0;border:3px solid var(--ink);box-shadow:inset -3px -3px 0 #d9c49a,3px 3px 0 rgba(15,42,47,.4);cursor:pointer}
+.n49-chip.an,.n49-chip:active{background:var(--sun)}
+.n49-chip.wuerfel{min-width:48px;padding:0;font-size:24px}
+.n49-tip{margin:10px 0 0;color:var(--muted);font-size:14px}
+.n49-ov .v46-kn{width:min(440px,100%)}
+
+/* Monsterbuch */
+.bk-name{position:relative}
+.n49-artzeile{display:block;margin:-2px 0 4px;color:#c9c3a8;font-size:14px;letter-spacing:.05em}
+.n49-stift{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;margin-left:8px;padding:0 10px;vertical-align:middle;font:600 14px var(--font);color:var(--ink);background:#fffaf0;border:3px solid var(--ink);box-shadow:inset -2px -2px 0 #d9c49a,2px 2px 0 rgba(15,42,47,.4);cursor:pointer}
+.n49-stift i{width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%2317393f' d='M6 0h1v1h1v1h-1v1h-1v-1h-1v-1h1zM5 2h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1zM0 7h2v1h-2z'/></svg>") center/100% 100% no-repeat;image-rendering:pixelated}
+
+/* ====================== Auftrag erledigt ====================== */
+.q49-ov{background:radial-gradient(ellipse at 50% 30%,rgba(255,226,138,.24),rgba(8,14,22,.9) 64%);overflow:hidden;justify-content:flex-start;padding-top:max(14px,env(safe-area-inset-top))}
+.q49{position:relative;width:min(640px,100%);max-height:calc(100dvh - 96px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 4px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.q49-strahlen{position:fixed;left:50%;top:26%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:-1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,226,138,.34) 0 7deg,rgba(255,226,138,0) 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 46%);transition:opacity .9s .4s}
+.q49-ov.start .q49-strahlen{opacity:1;animation:q49-dreh 60s linear infinite}
+.q49-ov.ruhig .q49-strahlen{opacity:.7;animation:none}
+@keyframes q49-dreh{to{transform:rotate(360deg)}}
+.q49-funkeln i{position:fixed;left:var(--x);top:var(--y);width:8px;height:8px;background:#fff6c8;box-shadow:0 0 0 2px #ffc93c;opacity:0;pointer-events:none;transform:rotate(45deg)}
+.q49-ov.start .q49-funkeln i{animation:q49-fk 2.2s var(--d) steps(6) infinite}
+@keyframes q49-fk{0%,100%{opacity:0;transform:rotate(45deg) scale(.2)}40%,60%{opacity:1;transform:rotate(45deg) scale(1)}}
+
+.q49-band{position:relative;display:flex;align-items:center;justify-content:center;width:min(520px,94%);margin-top:6px;padding:10px 28px;color:#fff4dc;background:linear-gradient(180deg,#e8704a,#c8432e 55%,#9e412a);border:4px solid #17393f;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.25),5px 5px 0 rgba(0,0,0,.45);transform:translateY(-140%) scaleX(.6);opacity:0}
+.q49.start .q49-band,.q49.ruhig .q49-band{animation:q49-band .7s steps(9) forwards}
+.q49.ruhig .q49-band{animation:none;transform:none;opacity:1}
+@keyframes q49-band{0%{transform:translateY(-140%) scaleX(.6);opacity:0}60%{transform:translateY(8%) scaleX(1.06);opacity:1}100%{transform:none;opacity:1}}
+.q49-band::before,.q49-band::after{content:'';position:absolute;top:10px;width:30px;height:100%;background:#9e412a;border:4px solid #17393f;z-index:-1}
+.q49-band::before{left:-26px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)}
+.q49-band::after{right:-26px;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+.q49-band-tx{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.q49-band-tx b{font-size:34px;letter-spacing:.06em;text-transform:uppercase;text-shadow:3px 3px 0 #17393f,-1px -1px 0 #17393f}
+.q49-band-tx small{margin-top:4px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0}
+
+.q49-medaille{position:relative;width:152px;height:152px;margin:6px 0 0;display:grid;place-items:center;opacity:0;transform:scale(.2) rotate(-200deg)}
+.q49.start .q49-medaille,.q49.ruhig .q49-medaille{animation:q49-med .9s .45s steps(12) forwards}
+.q49.ruhig .q49-medaille{animation:none;opacity:1;transform:none}
+@keyframes q49-med{0%{opacity:0;transform:scale(.2) rotate(-200deg)}70%{opacity:1;transform:scale(1.18) rotate(8deg)}100%{opacity:1;transform:none}}
+.q49-medaille-bild{width:132px;height:132px;image-rendering:pixelated;position:relative;z-index:2;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
+.q49.start .q49-medaille-bild{animation:q49-wipp 3.2s 1.6s steps(16) infinite}
+@keyframes q49-wipp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.q49-glanz{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.9),rgba(255,236,150,0) 66%);animation:q49-atem 2.2s ease-in-out infinite}
+@keyframes q49-atem{50%{transform:scale(1.14);opacity:.7}}
+.q49-bgl{position:absolute;z-index:3;left:8px;top:6px;width:30px;height:30px;overflow:hidden;opacity:0}
+.q49-bgl::after{content:'';position:absolute;top:-10px;left:-40px;width:18px;height:60px;background:rgba(255,255,255,.85);transform:rotate(25deg)}
+.q49.start .q49-bgl{opacity:1}.q49.start .q49-bgl::after{animation:q49-blitz 3.2s 1.4s linear infinite}
+@keyframes q49-blitz{0%{left:-40px}30%,100%{left:120px}}
+
+.q49-rolle{position:relative;display:flex;align-items:center;justify-content:center;width:min(500px,94%);min-height:56px;padding:8px 22px;background:#fbe9c4;color:var(--ink);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #fff4dc,inset 0 0 0 5px #e2bf7e,5px 5px 0 rgba(0,0,0,.45);opacity:0;transform:scaleY(.1)}
+.q49.start .q49-rolle,.q49.ruhig .q49-rolle{animation:q49-rolle .45s 1s steps(6) forwards}
+.q49.ruhig .q49-rolle{animation:none;opacity:1;transform:none}
+@keyframes q49-rolle{to{opacity:1;transform:none}}
+.q49-rolle h2{margin:0;font-size:24px;line-height:1.15;text-align:center}
+.q49-rl,.q49-rr{position:absolute;top:-6px;bottom:-6px;width:14px;background:#e2bf7e;border:4px solid var(--ink)}.q49-rl{left:-12px}.q49-rr{right:-12px}
+
+.q49-lohn{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(560px,100%);margin-top:4px}
+.q49-lohn:not(.viele) .q49-k:only-child{grid-column:1/-1}
+.q49-k{position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:10px 12px;color:var(--ink);background:var(--cream);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #fbe9c4,inset 0 0 0 5px #e2bf7e,4px 4px 0 rgba(0,0,0,.45);opacity:0;transform:translateY(24px) scale(.9)}
+.q49-k.an{animation:q49-karte .42s steps(7) forwards}
+@keyframes q49-karte{0%{opacity:0;transform:translateY(24px) scale(.9)}70%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
+.q49.ruhig .q49-k.an{animation:none;opacity:1;transform:none}
+.q49-sym{position:relative;flex:0 0 auto;width:56px;height:56px;display:grid;place-items:center;background:#ffd98a;border:3px solid var(--ink);box-shadow:inset -3px -3px 0 #e9b941}
+.q49-sym .q49-pix{width:40px;height:40px;image-rendering:pixelated}
+.q49-bild{width:68px;height:68px;background:radial-gradient(circle at 50% 70%,#fff4c8,#ffd98a)}
+.q49-bild canvas{width:60px;height:60px;image-rendering:pixelated}
+.q49-t{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.1}
+.q49-t small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q49-zahl{font-size:34px;color:var(--terra-d);text-shadow:2px 2px 0 rgba(15,42,47,.18)}
+.q49-zahl.fertig{animation:q49-pop .3s steps(4)}
+@keyframes q49-pop{50%{transform:scale(1.18)}}
+.q49-k.fortuna .q49-zahl{color:#b07a0a}
+.q49-bar{display:block;height:12px;margin-top:5px;background:#e8dcc0;border:3px solid var(--ink);overflow:hidden}
+.q49-bar i{display:block;height:100%;width:var(--von);background:linear-gradient(180deg,#8fe08a,#3f9a4a);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.q49-k.an .q49-bar i{animation:q49-fuell 1s .35s steps(14) forwards}
+@keyframes q49-fuell{to{width:var(--bis)}}
+.q49-k.lv .q49-bar i{width:0}
+.q49-k.lv.an .q49-bar i{animation:q49-fuell 1s .35s steps(14) forwards}
+.q49-lv{margin-top:4px;font-style:normal;font-size:15px;color:var(--teal-d)}
+.q49-lv.still{color:var(--muted)}
+.q49-k.lvl{box-shadow:inset 0 0 0 3px #fff0a8,inset 0 0 0 5px #ffc93c,0 0 0 3px #ffc93c,4px 4px 0 rgba(0,0,0,.45)}
+.q49-k.lvl .q49-lv{color:var(--terra-d);animation:q49-pop .5s steps(5) 2}
+.q49-up{position:absolute;right:-14px;top:-12px;padding:3px 5px;font-style:normal;font-size:11px;line-height:1;text-align:center;color:#fff4dc;background:var(--terra);border:3px solid var(--ink);transform:rotate(8deg);box-shadow:2px 2px 0 rgba(0,0,0,.4);opacity:0}
+.q49-up.klein{font-size:12px}
+.q49-k.lvl .q49-up{animation:q49-siegel .5s steps(6) forwards}
+@keyframes q49-siegel{0%{opacity:0;transform:rotate(8deg) scale(2.4)}100%{opacity:1;transform:rotate(8deg) scale(1)}}
+.q49-k.item{grid-column:1/-1;background:linear-gradient(135deg,#fff4dc,#ffeab0)}
+.q49-k.item .q49-sym{background:#c8d8ff;box-shadow:inset -3px -3px 0 #8aa8e8}
+.q49-es{font-size:28px;color:var(--terra-d)}
+.q49-de{font-size:17px;color:var(--ink)}
+.q49-k.item.an::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);animation:q49-glimm .9s .3s steps(9) 1 forwards;pointer-events:none}
+@keyframes q49-glimm{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.q49-sag{flex:0 0 auto;width:48px;height:48px;border:3px solid var(--ink);background:var(--sun);cursor:pointer;display:grid;place-items:center}
+.q49-sag svg{width:26px;height:26px}
+.q49-ov .v46-kn{width:min(420px,100%);margin-top:6px}
+@media (max-width:620px){.q49-lohn{grid-template-columns:1fr}.q49-band-tx b{font-size:26px}.q49-medaille{width:120px;height:120px}.q49-medaille-bild{width:104px;height:104px}}
+@media (max-height:640px){.q49-medaille{width:96px;height:96px;margin:0}.q49-medaille-bild{width:84px;height:84px}.q49-band-tx b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.q49 *,.n49 *{animation:none!important}.q49-band,.q49-medaille,.q49-rolle,.q49-k{opacity:1;transform:none}.q49-bar i{width:var(--bis)!important}}
+
+/* ====================== Monsterstall: Futterfenster ====================== */
+.s47-buehne{box-shadow:inset 0 0 38px rgba(20,8,2,.45),inset 0 -26px 30px rgba(255,200,110,.12)}
+.s47-buehne::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 18% 12%,rgba(255,236,170,.28),transparent 70%),repeating-linear-gradient(112deg,transparent 0 46px,rgba(255,240,190,.05) 46px 60px)}
+.s47-buehne::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(circle,rgba(255,244,210,.85) 0 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,244,210,.6) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,244,210,.7) 0 1.2px,transparent 1.7px);background-size:97px 83px,61px 71px,131px 109px;background-position:0 0,20px 30px,50px 10px;animation:s49-staub 16s linear infinite;opacity:.7}
+@keyframes s49-staub{to{background-position:0 -83px,20px -41px,50px -99px}}
+.s47-schild{background:linear-gradient(180deg,#fff7e6,#f3e2bd);border:3px solid #5a3420;box-shadow:inset 0 0 0 2px #e2bf7e,3px 3px 0 rgba(30,14,6,.45);z-index:3;animation:s49-pendel 4.5s ease-in-out infinite;transform-origin:50% -10px}
+.s47-schild::before,.s47-schild::after{content:'';position:absolute;top:-9px;width:3px;height:9px;background:#6a6a72;box-shadow:inset 1px 0 0 #a9b0bc}
+.s47-schild::before{left:16%}.s47-schild::after{right:16%}
+@keyframes s49-pendel{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+.s47-herzen i{width:24px;height:22px}
+.s47-herzen i.an{filter:drop-shadow(0 1px 0 rgba(90,50,10,.5))}
+.s47-buehne canvas{animation:s49-atmen 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes s49-atmen{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.008)}}
+.s47-box{transition:transform .12s steps(3),box-shadow .12s steps(3)}
+.s47-box:not([disabled]):hover,.s47-box:not([disabled]):focus-visible{transform:translateY(-3px);box-shadow:0 5px 0 rgba(15,42,47,.4)}
+@media (prefers-reduced-motion:reduce){.s47-buehne::after,.s47-schild,.s47-buehne canvas{animation:none!important}}

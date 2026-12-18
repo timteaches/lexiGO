@@ -1,5 +1,5 @@
 {
- "_erklaerung": "4.7 Monsterstall: alle Zahlen. woerter: Happen je Mahlzeit · zielBoxen: so viele Monster füttern = Tagesziel (höchstens so viele, wie es Boxen gibt) · punkte: Herzpunkte je richtigem Happen, für das Lieblingswort, für eine fertige Mahlzeit, für die erste Mahlzeit einer Tageszeit, für einen neuen Gegenstand · tagesGrenze: Herzpunkte je Monster und Tag · stufen: Punkte für 1 bis 5 Herzen · geschenke: je Herz (fortuna, item, training, karte) · mahlzeiten: ab Stunde · plaetze: Monster, die im begehbaren Stall zu sehen sind (füttern kann man immer alle) · ausbau: Preis in Fortuna, sichtbar im Stall.",
+ "_erklaerung": "4.7 Monsterstall: alle Zahlen. woerter: Happen je Mahlzeit · zielBoxen: so viele Monster füttern = Tagesziel (höchstens so viele, wie es Boxen gibt) · punkte: Bindungspunkte (Pfoten) je richtigem Happen, für das Lieblingswort, für eine fertige Mahlzeit, für die erste Mahlzeit einer Tageszeit, für einen neuen Gegenstand · tagesGrenze: Bindungspunkte (Pfoten) je Monster und Tag · stufen: Punkte für 1 bis 5 Herzen · geschenke: je Herz (fortuna, item, training, karte) · mahlzeiten: ab Stunde · plaetze: Monster, die im begehbaren Stall zu sehen sind (füttern kann man immer alle) · ausbau: Preis in Fortuna, sichtbar im Stall.",
  "_vorlaeufig": true,
  "woerter": 3,
  "zielBoxen": 4,

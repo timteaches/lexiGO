@@ -1,7 +1,7 @@
 /* =====================================================================
    lexiGÓ 4.7 – Monsterstall, Teil 3: Fenster (Boxen, Ausbau, Gürtel) und Füttern
    Hängt sich an LX.Dojo (Aufgaben, Auswertung, Schreiben, Sätze, Notizbuch bleiben dort). Neu: Boxen statt Kacheln, Futterbühne mit dem
-   Monster, Näpfe el/la mit Ziehen oder Tippen, kurze Mahlzeit (3 Happen) je Monster, Stallrunde (10 Happen), Herzen und Geschenke am Ende.
+   Monster, Näpfe el/la mit Ziehen oder Tippen, kurze Mahlzeit (3 Happen) je Monster, Stallrunde (10 Happen), Bindung (Pfoten) und Geschenke am Ende.
    D.fuettern(art)  eine Mahlzeit · D.ansicht47 = 'stall' | 'ausbau' | 'guertel' · R.nur = Monster der Mahlzeit (undefined = Stallrunde)
    ===================================================================== */
 (function () {
@@ -36,7 +36,7 @@ function buehneAn() {
 const buehneAus = () => { if (!D.el) return; D.el.root.querySelector('.dj2').classList.remove('s47-f'); if (B.el) B.el.hidden = true; B.art = null; };
 function buehneZeige(art) {
   buehneAn(); const neu = B.art !== art; B.art = art; const bg = SP().begleiter(), zeig = art === ST.TROG ? (bg ? bg.art : null) : art, e = zeig && ST.eintrag(zeig), L = art !== ST.TROG && ST.liebling(art);
-  B.el.querySelector('.s47-schild').innerHTML = art === ST.TROG ? `<b>Der große Trog</b><small>${zeig ? esc(LS().monster(zeig).name) + ' isst heute mit' : 'Futter für alle'}</small>` : `<b>${esc(LS().monster(art).name)}</b>${ST.herzen(ST.stufe(art))}<small>${ST.kenntLiebling(art) && L ? 'Lieblingswort: <span lang="es">' + esc(L.es) + '</span>' : 'Lieblingswort: ???'}</small>`;
+  B.el.querySelector('.s47-schild').innerHTML = art === ST.TROG ? `<b>Der große Trog</b><small>${zeig ? esc((LX.V49 ? LX.V49.anzeige(zeig) : LS().monster(zeig).name)) + ' isst heute mit' : 'Futter für alle'}</small>` : `<b>${esc((LX.V49 ? LX.V49.anzeige(art) : LS().monster(art).name))}</b>${ST.herzen(ST.stufe(art))}<small>${ST.kenntLiebling(art) && L ? 'Lieblingswort: <span lang="es">' + esc(L.es) + '</span>' : 'Lieblingswort: ???'}</small>`;
   if (!neu && malen.some(m => m.c === B.cv)) return; malen = malen.filter(m => m.c !== B.cv); B.st = null; B.teile = [];
   const fr = zeig ? A.animFrames(zeig, (e && e.stufe) || 1, shiny(zeig)) : null, trog = G.ding('trog'); let hg = null, W = 0, H = 0, ein = performance.now();
   anmelden(B.cv, (f, t) => {
@@ -45,7 +45,7 @@ function buehneZeige(art) {
     const bo = Math.min(H - 12, Math.round(H * 0.62) + 40), mx = Math.round(W / 2); let dx = 0, dy = 0, k = f % 8; const a = B.st && t - B.st.t;
     if (t - ein < 420) dx = Math.round((1 - (t - ein) / 420) * -40); if (B.st && B.st.ok && a > 260 && a < 1300) dy = -Math.abs(Math.round(Math.sin((a - 260) / 170 * Math.PI / 2) * 9)); if (B.st && !B.st.ok && a > 200 && a < 1000) dx = Math.round(Math.sin((a - 200) / 60) * 3);
     if (fr) { const m = fr[k]; g.fillStyle = 'rgba(60,30,10,.3)'; g.fillRect(mx - 26 + dx, bo - 3, 52, 4); g.drawImage(m, Math.round(mx - m.width / 2 + dx), bo - m.height + dy); }
-    g.drawImage(trog, Math.round(mx - trog.width / 2), Math.min(H - trog.height, bo - 2)); B.teile = B.teile.filter(p => t - p.t < 1300); B.teile.forEach(p => { const z = (t - p.t) / 1300; if (z < 0) return; g.globalAlpha = z > 0.7 ? (1 - z) / 0.3 : 1; g.drawImage(G.herz, Math.round(mx + p.x + Math.sin(z * 7 + p.x) * 3), Math.round(bo - 40 - z * 60 + p.y)); g.globalAlpha = 1; });
+    g.drawImage(trog, Math.round(mx - trog.width / 2), Math.min(H - trog.height, bo - 2)); B.teile = B.teile.filter(p => t - p.t < 1300); B.teile.forEach(p => { const z = (t - p.t) / 1300; if (z < 0) return; g.globalAlpha = z > 0.7 ? (1 - z) / 0.3 : 1; g.drawImage(G.funke, Math.round(mx + p.x + Math.sin(z * 7 + p.x) * 3), Math.round(bo - 40 - z * 60 + p.y)); g.globalAlpha = 1; });
   });
 }
 function reaktion(ok, von, stark) {
@@ -60,7 +60,7 @@ function reaktion(ok, von, stark) {
 /* ---------- Fenster: Kopf, Boxen, Ausbau, Gürtel ---------- */
 const init = D.init; D.init = function () {
   const neu = !this.el, r = init.apply(this, arguments); if (!neu) return r; const root = this.el.root; root.classList.add('stall47'); root.querySelector('.dj2').setAttribute('aria-label', 'Monsterstall'); root.querySelector('.dj2-head h2 span:last-child').textContent = 'Monsterstall'; const ic = root.querySelector('.dj2-head .hb-ic'); if (ic) ic.innerHTML = ST.icon; root.querySelector('.dj2-zl').textContent = 'Heute gefüttert';
-  const hs = document.documentElement; for (let i = 0; i < 8; i++) hs.style.setProperty('--f' + i, `url(${G.futter(i).toDataURL()})`); hs.style.setProperty('--herz', `url(${G.herz.toDataURL()})`); hs.style.setProperty('--hohl', `url(${G.hohl.toDataURL()})`);
+  const hs = document.documentElement; for (let i = 0; i < 8; i++) hs.style.setProperty('--f' + i, `url(${G.futter(i).toDataURL()})`); hs.style.setProperty('--wort', `url(${G.wort.toDataURL()})`); hs.style.setProperty('--herz', `url(${G.herz.toDataURL()})`); hs.style.setProperty('--hohl', `url(${G.hohl.toDataURL()})`);
   this.el.body.addEventListener('click', e => { const b = e.target.closest('[data-box]'); if (b && !b.disabled) { this.fuettern(b.dataset.box); return; } const k = e.target.closest('[data-kauf]'); if (k && !k.disabled) this.kaufe47(k.dataset.kauf); }); return r;
 };
 const kopf = D.kopf; D.kopf = function () { const r = kopf.apply(this, arguments), Z = ST.ziel(); this.el.ziel.textContent = Z.voll ? LX.Content.dojo.zielErreicht : Z.ist + ' von ' + Z.soll; this.el.bar.style.width = (Z.soll ? Math.min(100, Math.round(Z.ist / Z.soll * 100)) : 0) + '%'; this.el.bar.parentNode.classList.toggle('voll', Z.voll); return r; };
@@ -123,7 +123,7 @@ function ziehen(DD) {
 }
 
 /* ---------- Auswertung ---------- */
-const werte = D.werte; D.werte = function (w, ok) { const R = this.runde, z = werte.apply(this, arguments); let s = null; V.sicher('Happen', () => { s = ST.happen(w, ok, R); this.kopf(); }); if (ok && s && s.neu && !s.neuGezeigt) { s.neuGezeigt = true; R.stark = true; return [`Das ist das Lieblingswort von ${LS().monster(ST.wessen(w)).name}! +${ST.Z.punkte.liebling} ♥`.replace('♥', 'Herzpunkte'), z].filter(Boolean).join(' · '); } return z; };
+const werte = D.werte; D.werte = function (w, ok) { const R = this.runde, z = werte.apply(this, arguments); let s = null; V.sicher('Happen', () => { s = ST.happen(w, ok, R); this.kopf(); }); if (ok && s && s.neu && !s.neuGezeigt) { s.neuGezeigt = true; R.stark = true; return [`Das ist das Lieblingswort von ${(LX.V49 ? LX.V49.anzeige(ST.wessen(w)) : LS().monster(ST.wessen(w)).name)}! +${ST.Z.punkte.liebling} Bindung`, z].filter(Boolean).join(' · '); } return z; };
 const fb = D.feedback; D.feedback = function (ok) {
   const R = this.runde, b = this.el.body, q = b.querySelector('.ans.right, .mt.right, .ft-zeile, .sw-feld, #s47Futter') || b.querySelector('.bt-q'), von = q && q.getBoundingClientRect(), r = fb.apply(this, arguments); V.sicher('Reaktion', () => reaktion(ok, von, R && R.stark)); if (R) R.stark = false; const p = b.querySelector('.dj-fb'); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' }); return r;
 };
@@ -132,8 +132,8 @@ const ende = D.ende; D.ende = function () {
   // Gürtel: zehn Happen zählen als eine Runde
   const gs = St && St.dojoStufen, alt = gs && gs.runden; if (gs && R.antworten) { v.teil = (v.teil || 0) + R.antworten; const voll = R.nur === undefined && R.antworten >= 8 ? (v.teil = 0, 1) : Math.floor(v.teil / 10); v.teil %= 10; gs.runden = alt - 1 + voll; }
   const aus = V.sicher('Mahlzeit', () => ST.fertig(R), { aufstieg: [], ziel: false }), r = ende.apply(this, arguments); buehneAus(); chip(); this.kopf();
-  const S = R.st47 || {}, arten = Object.keys(S).filter(a => S[a].ok), n = ST.naechste(R.nur), t = this.el.body.querySelector('.dj2-ende-t'); if (t) { const h = t.querySelector('h3'); if (h && R.nur !== undefined) h.textContent = !arten.length ? 'Probieren macht hungrig!' : R.nur === ST.TROG ? 'Der Trog ist leer gefuttert!' : LS().monster(R.nur).name + ' ist satt und zufrieden!';
-    const zeile = a => { if (a === ST.TROG) return ''; const s = S[a], f = ST.fort(a); return `<div class="s47-freund"><canvas data-a="${esc(a)}"></canvas><div><b>${esc(LS().monster(a).name)}</b>${ST.herzen(f.s)}<span class="s47-bar"><i style="width:${Math.round(f.anteil * 100)}%"></i></span><small>${s.p ? '+' + s.p + ' Herzpunkte' : 'heute schon ganz viel gekuschelt'}${s.puenktlich ? ' · pünktlich zu: <span lang="es">' + esc(ST.mahlzeit().es) + '</span>' : ''}${f.rest ? ' · noch ' + f.rest + ' bis zum nächsten Herz' : ' · beste Freunde!'}${s.lieb ? ' · Lieblingswort erwischt' : ''}</small></div></div>`; };
+  const S = R.st47 || {}, arten = Object.keys(S).filter(a => S[a].ok), n = ST.naechste(R.nur), t = this.el.body.querySelector('.dj2-ende-t'); if (t) { const h = t.querySelector('h3'); if (h && R.nur !== undefined) h.textContent = !arten.length ? 'Probieren macht hungrig!' : R.nur === ST.TROG ? 'Der Trog ist leer gefuttert!' : (LX.V49 ? LX.V49.anzeige(R.nur) : LS().monster(R.nur).name) + ' ist satt und zufrieden!';
+    const zeile = a => { if (a === ST.TROG) return ''; const s = S[a], f = ST.fort(a); return `<div class="s47-freund"><canvas data-a="${esc(a)}"></canvas><div><b>${esc((LX.V49 ? LX.V49.anzeige(a) : LS().monster(a).name))}</b>${ST.herzen(f.s)}<span class="s47-bar"><i style="width:${Math.round(f.anteil * 100)}%"></i></span><small>${s.p ? '+' + s.p + ' Bindung' : 'heute schon ganz viel gekuschelt'}${s.puenktlich ? ' · pünktlich zu: <span lang="es">' + esc(ST.mahlzeit().es) + '</span>' : ''}${f.rest ? ' · noch ' + f.rest + ' bis zur nächsten Pfote' : ' · beste Freunde!'}${s.lieb ? ' · Lieblingswort erwischt' : ''}</small></div></div>`; };
     h.insertAdjacentHTML('afterend', `<div class="s47-freunde">${arten.map(zeile).join('')}</div>${aus.ziel ? '<p class="s47-zielda">Tagesziel erreicht: Alle sind versorgt!</p>' : ''}`);
     t.querySelectorAll('.s47-freund canvas').forEach(c => { const a = c.dataset.a, e = ST.eintrag(a), fr = A.animFrames(a, (e && e.stufe) || 1, shiny(a)); c.width = fr[0].width; c.height = fr[0].height; const g = c.getContext('2d'); anmelden(c, f => { g.clearRect(0, 0, c.width, c.height); g.drawImage(fr[f % 8], 0, 0); }); }); }
   this.actions((n ? [['naechst47', n.art === ST.TROG ? 'Weiter zum Trog' : 'Weiter zu ' + n.name, 'primary']] : []).concat([['stall', 'Zum Stall', n ? '' : 'primary'], ['schliessen', LX.Content.dojo.schliessen]]));
