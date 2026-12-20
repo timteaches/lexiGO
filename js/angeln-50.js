@@ -175,7 +175,9 @@ function male(t) {
   if ((S.phase === 'wort' || S.phase === 'ergebnis') && S.fisch) { const b = fischBild(S.fisch), hop = Math.round(Math.sin(t / 160) * 3); g.drawImage(b, bx - 26, by - 30 + hop, 52, 32); if (S.splash > 0) { S.splash -= 0.02; g.fillStyle = `rgba(255,255,255,${S.splash})`; for (let i = 0; i < 8; i++) g.fillRect(bx - 20 + i * 6, by + 2 - Math.round(Math.abs(Math.sin(i)) * 10 * S.splash), 2, 2); } }
 }
 function schritt(ts) {
-  if (!lauf || !S) return; const dt = Math.min(60, ts - (S.last || ts)); S.last = ts; S.t += dt;
+  if (!lauf || !S) return; const dt = Math.min(60, ts - (S.last || ts)); S.last = ts;
+  if (LX.Tutorial50 && LX.Tutorial50.offen) { male(ts); requestAnimationFrame(schritt); return; }   // während Señora Luz erklärt, beißt nichts
+  S.t += dt;
   if (S.phase === 'warten' && S.t >= S.biss) { S.phase = 'biss'; S.bissBis = S.t + stufeFenster(); ruf('¡Ya!', 'gelb'); V50.klang('ausruf'); try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {} }
   if (S.phase === 'biss' && S.t > S.bissBis) { S.phase = 'pause'; ruf('Weg!', 'rot'); text('Zu langsam – der Fisch ist weg. Gleich beißt der nächste!'); setTimeout(() => { if (S && S.phase === 'pause') runde(); }, 1300); }
   if (S.phase === 'drill') { S.kraft = Math.max(0, S.kraft - dt * 0.0006 * S.ziel); ov.querySelector('.an50-balken i').style.width = Math.round(S.kraft / S.ziel * 100) + '%'; }

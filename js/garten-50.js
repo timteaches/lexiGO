@@ -52,7 +52,11 @@ function pflanzeBild(pf, st) {
   });
 }
 const kisteBild = () => bild(26, 22, (r, p) => { r(1, 8, 24, 13, '#9a6438'); r(1, 8, 24, 1, '#c8986a'); r(1, 14, 24, 1, '#6e4425'); ['#e8424a', '#62c370', '#ffd23f', '#e88aa8', '#5fb8e8'].forEach((c, i) => { r(3 + i * 4, 2 + (i % 2), 3, 7, c); r(3 + i * 4, 2 + (i % 2), 3, 1, '#fff7e8'); }); r(5, 16, 16, 3, '#fff4dc'); for (let x = 6; x < 20; x += 2) p(x, 17, '#6e4425'); });
-const iconUrl = {}; const pflUrl = pf => iconUrl[pf.id] || (iconUrl[pf.id] = pflanzeBild(pf, 4).toDataURL());
+// Bild auf den sichtbaren Inhalt zuschneiden (für Karten im Fenster)
+function zuschneiden(c) { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return c; const w = x1 - x0 + 1, h = y1 - y0 + 1, o = A.cv(w, h); o.g.drawImage(c, x0, y0, w, h, 0, 0, w, h); return o.c; }
+const iconUrl = {}; const pflUrl = pf => iconUrl[pf.id] || (iconUrl[pf.id] = zuschneiden(pflanzeBild(pf, 4)).toDataURL());
 
 /* ---------- Daten ---------- */
 const GA = LX.Garten50 = {

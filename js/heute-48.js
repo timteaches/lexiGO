@@ -28,6 +28,7 @@ const ZIELE = [
   { id: 'kurz', g: 'entdecken', soll: () => 1, text: () => 'Spiele eine kurze Runde (Menü)', ist: () => V48.heute().stand.kurz || 0, geht: () => team().length > 0 && V48.an('kurz') }
 ];
 const Z = id => ZIELE.find(z => z.id === id);
+LX.Heute48Ziele = ZIELE;   // 5.0: weitere Ziele (Angeln, Garten, Zimmer) hängen sich hier an
 
 const HE = LX.Heute48 = {
   ziele() {

@@ -146,7 +146,7 @@ const erlaubt = t => { const v = V50.d(); if (v.tippsAus) return false; if (v.al
 /* ---------- Auslöser: Warteschlange + Prüfschleife ---------- */
 const warte = new Set();
 function pruefe() {
-  if (jetzt || !SP().daten || !LX.UI || LX.UI.screen !== 'game' || (LX.Titel && LX.Titel.offen)) return;
+  if (jetzt || !SP().daten || !LX.UI || (LX.UI.screen !== 'game' && LX.UI.screen !== 'battle') || (LX.Titel && LX.Titel.offen)) return;
   if (LX.Story && LX.Story.offen) return;
   const andereFenster = V.offen;
   for (const t of TIPPS) {
