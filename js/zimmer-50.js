@@ -184,7 +184,7 @@ RP.create = function (d) {
     if (!z.offen) { z.offen = new Date().toISOString(); ZD.START.forEach(([id, x, y, f]) => { const def = Z.def(id); if (def && Z.passt(def, x, def.art === 'w' ? 0 : y)) z.moebel.push({ u: Z.neuU(), id, x, y: def.art === 'w' ? 0 : y, f: f ? 1 : 0 }); }); V50.speichern(); this.z50.ersterBesuch = true; }
     Z.bauen(this);
     if (this.z50.ersterBesuch) { this.cutscene = true; this.time.delayedCall(650, () => LX.UI.openDialog('Ein Zettel von Mamá', ['Auf dem Bett liegt ein Zettel: „[[¡Sorpresa!]] Das ist ab heute dein Zimmer – [[la buhardilla]], der Dachboden.', 'Richte es ein, wie du willst! Neue Möbel bekommst du im Katalog. Jedes Möbelstück ist ein spanisches Wort. [[Besos]], Mamá.“'], () => { this.cutscene = false; Z.hud(); if (LX.Tutorial50) LX.Tutorial50.ausloesen('zimmer'); })); }
-    else if (LX.Tutorial50) this.time.delayedCall(900, () => LX.Tutorial50.ausloesen('zimmer'));
+    else if (LX.Tutorial50) this.time.delayedCall(900, () => { LX.Tutorial50.ausloesen('zimmer'); LX.Tutorial50.ausloesen('gaeste'); });
   });
   Z.hud();
   return r;

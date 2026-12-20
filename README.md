@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 4.9.2
+# lexiGÓ – Welt 1 · Version 5.0 „Mein Zuhause“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,21 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 5.0 („Mein Zuhause“)
+
+- **Eigenes Zimmer** (`js/zimmer-*-50.js`): Der Dachboden der Casa (la buhardilla) gehört dir, hinauf über die Leiter im Flur oben. Knopf „Einrichten“: Möbel antippen (Name auf Spanisch, vorlesen, drehen, einlagern), ziehen zum Verschieben (grün passt, rot nicht). Katalog mit rund 85 Möbeln für Fortuna (jedes ist ein spanisches Wort, Lernwörter wie *la cama* schalten sich frei), Monster-Plüschtiere, Lager, 8 Tapeten, 7 Böden. Gemütlichkeit gibt bis zu 5 Sterne mit Belohnungen (Poster, Pokal, Monsterteppich, Burgbett).
+- **Monster im Zimmer** (`js/zimmer-monster-50.js`): bis zu drei Monster wohnen dort, laufen mit Wegsuche herum, schlafen auf Betten und Kissen, spielen, fressen, tanzen zu Musik. Antippen = streicheln.
+- **Besuch** (`js/zimmer-besuch-50.js`): einmal am Tag schaut Tomi oder Mamá vorbei („Me gusta tu sofá.“) und bringt ein kleines Geschenk.
+- **Tutorial mit Señora Luz** (`js/tutorial-50.js`): kurze, kindgerechte Erklärungen beim ersten Mal, Lichtkreis und Pfeil zeigen auf den richtigen Knopf. Alte Spielstände bekommen nur Tipps zu Neuem. Im Menü: „Anleitung“ mit allen Kapiteln, Tipps an/aus, alle Tipps nochmal.
+- **Schwierigkeit** (`js/schwierigkeit-50.js`): Leicht · Normal · Schwer im Menü (Einstellungen). Stellt Gegnerschaden, Konter, Level der Wildmonster, Antwortzahl, Schreibfragen, Fanggrenze, Tipp-Knopf und Fortuna-Bonus um.
+- **Angeln** (`js/angeln-50.js`): an den Angeln am Dorfteich, am Teich vor der Schule und am Ententeich der Granja. Schwimmer beobachten, bei „¡Ya!“ tippen, einholen, Wort am Fisch übersetzen. 15 Fänge (Fische, Frosch, Krebs, Müll …), seltene nachts, Fischbuch, Eimer verkaufen, Fischglas und Trophäe fürs Zimmer.
+- **Garten** (`js/garten-50.js`): sechs Beete und eine Samenkiste im Garten der Casa. Acht Pflanzen wachsen in echter Zeit (20 Minuten bis 12 Stunden), gießen beschleunigt, nichts verwelkt. Ernte verkaufen, Sonnenblume und Gemüsekorb fürs Zimmer.
+- **Tageszeit dezenter** (`js/licht-50.js`, `css/v50.css`): Licht nur noch weich in den Ecken, Sterne nachts oben, Plakette mit Sonne/Mond und *la mañana / la tarde / la noche* in der Kopfzeile.
+- **Mehr Leben** (`js/leben-50.js`): Glühwürmchen, Pollen, leuchtende Laternen und Lagerfeuer, Glitzern auf Teichen, Vogelschwärme mit Schatten, Regentropfen, Staub beim Laufen; im Zimmer nachts warmes Lampenlicht.
+- **Tagesziele** (`js/heute-50.js`): neue Ziele für „Heute“ (Angeln, Garten, Zimmer).
+
+Kern `js/v50-kern.js`, Aussehen `css/v50.css`. Spielstand bleibt Schema 5, neu ist nur `daten.v50`. Schalter: `#aus-50` (alles Neue aus), einzeln `#aus-zimmer`, `#aus-tutorial`, `#aus-stufe`, `#aus-angeln`, `#aus-garten`, `#aus-licht50`, `#aus-leben50`.
 
 ## Neu in 4.9.2
 
