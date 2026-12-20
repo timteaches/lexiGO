@@ -57,6 +57,20 @@ const M = Z.Monster = {
     const z = Z.d(), heute = LX.Kalender ? LX.Kalender.heute() : new Date().toISOString().slice(0, 10); z.gestreichelt = z.gestreichelt || {};
     if (z.gestreichelt[g.e.uid] !== heute) { z.gestreichelt[g.e.uid] = heute; V50.speichern(); LX.UI.toast(g.name + ' freut sich! [[¡Qué bien!]]', 2200); }
     if (LX.Tutorial50) LX.Tutorial50.merke('streicheln');
+    // Snack aus dem Garten (einmal am Tag je Monster): gibt Herzen wie im Stall
+    V50.sicher('Snack', () => this.snack(scene, g, heute));
+  },
+  snack(scene, g, heute) {
+    const GA = LX.Garten50, ST = LX.Stall, z = Z.d(); if (!GA || !ST || !ST.plus) return; z.snack = z.snack || {};
+    const ernte = GA.d().ernte, da = GA.PFL.filter(p => ernte[p.id] > 0); if (!da.length || z.snack[g.e.uid] === heute || g.snackGefragt) return; g.snackGefragt = true;
+    const esc = V50.esc;
+    scene.time.delayedCall(500, () => V50.fenster({ name: 'Snack', klasse: 'v50-ov z50-fen g50-fen', html: `<div class="z50-fi"><header class="z50-fk"><h2>Ein Snack? <small lang="es">¿Tienes hambre?</small></h2><button class="bk-x" data-v46="zu" aria-label="Schließen"></button></header><p class="z50-tipp">${esc(g.name)} schnuppert neugierig. Willst du etwas aus deinem Garten abgeben?</p>
+      <div class="z50-raster">${da.map(p => `<button class="z50-karte" data-v46="s:${p.id}"><img class="z50-vb" src="${GA.icon ? GA.icon(p.id) : ''}" alt=""><b class="v50-es" lang="es">${esc(p.es)}</b><small>${esc(p.de)}</small><span class="z50-kf"><i class="z50-hast">${ernte[p.id]}×</i></span></button>`).join('')}</div></div>`,
+      knoepfe: [['zu', 'Lieber nicht']],
+      bei: a => { const [k, id] = a.split(':'); if (k !== 's' || !(ernte[id] > 0)) return; const p = GA.PFL.find(x => x.id === id); ernte[id]--; z.snack[g.e.uid] = heute; V50.speichern();
+        const n = ST.plus(g.e.art, 3); LX.V46.zu(); V50.sag(p.es); scene.hop(g.s); scene.emote(g.s, 'herz', 1800); V50.funken(V50.aufSchirm(scene, g.s.x, g.s.y - 20), 'konfetti', 14);
+        LX.UI.toast(g.name + ' mag [[' + p.es + ']]!' + (n ? ' Herzen im Stall +' + n : ''), 2600);
+        const auf = ST.aufstiege ? ST.aufstiege() : []; if (auf.length && ST.geschenke) setTimeout(() => ST.geschenke(auf), 700); LX.Spielstand.speichern(); } }));
   },
   // Ziele: Möbel mit „tut“ (aktiv) oder ein freies Feld
   waehle(scene, g) {

@@ -80,7 +80,8 @@ const GA = LX.Garten50 = {
   },
   ernteWert() { const e = this.d().ernte; return Object.keys(e).reduce((s, id) => s + (PID[id] ? e[id] * PID[id].wert : 0), 0); },
   verkaufen() { const s = this.ernteWert(); if (s) { SP().fortunaPlus(s, 'garten_verkauf', 'garten'); this.d().ernte = {}; V50.speichern(); } return s; },
-  reif() { return this.d().beete.filter(b => b && this.stufe(b) >= 4).length; }
+  reif() { return this.d().beete.filter(b => b && this.stufe(b) >= 4).length; },
+  icon(id) { return PID[id] ? pflUrl(PID[id]) : ''; }
 };
 
 /* ---------- Szene: Beete und Kiste aufbauen ---------- */

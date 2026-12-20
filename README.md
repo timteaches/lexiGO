@@ -18,7 +18,7 @@ Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localh
 ## Neu in 5.0 („Mein Zuhause“)
 
 - **Eigenes Zimmer** (`js/zimmer-*-50.js`): Der Dachboden der Casa (la buhardilla) gehört dir, hinauf über die Leiter im Flur oben. Knopf „Einrichten“: Möbel antippen (Name auf Spanisch, vorlesen, drehen, einlagern), ziehen zum Verschieben (grün passt, rot nicht). Katalog mit rund 85 Möbeln für Fortuna (jedes ist ein spanisches Wort, Lernwörter wie *la cama* schalten sich frei), Monster-Plüschtiere, Lager, 8 Tapeten, 7 Böden. Gemütlichkeit gibt bis zu 5 Sterne mit Belohnungen (Poster, Pokal, Monsterteppich, Burgbett).
-- **Monster im Zimmer** (`js/zimmer-monster-50.js`): bis zu drei Monster wohnen dort, laufen mit Wegsuche herum, schlafen auf Betten und Kissen, spielen, fressen, tanzen zu Musik. Antippen = streicheln.
+- **Monster im Zimmer** (`js/zimmer-monster-50.js`): bis zu drei Monster wohnen dort, laufen mit Wegsuche herum, schlafen auf Betten und Kissen, spielen, fressen, tanzen zu Musik. Antippen = streicheln, mit Gemüse aus dem Garten gibt es einen Snack (Herzen im Stall).
 - **Besuch** (`js/zimmer-besuch-50.js`): einmal am Tag schaut Tomi oder Mamá vorbei („Me gusta tu sofá.“) und bringt ein kleines Geschenk.
 - **Tutorial mit Señora Luz** (`js/tutorial-50.js`): kurze, kindgerechte Erklärungen beim ersten Mal, Lichtkreis und Pfeil zeigen auf den richtigen Knopf. Alte Spielstände bekommen nur Tipps zu Neuem. Im Menü: „Anleitung“ mit allen Kapiteln, Tipps an/aus, alle Tipps nochmal.
 - **Schwierigkeit** (`js/schwierigkeit-50.js`): Leicht · Normal · Schwer im Menü (Einstellungen). Stellt Gegnerschaden, Konter, Level der Wildmonster, Antwortzahl, Schreibfragen, Fanggrenze, Tipp-Knopf und Fortuna-Bonus um.
