@@ -63,7 +63,8 @@ function draussenUpdate(sc, time, dt) {
   // Staub beim Laufen
   const p = sc.player; if (p && p.body && (Math.abs(p.body.velocity.x) + Math.abs(p.body.velocity.y)) > 40) { L.t -= dt; if (L.t <= 0) { L.t = 240; const s = sc.add.image(p.x + (Math.random() * 6 - 3), p.y - 1, 'l50-staub').setDepth(p.y - 1).setAlpha(0.55); sc.tweens.add({ targets: s, y: s.y - 4, x: s.x + (Math.random() * 6 - 3), alpha: 0, scale: 1.6, duration: 520, onComplete: () => s.destroy() }); } }
 }
-const WP = SZ.WorldScene.prototype, wu = WP.update;
+const WP = SZ.WorldScene.prototype, wu = WP.update, wc = WP.create;
+WP.create = function () { this.l50 = null; return wc.apply(this, arguments); };
 WP.update = function (time, dt) { wu.apply(this, arguments); V50.sicher('Leben Dorf', () => { if (!this.l50) draussenBauen(this); draussenUpdate(this, time, dt); }); };
 const GP = SZ.GebietScene.prototype, gc = GP.create, gu = GP.update;
 GP.create = function () { this.l50 = null; return gc.apply(this, arguments); };
