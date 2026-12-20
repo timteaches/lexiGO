@@ -60,6 +60,10 @@ function draussenUpdate(sc, time, dt) {
       if (L.vx < v.x - 80 || L.vx > v.right + 80) { L.voegel.forEach(b => { b.s.destroy(); b.sh.destroy(); }); L.voegel = null; } } }
   // Regentropfen-Ringe auf dem Boden
   if (an && LX.V48 && LX.V48.wetter() === 'regen') { L.rt = (L.rt || 0) - dt; if (L.rt <= 0) { L.rt = 90; const s = sc.add.image(Math.round(v.x + Math.random() * v.width), Math.round(v.y + Math.random() * v.height), 'l50-ring').setDepth(1.6).setAlpha(0.7).setScale(0.4); sc.tweens.add({ targets: s, scale: 1.2, alpha: 0, duration: 420, onComplete: () => s.destroy() }); } }
+  // Leute im Bild zeigen ab und zu ein kleines Gefühl (Musik, Lächeln, Sonne; nachts müde)
+  L.nt = (L.nt == null ? 5000 : L.nt) - dt;
+  if (L.nt <= 0) { L.nt = 6000 + Math.random() * 7000; const sicht = (sc.npcs || []).filter(n => n.sprite && n.sprite.active && !n.talking && !n.sprite._emote && n.sprite.x > v.x && n.sprite.x < v.right && n.sprite.y > v.y && n.sprite.y < v.bottom && !(n.qicon && n.qicon.visible) && !n.icon);
+    if (sicht.length && sc.emote) { const n = sicht[Math.floor(Math.random() * sicht.length)], E = nacht ? ['zzz', 'note', 'smile'] : ['note', 'smile', 'sonne', 'herz', 'winken']; sc.emote(n.sprite, E[Math.floor(Math.random() * E.length)], 1500); } }
   // Staub beim Laufen
   const p = sc.player; if (p && p.body && (Math.abs(p.body.velocity.x) + Math.abs(p.body.velocity.y)) > 40) { L.t -= dt; if (L.t <= 0) { L.t = 240; const s = sc.add.image(p.x + (Math.random() * 6 - 3), p.y - 1, 'l50-staub').setDepth(p.y - 1).setAlpha(0.55); sc.tweens.add({ targets: s, y: s.y - 4, x: s.x + (Math.random() * 6 - 3), alpha: 0, scale: 1.6, duration: 520, onComplete: () => s.destroy() }); } }
 }
