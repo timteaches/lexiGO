@@ -21,13 +21,16 @@ C.rooms[ID] = {
   exit: { x: EX, name: 'Leiter hinunter', ziel: { szene: 'room', id: 'casa_arriba', spawn: 'leiter' } },
   objects: [], npcs: [], u2leben: [{ k: 'staub', r: [8.6, 4.4, 4, 4], n: 7 }]
 };
-C.returns = C.returns || {}; C.returns[ID] = { x: 15.4, y: 10.4, dir: 'down', name: 'Mein Zimmer' };
-// Leiter im Flur oben (rechts neben dem Treppenloch)
-LX.OBJ_TYPES.z50leiter = { tex: 'z50-leiter', coll: [-9, -4, 18, 3] };
+// Leiter im Flur oben: fest an der linken Wand neben der Tür „TOMI+P“, mit Luke unter der Decke
+const LP = { x: 1.35, y: 4.4 };
+C.returns = C.returns || {}; C.returns[ID] = { x: LP.x, y: 5.6, dir: 'down', name: 'Mein Zimmer' };
+LX.OBJ_TYPES.z50leiter = { tex: 'z50-leiter', coll: [-9, -3, 18, 3] };
 { const R = C.rooms.casa_arriba;
-  R.objects.push({ k: 'z50leiter', x: 15.4, y: 9.6, talk: { name: 'Leiter zum Dachboden', at: [15.4, 10.15], r: 20, bubble: [15.4, 6.6], pages: ['Eine Leiter führt durch eine Luke nach oben.'] }, u2ziel: { szene: 'room', id: ID, spawn: 'leiter' }, u2act: 'Hinaufklettern', kein: true });
-  R.spawns = Object.assign({}, R.spawns, { leiter: { x: 15.4, y: 10.5, dir: 'down' } });
-  (R.boden29 || []).forEach(b => { if (b[0] === 'spielzeug') { b[1] = 17.8; b[2] = 11.3; } });
+  R.objects.push({ k: 'z50leiter', x: LP.x, y: LP.y, talk: { name: 'Leiter zum Dachboden', at: [LP.x, 5.05], r: 24, bubble: [LP.x, 1.7], pages: ['Eine Leiter führt durch eine Luke nach oben. Von dort scheint warmes Licht herunter.'] }, u2ziel: { szene: 'room', id: ID, spawn: 'leiter' }, u2act: 'Hinaufklettern', kein: true });
+  R.spawns = Object.assign({}, R.spawns, { leiter: { x: LP.x, y: 5.6, dir: 'down' } });
+  // Platz machen: Wandlampe und Kistenstapel (Versteck) ein Stück nach rechts
+  (R.deko || []).forEach(d => { if (d.k === 'k29_wandlampe' && Math.abs(d.x - 2.1) < 0.05) d.x = 2.6; });
+  (R.verstecke || []).forEach(v => { if (v.id === 'vs_casa_ogkisten') { v.x = 2.55; v.y = 6.1; } });
 }
 const rg = LX.Art.roomGround;
 LX.Art.roomGround = function (R) { if (R && R.zimmer50) { const z = Z.d(); return ZG.dachboden(R, { tapete: z.tapete, boden: z.boden, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag', regen: !!(LX.V48 && LX.V48.wetter() === 'regen') }); } return rg.apply(this, arguments); };
@@ -36,7 +39,7 @@ if (LX.U2 && LX.U2.vorher) { const v0 = LX.U2.vorher; LX.U2.vorher = function (s
 /* ---------- Daten ---------- */
 const KAT_IDX = {}; ZD.liste.forEach(m => { KAT_IDX[m.id] = m; });
 const Z = LX.Zimmer50 = {
-  ID, W, H, WALL, EX,
+  ID, W, H, WALL, EX, LEITER: LP,
   d() { return V50.d().zimmer; },
   offen() { return !!this.d().offen; },
   // erreichbar: die Casa wurde schon betreten (Unidad 2)
@@ -183,7 +186,7 @@ RP.create = function (d) {
     this.z50 = { teile: [], zonen: [], its: [], anim: [], boden: this.children.list.find(o => o.texture && o.texture.key === 'room-' + ID) };
     if (!z.offen) { z.offen = new Date().toISOString(); ZD.START.forEach(([id, x, y, f]) => { const def = Z.def(id); if (def && Z.passt(def, x, def.art === 'w' ? 0 : y)) z.moebel.push({ u: Z.neuU(), id, x, y: def.art === 'w' ? 0 : y, f: f ? 1 : 0 }); }); V50.speichern(); this.z50.ersterBesuch = true; }
     Z.bauen(this);
-    if (this.z50.ersterBesuch) { this.cutscene = true; this.time.delayedCall(650, () => LX.UI.openDialog('Ein Zettel von Mamá', ['Auf dem Bett liegt ein Zettel: „[[¡Sorpresa!]] Das ist ab heute dein Zimmer – [[la buhardilla]], der Dachboden.', 'Richte es ein, wie du willst! Neue Möbel bekommst du im Katalog. Jedes Möbelstück ist ein spanisches Wort. [[Besos]], Mamá.“'], () => { this.cutscene = false; Z.hud(); if (LX.Tutorial50) LX.Tutorial50.ausloesen('zimmer'); })); }
+    if (this.z50.ersterBesuch) { this.cutscene = true; this.time.delayedCall(650, () => LX.UI.openDialog('Ein Zettel von Mamá', ['Auf dem Bett liegt ein Zettel: „[[¡Sorpresa!]] Das ist ab heute dein Zimmer – [[la buhardilla]], der Dachboden.', 'Richte es ein, wie du willst! Neue Möbel bekommst du im Katalog.' + (LX.Dach501 ? ' Im Lager wartet schon ein Karton mit ersten Sachen.' : '') + ' Jedes Möbelstück ist ein spanisches Wort. [[Besos]], Mamá.“'], () => { this.cutscene = false; Z.hud(); if (LX.Tutorial50) LX.Tutorial50.ausloesen('zimmer'); })); }
     else if (LX.Tutorial50) this.time.delayedCall(900, () => { LX.Tutorial50.ausloesen('zimmer'); LX.Tutorial50.ausloesen('gaeste'); });
   });
   Z.hud();

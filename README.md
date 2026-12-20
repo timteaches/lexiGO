@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 5.0 „Mein Zuhause“
+# lexiGÓ – Welt 1 · Version 5.0.1 „Mein Zuhause“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,12 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 5.0.1 (Dachboden und Leiter)
+- **Leiter** (`js/zimmer-50.js`, `js/zimmer-grafik-50.js`): hängt jetzt fest an der linken Wand im Flur oben neben der Tür „TOMI+P“, mit Dachluke unter der Decke, Zugseil mit Sternschild, Eisenschellen und Fußmatte. Aus der Luke fällt warmes Licht mit Staubfunken. Wandlampe und Kistenstapel (Versteck) sind etwas nach rechts gerückt.
+- **Dachboden** (`js/zimmer-grafik-50.js`, neu `js/dach-501.js`): Vorhänge, Fensterbank mit Kaktus und Blume, zwei Dachfenster in den Schrägen, kräftige Sparren, weicherer Lichtschein, Luke mit Holmen und warmem Licht von unten. Lebendig: Lichterkette (geht beim Hereinkommen nacheinander an und funkelt), Fensterglas mit ziehenden Wolken, Sternen, Sternschnuppe, Vogel oder Regen, schwingende Hängepflanzen und Mica, die Katze auf der Fensterbank (antippen = streicheln, erstes Mal lernt man *el gato*).
+- **Lust aufs Einrichten:** Mamá stellt einmal einen Karton mit Sitzsack, zwei Kissen, Laterne und Poster ins Lager (auch für alte Spielstände). „Einrichten“ pulsiert sanft, bis man es benutzt.
+- Schalter: `#aus-dach501`.
 
 ## Neu in 5.0 („Mein Zuhause“)
 

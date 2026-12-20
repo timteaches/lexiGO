@@ -264,3 +264,8 @@ body.z50-edit .hint,body.z50-edit #touch,body.z50-edit .hbar,body.z50-edit .qtra
 
 .z50-kopf .z50-foto{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:13px;background:#fff7e8}
 .z50-fotobild{display:block;max-width:100%;max-height:calc(100dvh - 220px);margin:0 auto;image-rendering:pixelated;border:3px solid var(--ink)}
+
+/* 5.0.1: Einrichten-Knopf pulsiert sanft, bis er einmal benutzt wurde */
+.z50-hudknopf.z50-neu{animation:z50neu 2.6s ease-in-out infinite}
+@keyframes z50neu{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}50%{box-shadow:0 0 0 7px rgba(255,201,60,.45),0 0 18px 4px rgba(255,201,60,.5)}}
+@media (prefers-reduced-motion:reduce){.z50-hudknopf.z50-neu{animation:none;box-shadow:0 0 0 4px rgba(255,201,60,.5)}}

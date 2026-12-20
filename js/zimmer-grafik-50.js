@@ -67,14 +67,30 @@ function pluesch(scene, art) {
   return bild(18, 20, (r, p, E, g) => { E(9, 17, 8, 3, '#c8432e'); E(9, 16, 7, 2.2, '#e8645a'); if (src) { const s = Math.min(14 / src.cutWidth, 14 / src.cutHeight); const w = Math.round(src.cutWidth * s), h = Math.round(src.cutHeight * s); g.imageSmoothingEnabled = false; g.drawImage(src.source.image, src.cutX, src.cutY, src.cutWidth, src.cutHeight, 9 - (w >> 1), 16 - h, w, h); } else { E(9, 10, 5, 5, '#ff9a4a'); } r(12, 14, 4, 3, '#fff4dc'); p(13, 15, '#e8424a'); }, false);
 }
 
-/* ---------- Leiter im Flur oben (mit Dachluke) ---------- */
+/* ---------- Leiter im Flur oben: fest an der Wand, führt durch eine Luke unter die Decke ---------- */
+// 42 × 70 px, Fuß unten mittig. Lichtschein aus der Luke, Zugseil mit Sternschild, kleiner Fußabtreter.
 function leiter() {
-  return bild(26, 46, (r, p) => {
-    r(0, 0, 26, 9, '#3a2620'); r(2, 1, 22, 7, '#1b1416'); r(3, 2, 20, 2, '#2a1e1c'); r(0, 0, 26, 1, '#6e4425'); p(12, 4, '#ffd36b'); p(13, 4, '#ffe8a0');
-    r(6, 6, 2, 39, '#8a5a34'); r(18, 6, 2, 39, '#8a5a34'); r(6, 6, 1, 39, '#a8784a'); r(18, 6, 1, 39, '#a8784a');
-    for (let y = 11; y < 44; y += 6) { r(8, y, 10, 2, '#9a6438'); r(8, y, 10, 1, '#c8986a'); }
-    r(5, 44, 4, 2, '#5e3a20'); r(17, 44, 4, 2, '#5e3a20');
-  });
+  const w = 42, h = 70, cx = 21, { c, g } = cv(w, h), P = pen(g), r = P.r, p = P.p;
+  const lg = g.createLinearGradient(0, 10, 0, 66); lg.addColorStop(0, 'rgba(255,226,140,0.34)'); lg.addColorStop(1, 'rgba(255,226,140,0)');
+  g.fillStyle = lg; g.beginPath(); g.moveTo(8, 10); g.lineTo(34, 10); g.lineTo(41, 66); g.lineTo(1, 66); g.closePath(); g.fill();
+  r(6, 0, 30, 14, '#2a1a12'); r(7, 0, 28, 12, '#6e4425'); r(9, 0, 24, 10, '#120d10');
+  const hg = g.createRadialGradient(cx, 0, 0, cx, 0, 15); hg.addColorStop(0, 'rgba(255,214,110,0.95)'); hg.addColorStop(0.6, 'rgba(255,190,90,0.35)'); hg.addColorStop(1, 'rgba(255,190,90,0)');
+  g.fillStyle = hg; g.fillRect(9, 0, 24, 10);
+  r(7, 12, 28, 1, '#b88654'); r(6, 13, 30, 1, '#2a1a12');
+  [[15, 3], [27, 5], [21, 7], [24, 2], [18, 1]].forEach(([x, y]) => p(x, y, '#fff4c8'));
+  g.fillStyle = 'rgba(30,15,8,0.30)'; g.fillRect(17, 9, 3, 58); g.fillRect(30, 9, 3, 58);
+  const rail = x => { r(x - 1, 3, 5, 64, '#3a2620'); r(x, 3, 3, 63, '#8a5a34'); r(x, 3, 1, 63, '#c8986a'); r(x + 2, 3, 1, 63, '#5e3a20'); };
+  rail(14); rail(27);
+  for (let y = 16; y < 64; y += 7) { g.fillStyle = 'rgba(30,15,8,0.28)'; g.fillRect(18, y + 3, 11, 2); r(17, y - 1, 10, 4, '#3a2620'); r(17, y, 10, 2, '#9a6438'); r(17, y, 10, 1, '#d0a070'); }
+  [26, 50].forEach(y => { [[12, 5], [25, 5]].forEach(([x, bw]) => { r(x, y, bw + 1, 4, '#2a2a35'); r(x + 1, y, bw - 1, 3, '#3b3d4a'); r(x + 1, y, bw - 1, 1, '#6b707a'); p(x + 2, y + 1, '#9aa0aa'); }); });
+  r(21, 13, 1, 19, '#d9c28a'); r(20, 32, 3, 2, '#b89a5a'); p(21, 31, '#8a6a3a');
+  r(14, 37, 15, 11, '#3a2620'); r(15, 38, 13, 9, '#c8945a'); r(15, 38, 13, 1, '#e8b87a'); r(15, 46, 13, 1, '#9a6a3e');
+  p(16, 36, '#d9c28a'); p(27, 36, '#d9c28a'); p(17, 35, '#d9c28a'); p(26, 35, '#d9c28a'); p(18, 34, '#d9c28a'); p(25, 34, '#d9c28a');
+  ['..x..', '.xxx.', 'xxxxx', '.xxx.', '.x.x.'].forEach((row, yy) => { for (let xx = 0; xx < 5; xx++) if (row[xx] === 'x') p(19 + xx, 39 + yy, yy < 2 ? '#ffe45e' : '#f0b020'); });
+  r(12, 64, 6, 3, '#4a2c1a'); r(25, 64, 6, 3, '#4a2c1a');
+  g.fillStyle = 'rgba(30,15,8,0.30)'; g.fillRect(9, 66, 26, 4);
+  r(10, 66, 23, 4, '#3a2620'); r(11, 67, 21, 2, '#c8432e'); r(11, 67, 21, 1, '#e8645a'); for (let x = 13; x < 31; x += 4) r(x, 67, 2, 2, '#ffd36b');
+  return c;
 }
 
 /* ---------- Dachboden: Boden, Tapete, Dachschrägen, Rundfenster ---------- */
@@ -99,6 +115,81 @@ function muster(g, x0, y0, w, h, art, wand) {
   else if (art === 'azulejo') { for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 16) { r(x0 + x, y0 + y, 16, 16, '#f4f0e6'); r(x0 + x, y0 + y, 16, 1, '#c8c0b0'); r(x0 + x, y0 + y, 1, 16, '#c8c0b0'); const c = ((x + y) / 16) % 2 ? '#2d63b3' : '#d4603a'; r(x0 + x + 6, y0 + y + 3, 4, 10, c); r(x0 + x + 3, y0 + y + 6, 10, 4, c); r(x0 + x + 7, y0 + y + 7, 2, 2, '#e9b941'); } }
   else { for (let y = 0; y < h; y += 8) { const o = (y / 8 % 3) * 16; r(x0, y0 + y, w, 8, (y / 8) % 2 ? '#b07a46' : '#a8723e'); r(x0, y0 + y + 7, w, 1, '#7a4e2a'); for (let x = -o; x < w; x += 48) r(x0 + Math.max(0, x), y0 + y, 1, 7, '#8a5a34'); for (let x = 0; x < w; x += 6) if (hash(x, y, 3) > 0.85) r(x0 + x, y0 + y + 3, 3, 1, '#9a6438'); } }
 }
+/* ---------- Dachboden-Schmuck: Vorhänge, Fensterbank, Dachfenster ---------- */
+function vorhang(g, x, y, links) {
+  const P = pen(g), r = P.r, FARB = ['#3f9a8a', '#5fb8a8', '#3f9a8a', '#2f7a6c'];
+  for (let yy = 0; yy < 38; yy++) {
+    const pinch = yy < 17 ? 0 : yy < 21 ? yy - 16 : yy < 25 ? 25 - yy : 0, bw = 11 - pinch + (yy > 25 ? Math.min(2, (yy - 25) * 0.4) | 0 : 0);
+    for (let xx = 0; xx < bw; xx++) { const px = links ? x + xx : x + 11 - bw + xx, k = links ? xx : bw - 1 - xx; r(px, y + yy, 1, 1, k === 0 ? '#1f4a42' : FARB[(xx + (yy > 25 ? 1 : 0)) % 4]); }
+    r(links ? x + bw : x + 11 - bw - 1, y + yy, 1, 1, '#1f4a42');
+  }
+  r(links ? x : x + 4, y + 20, 7, 2, '#e9b941'); r(links ? x : x + 4, y + 20, 7, 1, '#ffe08a');
+}
+function fensterSchmuck(g, fx, fy) {
+  const P = pen(g), r = P.r, p = P.p;
+  r(fx - 31, fy - 19, 62, 3, '#3a2620'); r(fx - 31, fy - 18, 62, 1, '#9a6a3e'); r(fx - 34, fy - 20, 3, 5, '#3a2620'); r(fx - 33, fy - 19, 2, 3, '#e9b941'); r(fx + 31, fy - 20, 3, 5, '#3a2620'); r(fx + 31, fy - 19, 2, 3, '#e9b941');
+  vorhang(g, fx - 29, fy - 16, true); vorhang(g, fx + 18, fy - 16, false);
+  for (let i = 0; i < 4; i++) { p(fx - 27 + i * 3, fy - 17, '#e9b941'); p(fx + 20 + i * 3, fy - 17, '#e9b941'); }
+  r(fx - 30, fy + 15, 60, 5, '#3a2620'); r(fx - 29, fy + 16, 58, 3, '#8a5a34'); r(fx - 29, fy + 16, 58, 1, '#c8986a');
+  r(fx - 24, fy + 10, 7, 6, '#a84a2a'); r(fx - 25, fy + 10, 9, 1, '#d8784a'); r(fx - 24, fy + 11, 2, 4, '#d8784a');
+  r(fx - 22, fy + 2, 3, 8, '#4fa04a'); r(fx - 22, fy + 2, 1, 8, '#7ac862'); r(fx - 25, fy + 5, 3, 2, '#4fa04a'); r(fx - 25, fy + 3, 2, 3, '#4fa04a'); r(fx - 19, fy + 6, 3, 2, '#4fa04a'); r(fx - 18, fy + 4, 2, 3, '#4fa04a'); p(fx - 21, fy + 1, '#ff8ab0'); p(fx - 20, fy + 1, '#ff8ab0');
+  r(fx - 14, fy + 11, 6, 5, '#3f78c8'); r(fx - 15, fy + 11, 8, 1, '#7aa8e8'); r(fx - 12, fy + 6, 1, 5, '#4fa04a'); r(fx - 11, fy + 8, 2, 1, '#62c370');
+  r(fx - 14, fy + 3, 5, 3, '#ff9ec4'); r(fx - 13, fy + 2, 3, 1, '#ff9ec4'); r(fx - 13, fy + 6, 3, 1, '#ff9ec4'); p(fx - 12, fy + 4, '#ffd23f');
+  r(fx + 22, fy + 12, 7, 3, '#c8432e'); r(fx + 22, fy + 12, 7, 1, '#e8645a'); r(fx + 23, fy + 9, 6, 3, '#2d63b3'); r(fx + 23, fy + 9, 6, 1, '#5b93d1'); p(fx + 24, fy + 8, '#fff4dc'); r(fx + 24, fy + 7, 1, 1, '#ffd23f');
+}
+function dachfenster(g, x, y, zeit, regen) {
+  const P = pen(g), r = P.r, p = P.p, n = zeit === 'nacht', a = zeit === 'abend';
+  const s1 = n ? '#1a2350' : a ? '#f0905a' : regen ? '#8a9aac' : '#8fd0f0', s2 = n ? '#26305a' : a ? '#f8b070' : regen ? '#a8b4c4' : '#bfe6fa';
+  r(x - 2, y - 2, 18, 20, '#3a2620'); r(x - 1, y - 1, 16, 18, '#8a5a34'); r(x, y, 14, 16, s1); r(x, y + 7, 14, 9, s2);
+  if (n) { p(x + 3, y + 3, '#fff4dc'); p(x + 10, y + 6, '#cfd8ff'); p(x + 5, y + 12, '#fff4dc'); } else if (!regen) { r(x + 2, y + 10, 6, 2, '#ffffff'); r(x + 3, y + 9, 3, 1, '#ffffff'); }
+  r(x + 6, y, 2, 16, '#8a5a34'); r(x, y + 7, 14, 2, '#8a5a34'); p(x + 2, y + 2, 'rgba(255,255,255,0.8)'); p(x + 3, y + 3, 'rgba(255,255,255,0.6)'); p(x + 4, y + 4, 'rgba(255,255,255,0.4)');
+  r(x - 3, y + 17, 20, 2, '#5e3a20'); r(x - 3, y + 17, 20, 1, '#8a5a34');
+}
+// Lichterkette quer über die Rückwand (Positionen gebraucht für Draht und Leuchten)
+const KETTE_FARBEN = ['#ffd36b', '#ff8a6a', '#8fd8aa', '#8ec8f0', '#f6a8d0'];
+function kettePunkte(W) { const L = [], x0 = 70, x1 = W - 70, mid = W / 2; let i = 0; for (let x = x0 + 5; x <= x1 - 5; x += 11, i++) { const t = (x - mid) / ((x1 - x0) / 2); L.push({ x, y: Math.round(13 + 11 * (1 - t * t)), c: KETTE_FARBEN[i % 5] }); } return L; }
+function kette(W) {
+  const { c, g } = cv(W, 34), P = pen(g), r = P.r, mid = W / 2, x0 = 70, x1 = W - 70;
+  for (let x = x0 - 2; x <= x1 + 2; x++) { const t = (x - mid) / ((x1 - x0) / 2); r(x, Math.round(12 + 11 * (1 - t * t)), 1, 1, '#2a1e1c'); }
+  kettePunkte(W).forEach(L => { r(L.x, L.y - 1, 1, 2, '#2a1e1c'); r(L.x - 1, L.y + 1, 3, 4, '#2a1e1c'); r(L.x, L.y + 1, 1, 3, L.c); p1(g, L.x - 1, L.y + 2, L.c); p1(g, L.x + 1, L.y + 2, L.c); p1(g, L.x, L.y + 1, '#ffffff'); });
+  return c;
+}
+function p1(g, x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); }
+// Hängepflanze (schwingt) – v 0: Efeu, v 1: rosa Blüten
+function hang(v) {
+  return bild(16, 38, (r, p) => {
+    r(8, 0, 1, 7, '#6b707a'); r(3, 7, 11, 7, v ? '#2d63b3' : '#c8943a'); r(3, 7, 11, 1, v ? '#7aa8e8' : '#e8b868'); r(4, 9, 2, 4, v ? '#5b93d1' : '#e0b060'); r(3, 13, 11, 1, v ? '#1d4380' : '#8a6420');
+    [[3, 20], [6, 30], [9, 24], [12, 34], [14, 18]].forEach(([x, len], i) => { r(x, 14, 1, len - 6 + (i % 2) * 4, v ? '#4fa04a' : '#3f8a3a'); for (let y = 16; y < 14 + len - 4; y += 4) { p(x + 1, y, v ? '#ff9ec4' : '#62c370'); p(x - 1, y + 2, v ? '#ffd23f' : '#4fa04a'); } });
+  }, false);
+}
+// Schlafende Katze auf der Fensterbank
+function gato() {
+  return bild(18, 11, (r, p, E) => {
+    E(9, 7, 8, 3.6, '#d49a5a'); E(9, 6.2, 7, 3, '#e8b070'); E(5, 5.6, 3.6, 3, '#e8b070'); r(2, 2, 2, 3, '#d49a5a'); r(7, 2, 2, 3, '#d49a5a'); p(3, 3, '#e88aa8'); p(8, 3, '#e88aa8');
+    r(10, 3, 1, 4, '#b87a3a'); r(12, 4, 1, 4, '#b87a3a'); r(14, 5, 1, 3, '#b87a3a'); r(15, 8, 2, 1, '#d49a5a'); p(17, 7, '#d49a5a'); r(3, 6, 2, 1, '#3a2620'); r(6, 6, 2, 1, '#3a2620'); p(5, 7, '#e88aa8'); r(5, 9, 4, 1, '#fff4dc');
+  });
+}
+// Fensterglas, lebendig: Wolken ziehen, Sterne funkeln, Sternschnuppe, Vogel, Regen (alle ~200 ms neu gemalt, 26 × 26 px)
+function glas(g, t, o) {
+  const S = 26, P = pen(g), r = P.r, p = P.p; g.save(); g.clearRect(0, 0, S, S); g.beginPath(); g.arc(13, 13, 12.5, 0, Math.PI * 2); g.clip();
+  const [a, b] = o.nacht ? ['#141c44', '#2a346a'] : o.abend ? ['#e8704a', '#f8b878'] : o.regen ? ['#76879b', '#a8b4c4'] : ['#7cc4ec', '#c4e8fa'];
+  const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  const wolke = (x, y, w, c1, c2) => { r(x, y, w, 3, c1); r(x + 2, y - 2, w - 5, 2, c1); r(x + 1, y + 3, w - 1, 1, c2); };
+  if (o.nacht) {
+    for (let i = 0; i < 10; i++) { const x = 2 + Math.floor(hash(i, 3, 7) * 22), y = 2 + Math.floor(hash(i, 9, 2) * 17), tw = (Math.sin(t / 650 + i * 1.9) + 1) / 2; p(x, y, tw > 0.6 ? '#fff4dc' : tw > 0.25 ? '#a8b4e0' : '#5a6498'); }
+    ell(g, 19, 8, 4.2, 4.2, '#fff4d0'); ell(g, 20.8, 6.8, 3.8, 3.8, '#1c2450'); wolke(((t / 900) % 40) - 12, 17, 10, '#3a4678', '#2a3460');
+    const k = (t % 26000) / 1000; if (k < 0.9) { const f = k / 0.9, x = 24 - f * 18, y = 2 + f * 11; for (let i = 0; i < 5; i++) p(Math.round(x + i), Math.round(y - i * 0.6), i ? 'rgba(255,255,255,' + (0.7 - i * 0.13) + ')' : '#ffffff'); }
+  } else if (o.regen) {
+    wolke(((t / 700) % 44) - 14, 3, 18, '#8a9aac', '#6a7a8c'); wolke(((t / 500 + 20) % 44) - 14, 8, 16, '#9aaabc', '#7a8a9c');
+    for (let i = 0; i < 9; i++) { const x = 1 + (i * 3) % 24, y = ((t / 45 + i * 11) % 34) - 6; r(x, y, 1, 3, 'rgba(232,242,255,0.85)'); }
+  } else {
+    const ab = o.abend; if (ab) { ell(g, 7, 19, 8, 8, 'rgba(255,200,100,0.4)'); ell(g, 7, 19, 5, 5, '#ffd23f'); } else { ell(g, 19, 7, 6, 6, 'rgba(255,243,176,0.35)'); ell(g, 19, 7, 3.6, 3.6, '#fff3b0'); }
+    wolke(((t / 450) % 44) - 14, 12, 12, ab ? '#ffd8c0' : '#ffffff', ab ? '#e8a890' : '#d4ecf8'); wolke(((t / 600 + 24) % 44) - 14, 5, 9, ab ? '#ffe0cc' : '#ffffff', ab ? '#f0b8a0' : '#d4ecf8');
+    const k = (t % 38000) / 1000; if (k < 4.5) { const x = -4 + k * 7, y = 10 + Math.sin(k * 3) * 2.5, fl = ((t / 140) | 0) % 2; p(x, y + (fl ? 0 : 1), '#2a2a35'); p(x + 1, y + 1, '#2a2a35'); p(x + 2, y + (fl ? 0 : 1), '#2a2a35'); p(x + 3, y + (fl ? 1 : 0), '#2a2a35'); }
+  }
+  g.restore(); r(12, 0, 2, S, '#a8784a'); r(0, 12, S, 2, '#a8784a'); r(12, 0, 1, S, '#c8986a'); r(0, 12, S, 1, '#c8986a');
+  if (o.regen) { p(7, 8, 'rgba(255,255,255,0.7)'); p(18, 17, 'rgba(255,255,255,0.7)'); p(19, 18, 'rgba(255,255,255,0.45)'); }
+}
 function dachboden(R, opt) {
   const W = R.w * 16, H = R.h * 16, WL = R.wall * 16, { c, g } = cv(W, H), P = pen(g), r = P.r, p = P.p;
   const nacht = opt.zeit === 'nacht', abend = opt.zeit === 'abend';
@@ -107,6 +198,7 @@ function dachboden(R, opt) {
   // Dachschrägen links und rechts (Holzverschalung) mit Balken
   const schraeg = (links) => { for (let y = 0; y < WL; y++) { const w = Math.round(72 - y * 1.05); if (w <= 0) continue; const x = links ? 10 : W - 10 - w; for (let i = 0; i < w; i++) { const k = links ? i : w - 1 - i, d = (k + y) % 9; p(x + i, y, d === 0 ? '#5e3a20' : d < 3 ? '#8a5a34' : '#9a6a3e'); } p(links ? x + w : x - 1, y, '#3a2620'); p(links ? x + w - 1 : x, y, '#c8986a'); } };
   schraeg(true); schraeg(false);
+  for (let y = 0; y < WL; y++) { const w = Math.round(72 - y * 1.05); if (w <= 0) break; [[10 + w - 2, 3], [W - 10 - w - 1, 3]].forEach(([x, bw]) => { r(x, y, bw, 1, '#5e3a20'); r(x + (x > W / 2 ? 2 : 0), y, 1, 1, '#c8986a'); }); }
   r(0, 0, W, 6, '#4a2c1a'); r(0, 6, W, 2, '#6e4425'); r(0, 8, W, 1, '#2a1a12');
   for (let x = 84; x < W - 84; x += 52) { r(x, 0, 6, WL, '#7a4e2a'); r(x, 0, 2, WL, '#9a6a3e'); r(x + 5, 0, 1, WL, '#4a2c1a'); }
   // Rundfenster (Ochsenauge) in der Mitte: Himmel je nach Tageszeit
@@ -117,16 +209,29 @@ function dachboden(R, opt) {
   else { r(fx - 8, fy + 2, 8, 2, '#ffffff'); r(fx - 6, fy, 4, 2, '#ffffff'); ell(g, fx + 5, fy - 5, 3, 3, abend ? '#ffd23f' : '#fff3b0'); }
   if (opt.regen) { g.fillStyle = 'rgba(220,235,255,0.75)'; for (let i = 0; i < 9; i++) { const x = fx - 10 + ((i * 7) % 20), y = fy - 9 + ((i * 5) % 16); g.fillRect(x, y, 1, 3); } }
   r(fx - 1, fy - 12, 2, 24, '#a8784a'); r(fx - 12, fy - 1, 24, 2, '#a8784a'); r(fx - 13, fy + 13, 26, 3, '#7a4e2a');
+  // Wärme ums Fenster, dunklere Ecken, Vorhänge, Fensterbank, Dachfenster
+  { const wg = g.createRadialGradient(fx, fy + 6, 6, fx, fy + 6, 70); wg.addColorStop(0, nacht ? 'rgba(150,170,255,0.10)' : abend ? 'rgba(255,150,80,0.24)' : 'rgba(255,230,160,0.24)'); wg.addColorStop(1, 'rgba(255,230,160,0)'); g.fillStyle = wg; g.fillRect(10, 9, W - 20, WL - 9);
+    const sg = g.createLinearGradient(10, 0, W - 10, 0); sg.addColorStop(0, 'rgba(30,14,6,0.38)'); sg.addColorStop(0.2, 'rgba(30,14,6,0)'); sg.addColorStop(0.8, 'rgba(30,14,6,0)'); sg.addColorStop(1, 'rgba(30,14,6,0.38)'); g.fillStyle = sg; g.fillRect(10, 9, W - 20, WL - 9); }
+  fensterSchmuck(g, fx, fy);
+  dachfenster(g, 21, 18, opt.zeit, opt.regen); dachfenster(g, W - 35, 18, opt.zeit, opt.regen);
   // Fußleiste und Schatten
   r(10, WL - 3, W - 20, 3, '#5e3a20'); r(10, WL - 3, W - 20, 1, '#8a5a34'); g.fillStyle = 'rgba(40,20,10,0.22)'; g.fillRect(10, WL, W - 20, 4);
-  // Lichtfleck vom Fenster auf dem Boden
-  g.fillStyle = nacht ? 'rgba(170,190,255,0.10)' : 'rgba(255,246,210,0.16)'; g.beginPath(); g.moveTo(fx - 10, WL); g.lineTo(fx + 10, WL); g.lineTo(fx + 40, WL + 60); g.lineTo(fx - 22, WL + 60); g.closePath(); g.fill();
+  // Lichtfleck vom Fenster auf dem Boden (mit Schatten des Fensterkreuzes) und weiche Schatten an den Seiten
+  { const a = nacht ? 0.12 : abend ? 0.17 : 0.2, rgb = nacht ? '170,190,255' : abend ? '255,170,100' : '255,246,210', lg = g.createLinearGradient(0, WL, 0, WL + 66); lg.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); lg.addColorStop(1, 'rgba(' + rgb + ',' + (a * 0.2) + ')');
+    g.fillStyle = lg; g.beginPath(); g.moveTo(fx - 12, WL); g.lineTo(fx + 12, WL); g.lineTo(fx + 44, WL + 66); g.lineTo(fx - 22, WL + 66); g.closePath(); g.fill();
+    const pg = g.createRadialGradient(fx + 12, WL + 80, 4, fx + 12, WL + 80, 34); pg.addColorStop(0, 'rgba(' + rgb + ',' + a * 1.1 + ')'); pg.addColorStop(0.7, 'rgba(' + rgb + ',' + a * 0.6 + ')'); pg.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = pg; g.beginPath(); g.ellipse(fx + 12, WL + 80, 36, 17, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(90,50,20,0.10)'; g.fillRect(fx + 11, WL + 68, 2, 24); g.fillRect(fx - 12, WL + 79, 48, 2); }
+  { const l = g.createLinearGradient(10, 0, 40, 0); l.addColorStop(0, 'rgba(30,14,6,0.30)'); l.addColorStop(1, 'rgba(30,14,6,0)'); g.fillStyle = l; g.fillRect(10, WL, 30, H - WL);
+    const rr = g.createLinearGradient(W - 10, 0, W - 40, 0); rr.addColorStop(0, 'rgba(30,14,6,0.30)'); rr.addColorStop(1, 'rgba(30,14,6,0)'); g.fillStyle = rr; g.fillRect(W - 40, WL, 30, H - WL); }
   // Seitenwände
   r(0, 0, 10, H, '#4a2c1a'); r(W - 10, 0, 10, H, '#4a2c1a'); r(9, WL, 1, H - WL, '#2a1a12'); r(W - 10, WL, 1, H - WL, '#2a1a12');
-  // untere Kante mit Luke zur Leiter
+  // untere Kante mit Luke zur Leiter: Holme ragen aus dem Loch, warmes Licht von unten
   const ex = R.exit.x * 16; r(0, H - 10, W, 10, '#4a2c1a'); r(0, H - 10, W, 1, '#6e4425');
-  r(ex - 16, H - 14, 32, 14, '#1b1416'); r(ex - 17, H - 15, 34, 1, '#6e4425'); r(ex - 17, H - 15, 1, 15, '#6e4425'); r(ex + 16, H - 15, 1, 15, '#6e4425');
-  r(ex - 9, H - 13, 2, 13, '#8a5a34'); r(ex + 7, H - 13, 2, 13, '#8a5a34'); for (let y = H - 11; y < H; y += 4) r(ex - 7, y, 14, 1, '#9a6438');
+  r(ex - 18, H - 16, 36, 16, '#3a2620'); r(ex - 17, H - 15, 34, 15, '#7a4e2a'); r(ex - 17, H - 15, 34, 1, '#b88654'); r(ex - 15, H - 13, 30, 13, '#150f12');
+  { const lg = g.createLinearGradient(0, H - 13, 0, H); lg.addColorStop(0, 'rgba(255,190,100,0)'); lg.addColorStop(1, 'rgba(255,190,100,0.55)'); g.fillStyle = lg; g.fillRect(ex - 15, H - 13, 30, 13); }
+  for (let y = H - 9; y < H; y += 4) r(ex - 8, y, 16, 2, '#9a6438');
+  [ex - 9, ex + 6].forEach(x => { r(x - 1, H - 25, 5, 25, '#3a2620'); r(x, H - 24, 3, 24, '#8a5a34'); r(x, H - 24, 1, 24, '#c8986a'); r(x + 2, H - 24, 1, 24, '#5e3a20'); });
+  r(ex - 3, H - 14, 6, 1, '#d9c28a');
   return c;
 }
 
@@ -139,7 +244,9 @@ LX.Zimmer50Grafik = {
   },
   pluesch(scene, art) { const key = 'z50-mon-' + art; if (!scene.textures.exists(key)) scene.textures.addCanvas(key, pluesch(scene, art)); return key; },
   leiter(scene) { if (!scene.textures.exists('z50-leiter')) scene.textures.addCanvas('z50-leiter', leiter()); return 'z50-leiter'; },
-  dachboden,
+  dachboden, kettePunkte, kette, hang, gato, glas,
+  // Pixel-Bilder für das Modul dach-501.js
+  bildCanvas: (n, v) => n === 'kette' ? kette(v) : n === 'hang' ? hang(v) : n === 'gato' ? gato() : null,
   // kleines Vorschaubild (für den Katalog) als Data-URL
   vorschau(n) { const f = D[n]; return f ? f().toDataURL() : ''; },
   musterBild(art, wand) { const { c, g } = cv(48, 32); muster(g, 0, 0, 48, 32, art, wand); return c.toDataURL(); }
