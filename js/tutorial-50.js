@@ -70,15 +70,21 @@ const TIPPS = [
   { id: 'orden', titel: 'Profilkarte und Orden', kap: 'mehr', zeilen: () => ['Das ist deine Profilkarte. Für besondere Sachen bekommst du Orden.', 'Du kannst Farben und dein Lieblingsmonster wählen und die Karte als Bild speichern, um sie Freunden zu zeigen.'], wann: () => fensterName('Profilkarte'), imModus: true },
   { id: 'stufe', neu: true, titel: 'Schwierigkeit', kap: 'einst', zeilen: () => ['Ist dir das Spiel zu leicht oder zu schwer?', 'Im Menü unter „Schwierigkeit“ kannst du es ändern: leicht, normal oder schwer. Du kannst jederzeit wechseln.'],
     ziel: () => '#menuBtn', wann: () => V.frei() && (SP().daten.kaempfe || 0) >= 3 && !!LX.Stufe50 },
+  { id: 'leiter', neu: true, titel: 'Eine Leiter!', kap: 'zimmer', zeilen: () => ['Siehst du die Leiter? Sie führt hinauf auf den Dachboden.', 'Da oben wartet eine Überraschung auf dich: dein eigenes Zimmer! Geh hin und tippe auf „Hinaufklettern“.'],
+    ziel: () => { const sc = LX.Game && LX.Game.active, it = sc && (sc.interactables || []).find(i => /Leiter zum Dachboden/.test(i.name)); if (!it) return null; const a = V50.aufSchirm(sc, it.x - 14, it.y - 52), b = V50.aufSchirm(sc, it.x + 14, it.y + 2); return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y }; },
+    wann: () => V.frei() && !!(LX.Zimmer50 && LX.Zimmer50.ID && !LX.Zimmer50.offen() && LX.Game.active && LX.Game.active.roomId === 'casa_arriba') },
   { id: 'zimmer', neu: true, titel: 'Dein eigenes Zimmer', kap: 'zimmer', zeilen: () => ['Das ist dein eigenes Zimmer! Hier darfst du alles bestimmen.', 'Tippe auf „Einrichten“. Dann kannst du Möbel kaufen, hinstellen und verschieben.', 'Jedes Möbel ist ein spanisches Wort: [[la cama]], [[la mesa]], [[la lámpara]] …', 'Je gemütlicher dein Zimmer, desto mehr Sterne bekommst du. Für jeden Stern gibt es ein Geschenk!'],
     ziel: () => '.z50-hudknopf', wann: () => V.frei() && !!sichtbar('.z50-hudknopf'), nurAusloesen: true },
   { id: 'zimmerEdit', neu: true, titel: 'Einrichten', kap: 'zimmer', zeilen: () => ['Tippe auf ein Möbel, um es auszuwählen. Halt es fest und zieh es an einen neuen Platz.', 'Grün heißt: Da passt es hin. Rot heißt: Da ist kein Platz.', 'Unten findest du den Katalog zum Kaufen, dein Lager, neue Wände und Böden und deine Monster-Gäste.', 'Bist du fertig? Dann tippe auf „Fertig“.'],
     ziel: () => '.z50-leiste .z50-knoepfe', wann: () => !!(LX.Zimmer50 && LX.Zimmer50.Edit && LX.Zimmer50.Edit.an) && !V.offen, nurAusloesen: true, imModus: true },
   { id: 'gaeste', neu: true, titel: 'Monster zu Besuch', kap: 'zimmer', zeilen: () => ['Deine Monster wohnen jetzt mit in deinem Zimmer!', 'Sie schlafen gern in Betten und auf Kissen, spielen mit Bällen und tanzen zu Musik. Tippe ein Monster an, um es zu streicheln.'],
     wann: () => V.frei() && !!(LX.Zimmer50 && LX.Zimmer50.inRaum() && LX.Game.active.z50 && (LX.Game.active.z50.gast || []).length), nurAusloesen: true },
+  { id: 'angelplatz', neu: true, titel: 'Ein Angelplatz', kap: 'angeln', zeilen: () => ['Siehst du die Angel am Ufer? Hier darf jeder angeln!', 'Geh hin und tippe auf „Angeln“. Vielleicht beißt ein seltener Fisch an …'],
+    ziel: () => { const sc = LX.Game && LX.Game.active, it = sc && (sc.interactables || []).find(i => i.name === 'Angelplatz'); if (!it) return null; const a = V50.aufSchirm(sc, it.x - 14, it.y - 30), b = V50.aufSchirm(sc, it.x + 16, it.y + 2); return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y }; },
+    wann: () => { if (!V.frei() || !LX.Angeln50 || LX.Angeln50.d().angel) return false; const sc = LX.Game.active, p = sc && sc.player, it = sc && (sc.interactables || []).find(i => i.name === 'Angelplatz'); return !!(p && it && Math.hypot(p.x - it.x, p.y - it.y) < 110); } },
   { id: 'angeln', neu: true, titel: 'Angeln', kap: 'angeln', zeilen: () => ['Hier kannst du angeln, [[pescar]]!', 'Warte, bis der Schwimmer zappelt und untertaucht. Dann schnell tippen!', 'Am Haken hängt ein Fisch mit einem Wort. Wähl die richtige Bedeutung, dann hast du ihn gefangen.', 'Fische kannst du verkaufen oder sammeln. Mit etwas Glück beißt sogar ein ganz seltener Fisch an …'],
     wann: () => !!document.querySelector('.an50-ov:not([hidden])'), nurAusloesen: true, imModus: true },
-  { id: 'garten', neu: true, titel: 'Dein Garten', kap: 'garten', zeilen: () => ['Das ist dein Garten, [[el huerto]]!', 'Kauf Samen und pflanz sie in ein Beet. Gießen macht sie schneller.', 'Pflanzen wachsen in echter Zeit. Komm später wieder und ernte sie!', 'Keine Sorge: Hier verwelkt nichts. Deine Pflanzen warten auf dich.'],
+  { id: 'garten', neu: true, titel: 'Dein Garten', kap: 'garten', ziel: () => { const sc = LX.Game && LX.Game.active; if (!sc || !sc.g50) return null; const a = V50.aufSchirm(sc, 19.2 * 16, 4.8 * 16), b = V50.aufSchirm(sc, 27.8 * 16, 8.6 * 16); return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y }; }, zeilen: () => ['Das ist dein Garten, [[el huerto]]!', 'Kauf Samen und pflanz sie in ein Beet. Gießen macht sie schneller.', 'Pflanzen wachsen in echter Zeit. Komm später wieder und ernte sie!', 'Keine Sorge: Hier verwelkt nichts. Deine Pflanzen warten auf dich.'],
     wann: () => V.frei(), nurAusloesen: true }
 ];
 const TIPP = {}; TIPPS.forEach(t => { TIPP[t.id] = t; });
@@ -92,8 +98,8 @@ const KAP = [
   { id: 'sachen', titel: 'Tasche und Einkaufen', es: 'la mochila', ic: ['..####..', '.#....#.', '########', '#bbbbbb#', '#bbyybb#', '#bbbbbb#', '########'], tipps: ['inventar', 'mercado'] },
   { id: 'ziele', titel: 'Aufträge und Ziele', es: 'las misiones', ic: ['.######.', '.#wwww#.', '.#wwow#.', '.#wwow#.', '.#wwww#.', '.#wwow#.', '.######.'], tipps: ['auftrag', 'heute'] },
   { id: 'mehr', titel: 'Mehr entdecken', es: 'descubrir', ic: ['..####..', '.#yyyy#.', '#yy##yy#', '#y#..#y#', '#y#..#y#', '#yy##yy#', '.#yyyy#.', '..####..'], tipps: ['post', 'schatz', 'kurz', 'orden'] },
-  { id: 'zimmer', titel: 'Mein Zimmer', es: 'mi cuarto', neu: true, ic: ['...yy...', '..y##y..', '.y####y.', 'y######y', '.#wbbw#.', '.#tbbt#.', '.######.'], tipps: ['zimmer', 'zimmerEdit', 'gaeste'] },
-  { id: 'angeln', titel: 'Angeln', es: 'pescar', neu: true, ic: ['.......#', '......#.', '.....#..', '....#...', '...#....', '..#..#..', '.#..lll.', '#..lllll'], tipps: ['angeln'] },
+  { id: 'zimmer', titel: 'Mein Zimmer', es: 'mi cuarto', neu: true, ic: ['...yy...', '..y##y..', '.y####y.', 'y######y', '.#wbbw#.', '.#tbbt#.', '.######.'], tipps: ['leiter', 'zimmer', 'zimmerEdit', 'gaeste'] },
+  { id: 'angeln', titel: 'Angeln', es: 'pescar', neu: true, ic: ['.......#', '......#.', '.....#..', '....#...', '...#....', '..#..#..', '.#..lll.', '#..lllll'], tipps: ['angelplatz', 'angeln'] },
   { id: 'garten', titel: 'Garten', es: 'el huerto', neu: true, ic: ['...nn...', '..nnnn..', '...nn...', '..o##o..', '.oooooo.', 'bbbbbbbb', 'bbbbbbbb'], tipps: ['garten'] },
   { id: 'welt', titel: 'Tageszeit und Wetter', es: 'el tiempo', ic: ['...y....', '.y.y.y..', '..yyy...', 'yyyyyyy.', '..yyy...', '.y.y.y..', '...y....'], tipps: ['tageszeit'] },
   { id: 'einst', titel: 'Einstellungen', es: 'los ajustes', ic: ['...##...', '.#.##.#.', '..####..', '###..###', '..####..', '.#.##.#.', '...##...'], tipps: ['stufe'] }
@@ -132,10 +138,10 @@ function male() {
   platziere();
 }
 function platziere() {
-  if (!jetzt) return; const sel = jetzt.ziel && jetzt.ziel(), e = sel && sichtbar(sel), loch = root.querySelector('.tu50-loch'), pf = root.querySelector('.tu50-pfeil'), k = root.querySelector('.tu50-karte');
+  if (!jetzt) return; const sel = jetzt.ziel && V50.sicher('Tipp-Ziel', () => jetzt.ziel(), null), rect0 = sel && typeof sel === 'object' && !sel.nodeType && sel.width ? sel : null, rect = rect0 && rect0.left < innerWidth - 10 && rect0.top < innerHeight - 10 && rect0.left + rect0.width > 10 && rect0.top + rect0.height > 10 ? rect0 : null, e = rect || (!rect0 && sel && sichtbar(sel)), loch = root.querySelector('.tu50-loch'), pf = root.querySelector('.tu50-pfeil'), k = root.querySelector('.tu50-karte');
   root.classList.toggle('ohne-ziel', !e);
   if (!e) { loch.hidden = true; pf.hidden = true; k.classList.remove('oben'); return; }
-  const r = e.getBoundingClientRect(), p = 8; loch.hidden = false;
+  const r0 = rect || e.getBoundingClientRect(), r = { left: r0.left, top: r0.top, width: r0.width, height: r0.height, bottom: r0.top + r0.height }, p = 8; loch.hidden = false;
   Object.assign(loch.style, { left: Math.max(2, r.left - p) + 'px', top: Math.max(2, r.top - p) + 'px', width: Math.min(innerWidth - 4, r.width + 2 * p) + 'px', height: Math.min(innerHeight - 4, r.height + 2 * p) + 'px' });
   const unten = r.top + r.height / 2 > innerHeight * 0.55; k.classList.toggle('oben', unten);
   // Pfeil: zeigt von der Kartenseite auf das Ziel
@@ -165,6 +171,7 @@ function pruefe() {
   }
 }
 let start = 0;
+setInterval(() => { if (jetzt) V50.sicher('Tipp-Lage', platziere); }, 350);   // Ziele in der Spielwelt bewegen sich mit der Kamera
 setInterval(() => { if (!start && LX.UI && LX.UI.screen === 'game') start = Date.now(); if (start && Date.now() - start > 2500) V50.sicher('Tutorial', pruefe); }, 600);
 
 const T = LX.Tutorial50 = {

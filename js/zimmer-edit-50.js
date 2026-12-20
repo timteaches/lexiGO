@@ -197,6 +197,8 @@ E.leisteNeu = leisteNeu;
 const ib = LX.UI.isBlocking; LX.UI.isBlocking = function () { return ib.apply(this, arguments) || E.an; };
 const RP = SZ.RoomScene.prototype, fc = RP.followCam; RP.followCam = function () { if (this.z50 && this.z50.edit) return; return fc.apply(this, arguments); };
 const ex = RP.exitRoom; RP.exitRoom = function () { if (E.an) return; return ex.apply(this, arguments); };
+// Größenänderung (Drehen, Statusleiste): im Einrichtmodus Zoom und Ausschnitt gleich wieder anpassen
+const rs = RP.onResize; RP.onResize = function () { const r = rs.apply(this, arguments); if (E.an && E.scene === this) setTimeout(() => V50.sicher('Einrichten-Kamera', () => E.kamera()), 0); return r; };
 // Szene endet (Kampf, Wechsel): Modus sauber beenden
 const go = SZ.MapScene.prototype.goTo; SZ.MapScene.prototype.goTo = function () { if (E.an && E.scene === this) E.ende(); return go.apply(this, arguments); };
 })();
