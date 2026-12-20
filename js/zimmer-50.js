@@ -30,7 +30,7 @@ LX.OBJ_TYPES.z50leiter = { tex: 'z50-leiter', coll: [-9, -4, 18, 3] };
   (R.boden29 || []).forEach(b => { if (b[0] === 'spielzeug') { b[1] = 17.8; b[2] = 11.3; } });
 }
 const rg = LX.Art.roomGround;
-LX.Art.roomGround = function (R) { if (R && R.zimmer50) { const z = Z.d(); return ZG.dachboden(R, { tapete: z.tapete, boden: z.boden, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag' }); } return rg.apply(this, arguments); };
+LX.Art.roomGround = function (R) { if (R && R.zimmer50) { const z = Z.d(); return ZG.dachboden(R, { tapete: z.tapete, boden: z.boden, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag', regen: !!(LX.V48 && LX.V48.wetter() === 'regen') }); } return rg.apply(this, arguments); };
 if (LX.U2 && LX.U2.vorher) { const v0 = LX.U2.vorher; LX.U2.vorher = function (scene, def) { const r = v0.apply(this, arguments); if (def === C.rooms.casa_arriba || def === C.rooms[ID]) V50.sicher('Leiter', () => ZG.leiter(scene)); return r; }; }
 
 /* ---------- Daten ---------- */
@@ -165,7 +165,7 @@ const Z = LX.Zimmer50 = {
   // Bodenstück (Tapete/Boden) sofort neu zeichnen
   bodenNeu(scene) {
     if (!scene || scene.roomId !== ID) return; const R = C.rooms[ID], z = this.d();
-    const key = 'z50-raum-' + Date.now().toString(36); scene.textures.addCanvas(key, ZG.dachboden(R, { tapete: z.tapete, boden: z.boden, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag' }));
+    const key = 'z50-raum-' + Date.now().toString(36); scene.textures.addCanvas(key, ZG.dachboden(R, { tapete: z.tapete, boden: z.boden, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag', regen: !!(LX.V48 && LX.V48.wetter() === 'regen') }));
     const img = scene.z50 && scene.z50.boden; if (img) { const alt = img.texture.key; img.setTexture(key); if (/^z50-raum-/.test(alt)) scene.textures.remove(alt); }
   },
   inRaum() { const a = V50.szene(); return !!(a && a.sceneKey === 'room' && a.roomId === ID); },

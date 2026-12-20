@@ -113,7 +113,9 @@ function dachboden(R, opt) {
   const fx = W / 2, fy = 30, himmel = nacht ? '#1a2350' : abend ? '#f0905a' : '#8fd0f0', himmel2 = nacht ? '#26305a' : abend ? '#f8b070' : '#bfe6fa';
   ell(g, fx, fy, 17, 17, '#4a2c1a'); ell(g, fx, fy, 15, 15, '#a8784a'); ell(g, fx, fy, 12, 12, himmel); ell(g, fx, fy - 4, 10, 6, himmel2);
   if (nacht) { p(fx - 5, fy - 6, '#fff4dc'); p(fx + 6, fy - 2, '#fff4dc'); p(fx + 2, fy + 5, '#cfd8ff'); ell(g, fx + 4, fy - 5, 3, 3, '#fff4d0'); ell(g, fx + 5, fy - 6, 2.5, 2.5, himmel); }
+  else if (opt.regen) { ell(g, fx, fy, 12, 12, '#8a9aac'); ell(g, fx - 3, fy - 5, 7, 4, '#a8b4c4'); ell(g, fx + 4, fy - 3, 6, 3, '#b8c4d0'); }
   else { r(fx - 8, fy + 2, 8, 2, '#ffffff'); r(fx - 6, fy, 4, 2, '#ffffff'); ell(g, fx + 5, fy - 5, 3, 3, abend ? '#ffd23f' : '#fff3b0'); }
+  if (opt.regen) { g.fillStyle = 'rgba(220,235,255,0.75)'; for (let i = 0; i < 9; i++) { const x = fx - 10 + ((i * 7) % 20), y = fy - 9 + ((i * 5) % 16); g.fillRect(x, y, 1, 3); } }
   r(fx - 1, fy - 12, 2, 24, '#a8784a'); r(fx - 12, fy - 1, 24, 2, '#a8784a'); r(fx - 13, fy + 13, 26, 3, '#7a4e2a');
   // Fußleiste und Schatten
   r(10, WL - 3, W - 20, 3, '#5e3a20'); r(10, WL - 3, W - 20, 1, '#8a5a34'); g.fillStyle = 'rgba(40,20,10,0.22)'; g.fillRect(10, WL, W - 20, 4);

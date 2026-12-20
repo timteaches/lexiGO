@@ -75,12 +75,12 @@ const UI = Z.UI = {
   },
   /* ---------- Übersicht (Menü) ---------- */
   uebersicht() {
-    if (!Z.erreichbar()) { V50.fenster({ name: 'Mein Zimmer', klasse: 'v50-ov z50-fen z50-ueb', html: kopf('Mein Zimmer', 'mi cuarto') + '<div class="z50-leer"><p>Dein eigenes Zimmer wartet in der Casa de ' + esc(LX.State.name) + ' – in Unidad 2.</p><p class="v50-klein">Wenn du das Dorftor „Unidad 2“ öffnest, kannst du nach Hause gehen.</p></div>', knoepfe: [['zu', 'Okay', true]] }); return; }
+    if (!Z.erreichbar()) { V50.fenster({ name: 'Mein Zimmer', klasse: 'v50-ov z50-fen z50-ueb', html: '<div class="z50-fi">' + kopf('Mein Zimmer', 'mi cuarto') + '<div class="z50-leer"><p>Dein eigenes Zimmer wartet in der Casa de ' + esc(LX.State.name) + ' – in Unidad 2.</p><p class="v50-klein">Wenn du das Dorftor „Unidad 2“ öffnest, kannst du nach Hause gehen.</p></div></div>', knoepfe: [['zu', 'Okay', true]] }); return; }
     const w = Z.wertung(), z = Z.d();
-    V50.fenster({ name: 'Mein Zimmer', klasse: 'v50-ov z50-fen z50-ueb', html: kopf('Mein Zimmer', 'mi cuarto') +
+    V50.fenster({ name: 'Mein Zimmer', klasse: 'v50-ov z50-fen z50-ueb', html: '<div class="z50-fi">' + kopf('Mein Zimmer', 'mi cuarto') +
       `<div class="z50-ueb-k"><div class="z50-ueb-s">${Z.sterneHtml(w.sterne, true)}</div><p><b>${w.pkt}</b> Gemütlichkeits-Punkte · ${z.moebel.length} Möbel aufgestellt · ${Z.lagerZahl()} im Lager</p>
        <p class="z50-ziel">${w.naechster ? 'Für den nächsten Stern: noch ' + [w.fehltPkt ? w.fehltPkt + ' Punkte' : '', w.fehltKat ? w.fehltKat + (w.fehltKat > 1 ? ' verschiedene neue Möbel-Bereiche (z. B. Licht, Pflanzen, Spielen)' : ' neuer Möbel-Bereich (z. B. Licht, Pflanzen, Spielen)') : ''].filter(Boolean).join(' und ') + '.' : 'Alle 5 Sterne! Dein Zimmer ist das schönste in ganz Villapalabra.'}</p>
-       <p class="v50-klein">${Z.inRaum() ? 'Tippe unten auf „Einrichten“, um Möbel zu verschieben.' : 'Dein Zimmer ist der Dachboden der Casa: Flur oben, Leiter rechts neben der Treppe.'}</p></div>`,
+       <p class="v50-klein">${Z.inRaum() ? 'Tippe auf „Einrichten“, um Möbel zu verschieben.' : 'Dein Zimmer ist der Dachboden der Casa: Flur oben, Leiter rechts neben der Treppe.'}</p></div></div>`,
       knoepfe: [['katalog', 'Katalog'], ['lager', 'Lager'], Z.inRaum() ? ['edit', 'Einrichten', true] : ['zu', 'Schließen', true]],
       bei: a => { if (a === 'katalog' || a === 'lager') { V.zu(); setTimeout(() => UI[a](), 150); } if (a === 'edit') { V.zu(); setTimeout(() => Z.Edit.start(), 150); } } });
   }

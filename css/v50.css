@@ -40,7 +40,7 @@ html.licht50 .w48.z-nacht .w48-sterne{opacity:1;background:
 .z50-hudknopf[hidden]{display:none}
 @keyframes z50-wippe{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 @media (max-width:420px){.z50-hudknopf{top:84px;font-size:15px;min-height:46px}}
-body.z50-edit .hint,body.z50-edit #touch{display:none!important}
+body.z50-edit .hint,body.z50-edit #touch,body.z50-edit .hbar,body.z50-edit .qtrack{display:none!important}
 .z50-leiste{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:13;width:min(860px,calc(100vw - 16px));display:flex;flex-direction:column;gap:6px;pointer-events:auto}
 .z50-leiste[hidden]{display:none}
 .z50-kopf{align-self:center;display:flex;align-items:center;gap:10px;padding:4px 12px;background:rgba(27,28,32,.78);color:#fff7e8;border:2px solid #1b1c20;font-size:14px;flex-wrap:wrap;justify-content:center}
@@ -261,3 +261,6 @@ body.z50-edit .hint,body.z50-edit #touch{display:none!important}
   .an50-fang img{width:60px}
   .st50-karten{grid-template-columns:repeat(3,1fr)}.st50-karte ul{font-size:12px}.st50-ic svg{width:36px;height:36px}
 }
+
+.z50-kopf .z50-foto{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:13px;background:#fff7e8}
+.z50-fotobild{display:block;max-width:100%;max-height:calc(100dvh - 220px);margin:0 auto;image-rendering:pixelated;border:3px solid var(--ink)}

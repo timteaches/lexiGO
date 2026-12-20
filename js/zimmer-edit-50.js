@@ -28,7 +28,7 @@ function baueLeiste() {
   leiste.innerHTML = `<div class="z50-sel" hidden><span class="z50-sel-bild"></span><span class="z50-sel-t"><b class="v50-es" lang="es"></b><small></small></span>
       <button class="z50-sag v50-sag" type="button" data-z="sag" aria-label="Aussprache anhören"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#17393f"/><path d="M11 5h1v1h1v4h-1v1h-1v-1h1V6h-1zM13 3h1v1h1v8h-1v1h-1v-1h1V4h-1z" fill="#17393f"/></svg></button>
       <button class="btn small" type="button" data-z="drehen">${IC.drehen}<span>Drehen</span></button><button class="btn small" type="button" data-z="weg">${IC.weg}<span>Einlagern</span></button></div>
-    <div class="z50-kopf"><b lang="es">Mi cuarto</b><span class="z50-wert"></span><small class="z50-ziel"></small></div>
+    <div class="z50-kopf"><b lang="es">Mi cuarto</b><span class="z50-wert"></span><small class="z50-ziel"></small><button class="btn small z50-foto" type="button" data-z="foto" aria-label="Foto vom Zimmer">📷 Foto</button></div>
     <div class="z50-knoepfe">
       <button class="btn" type="button" data-z="katalog">${IC.katalog}<span>Katalog</span></button>
       <button class="btn" type="button" data-z="lager">${IC.lager}<span>Lager</span><b class="z50-n" hidden></b></button>
@@ -154,6 +154,7 @@ const E = Z.Edit = {
     if (a === 'drehen' && t) { Z.spiegeln(t.m.u); V50.klang('klick'); this.neu(t.m.u); return; }
     if (a === 'weg' && t) { Z.einlagern(t.m.u); V50.klang('klick'); this.neu(null); LX.UI.toast(t.def.es + ' liegt jetzt im Lager.', 1800); return; }
     if (a === 'sag' && t) { V50.sag(t.def.es); return; }
+    if (a === 'foto') { this.foto(); return; }
     if (Z.UI && Z.UI[a]) Z.UI[a]();
   },
   // aus Lager oder Katalog: aufstellen und auswählen
@@ -162,6 +163,21 @@ const E = Z.Edit = {
     const m = Z.aufstellen(id); if (!m) { LX.UI.toast('Kein Platz mehr frei. Lagere etwas ein oder schiebe Möbel zusammen.', 3000); return false; }
     this.neu(m.u); const t = this.teil(m.u); if (t) { const p = V50.aufSchirm(this.scene, t.s.x, t.s.y - t.s.height / 2); V50.funken(p, 'glanz', 12); }
     return true;
+  },
+  // Foto vom Zimmer (ohne Raster und Auswahl), zum Speichern oder Teilen
+  foto() {
+    const sc = this.scene; if (!sc || !sc.game.renderer.snapshotArea) return; const cam = sc.cameras.main, z = cam.zoom, cvs = sc.game.canvas, k = cvs.width / cvs.getBoundingClientRect().width;
+    const alt = this.sel; this.sel = null; this.gfx.setVisible(false); this.rahmen.setVisible(false); if (sc.player) sc.player.setAlpha(1); (sc.z50.gast || []).forEach(g => g.s.setAlpha(1)); if (leiste) leiste.style.visibility = 'hidden';
+    const x = Math.max(0, Math.round((0 - cam.worldView.x) * z * k)), y = Math.max(0, Math.round((0 - cam.worldView.y) * z * k)), w = Math.round(Z.W * T * z * k), h = Math.round(Z.H * T * z * k);
+    const zurueck = () => { if (!this.an) return; this.gfx.setVisible(true); this.rahmen.setVisible(true); if (sc.player) sc.player.setAlpha(0.3); (sc.z50.gast || []).forEach(g => g.s.setAlpha(0.45)); if (leiste) leiste.style.visibility = ''; this.sel = alt; this.rahmenNeu(); };
+    sc.game.renderer.snapshotArea(x, y, Math.min(w, cvs.width - x), Math.min(h, cvs.height - y), img => {
+      zurueck(); const W = Z.wertung(), c = document.createElement('canvas'); c.width = img.width; c.height = img.height + 34; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#1b1c20'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
+      g.fillStyle = '#ffc93c'; g.font = '700 18px Tiny5, monospace'; g.fillText('Mi cuarto · ' + ((LX.State && LX.State.name) || '') + ' · ' + '★'.repeat(W.sterne) + '☆'.repeat(5 - W.sterne), 10, img.height + 23);
+      const url = c.toDataURL('image/png'); V50.klang('kauf');
+      V50.fenster({ name: 'Foto', klasse: 'v50-ov z50-fen', html: `<div class="z50-fi"><header class="z50-fk"><h2>Foto <small lang="es">la foto</small></h2><button class="bk-x" data-v46="zu" aria-label="Schließen"></button></header><img class="z50-fotobild" src="${url}" alt="Foto von deinem Zimmer"><p class="v50-klein">Speichere das Foto und zeig dein Zimmer deinen Freunden!</p></div>`,
+        knoepfe: [['teilen', 'Foto speichern / teilen', true], ['zu', 'Schließen']],
+        bei: a => { if (a !== 'teilen') return; c.toBlob(b => { const datei = new File([b], 'lexiGO-Mein-Zimmer.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [datei] })) { navigator.share({ files: [datei], title: 'Mein Zimmer in lexiGÓ' }).catch(() => {}); return; } const l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = datei.name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); }); } });
+    });
   },
   _taste(e) {
     if (!E.an || V.offen) return; const t = E.sel && E.teil(E.sel), k = e.key;

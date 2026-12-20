@@ -18,6 +18,7 @@ const fl = k => !!(SP().daten && SP().daten.flags && SP().daten.flags[k]);
 const woerter = () => Object.keys((SP().daten && SP().daten.woerter) || {}).length;
 const kampf = () => !!(LX.Battle && LX.Battle.active);
 const N = () => (LX.State && LX.State.name) || 'Pedro';
+const fensterName = n => !!(V.offen && V.el() && V.el().getAttribute('aria-label') === n);
 
 /* ---------- Die Tipps (Reihenfolge = Vorrang). neu: auch für alte Spielstände ---------- */
 const TIPPS = [
@@ -60,6 +61,13 @@ const TIPPS = [
     ziel: () => '#arzt .panel', wann: () => offen('arzt') },
   { id: 'tageszeit', titel: 'Tageszeit', kap: 'welt', zeilen: () => ['Siehst du die Sonne oder den Mond oben? Das ist die echte Uhrzeit draußen.', '[[La mañana]] ist der Morgen, [[la tarde]] der Nachmittag und Abend, [[la noche]] die Nacht.', 'Nachts sind andere Monster unterwegs als am Tag. Und auch das Wetter wechselt!'],
     ziel: () => '.t50-zeit', wann: () => V.frei() && woerter() >= 12 && !!sichtbar('.t50-zeit') },
+  { id: 'evolution', titel: 'Entwicklung', kap: 'monster', zeilen: () => ['Wow! Dein Monster entwickelt sich. Es wird größer und stärker!', 'Das passiert, wenn du genug Wörter aus seinem Wortnetz kennst und es oft kämpft.'], ziel: () => '#evofx .evo-box', wann: () => offen('evofx'), imModus: true },
+  { id: 'rueckblick', titel: 'Kampf-Rückblick', kap: 'kampf', zeilen: () => ['Hier siehst du die Wörter, die im Kampf schwer waren.', 'Keine Sorge! Im Stall kannst du sie üben. Dann sitzen sie beim nächsten Mal.'], wann: () => fensterName('Kampf-Rückblick'), imModus: true },
+  { id: 'wortzurueck', titel: 'Wort zurückerobert', kap: 'kampf', zeilen: () => ['Du hast ein Wort zurückerobert!', 'Die grauen Herren haben die Wörter aus dem Dorf gestohlen. Mit jedem Wort, das du richtig weißt, holst du eins zurück.'], wann: () => fensterName('Wort zurückerobert'), imModus: true },
+  { id: 'post', titel: 'Post und Spuren', kap: 'mehr', zeilen: () => ['Eine Postkarte! Tippe darauf, dann dreht sie sich um.', 'Alle Karten und Spuren sammelst du im Menü unter „Post und Spuren“. Wer schreibt dir da wohl?'], wann: () => !!(LX.Story && LX.Story.offen), imModus: true },
+  { id: 'schatz', titel: 'Ein Schatz!', kap: 'mehr', zeilen: () => ['Ein Schatz! Manchmal glitzert ein Busch, oder irgendwo steht eine Kiste.', 'Schau dich gut um, wenn du unterwegs bist. Drinnen sind Fortuna, Kleidung oder Postkarten.'], wann: () => fensterName('Schatz'), imModus: true },
+  { id: 'kurz', titel: 'Kurze Runde', kap: 'mehr', zeilen: () => ['Eine kurze Runde dauert nur drei Minuten: ein Kampf, ein Fund und eine Mahlzeit im Stall.', 'Perfekt für den Bus oder die Pause!'], wann: () => fensterName('Kurze Runde'), imModus: true },
+  { id: 'orden', titel: 'Profilkarte und Orden', kap: 'mehr', zeilen: () => ['Das ist deine Profilkarte. Für besondere Sachen bekommst du Orden.', 'Du kannst Farben und dein Lieblingsmonster wählen und die Karte als Bild speichern, um sie Freunden zu zeigen.'], wann: () => fensterName('Profilkarte'), imModus: true },
   { id: 'stufe', neu: true, titel: 'Schwierigkeit', kap: 'einst', zeilen: () => ['Ist dir das Spiel zu leicht oder zu schwer?', 'Im Menü unter „Schwierigkeit“ kannst du es ändern: leicht, normal oder schwer. Du kannst jederzeit wechseln.'],
     ziel: () => '#menuBtn', wann: () => V.frei() && (SP().daten.kaempfe || 0) >= 3 && !!LX.Stufe50 },
   { id: 'zimmer', neu: true, titel: 'Dein eigenes Zimmer', kap: 'zimmer', zeilen: () => ['Das ist dein eigenes Zimmer! Hier darfst du alles bestimmen.', 'Tippe auf „Einrichten“. Dann kannst du Möbel kaufen, hinstellen und verschieben.', 'Jedes Möbel ist ein spanisches Wort: [[la cama]], [[la mesa]], [[la lámpara]] …', 'Je gemütlicher dein Zimmer, desto mehr Sterne bekommst du. Für jeden Stern gibt es ein Geschenk!'],
@@ -79,10 +87,11 @@ const TIPP = {}; TIPPS.forEach(t => { TIPP[t.id] = t; });
 const KAP = [
   { id: 'start', titel: 'Erste Schritte', es: 'primeros pasos', ic: ['..####..', '.#wwww#.', '.#wooww#', '.#wwww#.', '..####..', '..#yy#..', '.##yy##.', '.#y##y#.'], tipps: ['laufen', 'sprechen', 'menue'] },
   { id: 'woerter', titel: 'Wörter', es: 'las palabras', ic: ['########', '#wwww#ww', '#wtww#ww', '#wwww#ww', '#wtww#ww', '#wwww#ww', '########'], tipps: ['wort', 'woerter'] },
-  { id: 'kampf', titel: 'Kämpfen und Fangen', es: 'luchar', ic: ['......##', '.....#y#', '....#y#.', '.#.#y#..', '..#y#...', '..##o...', '.#..#...', '#.......'], tipps: ['kampf', 'fangen', 'arzt'] },
-  { id: 'monster', titel: 'Monster', es: 'los monstruos', ic: ['.#....#.', '#o#..#o#', '#oooooo#', '#owoowo#', '#oooooo#', '.#oooo#.', '..####..'], tipps: ['monsterbuch', 'team', 'stall'] },
+  { id: 'kampf', titel: 'Kämpfen und Fangen', es: 'luchar', ic: ['......##', '.....#y#', '....#y#.', '.#.#y#..', '..#y#...', '..##o...', '.#..#...', '#.......'], tipps: ['kampf', 'fangen', 'wortzurueck', 'rueckblick', 'arzt'] },
+  { id: 'monster', titel: 'Monster', es: 'los monstruos', ic: ['.#....#.', '#o#..#o#', '#oooooo#', '#owoowo#', '#oooooo#', '.#oooo#.', '..####..'], tipps: ['monsterbuch', 'team', 'stall', 'evolution'] },
   { id: 'sachen', titel: 'Tasche und Einkaufen', es: 'la mochila', ic: ['..####..', '.#....#.', '########', '#bbbbbb#', '#bbyybb#', '#bbbbbb#', '########'], tipps: ['inventar', 'mercado'] },
   { id: 'ziele', titel: 'Aufträge und Ziele', es: 'las misiones', ic: ['.######.', '.#wwww#.', '.#wwow#.', '.#wwow#.', '.#wwww#.', '.#wwow#.', '.######.'], tipps: ['auftrag', 'heute'] },
+  { id: 'mehr', titel: 'Mehr entdecken', es: 'descubrir', ic: ['..####..', '.#yyyy#.', '#yy##yy#', '#y#..#y#', '#y#..#y#', '#yy##yy#', '.#yyyy#.', '..####..'], tipps: ['post', 'schatz', 'kurz', 'orden'] },
   { id: 'zimmer', titel: 'Mein Zimmer', es: 'mi cuarto', neu: true, ic: ['...yy...', '..y##y..', '.y####y.', 'y######y', '.#wbbw#.', '.#tbbt#.', '.######.'], tipps: ['zimmer', 'zimmerEdit', 'gaeste'] },
   { id: 'angeln', titel: 'Angeln', es: 'pescar', neu: true, ic: ['.......#', '......#.', '.....#..', '....#...', '...#....', '..#..#..', '.#..lll.', '#..lllll'], tipps: ['angeln'] },
   { id: 'garten', titel: 'Garten', es: 'el huerto', neu: true, ic: ['...nn...', '..nnnn..', '...nn...', '..o##o..', '.oooooo.', 'bbbbbbbb', 'bbbbbbbb'], tipps: ['garten'] },
