@@ -22,7 +22,7 @@ const GRUPPEN = [
 const FEST = new Set(['resume', 'reset', 'reset-yes', 'tr-copy', 'tr-load']);
 
 /* ---------- Pixel-Icons (Zeichen: # dunkel, y gelb, o rot, t türkis, w hell, g grau) ---------- */
-const FARBE = { '#': '#1b1c20', y: '#ffc93c', o: '#d4603a', t: '#1f8a8a', w: '#fff7e8', g: '#8a8aa0' };
+const FARBE = { '#': '#1b1c20', y: '#ffc93c', o: '#d4603a', t: '#1f8a8a', w: '#fff7e8', g: '#8a8aa0', b: '#9a6438', n: '#4fa04a', p: '#e88aa8', l: '#7fc7f0' };   // b, n, p, l: 5.0
 const BILD = {
   auftraege: ['..######..', '.#wwwwww#.', '.#wwwoww#.', '.#wwwoww#.', '.#wwwoww#.', '.#wwwwww#.', '.#wwwoww#.', '.#wwwwww#.', '..######..'],
   story: ['..........', '.########.', '.#ttwwyy#.', '.#tttwyy#.', '.#twowwy#.', '.#wwwwtt#.', '.#yywwtt#.', '.########.'],
@@ -135,5 +135,11 @@ function beobachte(p) {
 }
 document.addEventListener('DOMContentLoaded', () => { try { iconCss(); } catch (e) { console.warn('Menü-Icons', e); } });
 if (document.readyState !== 'loading') { try { iconCss(); } catch (e) {} }
-LX.Menue492 = { ordne };
+// 5.0: weitere Knöpfe in eine Gruppe einsortieren, mit eigenem Pixel-Icon (Zeichen wie oben)
+function dazu(act, gruppe, zeilen, vorne) {
+  const g = GRUPPEN.find(x => x.id === gruppe) || GRUPPEN[0];
+  if (!g.acts.includes(act)) { if (vorne) g.acts.unshift(act); else g.acts.push(act); }
+  if (zeilen) { BILD[act] = zeilen; const st = document.getElementById('m492-icons'); if (st) st.textContent += `#menu.m492-an [data-act="${act}"]::before{background-image:${url(svgAus(zeilen))}}\n`; }
+}
+LX.Menue492 = { ordne, dazu };
 })();
