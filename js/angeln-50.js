@@ -26,6 +26,11 @@ const FISCHE = [
   ['pez_luna', 'el pez luna', 'der Mondfisch', 'muyraro', 45, ['#c8c8f0', '#ffffff', '#8a8ad8'], [30, 60], ['dorf', 'parque', 'granja'], { nacht: true }],
   ['pez_arcoiris', 'el pez arcoíris', 'der Regenbogenfisch', 'muyraro', 55, ['#62c370', '#fff3b0', '#e8424a'], [10, 22], ['granja', 'parque'], { regenbogen: true }],
   ['pez_oro', 'el pez de oro', 'der goldene Fisch', 'legendaer', 120, ['#ffc93c', '#fff3b0', '#c98a12'], [30, 50], ['dorf', 'parque', 'granja'], { glanz: true }],
+  // 6.0: vier neue Arten
+  ['perca', 'la perca', 'der Barsch', 'comun', 11, ['#7a9a4a', '#f0e8b8', '#3a5a2a'], [15, 35], ['dorf', 'parque', 'granja'], { streifen: true }],
+  ['lucio', 'el lucio', 'der Hecht', 'raro', 28, ['#5f8a4a', '#e8ecc0', '#c8d47a'], [50, 95], ['parque', 'granja'], { form: 'hecht' }],
+  ['siluro', 'el siluro', 'der Wels', 'muyraro', 60, ['#4a4a5a', '#a8a8b0', '#2a2a36'], [80, 160], ['granja', 'dorf'], { form: 'wels', nacht: true }],
+  ['tortuga', 'la tortuga', 'die Schildkröte', 'raro', 20, ['#4f8a4a', '#d8e0a0', '#2f5a3a'], [12, 28], ['dorf', 'parque', 'granja'], { form: 'schildkroete' }],
   ['bota', 'la bota vieja', 'der alte Stiefel', 'basura', 1, ['#6e4425', '#8a5a34', '#3a2620'], [25, 30], ['dorf', 'parque', 'granja'], { form: 'stiefel' }],
   ['lata', 'la lata', 'die Dose', 'basura', 1, ['#c8432e', '#d8dbe0', '#8a8f99'], [10, 12], ['dorf', 'parque', 'granja'], { form: 'dose' }],
   ['patito', 'el patito de goma', 'die Quietscheente', 'basura', 2, ['#ffd23f', '#ff9a2e', '#ffffff'], [8, 10], ['granja', 'dorf'], { form: 'ente' }]
@@ -41,12 +46,15 @@ function fischBild(f, gross) {
   else if (f.form === 'kaulquappe') { E(9, 8, 5, 4, k); r(13, 7, 8, 2, m); r(20, 6, 3, 1, m); p(7, 7, '#ffffff'); }
   else if (f.form === 'krebs') { E(13, 9, 7, 4, k); E(13, 8, 5, 2, b); E(4, 6, 3, 2.5, k); E(22, 6, 3, 2.5, k); r(6, 12, 2, 3, m); r(10, 12, 2, 3, m); r(15, 12, 2, 3, m); r(19, 12, 2, 3, m); p(11, 5, '#1b1c20'); p(15, 5, '#1b1c20'); r(11, 3, 1, 2, m); r(15, 3, 1, 2, m); }
   else if (f.form === 'aal') { for (let x = 1; x < 25; x++) { const y = 8 + Math.round(Math.sin(x / 3.2) * 3); r(x, y - 1, 1, 3, k); p(x, y + 1, b); } p(3, 7, '#ffffff'); }
+  else if (f.form === 'hecht') { E(12, 8, 11, 3.6, k); E(12, 9, 9, 1.8, b); for (let x = 6; x < 20; x += 3) p(x, 6 + (x % 2), m); r(0, 7, 4, 2, k); r(20, 4, 3, 8, m); r(16, 3, 4, 2, m); p(4, 6, '#ffffff'); p(4, 7, '#1b1c20'); }
+  else if (f.form === 'wels') { E(11, 8, 10, 5, k); E(10, 11, 7, 2, b); r(20, 5, 4, 6, m); r(0, 9, 4, 1, m); r(0, 11, 5, 1, m); r(1, 13, 5, 1, m); p(5, 6, '#ffffff'); p(6, 6, '#1b1c20'); r(9, 2, 4, 2, m); }
+  else if (f.form === 'schildkroete') { E(13, 9, 8, 5, m); E(13, 8, 7, 4, k); r(10, 6, 2, 2, b); r(14, 6, 2, 2, b); r(12, 9, 2, 2, b); E(4, 9, 3, 2.5, '#8fb85a'); p(3, 8, '#1b1c20'); r(8, 13, 3, 2, '#8fb85a'); r(16, 13, 3, 2, '#8fb85a'); r(21, 11, 2, 1, '#8fb85a'); }
   else if (f.form === 'stiefel') { r(8, 1, 8, 10, k); r(8, 10, 14, 5, k); r(9, 2, 6, 1, b); r(8, 14, 14, 1, m); r(16, 11, 5, 1, b); for (let y = 3; y < 9; y += 2) p(12, y, m); }
   else if (f.form === 'dose') { r(8, 2, 10, 12, k); r(8, 2, 10, 2, b); r(8, 12, 10, 2, b); r(10, 6, 6, 3, '#fff7e8'); }
   else if (f.form === 'ente') { E(12, 10, 7, 4.5, k); E(17, 6, 3.5, 3.5, k); r(20, 6, 3, 2, b); p(18, 5, '#1b1c20'); r(8, 9, 4, 2, '#ffe680'); }
   else { // Fisch
     if (f.regenbogen) { E(11, 8, 9, 5, k); ['#e8424a', '#ff9a2e', '#ffd23f', '#62c370', '#3f8fd8'].forEach((col, i) => r(5 + i * 3, 4, 2, 9, col)); }
-    else { E(11, 8, 9, 5, k); E(11, 10, 7, 2.5, b); for (let x = 7; x < 17; x += 4) r(x, 5, 1, 4, m); }
+    else { E(11, 8, 9, 5, k); E(11, 10, 7, 2.5, b); for (let x = 7; x < 17; x += f.streifen ? 3 : 4) r(x, f.streifen ? 4 : 5, 1, f.streifen ? 7 : 4, m); }
     for (let y = 0; y < 8; y++) { const l = Math.max(1, 5 - Math.abs(y - 3.5)); r(19 + (4 - l), 4 + y, l + 1, 1, m); }
     r(9, 2, 5, 2, m); p(5, 7, '#ffffff'); p(5, 8, '#1b1c20'); p(3, 9, m);
     if (f.glanz) { p(8, 5, '#ffffff'); p(14, 6, '#ffffff'); }
@@ -58,13 +66,13 @@ const bildCache = {}; const bildUrl = f => bildCache[f.id] || (bildCache[f.id] =
 
 /* ---------- Daten ---------- */
 const AN = LX.Angeln50 = {
-  FISCHE, ORTE,
+  FISCHE, ORTE, FID, RAR, bild: fischBild,   // 6.0: für js/angeln-60.js
   d() { return V50.d().angeln; },
   arten() { return Object.keys(this.d().fische).filter(id => FID[id] && FID[id].rar !== 'basura' && this.d().fische[id].gesamt > 0).length; },
   glasFarben() { const f = this.d().fische; return Object.keys(f).filter(id => FID[id] && FID[id].rar !== 'basura' && f[id].gesamt > 0).slice(-3).map(id => FID[id].farben[0]); },
-  wuerfle(ort) {
+  wuerfle(ort, plus) {   // plus (6.0, Köder): Faktor je Seltenheit
     const nacht = LX.V48 ? LX.V48.tageszeit() === 'nacht' : false, regen = LX.V48 ? LX.V48.wetter() === 'regen' : false;
-    const L = FISCHE.filter(f => f.orte.includes(ort) && (!f.nacht || nacht)); let s = 0; const gw = L.map(f => { let x = RAR[f.rar].gew; if (regen && f.rar !== 'basura') x *= 1.2; if (nacht && f.nacht) x *= 2; s += x; return x; });
+    const L = FISCHE.filter(f => f.orte.includes(ort) && (!f.nacht || nacht)); let s = 0; const gw = L.map(f => { let x = RAR[f.rar].gew; if (regen && f.rar !== 'basura') x *= 1.2; if (nacht && f.nacht) x *= 2; if (plus && plus[f.rar] != null) x *= plus[f.rar]; s += x; return x; });
     let z = Math.random() * s; for (let i = 0; i < L.length; i++) { z -= gw[i]; if (z < 0) return L[i]; } return L[0];
   },
   // ein Wort für den Fisch: bevorzugt eigene, noch wackelige Wörter
@@ -186,6 +194,7 @@ function schritt(ts) {
 Object.assign(AN, {
   offen: () => !!S,
   start(scene, ort) {
+    if (LX.Angeln60 && LX.Angeln60.start(scene, ort || 'dorf')) return;   // 6.0: direkt in der Welt
     baue(); if (S) return; const d = this.d();
     S = { ort: ort || 'dorf', phase: 'warten', t: 0, zupfer: [] }; ov.hidden = false; lauf = true;
     ov.querySelector('.an50-titel').innerHTML = 'Angeln · <span lang="es">pescar</span>'; ov.querySelector('.an50-ort').textContent = ORTE[S.ort] || '';
@@ -218,7 +227,7 @@ function einrichten(sc) {
   (sc.interactables || []).forEach(it => { if (it.name !== 'Angelplatz' || it._an50) return; it._an50 = true;
     it.onUse = (t, done) => { done(); if (!AN.d().angel) { LX.UI.openDialog('Angelplatz', ['Eine Angel und ein Eimer. Auf einem Schild steht: [[¡Pesca libre!]] – Angeln für alle.', 'Du nimmst die Angel, [[la caña]], und wirfst die Schnur aus …'], () => AN.start(sc, ortVon(sc))); return; } AN.start(sc, ortVon(sc)); };
     // Kreise auf dem Wasser locken an
-    V50.sicher('Wellen', () => { const x = it.x + 18, y = it.y + 10, k = sc.add.ellipse(x, y, 6, 3).setStrokeStyle(1, 0xdff4ff, 0.8).setDepth(3); sc.tweens.add({ targets: k, scaleX: 3, scaleY: 3, alpha: 0, duration: 1600, repeat: -1, repeatDelay: 900 }); });
+    if (!LX.Angeln60) V50.sicher('Wellen', () => { const x = it.x + 18, y = it.y + 10, k = sc.add.ellipse(x, y, 6, 3).setStrokeStyle(1, 0xdff4ff, 0.8).setDepth(3); sc.tweens.add({ targets: k, scaleX: 3, scaleY: 3, alpha: 0, duration: 1600, repeat: -1, repeatDelay: 900 }); });
   });
 }
 const WP = SZ.WorldScene.prototype, wc = WP.create; WP.create = function () { const r = wc.apply(this, arguments); V50.sicher('Angeln Dorf', () => einrichten(this)); return r; };

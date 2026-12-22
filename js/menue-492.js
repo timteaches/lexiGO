@@ -141,5 +141,5 @@ function dazu(act, gruppe, zeilen, vorne) {
   if (!g.acts.includes(act)) { if (vorne) g.acts.unshift(act); else g.acts.push(act); }
   if (zeilen) { BILD[act] = zeilen; const st = document.getElementById('m492-icons'); if (st) st.textContent += `#menu.m492-an [data-act="${act}"]::before{background-image:${url(svgAus(zeilen))}}\n`; }
 }
-LX.Menue492 = { ordne, dazu };
+LX.Menue492 = { ordne, dazu, BILD, FARBE, svgAus };   // 6.0: Bilder für das neue Startmenü
 })();

@@ -1,0 +1,93 @@
+/* =====================================================================
+   lexiGÓ 6.0 – Geheimräume: Bilder (LX.GeheimGrafik60)
+   Fünf Räume, alles im Code gemalt: Brunnenkrypta (cripta), Geheimarchiv (archivo), Sternwarte (observatorio), Garten unter der
+   Erde (jardin), Saal der Wörter (oro). Dazu Truhe, Stele, Bodenplatten, Fackeln, Teleskop, Leuchtblumen, Statuen und fünf
+   Möbelstücke fürs eigene Zimmer.
+   ===================================================================== */
+(function () {
+'use strict';
+if (!window.LX || !LX.Art || !LX.V60) return;
+const A = LX.Art, { cv, pen, outline, ell, hash } = A, T = 16;
+const mix = (a, b, f) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = h(a), y = h(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
+function schatten(g, W, H, WL, stark, farbe) { const d = g.createRadialGradient(W / 2, H * 0.58, H * 0.22, W / 2, H * 0.58, W * 0.62); d.addColorStop(0, 'rgba(0,0,0,0)'); d.addColorStop(1, farbe || `rgba(6,8,20,${stark})`); g.fillStyle = d; g.fillRect(0, 0, W, H); const s = g.createLinearGradient(0, WL, 0, WL + 14); s.addColorStop(0, 'rgba(0,0,0,.42)'); s.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = s; g.fillRect(10, WL, W - 20, 14); }
+function licht(g, x, y, r, farbe, a) { const d = g.createRadialGradient(x, y, 1, x, y, r); d.addColorStop(0, farbe.replace('A', a)); d.addColorStop(1, farbe.replace('A', 0)); g.fillStyle = d; g.fillRect(x - r, y - r, r * 2, r * 2); }
+function rand(g, W, H, WL, ex, c1, c2) { const { r } = pen(g); r(0, 0, 10, H, c1); r(W - 10, 0, 10, H, c1); r(0, H - 10, W, 10, c1); r(8, 0, 2, H - 8, c2); r(W - 10, 0, 2, H - 8, c2); r(8, H - 10, W - 16, 2, c2); r(ex - 16, H - 10, 32, 10, '#1a1410'); r(ex - 15, H - 10, 30, 3, mix(c2, '#ffffff', 0.2)); r(ex - 13, H - 6, 26, 2, c2); }
+const BAU = {
+  cripta(g, W, H, WL) {
+    const { r, p } = pen(g); r(0, 0, W, H, '#5b6470');
+    for (let y = 0; y < WL; y += 10) for (let x = -((y / 10) % 2) * 11; x < W; x += 22) { const h = hash(x + 40, y, 3), c = mix('#59626e', '#737d8a', h); r(x, y, 21, 9, c); r(x, y, 21, 1, mix(c, '#ffffff', 0.22)); r(x, y + 8, 21, 1, mix(c, '#000000', 0.3)); r(x + 21, y, 1, 10, '#343b45'); r(x, y + 9, 22, 1, '#343b45'); if (h < 0.3) { r(x + 3, y + 6, 6, 3, '#4f8a45'); r(x + 5, y + 5, 3, 1, '#7fbf5a'); } }
+    [[W * 0.2, 0], [W * 0.5, 1], [W * 0.8, 0]].forEach(([x, m]) => { x = Math.round(x); const w = m ? 30 : 20; ell(g, x, 34, w / 2 + 3, 25, '#3b424d'); r(x - w / 2 - 3, 34, w + 6, WL - 34, '#3b424d'); ell(g, x, 35, w / 2, 21, '#161c28'); r(x - w / 2, 35, w, WL - 35, '#161c28'); if (m) { for (let k = 0; k < 8; k++) r(x - 9 + k * 2.4, 20 + Math.abs(k - 3.5) * 1.6, 2, WL - 20, k % 2 ? '#6fd0e8' : '#a8ecf8'); } });
+    for (let y = WL; y < H; y += 12) for (let x = -((y / 12) % 2) * 9; x < W; x += 18) { const h = hash(x + 9, y, 7), c = mix('#77818d', '#919ba6', h); r(x, y, 17, 11, c); r(x, y, 17, 1, mix(c, '#ffffff', 0.2)); r(x, y + 10, 17, 1, mix(c, '#000000', 0.18)); r(x + 17, y, 1, 12, '#4d5560'); r(x, y + 11, 18, 1, '#4d5560'); if (h > 0.82) { r(x + 4, y + 4, 5, 1, '#5b6470'); r(x + 8, y + 5, 3, 1, '#5b6470'); } if (h < 0.13) { ell(g, x + 6, y + 6, 6, 3, '#5a944c'); ell(g, x + 5, y + 5, 3, 1.5, '#84c060'); } }
+    // zwei Wasserrinnen
+    [[14, 26], [W - 40, 26]].forEach(([x, w]) => { r(x, WL + 20, w, H - WL - 44, '#4d5560'); r(x + 2, WL + 22, w - 4, H - WL - 48, '#1f6f98'); for (let y = WL + 24; y < H - 28; y += 5) { r(x + 4 + (hash(x, y, 2) * 10 | 0), y, 7, 1, '#5fc0dc'); } r(x + 2, WL + 22, w - 4, 2, '#154a68'); });
+    ell(g, W / 2, WL + 74, 46, 24, '#5f6975'); ell(g, W / 2, WL + 74, 42, 21, '#a0aab4'); ell(g, W / 2, WL + 74, 34, 17, '#6fb8cc'); ell(g, W / 2, WL + 74, 28, 14, '#a0aab4'); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; r(W / 2 + Math.cos(a) * 20 - 1, WL + 73 + Math.sin(a) * 10, 3, 2, '#ffc93c'); }
+    schatten(g, W, H, WL, 0.5); licht(g, W / 2, WL + 6, 70, 'rgba(120,230,255,A)', 0.28);
+  },
+  archivo(g, W, H, WL) {
+    const { r, p } = pen(g); r(0, 0, W, H, '#4a2c1c');
+    const F = ['#a8362a', '#2f5f9a', '#3f7a45', '#c89a3a', '#6a4a8a', '#8a5a34', '#d8c8a0', '#1f6a6a']; r(0, 0, W, WL, '#5a3420');
+    for (let y = 6; y < WL - 8; y += 14) { let x = 12; while (x < W - 13) { const b = 2 + (hash(x, y, 5) * 4 | 0), h = 8 + (hash(x, y, 9) * 4 | 0), c = F[hash(x, y, 13) * F.length | 0]; if (hash(x, y, 17) > 0.06) { r(x, y + 12 - h, b, h, c); r(x, y + 12 - h, 1, h, mix(c, '#ffffff', 0.25)); if (b > 3) r(x + 1, y + 14 - h, b - 2, 1, '#e8d08a'); } x += b + (hash(x, y, 21) > 0.9 ? 3 : 0); } r(10, y + 12, W - 20, 2, '#8a5a34'); r(10, y + 12, W - 20, 1, '#b07a4a'); }
+    for (let x = 10; x < W; x += 62) { r(x, 0, 4, WL, '#6e4425'); r(x, 0, 1, WL, '#a06a3c'); }
+    for (let y = WL; y < H; y += 8) { const o = (y / 8 % 2) * 20; for (let x = -o; x < W; x += 40) { const c = mix('#6a4428', '#7f5433', hash(x + 50, y, 4)); r(x, y, 39, 7, c); r(x, y, 39, 1, mix(c, '#ffffff', 0.1)); r(x, y + 7, 40, 1, '#46291a'); r(x + 39, y, 1, 8, '#46291a'); } }
+    const tx = W / 2 - 44, tw = 88; r(tx, WL + 22, tw, H - WL - 34, '#7a1f22'); r(tx + 3, WL + 25, tw - 6, H - WL - 40, '#c8963a'); r(tx + 5, WL + 27, tw - 10, H - WL - 44, '#9a2a2c'); for (let y = WL + 34; y < H - 24; y += 12) for (let x = tx + 12; x < tx + tw - 10; x += 14) { r(x, y, 3, 3, '#c8963a'); p(x + 1, y + 1, '#7a1f22'); }
+    schatten(g, W, H, WL, 0.46, 'rgba(20,8,4,.55)'); licht(g, W * 0.18, WL + 26, 60, 'rgba(255,200,110,A)', 0.34); licht(g, W * 0.82, WL + 26, 60, 'rgba(255,200,110,A)', 0.34);
+  },
+  observatorio(g, W, H, WL) {
+    const { r, p } = pen(g); r(0, 0, W, H, '#1c2044'); const m = W / 2;
+    for (let y = 0; y < WL; y++) for (let x = 10; x < W - 10; x += 2) r(x, y, 2, 1, mix('#0d1034', '#2f2f78', y / WL));
+    for (let i = 0; i < 110; i++) { const x = 12 + hash(i, 1, 3) * (W - 24), y = hash(i, 2, 5) * (WL - 12), h = hash(i, 3, 7); p(x | 0, y | 0, h > 0.8 ? '#ffe9a8' : '#dfe6ff'); if (h > 0.93) { p((x | 0) + 1, y | 0, '#ffffff'); p((x | 0) - 1, y | 0, '#ffffff'); p(x | 0, (y | 0) + 1, '#ffffff'); p(x | 0, (y | 0) - 1, '#ffffff'); } }
+    for (let i = 0; i < 160; i++) { const t = i / 160, x = 30 + t * (W - 60), y = WL * 0.7 - Math.sin(t * 3) * 24 + (hash(i, 9, 2) - 0.5) * 14; g.fillStyle = 'rgba(190,170,255,.28)'; g.fillRect(x | 0, y | 0, 3, 2); }
+    ell(g, W * 0.78, 22, 12, 12, '#fff2c4'); ell(g, W * 0.78 + 5, 18, 10, 10, '#1a1c4c'); for (let k = 0; k < 7; k++) { const x = 10 + k * (W - 20) / 6; r(x - 2, 0, 4, WL, '#3e3a8e'); r(x - 2, 0, 1, WL, '#8f8af0'); } r(10, 0, W - 20, 3, '#3e3a8e'); r(10, WL - 6, W - 20, 6, '#3e3a8e'); r(10, WL - 6, W - 20, 1, '#8f8af0');
+    for (let y = WL; y < H; y += 16) for (let x = 0; x < W; x += 16) { const c = ((x + y) / 16) % 2 ? '#2b2f66' : '#343a7a'; r(x, y, 16, 16, c); r(x, y, 16, 1, mix(c, '#ffffff', 0.1)); r(x, y, 1, 16, mix(c, '#ffffff', 0.06)); }
+    const S = [[m - 62, WL + 30], [m - 36, WL + 52], [m - 8, WL + 44], [m + 18, WL + 62], [m + 52, WL + 50], [m + 66, WL + 84], [m + 30, WL + 96], [m + 18, WL + 62]]; g.strokeStyle = '#c8a040'; S.forEach(([x, y], i) => { if (i) { const [a, b] = S[i - 1], n = Math.ceil(Math.hypot(x - a, y - b)); for (let k = 0; k < n; k += 2) p(Math.round(a + (x - a) * k / n), Math.round(b + (y - b) * k / n), '#c8a040'); } }); S.forEach(([x, y]) => { r(x - 2, y, 5, 1, '#ffe27a'); r(x, y - 2, 1, 5, '#ffe27a'); p(x, y, '#ffffff'); });
+    schatten(g, W, H, WL, 0.5, 'rgba(6,6,30,.6)'); licht(g, W * 0.78, WL + 10, 80, 'rgba(255,240,190,A)', 0.2);
+  },
+  jardin(g, W, H, WL) {
+    const { r, p } = pen(g); r(0, 0, W, H, '#4a3222');
+    for (let y = 0; y < WL; y += 4) for (let x = 0; x < W; x += 6) { const h = hash(x, y, 3); r(x, y, 6, 4, mix('#4a3222', '#6a4a30', h)); if (h > 0.9) r(x + 1, y + 1, 3, 2, '#8a7a68'); }
+    for (let i = 0; i < 15; i++) { let x = 16 + i * (W - 30) / 14, y = 0; const l = 16 + hash(i, 4, 6) * 40; for (let k = 0; k < l; k++) { x += (hash(i, k >> 2, 8) - 0.5) * 1.6; r(Math.round(x), k, k < l * 0.5 ? 2 : 1, 1, k % 5 ? '#8a6240' : '#a87c52'); } }
+    [[W * 0.16, 40, '#6fe0c8'], [W * 0.36, 30, '#b48af0'], [W * 0.66, 34, '#6fe0c8'], [W * 0.86, 42, '#f0a8d0']].forEach(([x, y, c]) => { x |= 0; for (let k = -2; k < 3; k++) { const h = 12 - Math.abs(k) * 3; r(x + k * 3, y - h + 8, 3, h, k % 2 ? mix(c, '#ffffff', 0.35) : c); } licht(g, x, y + 4, 26, 'rgba(190,255,230,A)', 0.3); });
+    for (let y = WL; y < H; y += 4) for (let x = 0; x < W; x += 4) { const h = hash(x, y, 11), n = hash(x >> 4, y >> 4, 5); r(x, y, 4, 4, n > 0.38 ? mix('#3f7a35', '#56963f', h) : mix('#6a4a30', '#7d5a3a', h)); if (n > 0.38 && h > 0.8) { p(x + 1, y, '#8fd060'); p(x + 1, y + 1, '#8fd060'); } if (h < 0.03) { p(x, y, '#ffd23f'); p(x + 1, y, '#ffd23f'); } }
+    for (let y = WL + 6; y < H - 8; y += 9) { const x = W / 2 + Math.sin(y / 17) * 9; ell(g, x, y, 9, 3.5, '#8f8a80'); ell(g, x - 1, y - 1, 7, 2.5, '#aaa59a'); }
+    schatten(g, W, H, WL, 0.44, 'rgba(10,14,8,.6)');
+  },
+  oro(g, W, H, WL) {
+    const { r, p } = pen(g); r(0, 0, W, H, '#f0e4c4'); for (let y = 0; y < WL; y++) r(0, y, W, 1, mix('#c8a45a', '#f0dca8', y / WL));
+    const FX = [W * 0.2, W * 0.5, W * 0.8], GL = [['#d8342e', '#ff8a5a'], ['#2f6fc8', '#7fc0f0'], ['#3f9a4a', '#a0e070']]; FX.forEach((x, i) => { x |= 0; const w = i === 1 ? 34 : 24; ell(g, x, 24, w / 2 + 3, 19, '#8a6a2a'); r(x - w / 2 - 3, 24, w + 6, WL - 32, '#8a6a2a'); ell(g, x, 25, w / 2, 16, GL[i][0]); r(x - w / 2, 25, w, WL - 36, GL[i][0]); for (let y = 12; y < WL - 12; y += 5) for (let k = -w / 2; k < w / 2; k += 5) { if (Math.hypot(k + 2, Math.min(0, y - 25)) > w / 2) continue; const h = hash(k + 50, y, i + 2); r(x + k, y, 4, 4, h > 0.6 ? GL[i][1] : h > 0.3 ? '#ffe27a' : GL[i][0]); } r(x - 1, 10, 2, WL - 20, '#5a3a08'); });
+    [W * 0.07, W * 0.35, W * 0.65, W * 0.93].forEach(x => { x |= 0; r(x - 7, 0, 14, WL, '#fff3d0'); r(x - 7, 0, 3, WL, '#ffffff'); r(x + 4, 0, 3, WL, '#c8a45a'); for (let y = 6; y < WL; y += 1) if (y % 2) p(x, y, '#e0c078'); r(x - 10, 0, 20, 6, '#ffd95a'); r(x - 10, WL - 7, 20, 7, '#ffd95a'); r(x - 10, WL - 1, 20, 1, '#8a6a2a'); r(x - 10, 5, 20, 1, '#8a6a2a'); });
+    for (let y = WL; y < H; y += 16) for (let x = 0; x < W; x += 16) { const d = ((x + y) / 16) % 2, c = d ? '#fff8e4' : '#e8cf94'; r(x, y, 16, 16, c); r(x, y, 16, 1, '#ffffff'); r(x, y + 15, 16, 1, d ? '#e6d8b0' : '#c8aa68'); if (hash(x, y, 9) > 0.7) { r(x + 3, y + 5, 5, 1, d ? '#ece0bc' : '#d8bd80'); r(x + 7, y + 6, 4, 1, d ? '#ece0bc' : '#d8bd80'); } }
+    const tx = W / 2 - 24; r(tx, WL + 4, 48, H - WL - 14, '#1f4f9a'); r(tx + 2, WL + 4, 44, H - WL - 14, '#ffd95a'); r(tx + 4, WL + 4, 40, H - WL - 14, '#2f6fc8'); for (let y = WL + 10; y < H - 14; y += 12) { [[0, -4], [-4, 0], [4, 0], [0, 4]].forEach(([a, b]) => r(W / 2 + a - 1, y + b, 3, 2, '#ffffff')); r(W / 2 - 1, y, 3, 2, '#ffd95a'); }
+    FX.forEach((x, i) => { g.save(); g.globalAlpha = 0.15; g.fillStyle = GL[i][1]; g.beginPath(); g.moveTo(x - 12, WL); g.lineTo(x + 12, WL); g.lineTo(x + 40, H - 14); g.lineTo(x - 2, H - 14); g.fill(); g.restore(); });
+    schatten(g, W, H, WL, 0.22, 'rgba(90,50,0,.32)');
+  }
+};
+function raum(R) { const W = R.w * T, H = R.h * T, WL = R.wall * T, { c, g } = cv(W, H); g.imageSmoothingEnabled = false; BAU[R.stil60](g, W, H, WL); const K = { cripta: ['#23262e', '#4d5560'], archivo: ['#24130c', '#6e4425'], observatorio: ['#0e1030', '#3e3a8e'], jardin: ['#2a1a10', '#5a4028'], oro: ['#6a4a10', '#ffd95a'] }[R.stil60]; rand(g, W, H, WL, R.exit.x * T, K[0], K[1]); return c; }
+const bild = (w, h, fn, ol) => { const { c, g } = cv(w, h), P = pen(g); fn(P.r, P.p, (x, y, a, b, f) => ell(g, x, y, a, b, f), g); if (ol !== false) outline(g, 0, 0, w, h, ol || '#1b1c20'); return c; };
+/* ---------- Dinge ---------- */
+const D = {
+  truhe0: () => bild(26, 22, (r, p) => { r(3, 6, 20, 14, '#8a5530'); r(3, 6, 20, 6, '#a86c3c'); r(3, 6, 20, 1, '#d09a5a'); r(3, 12, 20, 1, '#3a2216'); r(6, 6, 2, 14, '#ffc93c'); r(18, 6, 2, 14, '#ffc93c'); r(11, 10, 4, 5, '#ffd95a'); r(12, 12, 2, 2, '#3a2216'); }),
+  truhe1: () => bild(26, 26, (r, p, E) => { r(3, 2, 20, 7, '#6e4425'); r(4, 3, 18, 5, '#3a2216'); r(6, 2, 2, 7, '#ffc93c'); r(18, 2, 2, 7, '#ffc93c'); r(3, 13, 20, 11, '#8a5530'); r(3, 13, 20, 1, '#d09a5a'); r(6, 13, 2, 11, '#ffc93c'); r(18, 13, 2, 11, '#ffc93c'); r(4, 9, 18, 4, '#ffd95a'); for (let i = 0; i < 6; i++) p(5 + i * 3, 8 + i % 2, '#fff7c8'); r(9, 7, 3, 3, '#7fd4ff'); r(15, 8, 3, 2, '#ff8a9a'); }),
+  estela: () => bild(26, 38, (r, p, E) => { E(13, 11, 9, 9, '#8a93a0'); r(4, 11, 18, 22, '#8a93a0'); r(4, 11, 2, 22, '#aeb6c0'); E(13, 10, 7, 6.5, '#9aa3b0'); r(2, 32, 22, 4, '#6a717d'); r(2, 32, 22, 1, '#aeb6c0'); [13, 16, 19, 22, 25].forEach((y, i) => r(8, y, [10, 8, 10, 6, 9][i], 1, '#4d5560')); r(11, 6, 4, 4, '#ffc93c'); }),
+  fackel0: () => fackel(0, ['#6fe8ff', '#c8faff', '#2f9ad0']), fackel1: () => fackel(1, ['#6fe8ff', '#c8faff', '#2f9ad0']), fuego0: () => fackel(0, ['#ff9a2e', '#ffe27a', '#e8522a']), fuego1: () => fackel(1, ['#ff9a2e', '#ffe27a', '#e8522a']),
+  telescopio: () => bild(40, 40, (r, p, E) => { r(18, 22, 3, 14, '#6a4a2a'); for (let k = 0; k < 9; k++) { r(18 - k, 27 + k, 2, 2, '#8a6238'); r(20 + k, 27 + k, 2, 2, '#8a6238'); } for (let k = 0; k < 24; k++) { const w = 5 + (k > 15 ? 3 : 0); r(8 + k, 24 - Math.round(k * 0.72) - w / 2, 2, w, k > 15 ? '#c89a3a' : '#3e5a9a'); r(8 + k, 24 - Math.round(k * 0.72) - w / 2, 2, 1, k > 15 ? '#ffe27a' : '#8fb0e8'); } E(33, 6, 2, 4, '#c8f0ff'); r(16, 20, 7, 4, '#c89a3a'); }),
+  girasol: () => bild(24, 42, (r, p, E) => { r(11, 18, 3, 22, '#4f8a35'); r(11, 18, 1, 22, '#86c850'); E(7, 28, 4, 2, '#5fa03a'); E(18, 32, 4, 2, '#5fa03a'); for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; E(12 + Math.cos(a) * 7.5, 11 + Math.sin(a) * 7.5, 2.6, 2.6, k % 2 ? '#ffd23f' : '#ffe98a'); } E(12, 11, 5, 5, '#8a5320'); E(12, 11, 3, 3, '#ffb84a'); p(11, 10, '#fff3b0'); }),
+  pilz: () => bild(16, 14, (r, p, E) => { r(7, 7, 3, 6, '#e8f4f0'); E(8, 6, 6, 4, '#4fc8b8'); E(7, 5, 4, 2, '#a0f4e4'); r(3, 9, 2, 4, '#e8f4f0'); E(4, 8, 3, 2, '#4fc8b8'); }),
+  kandelaber: () => bild(20, 40, (r, p, E) => { r(9, 12, 2, 24, '#c89a3a'); r(5, 35, 10, 3, '#c89a3a'); r(3, 12, 14, 2, '#c89a3a'); [3, 9, 15].forEach((x, i) => { r(x - 1, 6 - (i === 1 ? 3 : 0), 3, 7, '#fff6e0'); p(x, 4 - (i === 1 ? 3 : 0), '#ffe27a'); p(x, 3 - (i === 1 ? 3 : 0), '#ff9a2e'); }); }),
+  buecher: () => bild(26, 18, (r, p) => { [['#a8362a', 3, 13, 20], ['#2f5f9a', 5, 9, 17], ['#c89a3a', 2, 5, 19], ['#3f7a45', 6, 1, 14]].forEach(([c, x, y, w]) => { r(x, y, w, 4, c); r(x, y, w, 1, mix(c, '#ffffff', 0.3)); r(x + w - 3, y + 1, 3, 2, '#fff6e0'); }); }),
+  sockel: () => bild(30, 12, (r) => { r(2, 2, 26, 8, '#e0c078'); r(2, 2, 26, 2, '#fff3b0'); r(2, 9, 26, 1, '#8a6a2a'); }),
+  // Möbel fürs eigene Zimmer
+  m_fuente: () => bild(30, 28, (r, p, E) => { E(15, 21, 13, 5, '#7b828e'); E(15, 20, 11, 3.6, '#4fb8d8'); r(13, 9, 4, 11, '#9aa2ae'); E(15, 9, 7, 2.6, '#7b828e'); E(15, 8.4, 5, 1.6, '#a8ecf8'); r(14, 2, 2, 6, '#c8f4ff'); r(9, 10, 1, 8, '#a8e4f5'); r(20, 10, 1, 8, '#a8e4f5'); r(4, 21, 5, 2, '#5f9a4a'); r(20, 23, 5, 1, '#8fca5a'); }),
+  m_archivo: () => bild(32, 44, (r, p) => { r(1, 1, 30, 42, '#6e4425'); r(3, 3, 26, 38, '#3a2216'); const F = ['#a8362a', '#2f5f9a', '#3f7a45', '#c89a3a', '#6a4a8a', '#d8c8a0']; [4, 14, 24].forEach((y, j) => { for (let x = 4, i = 0; x < 27; i++) { const b = 2 + (i * 7 + j * 3) % 3; r(x, y + (i % 3 === 0 ? 1 : 0), b, 8 - (i % 3 === 0 ? 1 : 0), F[(i + j * 2) % 6]); x += b; } r(3, y + 8, 26, 2, '#a86c3c'); }); r(5, 35, 9, 5, '#a86c3c'); r(18, 35, 9, 5, '#a86c3c'); r(8, 37, 3, 1, '#ffd95a'); r(21, 37, 3, 1, '#ffd95a'); }),
+  m_planetario: () => bild(28, 36, (r, p, E) => { r(12, 22, 4, 10, '#c89a3a'); r(7, 31, 14, 3, '#8a6a2a'); E(14, 14, 11, 11, '#2a2c6a'); E(14, 14, 9, 9, '#1a1c4c'); E(14, 14, 3, 3, '#ffd23f'); E(7, 11, 1.6, 1.6, '#7fc0f0'); E(20, 9, 2, 2, '#ff8a5a'); E(19, 20, 1.6, 1.6, '#a0e070'); [[10, 7], [22, 15], [9, 19], [15, 22]].forEach(([x, y]) => p(x, y, '#ffffff')); r(3, 14, 22, 1, '#ffe27a'); }),
+  m_girasol: () => D.girasol(),
+  m_estatua: () => bild(26, 40, (r, p, E) => { r(4, 32, 18, 6, '#c89a3a'); r(4, 32, 18, 1, '#fff3b0'); r(6, 29, 14, 3, '#e0b040'); r(9, 10, 8, 19, '#ffd95a'); r(9, 10, 2, 19, '#fff3b0'); r(15, 10, 2, 19, '#c89a3a'); r(5, 4, 16, 7, '#ffd95a'); r(5, 4, 16, 1, '#fff7c8'); r(8, 6, 2, 3, '#8a6a2a'); r(12, 6, 2, 3, '#8a6a2a'); r(16, 6, 2, 3, '#8a6a2a'); r(11, 14, 4, 6, '#c8432e'); p(12, 15, '#ffb09a'); })
+};
+function fackel(f, [a, b, c]) { return bild(12, 26, (r, p, E) => { r(5, 12, 3, 12, '#6a4a2a'); r(3, 11, 7, 3, '#4d5560'); E(6, 7, 3.4, 5 - f, c); E(6, 8 - f, 2.4, 3.4, a); E(6, 9, 1.3, 2, b); p(5 + f, 1 + f, a); }); }
+function platte(zustand) { const F = { 0: ['#8d96a2', '#b8c0ca', '#5b6470'], an: ['#ffd23f', '#fff3b0', '#b87a12'], rot: ['#e8705a', '#ffb09a', '#9e3a28'] }[zustand], { c, g } = cv(64, 22), { r } = pen(g); r(1, 2, 62, 19, F[2]); r(1, 1, 62, 17, F[0]); r(1, 1, 62, 1, F[1]); r(1, 1, 1, 17, F[1]); r(3, 3, 58, 13, mix(F[0], '#ffffff', 0.16)); [[3, 3], [59, 3], [3, 14], [59, 14]].forEach(([x, y]) => r(x, y, 2, 2, F[2])); return c; }
+const tex = (sc, n) => { const k = 'gh60-' + n; if (!sc.textures.exists(k)) sc.textures.addCanvas(k, /^platte-/.test(n) ? platte(n.slice(7) === '0' ? 0 : n.slice(7)) : D[n]()); return k; };
+LX.GeheimGrafik60 = { raum, tex, D, licht };
+// Möbel in den Bilderkatalog des Zimmers eintragen
+const ZG = LX.Zimmer50Grafik; if (ZG) { const t0 = ZG.textur; ZG.textur = function (sc, n) { if (/^m_/.test(n) && D[n]) return tex(sc, n); return t0.apply(this, arguments); }; }
+const ZD = LX.Zimmer50Daten; if (ZD) [['fuente_musgo', 'la fuente', 'der Moosbrunnen', 'deco', 'm_fuente', [2, 1], 16, 'Er plätschert leise wie in der Krypta.'], ['archivo_secreto', 'el archivo secreto', 'das Geheimarchiv', 'guardar', 'm_archivo', [2, 1], 18, 'In der untersten Schublade liegt eine gepresste Rose.'], ['planetario', 'el planetario', 'das Planetarium', 'jugar', 'm_planetario', [2, 1], 18, 'Die Planeten drehen sich ganz langsam.'], ['girasol_luz', 'el girasol de luz', 'die Leuchtblume', 'luz', 'm_girasol', [1, 1], 16, 'Sie leuchtet, sobald es dunkel wird.'], ['estatua_oro', 'la estatua de oro', 'die goldene Statue', 'deco', 'm_estatua', [1, 1], 24, 'Auf dem Sockel steht: [[Las palabras son de todos.]]']].forEach(([id, es, de, kat, b, fp, pkt, sagt]) => ZD.liste.push({ id, es, de, kat, preis: 0, bild: 'z50:' + b, fp, art: 'b', pkt, sagt, nur: 'geheim' }));
+const Z = LX.Zimmer50; if (Z && ZD) { const df = Z.def; Z.def = function (id) { return df.apply(this, arguments) || ZD.liste.find(m => m.id === id) || null; }; }
+})();

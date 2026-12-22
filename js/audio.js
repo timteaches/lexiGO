@@ -37,11 +37,13 @@ const SPEICHER = 'lexigo.ton.v1';
 
 const A = LX.Audio = {
   cfg: CFG, zaehler: {}, an: false, bereit: false, puffer: {}, treffer: {}, laeuft: null, soll: null, pos: {}, log: [],
-  einst: { musik: true, geraeusche: true },
+  einst: { musik: true, geraeusche: true, lautM: 7, lautS: 7, lautU: 7 },   // 6.0: Lautstärken 0–10 (Musik, Geräusche, Umgebung), 7 = wie bisher
   musikAn() { return this.einst.musik; }, sfxAn() { return this.einst.geraeusche; }
 };
 try { Object.assign(A.einst, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
 function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(A.einst)); } catch (e) {} }
+// 6.0: Pegel aus Schalter und Regler
+const pegelVon = was => { const e = A.einst, l = v => Math.max(0, Math.min(10, v == null ? 7 : +v)) / 7; return was === 'musik' ? (e.musik ? CFG.musikPegel * l(e.lautM) : 0) : was === 'umwelt' ? (e.geraeusche ? 0.55 * l(e.lautU) : 0) : (e.geraeusche ? CFG.sfxPegel * l(e.lautS) : 0); };
 function notiz(t) { A.log.push(Math.round(performance.now()) + ' ' + t); if (A.log.length > 80) A.log.shift(); }
 
 if (AUS || !AC) { A.aus = true; notiz(AUS ? 'abgeschaltet (Schalter)' : 'kein Web Audio'); }
@@ -55,8 +57,9 @@ function aufbauen() {
   } catch (e) { try { ctx = new AC(); } catch (e2) { A.aus = true; notiz('AudioContext fehlgeschlagen'); return null; } }
   master = ctx.createGain(); master.connect(ctx.destination);
   duckGain = ctx.createGain(); duckGain.connect(master);
-  musikBus = ctx.createGain(); musikBus.gain.value = A.einst.musik ? CFG.musikPegel : 0; musikBus.connect(duckGain);
-  sfxBus = ctx.createGain(); sfxBus.gain.value = A.einst.geraeusche ? CFG.sfxPegel : 0; sfxBus.connect(master);
+  musikBus = ctx.createGain(); musikBus.gain.value = pegelVon('musik'); musikBus.connect(duckGain);
+  sfxBus = ctx.createGain(); sfxBus.gain.value = pegelVon('sfx'); sfxBus.connect(master);
+  const umweltBus = ctx.createGain(); umweltBus.gain.value = pegelVon('umwelt'); umweltBus.connect(master); A.bus = { musik: musikBus, sfx: sfxBus, umwelt: umweltBus, master };   // 6.0
   A.ctx = ctx;
   kurzklaenge();
   laden();
@@ -207,12 +210,18 @@ function kurzklaenge() {
 
 /* ---------- Einstellungen und Knöpfe ---------- */
 A.setze = function (was, an) {
-  A.einst[was] = !!an; speichern();
+  A.einst[was] = !!an; if (an && was === 'musik' && A.einst.lautM === 0) A.einst.lautM = 7; if (an && was === 'geraeusche' && A.einst.lautS === 0) A.einst.lautS = 7; speichern();
   if (ctx) {
     const t = jetzt();
-    if (was === 'musik') { musikBus.gain.cancelScheduledValues(t); musikBus.gain.setValueAtTime(musikBus.gain.value, t); musikBus.gain.linearRampToValueAtTime(an ? CFG.musikPegel : 0, t + 0.3); pruefeSoll(); }
-    if (was === 'geraeusche') { sfxBus.gain.setValueAtTime(an ? CFG.sfxPegel : 0, t); }
+    if (was === 'musik') { musikBus.gain.cancelScheduledValues(t); musikBus.gain.setValueAtTime(musikBus.gain.value, t); musikBus.gain.linearRampToValueAtTime(pegelVon('musik'), t + 0.3); pruefeSoll(); }
+    if (was === 'geraeusche') { sfxBus.gain.setValueAtTime(pegelVon('sfx'), t); A.bus.umwelt.gain.setValueAtTime(pegelVon('umwelt'), t); }
   }
+  knoepfe();
+};
+// 6.0: Lautstärke-Regler im Optionen-Menü. was: 'lautM' | 'lautS' | 'lautU', n: 0–10
+A.laut = function (was, n) {
+  A.einst[was] = Math.max(0, Math.min(10, Math.round(n))); if (was === 'lautM') A.einst.musik = A.einst.lautM > 0; else if (was === 'lautS' && A.einst.lautS > 0) A.einst.geraeusche = true; speichern();
+  if (ctx) { const t = jetzt(); [['musik', musikBus], ['sfx', sfxBus], ['umwelt', A.bus.umwelt]].forEach(([k, b]) => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(pegelVon(k), t + 0.12); }); pruefeSoll(); }
   knoepfe();
 };
 function knoepfe() {

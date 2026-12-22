@@ -84,7 +84,7 @@ V.regen = n => { if (ruhig()) return; const b = document.createElement('div'); b
 
 /* ---------- Klänge aus Code: noten = [[Hz, Beginn s, Dauer s, Lautstärke, Form]] ---------- */
 V.klang = noten => { try { const A = LX.Audio, c = A && A.ctx; if (!c || c.state !== 'running' || (A.einst && A.einst.geraeusche === false)) return; const t = c.currentTime + 0.01;
-  noten.forEach(([f, ab, d, v, form]) => { const o = c.createOscillator(), g = c.createGain(); o.type = form || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + ab); g.gain.exponentialRampToValueAtTime(v || 0.06, t + ab + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + ab + d); o.connect(g); g.connect(c.destination); o.start(t + ab); o.stop(t + ab + d + 0.02); }); } catch (e) {} };
+  noten.forEach(([f, ab, d, v, form]) => { const o = c.createOscillator(), g = c.createGain(); o.type = form || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + ab); g.gain.exponentialRampToValueAtTime(v || 0.06, t + ab + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + ab + d); o.connect(g); g.connect((A.bus && A.bus.sfx) || c.destination); o.start(t + ab); o.stop(t + ab + d + 0.02); }); } catch (e) {} };
 V.KL = { funkel: [[1568, 0, 0.12, 0.05], [2093, 0.07, 0.12, 0.05], [2637, 0.14, 0.12, 0.05], [3136, 0.21, 0.3, 0.05]], kiste: [[392, 0, 0.1, 0.06], [523, 0.1, 0.1, 0.06], [659, 0.2, 0.1, 0.06], [784, 0.3, 0.4, 0.07]],
   kette: [[2200, 0, 0.05, 0.035, 'square'], [1500, 0.04, 0.05, 0.03, 'square'], [880, 0.1, 0.22, 0.06]], feier: [[523, 0, 0.14, 0.06], [659, 0.13, 0.14, 0.06], [784, 0.26, 0.14, 0.06], [1047, 0.4, 0.5, 0.07], [784, 0.4, 0.5, 0.04]],
   ruhe: [[392, 0, 0.9, 0.04, 'sine'], [494, 0.3, 0.9, 0.04, 'sine'], [587, 0.6, 1.2, 0.04, 'sine']] };

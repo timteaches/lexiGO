@@ -18,10 +18,10 @@
 @media (prefers-reduced-motion:reduce){.w48 .w48-regen,.w48 .w48-nebel{animation:none}}
 
 /* ---------- Kopfzeile: Heute ---------- */
-#heuteBtn .h48-badge{background:var(--sun,#ffc93c);color:#1b1c20}
+#heuteBtn .h48-badge{background:var(--sun,#ffc93c);color:#112327}
 
 /* ---------- Kampf: Etiketten ---------- */
-.wild.b48-mdt{background:#ffc93c;color:#1b1c20}
+.wild.b48-mdt{background:#ffc93c;color:#112327}
 .wild.b48-gast{background:#6a8ad8;color:#fff}
 
 /* ---------- Fenster „Heute“ ---------- */
@@ -31,7 +31,7 @@
 .h48-wetter{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:6px 12px;background:#e8f2ef;border:2px solid var(--ink,#17393f)}
 .h48-wetter i{grid-row:span 2;font-style:normal;font-size:26px;line-height:1}
 .h48-wetter span{font-weight:700}
-.h48-wetter small{color:#5a6a70}
+.h48-wetter small{color:#466f78}
 .h48-wetter.z-nacht{background:#2b2f5a;color:#fff7e8}.h48-wetter.z-nacht small{color:#c8c8f0}
 .h48-wetter.w-regen{background:#d9e4f0}.h48-wetter.w-nebel{background:#eef0f2}
 .h48-reihe{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start}
@@ -40,20 +40,20 @@
 @keyframes h48-hop{50%{transform:translateY(-3px)}}
 .h48-mdt small{display:block;color:#a8452a;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .h48-mdt b{display:block;font-size:20px;margin:2px 0}
-.h48-mdt span{display:block;font-size:13px;color:#4a4a55}
+.h48-mdt span{display:block;font-size:13px;color:#2d5f69}
 .h48-mdt .h48-orte{margin-top:4px;color:#1f8a86}
 .h48-ziele h3{margin:0 0 6px;font-size:18px}
 .h48-ziele ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .h48-ziele li{display:grid;grid-template-columns:24px 1fr auto;column-gap:8px;row-gap:4px;align-items:center}
 .h48-ziele li .z46-bar{grid-column:2 / 4}
-.h48-ziele li b{font-size:14px;color:#4a4a55}
+.h48-ziele li b{font-size:14px;color:#2d5f69}
 .h48-haken{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid var(--ink,#17393f);background:#fff;font-style:normal;font-weight:700;color:#fff;grid-row:span 2}
 .h48-ziele li.fertig .h48-haken{background:#3f8f3c}
 .h48-ziele li.fertig span{color:#3f8f3c}
 .h48-kiste{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;font:inherit;font-weight:700;text-align:left;cursor:pointer;color:#5a4030;background:#efe2c6;border:2px dashed #a8673a}
 .h48-kiste i{flex:none;width:34px;height:28px;background:linear-gradient(#a8673a 0 40%,#6e4022 40% 46%,#a8673a 46%);border:2px solid #4a2c18;position:relative}
 .h48-kiste i::after{content:'';position:absolute;left:12px;top:8px;width:6px;height:6px;background:#ffc93c;border:1px solid #6e4022}
-.h48-kiste.bereit{color:#1b1c20;background:#ffe28a;border:2px solid #1b1c20;animation:h48-wackel 1.2s steps(2) infinite}
+.h48-kiste.bereit{color:#112327;background:#ffe28a;border:2px solid #112327;animation:h48-wackel 1.2s steps(2) infinite}
 .h48-kiste.bereit i::after{background:#fff3b0}
 .h48-kiste.auf{opacity:.75;cursor:default}
 .h48-kiste:disabled:not(.auf){cursor:default}
@@ -85,13 +85,13 @@
 .p48-wahl{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
 .p48-wahl label{display:flex;flex-direction:column;gap:3px;flex:1 1 160px;font-size:13px;font-weight:700}
 .p48-wahl select{font:inherit;font-size:16px;padding:6px;border:2px solid #141230;background:#fff;color:#141230;border-radius:0}
-.p48-hinweis{margin:10px 0 0;font-size:13px;color:#5a5a65}
+.p48-hinweis{margin:10px 0 0;font-size:13px;color:#426971}
 .p48-orden{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .p48-orden li{display:flex;gap:10px;align-items:center;padding:6px 8px;background:#fff7e8;border:2px solid #e2d6bc}
 .p48-orden li b{display:block}
-.p48-orden li span{display:block;font-size:13px;color:#4a4a55}
+.p48-orden li span{display:block;font-size:13px;color:#2d5f69}
 .p48-orden li small{display:block;font-size:12px;color:#a8452a}
-.p48-orden li.zu{background:#f2efe8}.p48-orden li.zu b{color:#7a7a85}
+.p48-orden li.zu{background:#f2efe8}.p48-orden li.zu b{color:#598d97}
 
 /* ---------- Kampf-Rückblick ---------- */
 .k48 header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -100,12 +100,12 @@
 .k48-liste li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:#fff7e8;border:2px solid #e2d6bc}
 .k48-liste b{display:block;font-size:22px;color:#a8452a}
 .k48-liste span{display:block}
-.k48-liste small{display:block;margin-top:3px;font-size:13px;color:#4a4a55}
+.k48-liste small{display:block;margin-top:3px;font-size:13px;color:#2d5f69}
 .k48-say,.z48-play{flex:none;width:36px;height:36px;font:inherit;font-weight:700;cursor:pointer;background:#1f8a86;color:#fff;border:2px solid #17393f}
 
 /* ---------- Zeugen ---------- */
 .z48 header small{display:block;color:#a8452a;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-.z48-laut{margin:6px 0;font-style:italic;color:#5a5a65}
+.z48-laut{margin:6px 0;font-style:italic;color:#426971}
 .z48-satz{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#fff7e0;border:2px solid #17393f}
 .z48-satz b{font-size:20px;line-height:1.3}
 .z48-frage{margin:12px 0 6px;font-weight:700}

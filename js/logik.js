@@ -571,9 +571,11 @@ const UI = LX.UI = {
     T.tk = tokens(LX.Text.fmt(text)); T.len = T.tk.reduce((a, t) => a + t.t.length, 0); T.n = 0;
     T.neu = T.tk.filter(t => t.word && !LX.Sammlung.has(t.word)).map(t => t.word).filter((v, i, a) => a.indexOf(v) === i);
     e.dlgMore.hidden = true; clearInterval(this.typer);
-    this.typer = setInterval(() => { T.n += 1; this.renderLine(); if (T.n >= T.len) this.finishLine(); }, 24);
+    const ms = LX.V60 ? LX.V60.textMs() : 24;   // 6.0: Text-Tempo aus den Optionen, Stimmen-Piepser
+    if (ms) this.typer = setInterval(() => { T.n += 1; this.renderLine(); if (LX.Klang60 && !z.geste && T.n % 3 === 1) LX.Klang60.piep(z.look || z.name); if (T.n >= T.len) this.finishLine(); }, ms); else T.n = T.len;
     this.renderLine();
     if (T.opts.onLine) T.opts.onLine(z);
+    if (!ms && this.talk === T) this.finishLine();
   },
   renderLine() { const T = this.talk; if (T) this.el.dlgText.innerHTML = renderTokens(T.tk, T.n, T.neu); },
   finishLine() {
