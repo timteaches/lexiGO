@@ -192,7 +192,8 @@ body.angelt60 .hbar,body.angelt60 #touch,body.angelt60 #qTrack,body.angelt60 .hi
 /* ---------- Zimmer einrichten ---------- */
 body.z50-edit .hud{display:none!important}
 .zr60{position:fixed;inset:0;z-index:20;pointer-events:none}.zr60 button{font-family:var(--font);cursor:pointer}
-.zr60-oben{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:stretch;pointer-events:auto;max-width:calc(100vw - 16px)}
+.zr60-oben{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;width:max-content;transform:translateX(-50%);display:flex;gap:10px;align-items:stretch;pointer-events:auto;max-width:calc(100vw - 16px)}
+.zr60-oben .zr60-w{flex:none}
 .zr60-oben>div{background:#17393f;color:#fff6e0;box-shadow:inset 0 0 0 2px #3f7f84,0 4px 0 rgba(9,24,28,.4);padding:7px 13px;display:flex;align-items:center;gap:10px}
 .zr60-st{flex-wrap:wrap;max-width:330px}.zr60-b{flex:1;min-width:90px;height:9px;background:#0a2024}.zr60-b i{display:block;height:100%;background:#ffc93c}.zr60-st small{font-size:14px;color:#bfe0da;white-space:nowrap}
 .zr60-wu p{margin:0}.zr60-wu b{display:block;font-size:19px;line-height:1.05;color:#ffd95a}.zr60-wu small{font-size:13px;color:#bfe0da}.zr60-wu.ok{box-shadow:inset 0 0 0 2px #ffc93c!important}.zr60-mo canvas{display:block;height:40px;image-rendering:pixelated}
@@ -232,3 +233,4 @@ html.v60 .toast .es{color:#a8321e}
 /* Karte im Handy-Querformat: Karte links, Ort rechts */
 @media (max-height:560px) and (min-width:600px){.kt60{width:auto;display:flex;gap:14px;align-items:stretch}.kt60-b{width:calc((100dvh - 128px)*1.6);max-width:calc(100vw - 280px);flex:none}.kt60-i{flex-direction:column;align-items:stretch;justify-content:center;width:170px;margin:0;gap:10px}.kt60-i>div{flex:none}.kt60-i .btn{padding:4px 8px}.kt60-ov .v46-kn{width:auto;align-self:center;min-width:220px}
 .kt60-o{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:14px}.kt60-o::before{left:10px;top:10px;width:12px;height:12px;box-shadow:0 0 0 2px #fff6e0,0 0 0 4px #17393f}.kt60-o.zu{line-height:32px}.kt60-o canvas{width:24px;height:24px;top:-22px}}
+@media (max-height:479px) and (min-width:641px){.zr60-oben{flex-direction:column;left:max(8px,env(safe-area-inset-left));transform:none;gap:6px;width:200px;max-width:200px}.zr60-oben>div{padding:5px 9px;gap:6px}.zr60-oben .zr60-w{padding:0;gap:0;align-self:flex-start;order:-1}}
