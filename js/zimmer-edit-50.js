@@ -172,7 +172,7 @@ const E = Z.Edit = {
     const zurueck = () => { if (!this.an) return; this.gfx.setVisible(true); this.rahmen.setVisible(true); if (sc.player) sc.player.setAlpha(0.3); (sc.z50.gast || []).forEach(g => g.s.setAlpha(0.45)); if (leiste) leiste.style.visibility = ''; this.sel = alt; this.rahmenNeu(); };
     sc.game.renderer.snapshotArea(x, y, Math.min(w, cvs.width - x), Math.min(h, cvs.height - y), img => {
       zurueck(); const W = Z.wertung(), c = document.createElement('canvas'); c.width = img.width; c.height = img.height + 34; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#1b1c20'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
-      g.fillStyle = '#ffc93c'; g.font = '700 18px Tiny5, monospace'; g.fillText('Mi cuarto · ' + ((LX.State && LX.State.name) || '') + ' · ' + '★'.repeat(W.sterne) + '☆'.repeat(5 - W.sterne), 10, img.height + 23);
+      g.fillStyle = '#ffc93c'; g.font = '700 18px "Jersey 15", monospace'; g.fillText('Mi cuarto · ' + ((LX.State && LX.State.name) || '') + ' · ' + '★'.repeat(W.sterne) + '☆'.repeat(5 - W.sterne), 10, img.height + 23);
       const url = c.toDataURL('image/png'); V50.klang('kauf');
       V50.fenster({ name: 'Foto', klasse: 'v50-ov z50-fen', html: `<div class="z50-fi"><header class="z50-fk"><h2>Foto <small lang="es">la foto</small></h2><button class="bk-x" data-v46="zu" aria-label="Schließen"></button></header><img class="z50-fotobild" src="${url}" alt="Foto von deinem Zimmer"><p class="v50-klein">Speichere das Foto und zeig dein Zimmer deinen Freunden!</p></div>`,
         knoepfe: [['teilen', 'Foto speichern / teilen', true], ['zu', 'Schließen']],

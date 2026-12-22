@@ -1,7 +1,7 @@
 /* =====================================================================
    lexiGÓ 2.0.1 – Monsterbuch (Skizze 07.12.): dunkler Rahmen wie ein Sammelalbum, Bühne links, Seite rechts.
    Farben je Monster über --acc (Signalfarbe), --acc-l/-d/-dd (hell/dunkel), gesetzt in js/sammlung.js.
-   Ecken abgeschrägt (Pixelstil, keine Rundungen), Schrift Tiny5 (seit 2.4), Tippziele ≥ 44 px.
+   Ecken abgeschrägt (Pixelstil, keine Rundungen), Schrift Jersey 15 (seit 6.1), Tippziele ≥ 44 px.
    ===================================================================== */
 .bk-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(37,38,42,.72)}
 .bk{--fr:#1a363c;--ln:#49747d;--soft:#c4c5c8;--b1:#e0614a;--b2:#f29b38;--b3:#e8c53a;--b4:#6cbf5a;--b5:#2aa39a;

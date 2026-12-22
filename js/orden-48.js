@@ -87,24 +87,24 @@ function karteZeichnen(c) {
   // Figur und Name
   const pc = document.createElement('canvas'); pc.width = 16; pc.height = 16; V48.sicher('Porträt', () => LX.Art.portrait(pc, LX.State.figur));
   R(14, 14, 44, 44, '#141230'); R(16, 16, 40, 40, '#d9e6f5'); g.drawImage(pc, 16, 16, 40, 40);
-  g.fillStyle = '#fff7e8'; g.font = '16px Tiny5, monospace'; g.textBaseline = 'top';
+  g.fillStyle = '#fff7e8'; g.font = '16px "Jersey 15", monospace'; g.textBaseline = 'top';
   const txt = (t, x, y, f, col, sh) => { g.font = f; if (sh !== false) { g.fillStyle = 'rgba(10,8,30,.7)'; g.fillText(t, x + 1, y + 1); } g.fillStyle = col || '#fff7e8'; g.fillText(t, x, y); };
-  txt(LX.State.name || 'Pedro', 66, 16, '16px Tiny5, monospace');
-  txt(O.titel(), 66, 36, '10px Tiny5, monospace', '#ffc93c');
+  txt(LX.State.name || 'Pedro', 66, 16, '16px "Jersey 15", monospace');
+  txt(O.titel(), 66, 36, '10px "Jersey 15", monospace', '#ffc93c');
   let lv = 1; V48.sicher('Level', () => { lv = LX.Spieler.level(); });
-  txt('Lv ' + lv + (lieb ? '  ·  ' + LS().monster(lieb.art).name : ''), 66, 48, '8px Tiny5, monospace', '#e8e0f0');
+  txt('Lv ' + lv + (lieb ? '  ·  ' + LS().monster(lieb.art).name : ''), 66, 48, '8px "Jersey 15", monospace', '#e8e0f0');
   // Zahlen
   const zahlen = [[gekannt(), 'Wörter'], [arten().length, 'Monster'], [netze(), 'Netze'], [shinys(), 'Shinys']];
-  zahlen.forEach(([n, k], i) => { const x = 14 + i * 46, y = 70; R(x, y, 42, 34, 'rgba(10,8,30,.45)'); R(x, y, 42, 1, 'rgba(255,255,255,.35)'); txt(String(n), x + 4, y + 5, '14px Tiny5, monospace'); txt(k, x + 4, y + 22, '8px Tiny5, monospace', '#d8d0e8', false); });
+  zahlen.forEach(([n, k], i) => { const x = 14 + i * 46, y = 70; R(x, y, 42, 34, 'rgba(10,8,30,.45)'); R(x, y, 42, 1, 'rgba(255,255,255,.35)'); txt(String(n), x + 4, y + 5, '14px "Jersey 15", monospace'); txt(k, x + 4, y + 22, '8px "Jersey 15", monospace', '#d8d0e8', false); });
   // Orden
   const ol = O.liste().filter(o => o.am).slice(-10);
-  txt('Orden ' + O.anzahl() + '/' + ORDEN.length, 14, 114, '8px Tiny5, monospace', '#fff7e8');
+  txt('Orden ' + O.anzahl() + '/' + ORDEN.length, 14, 114, '8px "Jersey 15", monospace', '#fff7e8');
   ol.forEach((o, i) => { const x = 14 + i * 18, y = 126, [a, b, c2] = o.f; R(x + 4, y, 6, 4, b); R(x + 3, y + 4, 8, 8, '#141230'); R(x + 4, y + 5, 6, 6, a); R(x + 5, y + 6, 2, 2, c2); R(x + 6, y + 4, 2, 1, c2); });
-  if (!ol.length) txt('Noch keine – sie kommen beim Spielen.', 14, 128, '8px Tiny5, monospace', '#d8d0e8', false);
+  if (!ol.length) txt('Noch keine – sie kommen beim Spielen.', 14, 128, '8px "Jersey 15", monospace', '#d8d0e8', false);
   // Fuß
   R(0, KH - 22, KW, 19, 'rgba(10,8,30,.55)');
-  txt('lexiGÓ', 12, KH - 18, '10px Tiny5, monospace', '#ffc93c');
-  const dt = new Date(); txt(dt.getDate() + '.' + (dt.getMonth() + 1) + '.' + dt.getFullYear(), KW - 70, KH - 17, '8px Tiny5, monospace', '#d8d0e8', false);
+  txt('lexiGÓ', 12, KH - 18, '10px "Jersey 15", monospace', '#ffc93c');
+  const dt = new Date(); txt(dt.getDate() + '.' + (dt.getMonth() + 1) + '.' + dt.getFullYear(), KW - 70, KH - 17, '8px "Jersey 15", monospace', '#d8d0e8', false);
 }
 
 const P = LX.Profil48 = {
@@ -126,7 +126,7 @@ const P = LX.Profil48 = {
     }
     const kn = this.tab === 'karte' ? [['sichern', 'Als Bild sichern'], ['zu', 'Schließen', true]] : [['zu', 'Schließen', true]];
     const html = `<div class="panel px p48">${reiter}${body}</div>`;
-    const male = ov => { const c = ov.querySelector('.p48-karte'); if (!c) return; const los = () => V48.sicher('Karte', () => karteZeichnen(c)); if (document.fonts && document.fonts.load) document.fonts.load('16px Tiny5').then(los, los); else los(); };
+    const male = ov => { const c = ov.querySelector('.p48-karte'); if (!c) return; const los = () => V48.sicher('Karte', () => karteZeichnen(c)); if (document.fonts && document.fonts.load) document.fonts.load('16px "Jersey 15"').then(los, los); else los(); };
     const auf = ov => { male(ov); ov.querySelectorAll('select[data-p48]').forEach(s => s.addEventListener('change', () => { const k = s.dataset.p48; if (k === 'titel') v.titel = s.value || null; else v.karte[k] = s.value || null; V48.speichern(); male(ov); })); };
     if (V.offen && this.istOffen) { V.male({ html, knoepfe: kn }); auf(V.el()); return; }
     this.istOffen = true;

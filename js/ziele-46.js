@@ -134,7 +134,7 @@ Z.urkundeBild = function (m, name) {
   const nx = Math.floor((W - 60) / k), ny = Math.floor((H - 60) / k), x0 = Math.round((W - nx * k) / 2), y0 = Math.round((H - ny * k) / 2);
   for (let i = 0; i < nx; i++) { kachel(x0 + i * k, y0, i); kachel(x0 + i * k, y0 + (ny - 1) * k, i); } for (let j = 1; j < ny - 1; j++) { kachel(x0, y0 + j * k, j); kachel(x0 + (nx - 1) * k, y0 + j * k, j); }
   g.strokeStyle = '#c98a12'; g.lineWidth = 4; g.strokeRect(x0 + k + 16, y0 + k + 16, (nx - 2) * k - 32, (ny - 2) * k - 32);
-  const mitte = (t, y, font, f) => { g.font = font; g.fillStyle = f; g.textAlign = 'center'; g.fillText(t, W / 2, y); }, F = "'Tiny5',monospace", S = "'Caveat',cursive";
+  const mitte = (t, y, font, f) => { g.font = font; g.fillStyle = f; g.textAlign = 'center'; g.fillText(t, W / 2, y); }, F = "'Jersey 15',monospace", S = "'Caveat',cursive";
   mitte('lexiGÓ', 178, '64px ' + F, '#1f8a86'); mitte('URKUNDE', 300, '118px ' + F, '#d4603a'); mitte('DIPLOMA', 352, '40px ' + F, '#c98a12');
   let gr = 120; g.font = '700 ' + gr + 'px ' + S; while (g.measureText(name).width > W - 420 && gr > 50) { gr -= 6; g.font = '700 ' + gr + 'px ' + S; } mitte(name, 510, '700 ' + gr + 'px ' + S, '#17393f'); r(W / 2 - 430, 540, 860, 3, '#c98a12');
   mitte('kennt jetzt', 606, '40px ' + F, '#17393f'); mitte(String(m), 780, '190px ' + F, '#17393f'); mitte('spanische Wörter', 846, '48px ' + F, '#17393f'); mitte('¡Enhorabuena!', 950, '700 84px ' + S, '#c0281e');

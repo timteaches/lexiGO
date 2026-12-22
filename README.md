@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 6.0.1 „Nächstes Level“
+# lexiGÓ – Welt 1 · Version 6.1 „Nächstes Level“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,10 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 6.1
+
+- **Neue Schrift:** Jersey 15 statt Tiny5, im ganzen Spiel (`css/schrift.css`, `fonts/OFL-Jersey15.txt`). Die Schrift ist auf 122 % vergrößert, damit die Größen gleich wirken.
 
 ## Neu in 6.0.1
 
@@ -70,7 +74,7 @@ Kern `js/v50-kern.js`, Aussehen `css/v50.css`. Spielstand bleibt Schema 5, neu i
 | `daten/` | Lernstoff, Dialoge, Aufträge, Lernlogik (JSON) |
 | `grafik/monster/` | Monster-Sprites |
 | `audio/` | Musik und Klänge |
-| `fonts/` | Tiny5 und Caveat (SIL OFL) |
+| `fonts/` | Jersey 15 und Caveat (SIL OFL) |
 | `werkzeuge/` | Python-Hilfsskripte (werden vom Spiel nicht geladen): `monster_44.py` schneidet Monster-Bögen zu Sprites |
 
 ## Neu in 4.7 („Monsterstall“)

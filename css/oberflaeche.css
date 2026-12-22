@@ -1,6 +1,6 @@
 /* =====================================================================
    lexiGÓ 2.0.2 – Kopfzeile (Knöpfe oben rechts), „Meine Wörter“ und Dojo im Stil des Monsterbuchs.
-   Pixelstil: keine Rundungen, abgeschrägte Ecken, Schrift Tiny5 (seit 2.4), Tippziele ≥ 44 px.
+   Pixelstil: keine Rundungen, abgeschrägte Ecken, Schrift Jersey 15 (seit 6.1), Tippziele ≥ 44 px.
    ===================================================================== */
 .hbar,.wb,.dj2{--fr:#1a363c;--ln:#49747d;--soft:#c4c5c8;--b1:#e0614a;--b2:#f29b38;--b3:#e8c53a;--b4:#6cbf5a;--b5:#2aa39a}
 .wb .b1,.dj2 .b1{--bc:var(--b1)}.wb .b2,.dj2 .b2{--bc:var(--b2)}.wb .b3,.dj2 .b3{--bc:var(--b3)}.wb .b4,.dj2 .b4{--bc:var(--b4)}.wb .b5,.dj2 .b5{--bc:var(--b5)}

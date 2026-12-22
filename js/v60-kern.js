@@ -16,7 +16,7 @@ const V = LX.V46, V50 = LX.V50; if (!V || !V50 || !LX.Spielstand) return;
 const SP = () => LX.Spielstand, H = (location.hash || '') + ' ' + (location.search || '');
 const STD = { text: 'mittel', piep: true, szene: 'voll', wackeln: true, rennen: true, tippen: true, rahmen: 'clasico', gross: false };
 const V60 = LX.V60 = {
-  version: '6.0.1',
+  version: '6.1',
   aus(n) { return /aus-60\b/.test(H) || /[?&]aus=[^&#]*\b60\b/.test(H) || (n ? new RegExp('aus-' + n + '\\b').test(H) || new RegExp('[?&]aus=[^&#]*\\b' + n + '\\b').test(H) : false); },
   an(n) { return !this.aus(n); },
   sicher(was, f, ers) { try { return f(); } catch (e) { console.warn('6.0 ·', was, e); try { if (window.lxFehler) window.lxFehler('6.0 · ' + was + ': ' + (e && e.message), 'v60'); } catch (x) {} return ers; } },
