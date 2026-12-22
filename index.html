@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!--
   lexiGÓ – Welt 1 · Version 6.0 „Nächstes Level“ (Basis 5.0.1)
+  NEU IN 6.0.1: Joystick nur auf Touch-Geräten, automatischer Wechsel, Option „Joystick“ (js/eingabe-601.js, #aus-eingabe601).
   NEU IN 6.0 (Kern js/v60-kern.js, Aussehen css/v60.css, Schalter #aus-60 und einzeln #aus-menue60 #aus-optionen60 #aus-karte60 #aus-klang60
     #aus-iris60 #aus-schild60 #aus-tippen60 #aus-kampf60 #aus-angeln60 #aus-zimmer60 #aus-geheim60 #aus-grafik60): Startmenü und Optionen im
     Handheld-Stil mit Fensterrahmen, Karte zum Reisen, Wortkraft-Spezialattacke und Schützen, Angeln direkt im Teich mit Angler Paco,
@@ -250,39 +251,39 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>lexiGÓ – Welt 1 · 6.0</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=6.0">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6.0">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=6.0.1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6.0.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="lexiGÓ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#3e3a6e">
 <meta name="claude:search" content="Ein Pixel-Rollenspiel zum Spanischlernen: Man läuft mit Pedro oder Sofía durch ein spanisches Dorf, sammelt Wörter und kämpft mit Wort-Monstern, indem man Vokabeln zuordnet, selbst schreibt und Sätze baut. Mit Zugfahrt aufs Land, Bauernhof voller Tiere, Postkarten und einer Familiengeschichte. Retro-Grafik im Stil klassischer Monster-Sammelspiele mit Monsterbuch, Dojo, Notizbuch, Bossen und Evolution.">
-<link rel="stylesheet" href="css/schrift.css?v=6.0">
-<link rel="stylesheet" href="css/stil.css?v=6.0">
-<link rel="stylesheet" href="css/monsterbuch.css?v=6.0">
-<link rel="stylesheet" href="css/oberflaeche.css?v=6.0">
-<link rel="stylesheet" href="css/kampf.css?v=6.0">
-<link rel="stylesheet" href="css/kampf-hud.css?v=6.0">
-<link rel="stylesheet" href="css/evolution.css?v=6.0">
-<link rel="stylesheet" href="css/team.css?v=6.0">
-<link rel="stylesheet" href="css/fragetypen.css?v=6.0">
-<link rel="stylesheet" href="css/ton.css?v=6.0">
-<link rel="stylesheet" href="css/items.css?v=6.0">
-<link rel="stylesheet" href="css/v30.css?v=6.0">
-<link rel="stylesheet" href="css/v31.css?v=6.0">
-<link rel="stylesheet" href="css/v32.css?v=6.0">
-<link rel="stylesheet" href="css/v40.css?v=6.0">
-<link rel="stylesheet" href="css/titel-43.css?v=6.0">
-<link rel="stylesheet" href="css/v45.css?v=6.0">
-<link rel="stylesheet" href="css/v46.css?v=6.0">
-<link rel="stylesheet" href="css/v47.css?v=6.0">
-<link rel="stylesheet" href="css/titel-48.css?v=6.0">
-<link rel="stylesheet" href="css/v48.css?v=6.0">
-<link rel="stylesheet" href="css/v49.css?v=6.0">
-<link rel="stylesheet" href="css/v491.css?v=6.0">
-<link rel="stylesheet" href="css/v492.css?v=6.0">
-<link rel="stylesheet" href="css/v50.css?v=6.0">
-<link rel="stylesheet" href="css/v60.css?v=6.0">
+<link rel="stylesheet" href="css/schrift.css?v=6.0.1">
+<link rel="stylesheet" href="css/stil.css?v=6.0.1">
+<link rel="stylesheet" href="css/monsterbuch.css?v=6.0.1">
+<link rel="stylesheet" href="css/oberflaeche.css?v=6.0.1">
+<link rel="stylesheet" href="css/kampf.css?v=6.0.1">
+<link rel="stylesheet" href="css/kampf-hud.css?v=6.0.1">
+<link rel="stylesheet" href="css/evolution.css?v=6.0.1">
+<link rel="stylesheet" href="css/team.css?v=6.0.1">
+<link rel="stylesheet" href="css/fragetypen.css?v=6.0.1">
+<link rel="stylesheet" href="css/ton.css?v=6.0.1">
+<link rel="stylesheet" href="css/items.css?v=6.0.1">
+<link rel="stylesheet" href="css/v30.css?v=6.0.1">
+<link rel="stylesheet" href="css/v31.css?v=6.0.1">
+<link rel="stylesheet" href="css/v32.css?v=6.0.1">
+<link rel="stylesheet" href="css/v40.css?v=6.0.1">
+<link rel="stylesheet" href="css/titel-43.css?v=6.0.1">
+<link rel="stylesheet" href="css/v45.css?v=6.0.1">
+<link rel="stylesheet" href="css/v46.css?v=6.0.1">
+<link rel="stylesheet" href="css/v47.css?v=6.0.1">
+<link rel="stylesheet" href="css/titel-48.css?v=6.0.1">
+<link rel="stylesheet" href="css/v48.css?v=6.0.1">
+<link rel="stylesheet" href="css/v49.css?v=6.0.1">
+<link rel="stylesheet" href="css/v491.css?v=6.0.1">
+<link rel="stylesheet" href="css/v492.css?v=6.0.1">
+<link rel="stylesheet" href="css/v50.css?v=6.0.1">
+<link rel="stylesheet" href="css/v60.css?v=6.0.1">
 </head>
 <body>
 <div id="game"></div>
@@ -486,7 +487,7 @@
       <div>Im Kampf: <span class="kb">1</span>–<span class="kb">4</span> Antwort wählen (Zuordnung: erst links, dann rechts), <span class="kb">Enter</span> prüfen</div>
       <div>Touch: Joystick laufen, E-Knopf sprechen, Personen antippen</div>
     </div>
-    <p class="small">Esc schließt das Menü · lexiGÓ Version 6.0</p>
+    <p class="small">Esc schließt das Menü · lexiGÓ Version 6.0.1</p>
   </div>
 </div>
 
@@ -527,7 +528,7 @@
   </div>
   <p class="err" id="engineErr" hidden>Die Spiel-Engine konnte nicht geladen werden. Bitte prüfe die Internetverbindung und lade die Seite neu.</p>
   <p class="err" id="dataErr" hidden>Die Spieldaten konnten nicht geladen werden. Bitte öffne das Spiel über seinen Link (nicht als einzelne Datei) und lade die Seite neu.</p>
-  <p class="ver">Version 6.0 · Welt 1 · Mi familia</p>
+  <p class="ver">Version 6.0.1 · Welt 1 · Mi familia</p>
 </section>
 
 <div id="touch" hidden>
@@ -535,156 +536,157 @@
   <button class="abtn" id="abtn" aria-label="Interagieren">E</button>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="js/titel-43.js?v=6.0"></script>
-<script src="js/titel-48.js?v=6.0"></script>
+<script src="js/titel-43.js?v=6.0.1"></script>
+<script src="js/titel-48.js?v=6.0.1"></script>
 
 <script src="js/darstellung.js"></script>
 <script src="js/u2.js"></script>
-<script src="js/u3.js?v=6.0"></script>
+<script src="js/u3.js?v=6.0.1"></script>
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', 'laeuft');</script>
 <script src="js/lib/phaser-3.80.1.min.js"></script>
 <script>window.LX && LX.StartLog && LX.StartLog.schritt('engine', 'Engine', window.Phaser ? 'ok' : 'fehler'); window.LX && LX.StartLog && LX.StartLog.schritt('skripte', 'Skripte', 'laeuft');</script>
-<script src="js/gebiete.js?v=6.0"></script>
-<script src="js/gebiete-u2.js?v=6.0"></script>
-<script src="js/gebiete-u3.js?v=6.0"></script>
+<script src="js/gebiete.js?v=6.0.1"></script>
+<script src="js/gebiete-u2.js?v=6.0.1"></script>
+<script src="js/gebiete-u3.js?v=6.0.1"></script>
 <script src="js/grafik-welt.js"></script>
 <script src="js/grafik-monster.js"></script>
 <script src="js/grafik-leben.js"></script>
 <script src="js/grafik-mons.js"></script>
 <script src="js/grafik-arzt.js"></script>
-<script src="js/grafik-outfit.js?v=6.0"></script>
-<script src="js/grafik-helden.js?v=6.0"></script>
-<script src="js/grafik-figuren.js?v=6.0"></script>
-<script src="js/grafik-items.js?v=6.0"></script>
+<script src="js/grafik-outfit.js?v=6.0.1"></script>
+<script src="js/grafik-helden.js?v=6.0.1"></script>
+<script src="js/grafik-figuren.js?v=6.0.1"></script>
+<script src="js/grafik-items.js?v=6.0.1"></script>
 <script src="js/grafik-anim.js"></script>
 <script src="js/grafik-kampf.js"></script>
-<script src="js/kampf-layout.js?v=6.0"></script>
-<script src="js/kampf-anim.js?v=6.0"></script>
-<script src="js/fx-kern.js?v=6.0"></script>
-<script src="js/fx-muster.js?v=6.0"></script>
-<script src="js/fx-muster2.js?v=6.0"></script>
-<script src="js/fx-muster3.js?v=6.0"></script>
-<script src="js/attacken.js?v=6.0"></script>
-<script src="js/attacken-1.js?v=6.0"></script>
-<script src="js/attacken-2.js?v=6.0"></script>
-<script src="js/attacken-3.js?v=6.0"></script>
-<script src="js/attacken-4.js?v=6.0"></script>
-<script src="js/attacken-5.js?v=6.0"></script>
-<script src="js/attacken-6.js?v=6.0"></script>
-<script src="js/arena-bild.js?v=6.0"></script>
-<script src="js/arena.js?v=6.0"></script>
-<script src="js/kampf-effekte.js?v=6.0"></script>
-<script src="js/legende-45.js?v=6.0"></script>
+<script src="js/kampf-layout.js?v=6.0.1"></script>
+<script src="js/kampf-anim.js?v=6.0.1"></script>
+<script src="js/fx-kern.js?v=6.0.1"></script>
+<script src="js/fx-muster.js?v=6.0.1"></script>
+<script src="js/fx-muster2.js?v=6.0.1"></script>
+<script src="js/fx-muster3.js?v=6.0.1"></script>
+<script src="js/attacken.js?v=6.0.1"></script>
+<script src="js/attacken-1.js?v=6.0.1"></script>
+<script src="js/attacken-2.js?v=6.0.1"></script>
+<script src="js/attacken-3.js?v=6.0.1"></script>
+<script src="js/attacken-4.js?v=6.0.1"></script>
+<script src="js/attacken-5.js?v=6.0.1"></script>
+<script src="js/attacken-6.js?v=6.0.1"></script>
+<script src="js/arena-bild.js?v=6.0.1"></script>
+<script src="js/arena.js?v=6.0.1"></script>
+<script src="js/kampf-effekte.js?v=6.0.1"></script>
+<script src="js/legende-45.js?v=6.0.1"></script>
 <script src="js/grafik-haus.js"></script>
 <script src="js/grafik-platzhalter.js"></script>
-<script src="js/grafik-29.js?v=6.0"></script>
-<script src="js/welt-29-raeume.js?v=6.0"></script>
-<script src="js/welt-29-draussen.js?v=6.0"></script>
-<script src="js/gras-29.js?v=6.0"></script>
-<script src="js/trainer-29.js?v=6.0"></script>
-<script src="js/grafik-stier-45.js?v=6.0"></script>
-<script src="js/grafik-u3.js?v=6.0"></script>
-<script src="js/bahnhof-41.js?v=6.0"></script>
-<script src="js/bahnhof-41b.js?v=6.0"></script>
-<script src="js/granja-41.js?v=6.0"></script>
-<script src="js/granja-41b.js?v=6.0"></script>
-<script src="js/granja-41c.js?v=6.0"></script>
-<script src="js/zugfilm-41.js?v=6.0"></script>
-<script src="js/zugfilm-41b.js?v=6.0"></script>
-<script src="js/logik.js?v=6.0"></script>
+<script src="js/grafik-29.js?v=6.0.1"></script>
+<script src="js/welt-29-raeume.js?v=6.0.1"></script>
+<script src="js/welt-29-draussen.js?v=6.0.1"></script>
+<script src="js/gras-29.js?v=6.0.1"></script>
+<script src="js/trainer-29.js?v=6.0.1"></script>
+<script src="js/grafik-stier-45.js?v=6.0.1"></script>
+<script src="js/grafik-u3.js?v=6.0.1"></script>
+<script src="js/bahnhof-41.js?v=6.0.1"></script>
+<script src="js/bahnhof-41b.js?v=6.0.1"></script>
+<script src="js/granja-41.js?v=6.0.1"></script>
+<script src="js/granja-41b.js?v=6.0.1"></script>
+<script src="js/granja-41c.js?v=6.0.1"></script>
+<script src="js/zugfilm-41.js?v=6.0.1"></script>
+<script src="js/zugfilm-41b.js?v=6.0.1"></script>
+<script src="js/logik.js?v=6.0.1"></script>
 <script src="js/lernen.js"></script>
-<script src="js/effekte.js?v=6.0"></script>
-<script src="js/evolution.js?v=6.0"></script>
-<script src="js/team.js?v=6.0"></script>
-<script src="js/teamkampf.js?v=6.0"></script>
-<script src="js/fragetypen.js?v=6.0"></script>
+<script src="js/effekte.js?v=6.0.1"></script>
+<script src="js/evolution.js?v=6.0.1"></script>
+<script src="js/team.js?v=6.0.1"></script>
+<script src="js/teamkampf.js?v=6.0.1"></script>
+<script src="js/fragetypen.js?v=6.0.1"></script>
 <script src="js/heilung.js"></script>
-<script src="js/inventar.js?v=6.0"></script>
+<script src="js/inventar.js?v=6.0.1"></script>
 <script src="js/quests.js"></script>
-<script src="js/sammlung.js?v=6.0"></script>
-<script src="js/woerterbuch.js?v=6.0"></script>
-<script src="js/szenen.js?v=6.0"></script>
-<script src="js/balance-291.js?v=6.0"></script>
-<script src="js/items-291.js?v=6.0"></script>
-<script src="js/audio.js?v=6.0"></script>
-<script src="js/v30-kern.js?v=6.0"></script>
-<script src="js/v30-schreiben.js?v=6.0"></script>
-<script src="js/v30-satz.js?v=6.0"></script>
-<script src="js/v30-notizbuch.js?v=6.0"></script>
-<script src="js/v30-dojo.js?v=6.0"></script>
-<script src="js/v30-boss.js?v=6.0"></script>
-<script src="js/effekte-31.js?v=6.0"></script>
-<script src="js/effekte-44.js?v=6.0"></script>
-<script src="js/effekte-45.js?v=6.0"></script>
-<script src="js/groesse-32.js?v=6.0"></script>
-<script src="js/erizir-47.js?v=6.0"></script>
-<script src="js/quests-32.js?v=6.0"></script>
-<script src="js/tiere-40.js?v=6.0"></script>
-<script src="js/postkarten-45.js?v=6.0"></script>
-<script src="js/tore-45.js?v=6.0"></script>
-<script src="js/story-40.js?v=6.0"></script>
-<script src="js/zug-40.js?v=6.0"></script>
-<script src="js/v46-kern.js?v=6.0"></script>
-<script src="js/shiny-46.js?v=6.0"></script>
-<script src="js/ziele-46.js?v=6.0"></script>
-<script src="js/album-46.js?v=6.0"></script>
-<script src="js/kampf-46.js?v=6.0"></script>
-<script src="js/postkarten-46.js?v=6.0"></script>
-<script src="js/schatz-46.js?v=6.0"></script>
-<script src="js/rhythmus-46.js?v=6.0"></script>
-<script src="js/stall-kern-47.js?v=6.0"></script>
-<script src="js/stall-grafik-47.js?v=6.0"></script>
-<script src="js/stall-raum-47.js?v=6.0"></script>
-<script src="js/stall-fuettern-47.js?v=6.0"></script>
-<script src="js/v48-kern.js?v=6.0"></script>
-<script src="js/begegnung-48.js?v=6.0"></script>
-<script src="js/welt-48.js?v=6.0"></script>
-<script src="js/heute-48.js?v=6.0"></script>
-<script src="js/orden-48.js?v=6.0"></script>
-<script src="js/kampf-48.js?v=6.0"></script>
-<script src="js/kurz-48.js?v=6.0"></script>
-<script src="js/u3-48.js?v=6.0"></script>
-<script src="js/v49-kern.js?v=6.0"></script>
-<script src="js/namen-49.js?v=6.0"></script>
-<script src="js/quest-49.js?v=6.0"></script>
-<script src="js/mercado-49.js?v=6.0"></script>
-<script src="js/stall-49.js?v=6.0"></script>
-<script src="js/shiny-491.js?v=6.0"></script>
-<script src="js/ansicht-492.js?v=6.0"></script>
-<script src="js/menue-492.js?v=6.0"></script>
+<script src="js/sammlung.js?v=6.0.1"></script>
+<script src="js/woerterbuch.js?v=6.0.1"></script>
+<script src="js/szenen.js?v=6.0.1"></script>
+<script src="js/balance-291.js?v=6.0.1"></script>
+<script src="js/items-291.js?v=6.0.1"></script>
+<script src="js/audio.js?v=6.0.1"></script>
+<script src="js/v30-kern.js?v=6.0.1"></script>
+<script src="js/v30-schreiben.js?v=6.0.1"></script>
+<script src="js/v30-satz.js?v=6.0.1"></script>
+<script src="js/v30-notizbuch.js?v=6.0.1"></script>
+<script src="js/v30-dojo.js?v=6.0.1"></script>
+<script src="js/v30-boss.js?v=6.0.1"></script>
+<script src="js/effekte-31.js?v=6.0.1"></script>
+<script src="js/effekte-44.js?v=6.0.1"></script>
+<script src="js/effekte-45.js?v=6.0.1"></script>
+<script src="js/groesse-32.js?v=6.0.1"></script>
+<script src="js/erizir-47.js?v=6.0.1"></script>
+<script src="js/quests-32.js?v=6.0.1"></script>
+<script src="js/tiere-40.js?v=6.0.1"></script>
+<script src="js/postkarten-45.js?v=6.0.1"></script>
+<script src="js/tore-45.js?v=6.0.1"></script>
+<script src="js/story-40.js?v=6.0.1"></script>
+<script src="js/zug-40.js?v=6.0.1"></script>
+<script src="js/v46-kern.js?v=6.0.1"></script>
+<script src="js/shiny-46.js?v=6.0.1"></script>
+<script src="js/ziele-46.js?v=6.0.1"></script>
+<script src="js/album-46.js?v=6.0.1"></script>
+<script src="js/kampf-46.js?v=6.0.1"></script>
+<script src="js/postkarten-46.js?v=6.0.1"></script>
+<script src="js/schatz-46.js?v=6.0.1"></script>
+<script src="js/rhythmus-46.js?v=6.0.1"></script>
+<script src="js/stall-kern-47.js?v=6.0.1"></script>
+<script src="js/stall-grafik-47.js?v=6.0.1"></script>
+<script src="js/stall-raum-47.js?v=6.0.1"></script>
+<script src="js/stall-fuettern-47.js?v=6.0.1"></script>
+<script src="js/v48-kern.js?v=6.0.1"></script>
+<script src="js/begegnung-48.js?v=6.0.1"></script>
+<script src="js/welt-48.js?v=6.0.1"></script>
+<script src="js/heute-48.js?v=6.0.1"></script>
+<script src="js/orden-48.js?v=6.0.1"></script>
+<script src="js/kampf-48.js?v=6.0.1"></script>
+<script src="js/kurz-48.js?v=6.0.1"></script>
+<script src="js/u3-48.js?v=6.0.1"></script>
+<script src="js/v49-kern.js?v=6.0.1"></script>
+<script src="js/namen-49.js?v=6.0.1"></script>
+<script src="js/quest-49.js?v=6.0.1"></script>
+<script src="js/mercado-49.js?v=6.0.1"></script>
+<script src="js/stall-49.js?v=6.0.1"></script>
+<script src="js/shiny-491.js?v=6.0.1"></script>
+<script src="js/ansicht-492.js?v=6.0.1"></script>
+<script src="js/menue-492.js?v=6.0.1"></script>
 <!-- 5.0 -->
-<script src="js/v50-kern.js?v=6.0"></script>
-<script src="js/licht-50.js?v=6.0"></script>
-<script src="js/zimmer-daten-50.js?v=6.0"></script>
-<script src="js/zimmer-grafik-50.js?v=6.0"></script>
-<script src="js/zimmer-50.js?v=6.0"></script>
-<script src="js/zimmer-edit-50.js?v=6.0"></script>
-<script src="js/zimmer-katalog-50.js?v=6.0"></script>
-<script src="js/zimmer-monster-50.js?v=6.0"></script>
-<script src="js/zimmer-besuch-50.js?v=6.0"></script>
-<script src="js/tutorial-50.js?v=6.0"></script>
-<script src="js/schwierigkeit-50.js?v=6.0"></script>
-<script src="js/angeln-50.js?v=6.0"></script>
-<script src="js/garten-50.js?v=6.0"></script>
-<script src="js/leben-50.js?v=6.0"></script>
-<script src="js/heute-50.js?v=6.0"></script>
-<script src="js/dach-501.js?v=6.0"></script>
+<script src="js/v50-kern.js?v=6.0.1"></script>
+<script src="js/licht-50.js?v=6.0.1"></script>
+<script src="js/zimmer-daten-50.js?v=6.0.1"></script>
+<script src="js/zimmer-grafik-50.js?v=6.0.1"></script>
+<script src="js/zimmer-50.js?v=6.0.1"></script>
+<script src="js/zimmer-edit-50.js?v=6.0.1"></script>
+<script src="js/zimmer-katalog-50.js?v=6.0.1"></script>
+<script src="js/zimmer-monster-50.js?v=6.0.1"></script>
+<script src="js/zimmer-besuch-50.js?v=6.0.1"></script>
+<script src="js/tutorial-50.js?v=6.0.1"></script>
+<script src="js/schwierigkeit-50.js?v=6.0.1"></script>
+<script src="js/angeln-50.js?v=6.0.1"></script>
+<script src="js/garten-50.js?v=6.0.1"></script>
+<script src="js/leben-50.js?v=6.0.1"></script>
+<script src="js/heute-50.js?v=6.0.1"></script>
+<script src="js/dach-501.js?v=6.0.1"></script>
 <!-- 6.0 -->
-<script src="js/v60-kern.js?v=6.0"></script>
-<script src="js/startmenue-60.js?v=6.0"></script>
-<script src="js/optionen-60.js?v=6.0"></script>
-<script src="js/klang-60.js?v=6.0"></script>
-<script src="js/welt-60.js?v=6.0"></script>
-<script src="js/kampf-60.js?v=6.0"></script>
-<script src="js/angeln-60.js?v=6.0"></script>
-<script src="js/geheim-grafik-60.js?v=6.0"></script>
-<script src="js/geheim-60.js?v=6.0"></script>
-<script src="js/angler-60.js?v=6.0"></script>
-<script src="js/karte-60.js?v=6.0"></script>
-<script src="js/zimmer-60.js?v=6.0"></script>
-<script src="js/logik-60.js?v=6.0"></script>
-<script src="js/grafik-60.js?v=6.0"></script>
-<script src="js/offline-46.js?v=6.0"></script>
+<script src="js/v60-kern.js?v=6.0.1"></script>
+<script src="js/startmenue-60.js?v=6.0.1"></script>
+<script src="js/optionen-60.js?v=6.0.1"></script>
+<script src="js/klang-60.js?v=6.0.1"></script>
+<script src="js/welt-60.js?v=6.0.1"></script>
+<script src="js/kampf-60.js?v=6.0.1"></script>
+<script src="js/angeln-60.js?v=6.0.1"></script>
+<script src="js/geheim-grafik-60.js?v=6.0.1"></script>
+<script src="js/geheim-60.js?v=6.0.1"></script>
+<script src="js/angler-60.js?v=6.0.1"></script>
+<script src="js/karte-60.js?v=6.0.1"></script>
+<script src="js/zimmer-60.js?v=6.0.1"></script>
+<script src="js/logik-60.js?v=6.0.1"></script>
+<script src="js/grafik-60.js?v=6.0.1"></script>
+<script src="js/eingabe-601.js?v=6.0.1"></script>
+<script src="js/offline-46.js?v=6.0.1"></script>
 <script>
 /* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
    Jeder Schritt steht im Startprotokoll; nichts wartet unbegrenzt. */
@@ -692,7 +694,7 @@
   const L = (id, t, st) => { try { LX.StartLog.schritt(id, t, st); } catch (e) {} };
   L('skripte', 'Skripte', LX.UI && LX.Game && LX.Art && LX.Art.ladeMonsterSprites ? 'ok' : 'fehler');
   window.addEventListener('error', e => { try { LX.UI.toast('Fehler: ' + e.message, 6000); } catch (_) {} });
-  const V = '6.0', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
+  const V = '6.0.1', frist = (p, ms, was) => Promise.race([p, new Promise((_, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung: ' + was)), ms))]);
   let geladen = 0; const DATEIEN = ['lernstoff', 'lernlogik', 'dialoge', 'gegenstaende', 'quests'];
   // 2.0: Unidad 2 lädt nebenher und ist freiwillig – fehlt eine Datei, läuft das Spiel wie 1.9.6.2
   const U2 = window.LX && LX.U2, holU2 = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => r.ok ? r.json() : null).catch(e => { console.warn('Unidad 2:', n, e); return null; });

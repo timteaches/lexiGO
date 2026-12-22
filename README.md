@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 6.0 „Nächstes Level“
+# lexiGÓ – Welt 1 · Version 6.0.1 „Nächstes Level“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,10 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 6.0.1
+
+- **Joystick nur auf Touch-Geräten** (`js/eingabe-601.js`): Am Computer sind Joystick und E-Knopf aus. Gemischte Geräte wechseln von selbst (Finger an, Lauftaste oder Maus aus). Option „Joystick“ je Gerät: automatisch, immer, nie. Schalter `#aus-eingabe601`.
 
 ## Neu in 6.0 („Nächstes Level“)
 
