@@ -59,7 +59,7 @@ function schild(b) { const sc = b.scene, a = sc.ally; if (!a) return; if (KL()) 
 /* ---------- Gegner sammelt Kraft ---------- */
 const mt = B.monsterTurn; B.monsterTurn = function () {
   if (!echt(this) || !this.foe || this.foe.lp <= 0) return mt.apply(this, arguments);
-  if (this._bsParade || (this.bs && this.mode === 'boss')) return mt.apply(this, arguments);   // Bosse haben eigene Regeln
+  if (this._bsParade || this.boss) return mt.apply(this, arguments);   // Bosse haben eigene Regeln
   this.zuege60++;
   if (this.lade60) {
     this.lade60 = false; const zu = this.schutz60, s = this.schaden; this.schutz60 = false; this.schaden = function () { const x = s.apply(this, arguments); return Math.max(1, Math.round(x * (zu ? 0.2 : 1.6))); }; let r; try { r = mt.apply(this, arguments); } finally { this.schaden = s; }

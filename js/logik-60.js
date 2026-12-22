@@ -13,6 +13,9 @@ const kern = s => String(s || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').r
 LX.gleichBedeutend = (a, b) => { if (!a || !b || a.id === b.id) return false; if (kern(a.es) === kern(b.es)) return true; const x = teile(a), y = teile(b); for (const t of x) if (y.has(t)) return true; return false; };
 if (V30 && V30.vergleiche) { const v0 = V30.vergleiche; V30.vergleiche = function (e, w) { const r = v0.apply(this, arguments); if (r.ok || !w) return r; try { const x = LX.Lernstoff.raw.woerter.find(q => q.id !== w.id && LX.gleichBedeutend(q, w) && v0(e, q).ok); if (x) { setTimeout(() => LX.UI.toast('Stimmt auch! Gesucht war [[' + r.loesung + ']].', 3600), 500); return Object.assign({}, r, { ok: true, akzent: v0(e, x).akzent, synonym: x.id }); } } catch (z) {} return r; }; }
 
+/* Leeres Kampfteam (alte Spielstände): vor dem Kampf auffüllen statt „deine Monster sind erschöpft“ */
+if (LX.Team) { const be = LX.Team.bereit; LX.Team.bereit = function () { if (this.frei() && !this.aktiv().length) V60.sicher('Team', () => this.auffuellen()); return be.apply(this, arguments); }; }
+
 /* ---------- Neu in 6.0 ---------- */
 const NEU = [['karte60', 'Karte und Startmenü', 'Neues Menü rechts oben. Auf der Karte tippst du Orte an und bist sofort dort.'], ['fische50', 'Angeln im echten Teich', 'Fische schwimmen sichtbar im Wasser. Señor Paco hat Köder und Wünsche.'], ['zimmer50', 'Zimmer einrichten', 'Möbel aus der Schublade ziehen, umfärben, Themen sammeln, Monster-Wünsche erfüllen.'], ['kampf', 'Wortkraft im Kampf', 'Richtige Antworten laden die Spezialattacke. Und du kannst dich schützen.'], ['geheim60', 'Fünf Geheimnisse', 'Irgendwo gibt es versteckte Räume. Achte auf deinen Begleiter.'], ['optionen60', 'Optionen und Rahmen', 'Text-Tempo, Lautstärken, acht Fensterrahmen. Vier davon sind versteckt.']];
 const BILD = { kampf: ['......##..', '.....#yy#.', '....#yyy#.', '...#yyy#..', '#.#yyy#...', '##yyy#....', '.##y#.....', '#o#.#.....', '##........'] };

@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 5.0.1 „Mein Zuhause“
+# lexiGÓ – Welt 1 · Version 6.0 „Nächstes Level“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,19 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 6.0 („Nächstes Level“)
+
+- **Startmenü und Optionen** (`js/startmenue-60.js`, `js/optionen-60.js`): Menü als Liste wie auf alten Handhelds, Hilfezeile unten, Spielerpass links. Optionen mit Text-Tempo, Schriftgröße, Stimmen, drei Lautstärken, Kampf-Szenen, Rennen, Antippen zum Laufen, Effekten, Licht und Wetter und acht Fensterrahmen (vier davon in Geheimräumen).
+- **Karte** (`js/karte-60.js`): besuchte Orte antippen und sofort hinreisen, offene Aufträge sind markiert.
+- **Kampf** (`js/kampf-60.js`): Wortkraft-Leiste (richtige Antworten füllen vier Felder) für eine Spezialattacke mit Zwischenbild, Gegner sammelt Kraft und du kannst „Schützen“, Wischblenden, Zeitlupe beim letzten Treffer, Siegesschrift, Arena passend zu Tageszeit und Wetter. Bosse behalten ihre eigenen Regeln.
+- **Angeln in der Welt** (`js/angeln-60.js`, `js/angler-60.js`): Fische schwimmen sichtbar im Teich, Auswerfen per Antippen, Drill mit Schnurspannung, Wortfrage, Fangpose. Señor Paco am Dorfteich hat Tageswunsch, Köder und bessere Ruten. Vier neue Arten, Flaschenpost.
+- **Zimmer einrichten** (`js/zimmer-60.js`): Möbelschublade unten, vor dem Kauf hinstellen, direkt aus der Schublade ziehen, neun Farben (mit richtiger spanischer Endung), Rückgängig, sieben Themen-Sets, Tageswunsch der Monster.
+- **Fünf Geheimräume** (`js/geheim-60.js`, `js/geheim-grafik-60.js`): Eingänge über kleine Rätsel, drinnen Satzrätsel mit Bodenplatten und Truhen. Im letzten Saal täglich ein neuer Satz.
+- **Welt** (`js/welt-60.js`, `js/klang-60.js`, `js/grafik-60.js`): Klangkulisse (Regen, Wasser, Vögel, Grillen, Feuer), Schritte je Untergrund, Ortsschilder, Pixelblende, Rennen, Antippen zum Laufen, Sonnenstrahlen, Fußspuren im Sand, Spiegelungen am Teich, fallende Blätter, Raumumgebung statt schwarzer Fläche.
+- **Logikfehler behoben** (`js/logik-60.js`): Fragen mit zwei richtigen Antworten (Gut: *bien*/*bueno*, Platz: *la plaza*/*el lugar* …) kommen nicht mehr vor, Synonyme zählen beim Schreiben als richtig, Kämpfe spielen nicht mehr immer am sonnigen Tag, leeres Kampfteam wird aufgefüllt statt „erschöpft“ zu melden.
+
+Kern `js/v60-kern.js`, Aussehen `css/v60.css`. Spielstand bleibt Schema 5, neu ist nur `daten.v60`. Schalter: `#aus-60` (alles Neue aus), einzeln `#aus-menue60`, `#aus-optionen60`, `#aus-karte60`, `#aus-klang60`, `#aus-iris60`, `#aus-schild60`, `#aus-tippen60`, `#aus-kampf60`, `#aus-angeln60`, `#aus-zimmer60`, `#aus-geheim60`, `#aus-grafik60`.
 
 ## Neu in 5.0.1 (Dachboden und Leiter)
 - **Leiter** (`js/zimmer-50.js`, `js/zimmer-grafik-50.js`): hängt jetzt fest an der linken Wand im Flur oben neben der Tür „TOMI+P“, mit Dachluke unter der Decke, Zugseil mit Sternschild, Eisenschellen und Fußmatte. Aus der Luke fällt warmes Licht mit Staubfunken. Wandlampe und Kistenstapel (Versteck) sind etwas nach rechts gerückt.
