@@ -8,7 +8,7 @@
 .evo2-blitz.an{animation:evo2blitz .9s ease-out forwards}
 @keyframes evo2blitz{0%{opacity:0}12%{opacity:1}35%{opacity:.95}100%{opacity:0}}
 /* Band oben: „… entwickelt sich …“ */
-.evo2-kopf{position:absolute;left:0;right:0;top:max(28px,calc(env(safe-area-inset-top) + 16px));display:flex;justify-content:center;pointer-events:none;transition:opacity .3s,transform .3s}
+.evo2-kopf{position:absolute;left:0;right:0;top:max(28px,calc(var(--sat) + 16px));display:flex;justify-content:center;pointer-events:none;transition:opacity .3s,transform .3s}
 .evo2-kopf.weg{opacity:0;transform:translateY(-12px)}
 .evo2-band{font-size:28px;font-weight:700;letter-spacing:1px;padding:10px 28px 8px;color:#fff4dc;background:rgba(20,16,34,.75);
   box-shadow:0 0 0 3px #1b1c20,0 0 0 5px #ffc93c,6px 6px 0 5px rgba(0,0,0,.4);text-shadow:2px 2px 0 #000;animation:evo2puls 1.1s steps(2) infinite}

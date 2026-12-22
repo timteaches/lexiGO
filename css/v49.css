@@ -31,8 +31,8 @@
 .n49-stift i{width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%2317393f' d='M6 0h1v1h1v1h-1v1h-1v-1h-1v-1h1zM5 2h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1zM0 7h2v1h-2z'/></svg>") center/100% 100% no-repeat;image-rendering:pixelated}
 
 /* ====================== Auftrag erledigt ====================== */
-.q49-ov{background:radial-gradient(ellipse at 50% 30%,rgba(255,226,138,.24),rgba(8,14,22,.9) 64%);overflow:hidden;justify-content:flex-start;padding-top:max(14px,env(safe-area-inset-top))}
-.q49{position:relative;width:min(640px,100%);max-height:calc(100dvh - 96px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 4px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.q49-ov{background:radial-gradient(ellipse at 50% 30%,rgba(255,226,138,.24),rgba(8,14,22,.9) 64%);overflow:hidden;justify-content:flex-start;padding-top:max(14px,var(--sat))}
+.q49{position:relative;width:min(640px,100%);max-height:calc(var(--vh) - 96px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 4px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .q49-strahlen{position:fixed;left:50%;top:26%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:-1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,226,138,.34) 0 7deg,rgba(255,226,138,0) 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 46%);transition:opacity .9s .4s}
 .q49-ov.start .q49-strahlen{opacity:1;animation:q49-dreh 60s linear infinite}
 .q49-ov.ruhig .q49-strahlen{opacity:.7;animation:none}

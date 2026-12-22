@@ -17,11 +17,12 @@ const BILD6 = {
   optionen60: ['....##....', '.##.##.##.', '.#gggggg#.', '..gg##gg..', '##g#..#g##', '##g#..#g##', '..gg##gg..', '.#gggggg#.', '.##.##.##.', '....##....'],
   sichern60: ['#########.', '#tt#ww#tt#', '#tt#ww#tt#', '#tt####tt#', '#tttttttt#', '#twwwwwwt#', '#twooowwt#', '#twwwwwwt#', '##########'],
   zurueck60: ['..........', '...#......', '..##......', '.#########', '#oooooooo#', '.#########', '..##......', '...#......', '..........'],
+  wortarten70: ['....##....', '..#....#..', '.##....##.', '.##....##.', '..........', '.##....##.', '..##..##..', '....##....'],
   mas60: ['..........', '.##.##.##.', '.##.##.##.', '..........', '.##.##.##.', '.##.##.##.', '..........']
 };
 // Gruppen: [id, Name, Spanisch, Hilfetext, Punkte] – Punkt: [act, Name, Hilfetext]
 const LISTE = [
-  { id: 'monster', t: 'Monster', es: 'los monstruos', bild: 'monsters', h: 'Monsterbuch, Team und Stall.', p: [['monsters', 'Monsterbuch', 'Alle Monster, ihre Stufen, Werte und Wortnetze.'], ['team', 'Team', 'Stell dein Team für Trainerkämpfe zusammen.'], ['dojo', 'Monsterstall', 'Monster mit Wörtern füttern. Das ist deine Wort-Übung.']] },
+  { id: 'monster', t: 'Monster', es: 'los monstruos', bild: 'monsters', h: 'Monsterbuch, Team und Stall.', p: [['monsters', 'Monsterbuch', 'Alle Monster, ihre Stufen, Werte und Wortnetze.'], ['team', 'Team', 'Stell dein Team für Trainerkämpfe zusammen.'], ['dojo', 'Monsterstall', 'Monster mit Wörtern füttern. Das ist deine Wort-Übung.'], ['wortarten70', 'Wortarten', 'Welche Attacke ist stark gegen wen?']] },
   { id: 'woerter', t: 'Wörter', es: 'las palabras', bild: 'words', h: 'Alles, was du schon auf Spanisch kannst.', p: [['words', 'Meine Wörter', 'Alle Wörter mit Aussprache, Merkhilfe und Lernstand.'], ['album46', 'Wortnetz-Album', 'Gefundene Wörter und die Silhouetten der fehlenden.'], ['notizbuch', 'Notizbuch', 'Schwere Wörter mit deinen Eselsbrücken.'], ['urkunden46', 'Urkunden', 'Deine Meilensteine zum Ausdrucken.'], ['kurz48', 'Kurze Runde', 'Drei Minuten: ein Kampf, ein Fund, drei Wörter.']] },
   { id: 'beutel', t: 'Beutel', es: 'la mochila', bild: 'inventar', h: 'Fundstücke, Kleidung, Items und Fische.', p: [['inventar', 'Inventar', 'Fundstücke, Kleidung und Kampf-Items.'], ['fische50', 'Fischbuch', 'Deine Fänge, Rekorde und der Fischeimer.'], ['story', 'Post und Spuren', 'Postkarten, Akten und Hinweise aus der Geschichte.']] },
   { id: 'karte60', t: 'Karte', es: 'el mapa', bild: 'karte60', h: 'Wohin? Besuchte Orte antippen und hinreisen.', act: 'karte60' },

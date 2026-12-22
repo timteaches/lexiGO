@@ -69,7 +69,7 @@
 .zf-text{margin:0;color:#f6efe2;font:600 clamp(14px,2.6vw,22px) var(--font);text-align:center;text-shadow:2px 2px 0 #000;opacity:0;max-width:900px}
 .zf-text.zf-da{animation:zfText .6s ease-out forwards}
 .zf-text em.es{color:var(--sun-l)}
-.zf-skip{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-height:44px;padding:4px 14px;background:rgba(255,244,220,.12);color:#f6efe2;border:2px solid rgba(255,244,220,.5);font:600 15px var(--font);cursor:pointer;z-index:41}
+.zf-skip{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,var(--sat));min-height:44px;padding:4px 14px;background:rgba(255,244,220,.12);color:#f6efe2;border:2px solid rgba(255,244,220,.5);font:600 15px var(--font);cursor:pointer;z-index:41}
 @keyframes zfEin{from{opacity:0}to{opacity:1}}
 @keyframes zfAus{to{opacity:0}}
 @keyframes zfText{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

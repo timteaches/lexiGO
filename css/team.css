@@ -1,5 +1,5 @@
 /* lexiGÓ 2.5 – „Team verwalten“ (js/team.js) und Teamkampf-Elemente im Kampf (js/teamkampf.js). Grau wie Monsterbuch/Wörter/Dojo. */
-.tm-ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(12,13,15,.62)}
+.tm-ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:max(12px,var(--sat)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(12,13,15,.62)}
 .tm{--ink:#173137;width:min(820px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;color:#f1eee6;
   background:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(180deg,#2a5861,#20434a);
   box-shadow:0 0 0 4px #112327,inset 0 0 0 3px #436b73,8px 8px 0 4px rgba(0,0,0,.45);touch-action:pan-y}

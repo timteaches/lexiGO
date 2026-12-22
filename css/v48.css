@@ -114,13 +114,13 @@
 .z48-msg{margin:8px 0 0;color:#a8452a;font-weight:700}
 
 /* ---------- Kurze Runde ---------- */
-.k48r{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:#141230;color:#fff7e8;border:2px solid #fff7e8;box-shadow:3px 3px 0 rgba(0,0,0,.35);font-size:14px;white-space:nowrap}
+.k48r{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:calc(max(10px,var(--sat)) + 84px);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:#141230;color:#fff7e8;border:2px solid #fff7e8;box-shadow:3px 3px 0 rgba(0,0,0,.35);font-size:14px;white-space:nowrap}
 .k48r[hidden]{display:none}
 .k48r b{margin-right:4px;color:#ffc93c}
 .k48r span{padding:3px 8px;background:#2a2850;opacity:.7}
 .k48r span.jetzt{background:#ffc93c;color:#141230;opacity:1}
 .k48r span.fertig{background:#3f8f3c;opacity:1}
 .k48r button{font:inherit;width:30px;height:30px;cursor:pointer;background:none;color:#fff7e8;border:0}
-body:has(#battle:not([hidden])) .k48r{top:max(6px,env(safe-area-inset-top))}
+body:has(#battle:not([hidden])) .k48r{top:max(6px,var(--sat))}
 .k48r-fertig{text-align:center}
 .b48-hinweis{color:#a8452a}

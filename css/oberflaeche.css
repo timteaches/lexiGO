@@ -36,7 +36,7 @@
 @media(max-width:560px){.hbar{gap:5px}.hbtn{min-width:46px;height:48px;padding:4px}.hb-t b{display:none}.hbtn .hb-ic{width:30px;height:30px}.hb-t small{top:-7px;right:-7px;padding:2px 3px 1px}.hb-menu{min-width:44px}}
 
 /* ---------- gemeinsamer Rahmen (wie Monsterbuch) ---------- */
-.wb-ov,.dj-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(37,38,42,.72)}
+.wb-ov,.dj-ov{padding:max(8px,var(--sat)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(37,38,42,.72)}
 .wb,.dj2{display:flex;flex-direction:column;color:var(--cream);overflow:hidden;
   background:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(180deg,#2a5963,#20434a 60%,#1d3e44);
   border:4px solid var(--fr);box-shadow:inset 0 0 0 2px var(--ln),inset 0 0 0 4px #1d3e44,inset 0 0 0 6px rgba(226,191,126,.45),6px 6px 0 rgba(0,0,0,.5)}

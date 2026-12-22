@@ -1,6 +1,6 @@
 /* lexiGÓ 4.6 „Sog“ – Fenster, Balken, Album, Serie, Wort zurückerobert, Schatz, Händler, Kapitel, Lagerfeuer, Urkunde */
-.v46-ov{z-index:34;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,22,30,.72);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.v46-ov .panel{max-height:calc(100dvh - 110px)}
+.v46-ov{z-index:34;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,22,30,.72);padding:max(12px,var(--sat)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.v46-ov .panel{max-height:calc(var(--vh) - 110px)}
 .v46-kn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:min(620px,100%)}
 .v46-kn .btn{width:auto;flex:1 1 150px;max-width:300px;margin-top:0}
 body.ti-offen .v46-ov{z-index:70}
@@ -37,7 +37,7 @@ body.ti-offen .v46-ov{z-index:70}
 #v46-druck{display:none}
 @media print{@page{size:A4 landscape;margin:0}html{background:#fff!important}body.v46-drucken{overflow:visible;background:#fff}body.v46-drucken>*{display:none!important}body.v46-drucken>#v46-druck{display:block!important}html,body.v46-drucken{height:auto!important;margin:0}#v46-druck{line-height:0;height:99vh;overflow:hidden;break-inside:avoid}#v46-druck img{display:block;width:100%;height:99vh;object-fit:contain}}
 /* Album */
-.a46{position:relative;width:min(1080px,100%);height:min(760px,calc(100dvh - 24px));display:flex;flex-direction:column;background:#254f57;border:5px solid #17393f;box-shadow:inset 0 0 0 4px #436a72,6px 6px 0 rgba(0,0,0,.4);color:var(--ink)}
+.a46{position:relative;width:min(1080px,100%);height:min(760px,calc(var(--vh) - 24px));display:flex;flex-direction:column;background:#254f57;border:5px solid #17393f;box-shadow:inset 0 0 0 4px #436a72,6px 6px 0 rgba(0,0,0,.4);color:var(--ink)}
 .a46-kopf{display:flex;align-items:center;gap:14px;padding:10px 12px;color:#fff4dc}.a46-kopf h2{margin:0;font-size:28px;line-height:1}.a46-kopf .bk-x{margin-left:auto;flex:none}.a46-sum,.a46-nr{font-size:16px;color:#ffe28a}.a46-zur{margin:0;min-height:44px}
 .a46-alle{flex:1 1 auto;overflow-y:auto;touch-action:pan-y;padding:0 14px 16px}
 .a46-alle h3{margin:16px 0 8px;color:#fff4dc;font-size:20px}
@@ -112,10 +112,10 @@ button.bk-tag.shiny46-b{font-family:inherit;cursor:pointer;background:linear-gra
 @keyframes k46z{from{transform:scale(1.18)}to{transform:scale(1)}}
 .k46 h2{margin:14px 0 4px;font-size:20px;color:#c9a03a}.k46-t{min-height:5.6em}.k46-t p{margin:0;font-size:20px;line-height:1.4;animation:k46t .6s}.k46-hin{color:var(--sun-l)}.k46-hin small{display:block;font-size:16px;color:#c9a03a}@keyframes k46t{from{opacity:0}}
 /* Lagerfeuer */
-.v46-heute{background:#0e1230}.h46{width:min(700px,100%);max-height:calc(100dvh - 100px);overflow-y:auto;touch-action:pan-y;text-align:center;color:#fff4dc;font-size:16px}.h46 canvas{display:block;width:100%;max-height:44dvh;object-fit:cover;image-rendering:pixelated;border:4px solid #2c3a5a}
+.v46-heute{background:#0e1230}.h46{width:min(700px,100%);max-height:calc(var(--vh) - 100px);overflow-y:auto;touch-action:pan-y;text-align:center;color:#fff4dc;font-size:16px}.h46 canvas{display:block;width:100%;max-height:44dvh;object-fit:cover;image-rendering:pixelated;border:4px solid #2c3a5a}
 .h46 h2{margin:12px 0 6px;font-size:28px;color:var(--sun)}.h46 p{margin:4px 0}.h46-l{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.h46-l li{background:#2a3358;border:2px solid #4a5a8a;padding:6px 12px}.h46-l li::before{content:'★ ';color:var(--sun)}
 .h46-m{margin-top:10px}.h46-m small{color:#a9b4da;font-size:12px}.h46-g{color:var(--sun-l);font-size:20px}.h46-ge{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center}.h46-ge img{width:48px;image-rendering:pixelated}.h46-ge b{font-size:24px;color:var(--sun)}.h46 .z46-schritt{color:var(--ink)}
-.h46-chip{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:10px;font:16px/1.15 var(--font);text-align:left;color:#fff4dc;background:#1e2252;border:3px solid #ffb04a;padding:8px 14px;min-height:48px;cursor:pointer;animation:rise .2s steps(3);transition:opacity .5s}.h46-chip small{display:block;font-size:12px;color:#c0c8f0}.h46-chip.weg{opacity:0}.h46-chip i{width:12px;height:18px;background:linear-gradient(0deg,#ff5a2a,#ffc93c 70%,#fff3b0)}
+.h46-chip{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,var(--sat)) + 84px);display:flex;align-items:center;gap:10px;font:16px/1.15 var(--font);text-align:left;color:#fff4dc;background:#1e2252;border:3px solid #ffb04a;padding:8px 14px;min-height:48px;cursor:pointer;animation:rise .2s steps(3);transition:opacity .5s}.h46-chip small{display:block;font-size:12px;color:#c0c8f0}.h46-chip.weg{opacity:0}.h46-chip i{width:12px;height:18px;background:linear-gradient(0deg,#ff5a2a,#ffc93c 70%,#fff3b0)}
 /* Postkarten-Mappe: zweite Reihe */
 .sy-zwei{margin-top:10px}.sy-fehlt{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.1)!important;border:2px dashed rgba(255,255,255,.35)!important;box-shadow:none!important;color:#b8c0cc!important;font:12px var(--font)!important;padding:7px 7px 9px}.sy-fehlt .sy-mini{display:grid;place-items:center;width:132px;height:82px;background:rgba(0,0,0,.2);border:0;font-size:28px}
 /* App-Anleitung, Titelbild */
@@ -126,8 +126,8 @@ button.bk-tag.shiny46-b{font-family:inherit;cursor:pointer;background:linear-gra
 .hv46 .btn.primary:not([disabled]){color:var(--ink)}
 .a46-um .z46-bar{flex:none}
 @media (max-width:700px){.touch-on .wordcard.solo{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 168px)}.h46{font-size:16px}}
-.z46-urk img{width:auto;max-width:100%;max-height:calc(100dvh - 250px);margin:10px auto 0}
-@media (max-height:480px){.z46-urk{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.z46-urk .z46-name{margin:0;flex:1 1 260px}.z46-urk img{flex:none;max-height:calc(100dvh - 190px);margin:0 auto}
+.z46-urk img{width:auto;max-width:100%;max-height:calc(var(--vh) - 250px);margin:10px auto 0}
+@media (max-height:480px){.z46-urk{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.z46-urk .z46-name{margin:0;flex:1 1 260px}.z46-urk img{flex:none;max-height:calc(var(--vh) - 190px);margin:0 auto}
 .k46-b{width:calc(42dvh*1.64)}.k46 h2{margin:6px 0 2px;font-size:16px}.k46-t{min-height:4.2em}.k46-t p{font-size:16px}
 .h46 canvas{width:auto;height:38dvh;max-height:none;margin:0 auto}.h46 h2{margin:6px 0 2px;font-size:22px}
 .z46-feier .z46-kranz{width:100px;height:100px;box-shadow:inset 0 0 0 6px #fff7e8,3px 3px 0 rgba(15,42,47,.45)}.z46-kranz b{font-size:36px}.s46-ic{width:64px;height:64px;margin:4px auto}.v46-ov{gap:8px}}

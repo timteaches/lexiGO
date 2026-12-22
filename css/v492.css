@@ -4,12 +4,12 @@
    iPadOS 26 legt hinter „fest verankerte“ Elemente am oberen Rand, die fast die ganze Breite einnehmen, automatisch einen
    Unschärfe-Verlauf. Die Kopfzeile ist deshalb absolut statt fix positioniert (die Seite scrollt nie, das Bild ist gleich)
    und sitzt etwas tiefer unter der Statusleiste. Schalter: #aus-oben492. */
-html.oben492 .hud{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 8px)}
-html.oben492 .qtrack{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 8px + 96px)}
-html.oben492 .toast{top:max(80px,calc(env(safe-area-inset-top) + 74px))}
+html.oben492 .hud{position:absolute;top:calc(max(10px,var(--sat)) + 8px)}
+html.oben492 .qtrack{position:absolute;top:calc(max(10px,var(--sat)) + 8px + 96px)}
+html.oben492 .toast{top:max(80px,calc(var(--sat) + 74px))}
 
 /* ---------- Menü ---------- */
-#menu.m492-an .panel.m492{width:min(940px,100%);max-height:calc(100dvh - 24px);padding:0;display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(calc(100dvh - 24px),760px);overflow:hidden;animation:none}
+#menu.m492-an .panel.m492{width:min(940px,100%);max-height:calc(var(--vh) - 24px);padding:0;display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(calc(var(--vh) - 24px),760px);overflow:hidden;animation:none}
 .m492-l{display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;background:linear-gradient(#fff4d9,#f8e7c0);border-right:4px double var(--edge,#c9a85c);overflow-y:auto;touch-action:pan-y;min-height:0}
 .m492-r{padding:14px 18px 16px;overflow-y:auto;touch-action:pan-y;min-height:0;-webkit-overflow-scrolling:touch}
 .m492-karte{display:flex;gap:12px;align-items:center}
@@ -66,7 +66,7 @@ html.oben492 .toast{top:max(80px,calc(env(safe-area-inset-top) + 74px))}
 @media (max-width:380px){.m492-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* niedriges Querformat (Handy): Spalten bleiben, Kacheln werden flacher */
 @media (max-height:520px) and (min-aspect-ratio:1/1){
-  #menu.m492-an .panel.m492{grid-template-columns:minmax(210px,250px) minmax(0,1fr);height:calc(100dvh - 16px)}
+  #menu.m492-an .panel.m492{grid-template-columns:minmax(210px,250px) minmax(0,1fr);height:calc(var(--vh) - 16px)}
   .m492-l{padding:10px 12px;gap:6px}.m492-ava,.m492-ava canvas{width:52px;height:52px}
   .m492-r{padding:8px 12px 10px}.m492-gr{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
   .m492 .m492-gr .btn{min-height:66px;font-size:13.5px;gap:4px;padding:6px 3px}.m492 .m492-gr .btn::before{width:26px;height:26px}

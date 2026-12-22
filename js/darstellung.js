@@ -44,7 +44,7 @@ const D = LX.Darstellung = {
   safe() {
     try {
       let p = document.getElementById('lxSafeProbe');
-      if (!p) { p = document.createElement('div'); p.id = 'lxSafeProbe'; p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(p); }
+      if (!p) { p = document.createElement('div'); p.id = 'lxSafeProbe'; p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:var(--sat,env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(p); }
       const cs = getComputedStyle(p), n = v => Math.max(0, parseFloat(v) || 0);
       return { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) };
     } catch (e) { return { t: 0, r: 0, b: 0, l: 0 }; }

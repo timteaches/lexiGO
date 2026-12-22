@@ -1,4 +1,4 @@
-# lexiGÓ – Welt 1 · Version 6.1 „Nächstes Level“
+# lexiGÓ · Version 7.0 „Wortarten“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,17 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 7.0 („Wortarten“)
+
+- **Vier Attacken** (`js/wortarten-70.js`, `js/attacken-70.js`, `js/kampf-70.js`): Jedes Monster hat eine Wortart (Verb, Nomen, Adjektiv, kleine Wörter, Ausdruck) und bis zu vier Attacken (ab Level 1, 2, 4, 6). Erst Attacke wählen, dann ein Wort dieser Wortart beantworten. Rad: jede Art ist stark gegen die nächsten zwei (×1,5 / ×0,7, Gegner ×1,35 / ×0,75). Fünf neue Choreografien. Schalter `#aus-attacken70`.
+- **Reisekarte** (`js/karte-bild-70.js`, `js/karte-70.js`): neu gemalt, 500 × 300, mit Zug, Wolken, Rauch, Nacht, Regen, Nebel über Unbekanntem und Laufanimation beim Reisen. Schalter `#aus-karte70`.
+- **Stall** (`js/stall-70.js`, `js/fuettern-70.js`): Gürtel und Maestra Lucía entfernt, Füttern durch Ziehen zum Maul, Lieblingsessen, Streicheln. Schalter `#aus-fuettern70`.
+- **Auftragsbuch** (`js/hinweise-70.js`, `js/questbuch-70.js`): Gespräche nachlesen, Checkliste, drei Tippstufen, „Auf der Karte zeigen“. Schalter `#aus-questbuch70`.
+- **Oberer Rand auf iPad und iPhone** (`js/oben-70.js`): festes Farbband, alles sitzt tiefer (`--sat`, `--vh`), Statusleiste „black“. Schalter `#aus-oben70`, Testmodus `#ios70`.
+- „Welt 1“ steht nicht mehr auf dem Titelbild.
+
+Spielstand bleibt Schema 5, neu ist nur `daten.v70`. Alles aus: `#aus-70`.
 
 ## Neu in 6.1
 

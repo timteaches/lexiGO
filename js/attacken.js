@@ -122,7 +122,10 @@ function baue(scene, o) {
   const F = ai ? A.angriffFrames(ai.art, ai.stufe, ai.korrupt) : null, FT = ti ? A.angriffFrames(ti.art, ti.stufe, ti.korrupt) : null;
   const c = kontext(Object.assign({}, o, { art: ai ? ai.art : null, stufe: ai ? ai.stufe : 1, istAlly: o.angreifer === scene.ally }), s, P, F, FT); c.seed = o.seed || Math.floor(Math.random() * 99999) + 1;
   const pl = new Plan(c), id = schluessel(ai && ai.art), reg = CH[id], fn = typeof reg === 'function' ? reg : reg && (reg[Math.min(3, c.stufe)] || reg[1]);
-  (fn || CH.standard)(pl, c); const plan = pl.fertig();
+  // 7.0: gewählte Attacke (scene.zug70 = { ally, foe }): zweite und Meisterattacke mit der Choreografie ihrer Wortart, sonst wie bisher
+  const Z70 = scene.zug70 && scene.zug70[o.angreifer === scene.ally ? 'ally' : 'foe'], wa = Z70 && Z70.art !== 'eigen' && LX.Attacken.WA && LX.Attacken.WA[Z70.t];
+  if (wa) wa(pl, c, Z70.art === 'meister' ? 2 : 1); else (fn || CH.standard)(pl, c);
+  const plan = pl.fertig();
   return { plan, c, F, FT, ai, ti, s };
 }
 function spiele(scene, o) {

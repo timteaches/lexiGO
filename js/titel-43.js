@@ -20,7 +20,6 @@ box.className = 'ti'; box.id = 'titel'; box.setAttribute('aria-label', 'Titelbil
 box.innerHTML = `
 <canvas class="ti-cv" width="384" height="216"></canvas>
 <h1 class="ti-logo">lexiG<span>Ó</span></h1>
-<p class="ti-sub">Welt 1 · Mi familia</p>
 <div class="ti-menu" role="menu">
   <button class="ti-sg gross on" data-t="weiter" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Weiter</b><small class="ti-info"></small></button>
   <button class="ti-sg" data-t="laden" role="menuitem"><i class="ti-n l"></i><i class="ti-n r"></i><span class="ti-ar">▶</span><b class="ti-lb">Spiel laden</b></button>
