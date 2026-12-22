@@ -109,6 +109,7 @@ function pass() {
   const q = document.getElementById('hudFace'), c = $('canvas', P).getContext('2d'); if (q) c.drawImage(q, 0, 0, 16, 16);
 }
 const S60 = LX.Start60 = {
+  bild,
   offen: () => !!ov && !ov.hidden,
   // neuer Punkt: act, { tu, wenn, zahl }
   punkt(act, o) { eigen[act] = o; },

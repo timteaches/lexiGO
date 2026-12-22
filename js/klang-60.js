@@ -74,7 +74,7 @@ setInterval(() => V60.sicher('Klangkulisse', takt), 480);
 let letzterP = 0;
 const lageVon = s => { let h = 7; for (const ch of String(s || 'x')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 250 + (h % 9) * 34; };
 const K = LX.Klang60 = {
-  ton, puff, schritt,
+  ton, puff, schritt, boden: untergrund,
   piep(wer) { if (!V60.opt('piep')) return; const c = bereit(); if (!c || c.currentTime - letzterP < 0.045) return; letzterP = c.currentTime; const f = lageVon(wer) * (0.94 + R() * 0.16); ton([[f, 0, 0.045, 0.035, 'square', f * 0.92]]); },
   tuer() { puff(500, 0.12, 0.35, 'lowpass', 1); ton([[180, 0.02, 0.12, 0.12, 'triangle', 110], [130, 0.13, 0.1, 0.1, 'triangle', 80]]); },
   geheim() { ton([[659, 0, 0.12, 0.07, 'square'], [622, 0.11, 0.12, 0.07, 'square'], [523, 0.22, 0.12, 0.07, 'square'], [440, 0.33, 0.12, 0.07, 'square'], [415, 0.44, 0.12, 0.07, 'square'], [659, 0.55, 0.12, 0.07, 'square'], [830, 0.66, 0.12, 0.07, 'square'], [1047, 0.77, 0.4, 0.07, 'square']].map(([f, a, d, v, w]) => [f * 1.06, a, d, v, w])); },

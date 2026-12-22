@@ -33,7 +33,7 @@
 .h48-wetter span{font-weight:700}
 .h48-wetter small{color:#466f78}
 .h48-wetter.z-nacht{background:#2b2f5a;color:#fff7e8}.h48-wetter.z-nacht small{color:#c8c8f0}
-.h48-wetter.w-regen{background:#d9e4f0}.h48-wetter.w-nebel{background:#eef0f2}
+.h48-wetter.w-regen:not(.z-nacht){background:#d9e4f0}.h48-wetter.w-nebel:not(.z-nacht){background:#eef0f2}
 .h48-reihe{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start}
 .h48-mdt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px;background:#fff7e0;border:2px solid var(--ink,#17393f);box-shadow:inset 0 0 0 3px #ffe9a8}
 .h48-mdt canvas{width:96px;height:96px;image-rendering:pixelated;animation:h48-hop 2.4s steps(2) infinite}

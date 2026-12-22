@@ -74,7 +74,7 @@
 
     /* ---------- Ablenker: bekannte U2-Wörter derselben Art, sonst alle U2-Wörter ---------- */
     ablenker(w, n, filter) {
-      const k = klasse(w), alle = this.alleU2().filter(x => x.id !== w.id && (!filter || filter(x)));
+      const k = klasse(w), alle = this.alleU2().filter(x => x.id !== w.id && !(LX.gleichBedeutend && LX.gleichBedeutend(w, x)) && (!filter || filter(x)));
       const reihen = [alle.filter(x => has(x.id) && klasse(x) === k && x.gruppe !== w.gruppe), alle.filter(x => has(x.id) && klasse(x) === k), alle.filter(x => klasse(x) === k), alle];
       const out = [], seen = new Set();
       reihen.forEach(r => shuffle(r).forEach(x => { if (out.length < n && !seen.has(x.id)) { seen.add(x.id); out.push(x); } }));

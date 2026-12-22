@@ -895,7 +895,7 @@ const B = LX.Battle = {
     if (typ === 'luecke' && LX.Fragetypen && LX.Fragetypen.istU2(w) && LX.Fragetypen.lueckeErsatz(this, w)) return;   // 2.5: Artikel und Form passend zur Lücke
     const field = typ === 'es_de' || typ === 'fang' ? 'de' : 'es';
     const base = (typ === 'fang' ? this.foeWoerter : this.netzWoerter).concat(this.pool);
-    const seen = new Set([w[field]]), dist = shuffle(base).filter(x => x.id !== w.id && !seen.has(x[field]) && seen.add(x[field]));
+    const seen = new Set([w[field]]), dist = shuffle(base).filter(x => x.id !== w.id && !(LX.gleichBedeutend && LX.gleichBedeutend(w, x)) && !seen.has(x[field]) && seen.add(x[field]));   // 6.0: nie zwei richtige Antworten
     const n = typ === 'fang' ? this.K().antworten : this.antworten;
     const opts = shuffle([w].concat(dist.slice(0, n - 1))); this.opts = opts;
     const e = this.el; e.q.hidden = false; e.ans.className = 'ansgrid';
@@ -930,7 +930,7 @@ const B = LX.Battle = {
   askMatch() {
     this.neuQ = null; const n = Math.min(this.paare, this.pool.length);
     const chosen = [], used = new Set();
-    while (chosen.length < n) { const w = this.nextWord(null, x => !used.has(x.id) && !chosen.some(c => c.de === x.de)); if (used.has(w.id)) break; used.add(w.id); chosen.push(w); }
+    while (chosen.length < n) { const w = this.nextWord(null, x => !used.has(x.id) && !chosen.some(c => c.de === x.de || (LX.gleichBedeutend && LX.gleichBedeutend(c, x)))); if (used.has(w.id)) break; used.add(w.id); chosen.push(w); }
     this.match = { words: chosen, left: shuffle(chosen), right: shuffle(chosen), sel: null, pairs: {} };   // pairs: leftIdx → rightIdx
     const e = this.el; e.q.hidden = false; this.setQs(this.T('frage', { sub: 'zuordnung' })); e.qw.textContent = ''; e.qc.textContent = ''; e.speak.hidden = true;
     this.phase = 'match'; this.renderMatch();

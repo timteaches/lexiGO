@@ -80,7 +80,7 @@ const AN = LX.Angeln50 = {
     const LS = LX.Lernstoff, ids = SP().wortIds().filter(id => LS.wort(id)); let pool = ids.length >= 4 ? ids : LS.raw.woerter.map(w => w.id);
     const wack = pool.filter(id => { const w = SP().daten.woerter[id]; return w && (w.box || 1) <= 2; }); if (wack.length >= 3 && Math.random() < 0.6) pool = wack;
     const id = pool[Math.floor(Math.random() * pool.length)], w = LS.wort(id);
-    const gleich = LS.raw.woerter.filter(x => x.id !== id && x.de !== w.de && x.wortnetz === w.wortnetz), andere = LS.raw.woerter.filter(x => x.id !== id && x.de !== w.de);
+    const gleich = LS.raw.woerter.filter(x => x.id !== id && x.de !== w.de && !(LX.gleichBedeutend && LX.gleichBedeutend(w, x)) && x.wortnetz === w.wortnetz), andere = LS.raw.woerter.filter(x => x.id !== id && x.de !== w.de && !(LX.gleichBedeutend && LX.gleichBedeutend(w, x)));
     const falsch = []; const zieh = l => { while (falsch.length < 2 && l.length) { const x = l.splice(Math.floor(Math.random() * l.length), 1)[0]; if (!falsch.some(f => f.de === x.de)) falsch.push(x); } };
     zieh(gleich.slice()); zieh(andere.slice());
     const opts = [w].concat(falsch).sort(() => Math.random() - 0.5); return { w, opts };
@@ -209,7 +209,7 @@ Object.assign(AN, {
       el.innerHTML = `<header class="z50-fk"><h2>Fischbuch <small lang="es">los peces</small></h2><span class="z50-fort"><span class="v50-preis">${SP().fortuna()}</span></span><button class="bk-x" data-v46="zu" aria-label="Schließen"></button></header>
         <p class="z50-tipp">${this.arten()} von ${FISCHE.filter(f => f.rar !== 'basura').length} Fischarten gefangen · ${d.gesamt || 0} Fänge insgesamt. Angeln kannst du an den Angeln an den Teichen.</p>
         <div class="z50-raster an50-buch">${FISCHE.map(f => { const e = d.fische[f.id]; return e && e.gesamt ? `<div class="z50-karte an50-k ${f.rar}"><img class="z50-vb" src="${bildUrl(f)}" alt=""><b class="v50-es" lang="es">${esc(f.es)}</b><small>${esc(f.de)}</small><span class="z50-kf">${e.max} cm${e.n ? ` · <i class="z50-hast">${e.n}× im Eimer</i>` : ''}</span></div>`
-          : `<div class="z50-karte an50-k fehlt"><i class="an50-schatten"></i><b>???</b><small>${RAR[f.rar].name}${f.nacht ? ' · nachts' : ''}</small><span class="z50-kf">${f.orte.map(o => ORTE[o]).join(', ')}</span></div>`; }).join('')}</div>`;
+          : `<div class="z50-karte an50-k fehlt"><img class="z50-vb an60-umriss" src="${bildUrl(f)}" alt=""><b>???</b><small>${RAR[f.rar].name}${f.nacht ? ' · nachts' : ''}</small><span class="z50-kf">${f.orte.map(o => ORTE[o]).join(', ')}</span></div>`; }).join('')}</div>`;
       el.insertAdjacentHTML('beforeend', `<div class="v46-kn an50-buchkn"><button class="btn primary" data-v46="verkauf" ${wert ? '' : 'disabled'}>Eimer verkaufen · <span class="v50-preis">${wert}</span></button></div>`); };
     V50.fenster({ name: 'Fischbuch', klasse: 'v50-ov z50-fen', html: '<div class="z50-fi"></div>', auf: el => male2(el.querySelector('.z50-fi')),
       bei: (a, b) => { if (a === 'verkauf') { const s = this.verkaufen(); if (s) { V50.funken(b, 'gold', 16); LX.UI.toast('Verkauft! +' + s + ' Fortuna', 2200); } male2(V.el().querySelector('.z50-fi')); } } });

@@ -220,7 +220,7 @@ const D = LX.Dojo = {
   ablenker(w, field, n) {
     const net = LS().woerterImNetz(w.wortnetz), disc = this.entdeckt().map(id => LS().wort(id));
     const seen = new Set([w[field]]), out = [];
-    shuffle(disc.filter(x => x.wortnetz === w.wortnetz)).concat(shuffle(disc), shuffle(net)).forEach(x => { if (out.length < n && x.id !== w.id && !seen.has(x[field])) { seen.add(x[field]); out.push(x); } });
+    shuffle(disc.filter(x => x.wortnetz === w.wortnetz)).concat(shuffle(disc), shuffle(net)).forEach(x => { if (out.length < n && x.id !== w.id && !(LX.gleichBedeutend && LX.gleichBedeutend(w, x)) && !seen.has(x[field])) { seen.add(x[field]); out.push(x); } });
     return out;
   },
   askSingle(typ, w) {
@@ -253,8 +253,8 @@ const D = LX.Dojo = {
   /* ---------- Zuordnung ---------- */
   askMatch() {
     const n = L().dojo.paare, ws = [];
-    while (ws.length < n) { const w = this.nimm(x => !ws.some(c => c.id === x.id || c.de === x.de || c.es === x.es), ws.length < 2); if (!w) break; ws.push(w); }
-    while (ws.length < n) { const w = shuffle(this.entdeckt().map(id => LS().wort(id))).find(x => !ws.some(c => c.id === x.id || c.de === x.de || c.es === x.es)); if (!w) break; ws.push(w); }
+    while (ws.length < n) { const w = this.nimm(x => !ws.some(c => c.id === x.id || c.de === x.de || c.es === x.es || (LX.gleichBedeutend && LX.gleichBedeutend(c, x))), ws.length < 2); if (!w) break; ws.push(w); }
+    while (ws.length < n) { const w = shuffle(this.entdeckt().map(id => LS().wort(id))).find(x => !ws.some(c => c.id === x.id || c.de === x.de || c.es === x.es || (LX.gleichBedeutend && LX.gleichBedeutend(c, x)))); if (!w) break; ws.push(w); }
     if (ws.length < 2) { ws.forEach(w => this.runde.q.unshift(w)); return false; }
     this.match = { left: shuffle(ws), right: shuffle(ws), sel: null, pairs: {} }; this.phase = 'match'; this.typ = 'zuordnung';
     this.renderMatch(); return true;
