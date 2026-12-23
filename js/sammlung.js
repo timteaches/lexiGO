@@ -158,7 +158,8 @@ const SB = LX.Sammelbuch = {
     const frames = A().animFrames(this.sel, st), fw = frames[0].width, fh = frames[0].height;
     big.width = fw; big.height = fh;
     const sw = stage.clientWidth || 360, sh = stage.clientHeight || 300;
-    let k = Math.floor(Math.min((sw - 96) / fw, (sh - 40) / fh) * 2) / 2; k = Math.max(1, Math.min(5, k)); if (k > 2) k = Math.floor(k);
+    // 8.2: Das Bild steht 16 % über dem unteren Rand, nur der Platz darüber zählt (vorher ragte der Kopf auf niedrigen Bildschirmen oben hinaus)
+    let k = Math.floor(Math.min((sw - 96) / fw, (sh * 0.84 - 8) / fh) * 2) / 2; k = Math.max(1, Math.min(5, k)); if (k > 2) k = Math.floor(k); big.style.bottom = fh * k > sh * 0.84 - 2 ? Math.max(0, Math.round((sh - fh * k) / 2)) + 'px' : ''; this._sh82 = sh;
     big.style.width = Math.round(fw * k) + 'px'; big.style.height = Math.round(fh * k) + 'px';
     this.sprites = this.sprites.filter(s => s.cv !== big);
     this.sprite(big, this.sel, st, dunkel, 0);

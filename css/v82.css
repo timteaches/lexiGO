@@ -1,0 +1,33 @@
+/* lexiGÓ 8.2 – Monsterbilder ganz sichtbar, neues Fangen */
+/* Monsterbuch: Sterne und Gegenstand in einer kompakten Zeile, damit die Bühne groß bleibt */
+.bk-hero .m81{flex-wrap:nowrap;gap:6px;margin:8px 0 0}.bk-hero .m81 button{flex:1 1 0;min-width:0;padding:3px 8px;gap:7px}
+.bk-hero .m81-s:not(.zu){flex-direction:column;align-items:stretch;justify-content:center;gap:2px}.bk-hero .m81-s:not(.zu) .st81{line-height:1;text-align:left}.bk-hero .m81-s:not(.zu) span{flex-direction:row;align-items:center;gap:6px}.bk-hero .m81-s .m81-l{flex:1;width:auto;min-width:20px}
+.bk-hero .m81-t span{min-width:0;overflow:hidden}.bk-hero .m81-t b,.bk-hero .m81-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-hero .bk-name{flex-wrap:nowrap;gap:8px}.bk-hero .bk-name h3{flex:0 1 auto;min-width:0}.bk-hero .bk-name .bk-pips,.bk-hero .bk-name .n49-stift{flex:none}.bk-hero .bk-name .n49-stift{margin-left:auto;min-width:44px;justify-content:center}.bk-hero .bk-name .n49-stift span{display:none}
+@media (max-width:1240px),(max-height:780px){.bk-hero .bk-name h3{font-size:28px}.bk-hero .bk-lvrow{margin:8px 0 7px}.bk-hero .bk-bgl{margin-top:8px}.bk-hero .bk-id{padding:9px 12px 11px}}
+@media (min-width:900px) and (min-height:521px){.bk-hero .bk-stage{min-height:212px}}
+@media (max-width:899px) and (min-height:521px),(orientation:portrait) and (max-width:1100px){.bk-hero .bk-id{justify-content:safe center}}
+@media (max-height:520px) and (orientation:landscape){.bk-hero{overflow-y:auto}.bk-hero .bk-stage{flex:none;height:126px;min-height:126px}}
+/* Kampf auf schmalen Schildern (Telefon): Wortkraft als Leiste im Schild, nicht mehr über den Füßen des Gegners */
+.battle.lay2 .schmal .kr60{left:0;right:0;top:0;bottom:auto;height:11px;padding:2px;gap:2px;background:#17393f;box-shadow:none}.battle.lay2 .schmal .kr60 span{display:none}.battle.lay2 .schmal .kr60 i{flex:1;width:auto;height:7px}.battle.lay2 .schmal:has(.kr60){padding-top:14px;padding-bottom:4px}
+/* ---------- Fangen ---------- */
+body.fang82 #btPanel>*{visibility:hidden}
+.f82-wort{position:fixed;left:0;top:0;z-index:60;padding:4px 14px;font:700 30px/1.1 var(--font);color:#17393f;background:#ffe27a;box-shadow:0 0 0 3px #17393f,0 0 0 6px #fff8e6;white-space:nowrap;pointer-events:none;will-change:transform}
+.f82{width:min(640px,calc(100vw - 28px));max-height:calc(var(--vh) - 130px);overflow-y:auto;text-align:center;touch-action:pan-y}
+.f82-b{position:relative;height:clamp(140px,30vh,230px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 60%,#3f8f92,#1d4a55 60%,#143640);box-shadow:inset 0 0 0 3px #17393f}
+.f82-b.neu{background:radial-gradient(circle at 50% 60%,#ffd866,#e2902c 55%,#9c4a1c)}
+.f82-str{position:absolute;left:50%;top:60%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(255,246,206,.3) 0 9deg,transparent 9deg 18deg);animation:f82str 24s linear infinite}@keyframes f82str{to{transform:rotate(1turn)}}
+.f82-m{position:relative;height:84%;max-width:86%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 0 rgba(10,24,30,.35));animation:f82m .85s steps(14) both}@keyframes f82m{0%{transform:scale(.1);filter:brightness(0) invert(1)}45%{transform:scale(1.18);filter:brightness(0) invert(1)}62%{transform:scale(.95);filter:brightness(0) invert(1)}70%{filter:none}80%{transform:scale(1.04)}100%{transform:none}}
+.f82-st{position:absolute;left:12px;top:12px;padding:3px 12px;font:700 24px/1.1 var(--font);color:#fff;background:#d6402c;box-shadow:0 0 0 3px #17393f;transform:rotate(-7deg);animation:f82st .3s .75s steps(5) both}.f82-st.pf{left:auto;right:12px;color:#17393f;background:#ffe27a;transform:rotate(6deg);animation-delay:1.05s}@keyframes f82st{from{transform:scale(3);opacity:0}}
+.f82-t h2{margin:10px 0 4px;font-size:34px;line-height:1}.f82-c{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:17px}.f82-c>span:not(.wa){padding:2px 10px;background:#17393f;color:#fff8e6}.f82-c .sh{background:#6a4aa8!important}
+.f82-z{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:12px auto 0;max-width:430px;font-size:19px;text-align:left}.f82-z b{font-size:20px}.f82-z.ok span{color:#1f7a3e;font-weight:700}
+.f82-l{grid-column:1/-1;display:block;height:16px;background:#17393f;padding:3px}.f82-l i{display:block;height:100%;width:var(--b);background:linear-gradient(#ffe27a 50%,#ffb02e 50%);animation:f82l .7s 1.1s steps(12) both}.f82-z.ok .f82-l i{background:linear-gradient(#8be08a 50%,#3fae5a 50%)}@keyframes f82l{from{width:var(--v)}}
+.f82-p{margin:10px 0 0;font-size:19px}.f82-lo{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0;padding:0;font-size:18px}.f82-lo li{padding:3px 12px;background:#fff;box-shadow:inset 0 0 0 2px #cdb98a}.f82-lo .fo b{color:#b06a10}.f82-lo .lv{background:#ffe27a}
+.f82-ws{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 2px 4px}.f82-w{min-height:44px;padding:3px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 18px/1.05 var(--font);color:#17393f;background:#dff0ec;border:2px solid #3f8f92;cursor:pointer}.f82-w small{font-size:14px;color:#3d6a6c}
+@media (max-width:620px){.f82-t h2{font-size:29px}.f82-st{font-size:20px}.f82-wort{font-size:24px}}
+@media (max-width:560px){.f82-ov .v46-kn{display:grid;grid-template-columns:1fr 1fr}.f82-ov .v46-kn .btn{min-width:0;padding:4px 8px;font-size:18px}.f82-ov .v46-kn .btn.primary{grid-column:1/-1;order:-1;font-size:21px;width:100%;max-width:none}.f82-w:nth-child(n+5){display:none}.f82{max-height:calc(var(--vh) - 190px)}}
+@media (max-height:520px){.f82{width:min(760px,calc(100vw - 28px));display:grid;grid-template-columns:minmax(150px,.8fr) 1.5fr;gap:12px;max-height:calc(var(--vh) - 96px)}.f82-b{position:sticky;top:0;height:calc(var(--vh) - 160px)}.f82-w{min-height:44px;padding:2px 9px;font-size:16px}.f82-p{margin-top:6px;font-size:16px}.f82-t h2{margin-top:0;font-size:26px}.f82-lo,.f82-ws,.f82-z{margin-top:7px}}
+body.ruhig60 .f82 *{animation:none!important}@media (prefers-reduced-motion:reduce){.f82 *{animation:none!important}}
+/* Gegner-Schild: „geschwächt“ und Zustände in einer Zeile (vorher rutschte der Name oben aus dem Schild) */
+.battle.lay2 .mittel .hpl{flex-wrap:nowrap}.battle.lay2 .mittel .hpl .hpt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.battle.lay2 .mittel .hpl .st-row{flex:none}.battle.lay2 .mittel .hpl:has(.hpw) .st-ic{width:22px;padding:0;display:inline-grid;place-items:center}.battle.lay2 .mittel .hpl:has(.hpw) .st-ic b{display:none}
+.f82-z>span:only-child{grid-column:1/-1;text-align:center}

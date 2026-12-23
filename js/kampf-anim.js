@@ -48,9 +48,12 @@ A.angriffFrames = function (art, stufe, korrupt) {
   const glow = (x, y) => { const sx = x - m; if (sx < 0 || sx >= w) return null; const i = (y * w + sx) * 4; if (y < glowY0 || y > glowY1 || d[i + 3] < 10) return [sx, y];
     const l = (d[i] + d[i + 1] + d[i + 2]) / 3; if (l < 60) return [sx, y]; return [sx, y, [d[i] * 0.45 + gc[0] * 0.55 + 30, d[i + 1] * 0.45 + gc[1] * 0.55 + 30, d[i + 2] * 0.45 + gc[2] * 0.55 + 20].map(v => Math.min(255, v))]; };
   const weiss = (x, y) => [x - m, y, [255, 255, 255]];
+  // 8.2: Strecken nur so weit, wie über dem Kopf Platz ist (vorher war der Kopf großer Monster in diesem Bild abgeschnitten)
+  let kopf = 0; such: for (; kopf < h; kopf++) for (let x = 0; x < w; x++) if (d[(kopf * w + x) * 4 + 3] >= 10) break such;
+  const hoch = Math.max(1, Math.min(1.1, (h - 1) / Math.max(1, h - kopf)));
   const fr = {
     base: bild(ruhe), duck: bild(sq(0.9, 1.06)), streck: bild(scher(-Math.round(w * 0.09))), glow: bild(glow), blitz: bild(weiss),
-    rueck: bild(scher(Math.round(w * 0.07))), platt1: bild(sq(0.78, 1.08)), platt2: bild(sq(0.55, 1.12)), lang: bild(sq(1.1, 0.96))
+    rueck: bild(scher(Math.round(w * 0.07))), platt1: bild(sq(0.78, 1.08)), platt2: bild(sq(0.55, 1.12)), lang: bild(sq(hoch, 0.96))
   };
   return cache[k] = { w: W, h, m, liste: FRAMES.map(n => fr[n]) };
 };

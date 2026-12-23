@@ -1,4 +1,4 @@
-# lexiGÓ · Version 8.1 „Café Limón“
+# lexiGÓ · Version 8.2 „¡Atrapado!“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio und die Stadt Villamar laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,13 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 8.2 („¡Atrapado!“)
+
+- **Fangen mit dem Sello**: Die Figur wirft eine Sternfliese, die sich über dem Monster öffnet. Jedes richtige Wort fliegt hinein. Am Ende wird das Monster eingesaugt, das Sello wackelt dreimal (¡Uno! ¡Dos! ¡Tres!) und rastet ein. Danach zeigt eine Karte das Monster, den Fortschritt und die benutzten Wörter. Fehlerfrei gefangen: 10 Fortuna extra. (`js/fang-grafik-82.js`, `js/fang-82.js`)
+- **Items im Kampf**: Der Knopf „Items“ reagiert wieder in der Attackenwahl und beim Fangen. Eine schon gewählte Attacke bekommt ihren Vorrat zurück. (`js/items-291.js`)
+- **Monsterbilder**: im Monsterbuch, auf dem Handy-Kampfbild, im Zwischenbild der Wortkraft und im Streckbild der Angriffe nicht mehr abgeschnitten; Casaki Stufe 3 hat wieder einen ganzen Staubwedel. (`js/v82-kern.js`, `css/v82.css`, `js/sammlung.js`, `js/kampf-anim.js`)
+- Schalter: `#aus-82`, `#aus-fang82`
 
 ## Neu in 8.1 („Café Limón“)
 

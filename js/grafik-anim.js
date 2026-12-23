@@ -28,6 +28,7 @@ function verformen(src, P, f, n, lauf, klein) {
   let bob = lauf ? [0, -1, 0, -1][f % 4] : (Math.sin(phi) > 0.38 ? -1 : 0), hopp = 0;
   if (lauf && gang === 'huepfen') { bob = 0; hopp = [0, -2, -1, 0][f % 4]; }
   if (lauf && gang === 'schleichen') bob = [0, 1, 0, 1][f % 4];
+  if (bob < 0 && !klein) { let rand = false; for (let x = 0; x < w && !rand; x++) rand = d[x * 4 + 3] >= 10; if (rand) bob = 0; }   // 8.2: Kopf am Bildrand: nicht heben, sonst fehlt oben eine Reihe
   const schritt = lauf && gang !== 'huepfen' ? [1, 0, -1, 0][f % 4] : 0, amp = klein ? Math.min(1, P.amp) : P.amp, tSpeed = lauf ? 2 : 1;
   const tyMin = Math.round((P.tyMin || 0) * h), tyMax = Math.round((P.tyMax == null ? 1 : P.tyMax) * h);
   const put = (x, y, i) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const k = (y * w + x) * 4; o[k] = d[i]; o[k + 1] = d[i + 1]; o[k + 2] = d[i + 2]; o[k + 3] = d[i + 3]; };

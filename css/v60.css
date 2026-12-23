@@ -131,7 +131,7 @@ body.kraft60 .battle .bt-q{box-shadow:0 0 0 4px #ffc93c,0 0 0 8px #c8432e!import
 @keyframes zb60b{from{transform:skewY(-7deg) scaleY(0)}}
 .zb60-l{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.22) 14px 18px,transparent 18px 37px,rgba(255,220,120,.35) 37px 40px);background-size:100% 77px;animation:zb60l .3s steps(4) infinite}.zb60-l.b{background:repeating-linear-gradient(90deg,transparent 0 90px,rgba(255,255,255,.28) 90px 190px,transparent 190px 320px);animation:zb60m .25s linear infinite}
 @keyframes zb60l{to{background-position:0 77px}}@keyframes zb60m{to{background-position:320px 0}}
-.zb60-m{position:absolute;inset:0;display:grid;place-items:center;transform:skewY(7deg)}.zb60-m canvas{height:150%;image-rendering:pixelated;transform:scaleX(-1);animation:zb60s 1.1s steps(22);filter:drop-shadow(10px 8px 0 rgba(60,10,10,.45))}
+.zb60-m{position:absolute;left:0;right:0;top:17%;height:60%;display:grid;place-items:center}.zb60-m canvas{height:100%;image-rendering:pixelated;transform:scaleX(-1);animation:zb60s 1.1s steps(22);filter:drop-shadow(10px 8px 0 rgba(60,10,10,.45))}
 @keyframes zb60s{from{transform:translateX(-70%) scaleX(-1)}30%{transform:translateX(-4%) scaleX(-1)}to{transform:translateX(5%) scaleX(-1)}}
 .zb60-w{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:700 clamp(40px,7vw,84px)/1 var(--font);color:#fff;text-shadow:4px 0 0 #17393f,-4px 0 0 #17393f,0 4px 0 #17393f,0 -4px 0 #17393f,0 9px 0 #17393f;animation:zb60w .3s .18s steps(6) both}@keyframes zb60w{from{transform:scale(2.6);opacity:0}}
 .zb60-r{position:absolute;left:0;right:0;top:11%;text-align:center;font:700 clamp(18px,2.4vw,28px)/1 var(--font);color:#ffd95a;text-shadow:3px 3px 0 #17393f}

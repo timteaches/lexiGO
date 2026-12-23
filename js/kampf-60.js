@@ -90,7 +90,7 @@ function ringe(sc) { const p = { x: sc.foeHome.x, y: sc.foeHome.y - (sc.foe.disp
 function monsterBild(sp) { const c = document.createElement('canvas'), f = sp.frame; c.width = f.cutWidth || f.width; c.height = f.cutHeight || f.height; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(f.source.image, f.cutX, f.cutY, c.width, c.height, 0, 0, c.width, c.height); return c; }
 function zwischenbild(sc, wort) {
   const L = sc.L, R = L && L.ok ? L.buehne : { x: 0, y: 0, w: innerWidth, h: innerHeight }, d = document.createElement('div'); d.className = 'zb60'; d.style.cssText = `left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px`;
-  d.innerHTML = '<div class="zb60-b"><i class="zb60-l"></i><i class="zb60-l b"></i><div class="zb60-m"></div></div><b class="zb60-w" lang="es"></b><small class="zb60-r">¡Palabra de poder!</small>'; d.querySelector('.zb60-w').textContent = String(wort).replace(/\s*\(.*?\)/g, ''); sicher('Zwischenbild', () => d.querySelector('.zb60-m').appendChild(monsterBild(sc.ally)));
+  d.innerHTML = '<div class="zb60-b"><i class="zb60-l"></i><i class="zb60-l b"></i></div><div class="zb60-m"></div><b class="zb60-w" lang="es"></b><small class="zb60-r">¡Palabra de poder!</small>'; d.querySelector('.zb60-w').textContent = String(wort).replace(/\s*\(.*?\)/g, ''); sicher('Zwischenbild', () => d.querySelector('.zb60-m').appendChild(monsterBild(sc.ally)));
   document.body.appendChild(d); if (KL()) { KL().aufladen(); setTimeout(() => KL().schnitt(), 880); } setTimeout(() => d.classList.add('raus'), 1060); setTimeout(() => d.remove(), 1400);
 }
 /* ---------- Letzter Treffer in Zeitlupe ---------- */
@@ -100,7 +100,8 @@ const fh = BP.fxHit; BP.fxHit = function () { const r = fh.apply(this, arguments
 function sieg(b, wort) { const sc = b.scene; document.body.classList.remove('kraft60'); auraWeg(b); if (KL()) KL().sieg(); const L = sc.L, R = L && L.ok ? L.buehne : { x: 0, y: 0, w: innerWidth, h: innerHeight }, d = document.createElement('div'); d.className = 'sieg60'; d.style.cssText = `left:${R.x}px;top:${R.y + R.h * 0.3}px;width:${R.w}px`; d.innerHTML = `<b lang="es">${esc(wort)}</b>`; document.body.appendChild(d); setTimeout(() => d.classList.add('raus'), 1700); setTimeout(() => d.remove(), 2100);
   if (sc.ally && sc.allyInfo && !V60.ruhig()) sc.tweens.add({ targets: sc.ally, y: sc.allyHome.y - 14 * (sc.L && sc.L.s || 2) / 2, duration: 170, yoyo: true, repeat: 3, delay: 250, ease: 'Quad.easeOut', onComplete: () => { if (sc.ally && sc.ally.active) sc.ally.y = sc.allyHome.y; } }); if (!V60.ruhig()) { V.funken(R.x + R.w / 2, R.y + R.h * 0.35, 'konfetti', 34, Math.min(320, R.w * 0.5)); } }
 const wi = B.win; B.win = function () { const r = wi.apply(this, arguments); if (this.phase === 'done' && this.result === 'besiegt') setTimeout(() => { if (this.active) sicher('Sieg', () => sieg(this, '¡Victoria!')); }, 420); return r; };
-const ca = B.caught; B.caught = function () { const r = ca.apply(this, arguments); setTimeout(() => { if (this.active) sicher('Fang', () => sieg(this, '¡Atrapado!')); }, 900); return r; };
+LX.Sieg60 = sieg;   // 8.2: das neue Fangen (js/fang-82.js) ruft den Jubel selbst, sobald das Sello einrastet
+const ca = B.caught; B.caught = function () { const r = ca.apply(this, arguments); if (LX.Fang82 && LX.Fang82.laeuft) return r; setTimeout(() => { if (this.active) sicher('Fang', () => sieg(this, '¡Atrapado!')); }, 900); return r; };
 
 /* ---------- Kampfbeginn: Wischblende ---------- */
 if (LX.Welt60 && LX.Welt60.blende) {

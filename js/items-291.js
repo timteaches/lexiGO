@@ -110,6 +110,7 @@ const kaufen = S.kaufen; S.kaufen = function (id) {
 };
 
 /* ---------- Im Kampf: Knopf „Items“ und Auswahl ---------- */
+const amZug = b => b.active && b.ally && !/^(resolve|done|monster|item|ko|start|ergebnis|ende|biss|wechsel|warten|pause|fb|fang82)$/.test(b.phase || '');
 const kampfItems = () => G.art('kampf').filter(g => INV().hat(g.id));
 const darf = (b, g) => {
   const w = g.wirkung || {};
@@ -145,7 +146,7 @@ function auf() {
   p.innerHTML = h; p.hidden = false;
 }
 function benutzen(id) {
-  const b = B, g = G.get(id); if (!g || !b.active || !b.ally || !INV().hat(id) || darf(b, g) || (b.items291 || 0) >= (cfg().maxProKampf || 2)) return;
+  const b = B, g = G.get(id); if (!g || !amZug(b) || !INV().hat(id) || darf(b, g) || (b.items291 || 0) >= (cfg().maxProKampf || 2)) return;
   zu(); const inv = INV().d().inventar; inv[id].anzahl--; if (inv[id].anzahl <= 0) delete inv[id]; SP().speichern();
   b.items291 = (b.items291 || 0) + 1; SP().vorgang({ typ: 'item', item: id }, b.kontext());
   const w = g.wirkung || {}, A = b.ally; let t = tx(T.benutzt, { item: g.es }) + ' ';
@@ -154,11 +155,15 @@ function benutzen(id) {
   if (w.typ === 'schutz') { b.schutz291 = w.anteil || 0.3; b.float('DEF ↑', 'big', 'ally'); t += tx(T.schutz, { ally: A.name, p: Math.round(b.schutz291 * 100) }); }
   if (w.typ === 'netz') { b.netz291 = true; b.drawHp(); t += T.netz; }
   LX.Speech.speak(g.es);
+  // 8.2: eine schon gewählte Attacke verfällt nicht, der Vorrat kommt zurück
+  if (b.zug70) { const z = b.zug70, v = b.ap70 && b.ap70[A.uid]; if (z.ap && v && v[z.id] != null) v[z.id] = Math.min(z.ap, v[z.id] + 1); b.zug70 = null; }
+  if (b.el.seal) b.el.seal.hidden = true;
   b.clearQ(); b.actions([]); b.phase = 'item'; b.turn(''); b.say(t);
   b.wait(2100, () => b.monsterTurn());
 }
 const da = B.doAction; B.doAction = function (a) {
-  if (a === 'items291') { if (this.phase === 'player' || this.phase === 'match' || /^(single|mc|frage|bau)/.test(this.phase || '')) auf(); return; }
+  // 8.2: überall, wo man selbst am Zug ist – auch in der Attackenwahl (7.0: 'zug70') und beim Fangen. Vorher ging der Knopf dort nicht.
+  if (a === 'items291') { const p = $('itPanel'); if (p && !p.hidden) zu(); else if (amZug(this)) auf(); return; }
   return da.apply(this, arguments);
 };
 const lv = B.leave; B.leave = function () { zu(); return lv.apply(this, arguments); };
