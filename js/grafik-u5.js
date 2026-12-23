@@ -89,6 +89,7 @@ const Z = {
   projektor: [24, 40, (g, { r }) => { r(3, 12, 18, 12, '#3f4454'); r(3, 12, 18, 2, '#6a7088'); ell(g, 7, 6, 5, 5, '#5a6074'); ell(g, 17, 6, 5, 5, '#5a6074'); ell(g, 7, 6, 2, 2, '#1c1530'); ell(g, 17, 6, 2, 2, '#1c1530'); r(0, 15, 4, 6, '#fff0b0'); r(11, 24, 3, 14, '#5a5a62'); r(5, 37, 14, 2, '#2b2a30'); }]
 };
 function ampel(g, r, i) { r(5, 14, 2, 33, '#5a5a62'); r(2, 1, 8, 16, '#1c1530'); r(4, 3, 4, 5, i ? '#5a1a1a' : '#ff4a3a'); r(4, 10, 4, 5, i ? '#4aff7a' : '#1a4a24'); }
+A.Z805 = Z;
 A.u5Texturen = function (scene) {
   const tx = scene.textures; A.atlas80(scene, 'u5obj', Z);
   const mehr = (k, f) => { if (tx.exists(k)) return; const q = f(), t = tx.addCanvas(k, q.c); for (let i = 0; i < q.n; i++) t.add(i, 0, i * q.w, 0, q.w, q.h); }; mehr('u5-cine', cine); mehr('u5-leuchtturm', leuchtturm);

@@ -93,23 +93,28 @@ A.ground = function (C, shadows) {
     else if (t === 'dirt' && R() < 0.4) { const x = bx + 2 + Math.floor(R() * 12), y = by + 2 + Math.floor(R() * 3) * 5 + 1; p(x, y, '#5aa040'); p(x + 1, y - 1, '#7cc35a'); p(x - 1, y - 1, '#5aa040'); }
   }
   // Blumenbeete mit Steinrand
-  const BED = ['#e8424a', '#ffd84a', '#ff8fb1', '#ffffff', '#b98ef0', '#ff8a3c'];
-  for (const [x0, y0, w, h] of (M.beds || [])) {
-    const bx = x0 * T, by = y0 * T, bw = w * T, bh = h * T;
-    r(bx, by, bw, bh, '#a69a86'); r(bx, by, bw, 1, '#c9bfae'); r(bx, by + bh - 1, bw, 1, '#7c705e');
-    for (let x = bx; x < bx + bw; x += 4) { p(x, by, '#8a7f6c'); p(x + 2, by + bh - 1, '#5f5546'); }
-    r(bx + 2, by + 2, bw - 4, bh - 4, '#6e4a30'); r(bx + 2, by + 2, bw - 4, 1, '#56382a');
-    for (let y = by + 4; y < by + bh - 2; y += 3) for (let x = bx + 3 + ((y >> 1) & 1); x < bx + bw - 3; x += 3) {
-      const fc = BED[Math.floor(hash(Math.floor(x / 6), Math.floor(y / 6), 13) * BED.length)];
-      p(x, y + 1, '#3f8333'); p(x + 1, y + 1, '#4f9a3c'); p(x - 1, y, '#4f9a3c'); p(x, y, fc); if (hash(x, y, 14) < 0.4) p(x + 1, y - 1, shade(fc, 40));
-    }
-  }
+  for (const [x0, y0, w, h] of (M.beds || [])) A.beet81(g, x0 * T, y0 * T, w * T, h * T);   // 8.1: neu gezeichnet
   // Höhenstufen: Erd- und Felskante mit Grasüberhang, Treppen als Lücken
   (M.kanten || []).forEach(K => A.kante(g, K));
   // Schatten der Objekte (Licht von oben links)
   for (const s of shadows) { if (!s.sw) continue; const ry = Math.max(2.5, Math.min(7, s.sw * 0.16)); ell(g, s.x + 2, s.y - 1, s.sw, ry, 'rgba(24,46,30,0.24)'); }
   A.cache.grid = grid;
   return c;
+};
+// 8.1: Blumenbeet mit runden Randsteinen, Blattpolstern und erkennbaren Blüten (Farben stehen in Gruppen)
+A.beet81 = function (g, bx, by, bw, bh) {
+  const { r, p } = pen(g), RAND = ['#cfc4b0', '#b9ad98', '#a4977f'], FB = [['#e8424a', '#ff8a7a', '#ffe27a'], ['#ffd23f', '#fff0a0', '#d98a12'], ['#ff8fb1', '#ffd0e0', '#ffe27a'], ['#fff8ea', '#ffffff', '#ffc93c'], ['#a86ae0', '#d8b0ff', '#ffe27a'], ['#ff8a3c', '#ffc080', '#7a3a1a']];
+  r(bx + 1, by + bh, bw, 1, 'rgba(24,46,30,0.28)'); r(bx + 1, by + 1, bw - 2, bh - 2, '#5a3a26');
+  for (let y = by + 3; y < by + bh - 3; y++) for (let x = bx + 3; x < bx + bw - 3; x++) { const n = hash(x, y, 811); p(x, y, n < 0.14 ? '#4a2e1e' : n > 0.88 ? '#76503a' : '#63422c'); }
+  const stein = (x, y, w, h, k) => { const c = RAND[Math.floor(hash(x, y, 812) * 3)]; r(x, y, w, h, c); r(x, y, w, 1, shade(c, 22)); r(x, y + h - 1, w, 1, shade(c, -38)); r(x + w - 1, y, 1, h, shade(c, -24)); void k; };
+  for (let x = bx; x < bx + bw;) { const w = Math.min(bx + bw - x, 5 + Math.floor(hash(x, by, 813) * 3)); stein(x, by, w, 3); stein(x, by + bh - 4, w, 4); x += w; }
+  for (let y = by + 3; y < by + bh - 4; y += 4) { stein(bx, y, 3, Math.min(4, by + bh - 4 - y)); stein(bx + bw - 3, y, 3, Math.min(4, by + bh - 4 - y)); }
+  const zeilen = Math.max(1, Math.round((bh - 9) / 6));
+  for (let j = 0; j < zeilen; j++) { const y = by + 6 + j * 6 + (zeilen === 1 ? 2 : 0);
+    for (let x = bx + 5 + (j % 2) * 3; x < bx + bw - 5; x += 6) { const F = FB[Math.floor(hash(Math.floor((x - bx) / 20), j + by, 814) * 6)], h = Math.floor(hash(x, y, 815) * 2);
+      r(x - 2, y + 1, 5, 2, '#2f7a34'); r(x - 3, y + 2, 7, 1, '#3f8f3c'); p(x - 2, y, '#5fae4c'); p(x + 2, y, '#4f9a3c'); p(x, y + 3, '#24602a');
+      const by2 = y - 2 - h; r(x, by2 + 2, 1, 2 + h, '#3f8f3c'); r(x - 1, by2, 3, 1, F[0]); r(x, by2 - 1, 1, 3, F[0]); p(x - 1, by2 - 1, F[1]); p(x, by2, F[2]); p(x + 1, by2 + 1, shade(F[0], -30));
+      if (hash(x, y, 816) < 0.45) { p(x + 3, y, F[0]); p(x + 3, y - 1, F[1]); } } }
 };
 // Kante { x, y, w, treppen: [x…] } in Kacheln: Fläche y gehört zur Felswand (unpassierbar außer Treppen)
 A.kante = function (g, K) {
@@ -345,6 +350,7 @@ function bougainvillea(g, ox, oy, x, y, w, h, seed) {
   for (let yy = y + h; yy < y + h + 22; yy++) p(x + 2 + ((yy >> 2) & 1), yy, '#6a4a30');
 }
 
+A.TL = { dach, putz, fenster, tuer, bougainvillea };   // 8.1: gemeinsame Bausteine für die neueren Häuser
 /* ---------- Häuser (96×112, 4 Varianten) ---------- */
 const HV = [
   { wall: '#f8f3e6', wallS: '#e2d6bc', base: '#3f7fc4', baseS: '#2f62a0', door: ['#2f6fb3', '#22548c', '#4f8ed0'], laden: ['#3b82c4', '#2b65a0'], kasten: '#e8424a', zwei: false, bougain: 'links', lampe: true },
@@ -648,6 +654,11 @@ const DEKO = {
 };
 A.DEKO = DEKO;
 
+// 8.1: Damasttapete für Theater und Kino (Rauten mit Lilie, dezente Streifen)
+A.tapete81 = function (x, y, wc) {
+  const u = x % 16, v = (y + ((x >> 4) % 2) * 8) % 16, a = Math.abs(u - 8), b = Math.abs(v - 8), h = shade(wc, 20), d = shade(wc, -10);
+  if (a + b === 7) return shade(wc, 9); if ((a === 0 && b < 4) || (a === 1 && b < 2) || (a === 2 && (v === 6 || v === 7))) return h; if (a + b > 13) return d; return x % 32 < 16 ? wc : shade(wc, -4);
+};
 A.roomGround = function (R, LS) {
   const W = R.w * T, H = R.h * T, WALL = R.wall * T, { c, g } = cv(W, H), { r, p } = pen(g);
   boden(g, R, W, H, WALL);
@@ -665,11 +676,10 @@ A.roomGround = function (R, LS) {
         p(x, y, col); } }
     for (let i = 0; i < pw; i++) { const k = 1 + Math.floor(hash(i, 3, 72) * 3); r(px + i, py + ph - k, 1, k, '#78ba51'); r(px + i, py, 1, 1 + Math.floor(hash(i, 4, 72) * 2), '#78ba51'); }
     g.fillStyle = 'rgba(60,30,10,0.2)'; g.fillRect(px, py, pw, 5);
-    (R.patioBeete || []).forEach(([bx, by, bw, bh]) => { bx *= T; by *= T; bw *= T; bh *= T; r(bx, by, bw, bh, '#a69a86'); r(bx + 2, by + 2, bw - 4, bh - 4, '#6e4a30');
-      for (let y = by + 4; y < by + bh - 2; y += 3) for (let x = bx + 3 + ((y >> 1) & 1); x < bx + bw - 3; x += 3) { p(x, y + 1, '#4f9a3c'); p(x, y, ['#e8424a', '#ffd84a', '#ff8fb1', '#ffffff'][Math.floor(hash(x, y, 13) * 4)]); } }); }
+    (R.patioBeete || []).forEach(([bx, by, bw, bh]) => A.beet81(g, bx * T, by * T, bw * T, bh * T)); }
   // Wand: Putz, Deckenbalken, Holzvertäfelung oder Azulejo-Band
-  const wc = R.wand || '#f1e3c6', wcS = shade(wc, -16);
-  for (let y = 0; y < WALL; y++) for (let x = 0; x < W; x++) { const n = vnoise(x, y, 6, 67) + dith(x, y) * 0.16; p(x, y, n < 0.24 ? wcS : n > 0.8 ? shade(wc, 8) : wc); }
+  const wc = R.wand || '#f1e3c6', wcS = shade(wc, -16), wcM = R.u2stil ? wcS : shade(wc, -8);
+  for (let y = 0; y < WALL; y++) for (let x = 0; x < W; x++) { const n = vnoise(x, y, 6, 67) + dith(x, y) * 0.16; p(x, y, R.tapete81 ? A.tapete81(x, y, wc) : n < 0.2 ? wcM : n > 0.84 ? shade(wc, 6) : wc); }
   r(0, 0, W, 7, '#7a4b2a'); r(0, 6, W, 1, '#5e3a20'); r(0, 1, W, 1, '#9a6438'); for (let x = 12; x < W; x += 48) { r(x, 0, 6, 9, '#6e4425'); r(x, 8, 6, 1, '#4a2e1a'); }
   if (!R.azulejo) { r(0, WALL - 20, W, 20, '#a8693a'); r(0, WALL - 20, W, 2, '#c4834f'); for (let x = 6; x < W; x += 24) { r(x, WALL - 16, 18, 10, '#9a5e31'); r(x, WALL - 16, 18, 1, '#b57444'); r(x + 17, WALL - 16, 1, 10, '#7a4b29'); } }
   else { for (let x = 0; x < W; x += 8) { const k = (x >> 3) % 2; r(x, WALL - 18, 8, 8, k ? '#2d63b3' : '#eef6ff'); r(x, WALL - 10, 8, 6, k ? '#eef6ff' : '#2d63b3'); p(x + 3, WALL - 15, '#ffd23f'); p(x + 4, WALL - 14, '#ffd23f'); p(x + 3, WALL - 8, k ? '#2d63b3' : '#ffd23f');
@@ -694,7 +704,7 @@ A.roomGround = function (R, LS) {
     P.r(-4, 11, 36, WALL - 11, '#5e3a20'); P.r(-3, 12, 34, WALL - 12, '#6e4425'); P.r(0, 15, 28, WALL - 15, '#8a4a2a'); P.r(13, 15, 2, WALL - 15, '#6e3a20'); P.r(0, 15, 1, WALL - 15, '#a85e3a');
     for (let y = 30; y < WALL - 4; y += 9) { P.r(3, y, 8, 6, '#9c5a36'); P.r(17, y, 8, 6, '#9c5a36'); P.r(3, y, 8, 1, '#b46e44'); P.r(17, y, 8, 1, '#b46e44'); }
     P.p(11, 44, '#e9b941'); P.p(16, 44, '#e9b941');
-    const t = d.schild || '', tw = A.textWidth(t), bw = tw + 6; P.r(14 - (bw >> 1), 17, bw, 9, '#fff1cf'); P.r(14 - (bw >> 1), 25, bw, 1, '#c4a777'); A.drawText(g, t, dx + 14 - (tw >> 1), 19, '#b8402e');
+    const t = d.schild || '', tw = A.textWidth(t), bw = tw + 6; { const x0 = 14 - (bw >> 1); P.r(x0 - 1, 16, bw + 2, 12, '#5e3a20'); P.r(x0, 17, bw, 10, '#fff1cf'); P.r(x0, 17, bw, 1, '#ffffff'); P.r(x0, 26, bw, 1, '#c4a777'); P.r(x0, 28, bw + 1, 1, 'rgba(40,20,10,0.3)'); } A.drawText(g, t, dx + 14 - (tw >> 1), 19, '#b8402e');
     g.fillStyle = 'rgba(255,240,200,0.18)'; g.fillRect(dx - 2, WALL, 32, 6); });
   // Seitenwände und untere Wand mit Ausgang
   r(0, 0, 6, H, '#4a2e22'); r(6, WALL, 2, H - WALL, '#6e4425'); r(W - 6, 0, 6, H, '#4a2e22'); r(W - 8, WALL, 2, H - WALL, '#6e4425');

@@ -112,7 +112,7 @@ C.rooms.u4_gym = RAUM({
   npcs: [{ id: 'npc_tino', name: 'Profe Tino', look: 'u4tino', x: 14, y: 11.2, speed: 30, pause: 900, path: [[10, 11.2], [18, 11.2]], dialog: 'dlg_u4_tino' }]
 });
 C.rooms.u4_teatro = RAUM({
-  abschnitt: 'b1_u4_b', name: 'Colegio · Teatro', w: 26, h: 22, wall: 5, floor: 'parkett', wand: '#5a2a3a', holzwand: true, spawn: { x: 13, y: 20.4, dir: 'up' }, spawns: { pasillo: { x: 13, y: 20.4, dir: 'up' } }, exit: zurueck(13, 'teatro'),
+  abschnitt: 'b1_u4_b', name: 'Colegio · Teatro', w: 26, h: 22, wall: 5, tapete81: true, floor: 'parkett', wand: '#6a2c40', holzwand: true, spawn: { x: 13, y: 20.4, dir: 'up' }, spawns: { pasillo: { x: 13, y: 20.4, dir: 'up' } }, exit: zurueck(13, 'teatro'),
   boden29: [['u4teppichrot', 12, 12.2, 2, 9.4]],
   deko: [{ k: 'u4masken', x: 2.6 }, { k: 'u4masken', x: 23.4 }],
   objects: [O('u4buehne', 13, 12), R('u2leer', 15.8, 6.2, 'Tür hinter dem Vorhang', ['Eine schmale graue Tür, halb vom Vorhang verdeckt. Daneben ein Kasten mit vier Feldern.', 'Ein Zahlenschloss. Ohne die vier Zahlen geht hier nichts.'], 2.4, { code80: true }), O('u4vorhang', 5, 11.1, { v: 'l' }), O('u4vorhang', 21, 11.1, { v: 'r' }), O('u4kulisse', 9, 7.4), O('u4kulisse', 17.6, 7.4), O('u4schein', 6.8, 8.2), O('u4schein', 19.4, 8.2), O('u4mikro', 13, 10.4), R('u4fluegel', 18, 10.6, 'Flügel', ['{{w_piano}} ist schwarz und glänzt. Auf den Noten steht: „{{w_concierto|Concierto}}, sechs Uhr“.', 'Eine Taste klemmt. Es ist das F.'], 3),

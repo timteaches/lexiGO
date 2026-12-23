@@ -79,7 +79,7 @@ C.gebiete.u5_playa = {
 
 /* ===================== Kinosaal ===================== */
 C.rooms.u5_cine = {
-  u2: true, u5: true, wall: 5, wild: [15, 17], netze: NETZE, abschnitt: 'b1_u5_a', name: 'Cine Luna', w: 26, h: 20, floor: 'parkett', wand: '#26305a', holzwand: true, spawn: { x: 13, y: 18.4, dir: 'up' }, spawns: { centro: { x: 13, y: 18.4, dir: 'up' } }, exit: { x: 13, name: 'Hinaus auf die Avenida', ziel: { szene: 'gebiet', id: 'u5_centro', spawn: 'cine' } },
+  u2: true, u5: true, wall: 5, wild: [15, 17], netze: NETZE, abschnitt: 'b1_u5_a', name: 'Cine Luna', w: 26, h: 20, floor: 'parkett', tapete81: true, wand: '#2a3668', holzwand: true, spawn: { x: 13, y: 18.4, dir: 'up' }, spawns: { centro: { x: 13, y: 18.4, dir: 'up' } }, exit: { x: 13, name: 'Hinaus auf die Avenida', ziel: { szene: 'gebiet', id: 'u5_centro', spawn: 'cine' } },
   boden29: [['u4teppichrot', 12, 6, 2, 13.4]],
   deko: [{ k: 'u5leinwand', x: 13, talk: { name: 'Leinwand', pages: ['Ein Drache fliegt vor dem Mond. Der Ton ist aus.', 'Zwischen zwei Bildern blitzt etwas auf: ein Raum, ein Stuhl, {zw}. Dann wieder der Drache.'] } }, { k: 'u5plakat1', x: 3 }, { k: 'u5plakat2', x: 23 }],
   objects: [O('u5sessel', 7, 10), O('u5sessel', 19, 10), O('u5sessel', 7, 12.4), O('u5sessel', 19, 12.4), O('u5sessel', 7, 14.8), R('u5sessel', 19, 14.8, 'Letzte Reihe', ['Auf Platz 12 liegt eine Jacke. Größe: genau deine. Beziehungsweise genau die von {zw}.'], 2), O('u5theke', 3.4, 18), O('u5popcorn', 7, 18.2), O('u5projektor', 21.4, 18), O('kuebelpalme', 24.6, 18.8), O('kuebelpalme', 1.4, 8), O('u4masken', 0, 0)].filter(o => o.k !== 'u4masken'),

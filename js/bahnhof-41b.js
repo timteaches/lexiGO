@@ -193,7 +193,7 @@ function bahnhof() {
     r(x + 6, y + 12, 5, 3, '#c9a23a'); r(x + 14, y + 12, 5, 3, '#c9a23a'); r(x, y + 14, 24, 3, '#8a5a34'); r(x, y + 14, 24, 1, '#b07a48'); r(x + 17, y + 5, 3, 3, '#e8b890'); r(x + 17, y + 4, 3, 1, '#3a2418');
     for (let i = 0; i < 28; i++) { const s = Math.floor(i / 4) % 2; for (let j = 0; j < 8; j++) { const ww = 28 - Math.abs(0); p(x - 2 + i, y - 12 + j + Math.floor(j / 1) * 0, s ? '#f3ead6' : '#c8432e'); } }
     for (let i = 0; i < 28; i++) { const s = Math.floor(i / 4) % 2; r(x - 2 + i, y - 4, 1, 3 + (i % 4 === 1 || i % 4 === 2 ? 1 : 0), s ? '#f3ead6' : '#c8432e'); } r(x - 2, y - 12, 28, 1, '#fff6e8'); r(x - 2, y - 5, 28, 1, 'rgba(40,10,10,0.35)');
-    r(x + 1, y + 24, 22, 8, '#fff1cf'); r(x + 1, y + 24, 22, 1, '#ffffff'); r(x + 1, y + 31, 22, 1, '#c8a878'); A.drawText(g, 'BILLETES', x + 3, y + 26, '#b8402c'); }
+    { const tw = A.textWidth('BILLETES'), sx = x + 12 - ((tw + 6) >> 1); r(sx - 1, y - 22, tw + 8, 11, '#5e3a20'); r(sx, y - 21, tw + 6, 9, '#fff1cf'); r(sx, y - 21, tw + 6, 1, '#ffffff'); r(sx, y - 13, tw + 6, 1, '#c8a878'); A.drawText(g, 'BILLETES', sx + 3, y - 19, '#b8402c'); } }
   // Wandlaterne, Plakatbrett
   r(ux - 22, 70, 2, 12, '#2a2b32'); r(ux - 26, 70, 5, 1, '#2a2b32'); r(ux - 27, 71, 4, 6, '#c9a23a'); r(ux - 26, 72, 2, 4, '#ffe9a0'); r(ux - 27, 70, 4, 1, '#76591c');
   // Bougainvillea am rechten Ende und am linken Rand
