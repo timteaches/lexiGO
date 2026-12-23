@@ -287,6 +287,7 @@
 <link rel="stylesheet" href="css/v50.css?v=7.0">
 <link rel="stylesheet" href="css/v60.css?v=7.0">
 <link rel="stylesheet" href="css/v70.css?v=7.0">
+<link rel="stylesheet" href="css/v80.css?v=7.0">
 </head>
 <body>
 <div id="game"></div>
@@ -553,6 +554,8 @@
 <script src="js/gebiete.js?v=7.0"></script>
 <script src="js/gebiete-u2.js?v=7.0"></script>
 <script src="js/gebiete-u3.js?v=7.0"></script>
+<script src="js/gebiete-u4.js?v=7.0"></script>
+<script src="js/gebiete-u5.js?v=7.0"></script>
 <script src="js/grafik-welt.js"></script>
 <script src="js/grafik-monster.js"></script>
 <script src="js/grafik-leben.js"></script>
@@ -592,6 +595,8 @@
 <script src="js/grafik-u3.js?v=7.0"></script>
 <script src="js/grafik-u4.js?v=7.0"></script>
 <script src="js/grafik-u5.js?v=7.0"></script>
+<script src="js/grafik-figuren-80.js?v=7.0"></script>
+<script src="js/arenen-80.js?v=7.0"></script>
 <script src="js/bahnhof-41.js?v=7.0"></script>
 <script src="js/bahnhof-41b.js?v=7.0"></script>
 <script src="js/granja-41.js?v=7.0"></script>
@@ -702,12 +707,22 @@
 <script src="js/attacken-80b.js?v=7.0"></script>
 <script src="js/attacken-80c.js?v=7.0"></script>
 <script src="js/karte-bild-70.js?v=7.0"></script>
+<script src="js/karte-80.js?v=7.0"></script>
 <script src="js/karte-70.js?v=7.0"></script>
 <script src="js/stall-70.js?v=7.0"></script>
 <script src="js/fuettern-70.js?v=7.0"></script>
 <script src="js/hinweise-70.js?v=7.0"></script>
 <script src="js/questbuch-70.js?v=7.0"></script>
 <script src="js/neu-70.js?v=7.0"></script>
+<script src="js/u4.js?v=7.0"></script>
+<script src="js/bus-80.js?v=7.0"></script>
+<script src="js/story-80.js?v=7.0"></script>
+<script src="js/pinata-80.js?v=7.0"></script>
+<script src="js/charla-daten-80.js?v=7.0"></script>
+<script src="js/charla-80.js?v=7.0"></script>
+<script src="js/kampf-80.js?v=7.0"></script>
+<script src="js/vorschau-80.js?v=7.0"></script>
+<script src="js/neu-80.js?v=7.0"></script>
 <script src="js/offline-46.js?v=7.0"></script>
 <script>
 /* Lader (1.9.6.1): Daten → Spielstand → Startbild bedienbar → Monster-Bilder nebenher → Engine.
@@ -723,14 +738,17 @@
   const u2Daten = U2 && U2.sollLaden() ? Promise.all(['lernstoff-u2', 'dialoge-u2', 'quests-u2'].map(holU2)) : Promise.resolve([null, null, null]);
   // 4.0: Unidad 3 ebenso freiwillig (braucht Unidad 2)
   const U3 = window.LX && LX.U3, u3Daten = U3 && U3.sollLaden() ? Promise.all(['lernstoff-u3', 'dialoge-u3', 'quests-u3'].map(holU2)) : Promise.resolve([null, null, null]);
+  // 8.0: Unidad 4 und 5 ebenso freiwillig (js/u4.js)
+  const U45 = [window.LX && LX.U4, window.LX && LX.U5], u45Daten = Promise.all(U45.map((U, i) => U && U.sollLaden() ? Promise.all(['lernstoff-u', 'dialoge-u', 'quests-u'].map(n => holU2(n + (4 + i)))) : [null, null, null]));
   const hol = n => frist(fetch('daten/' + n + '.json?v=' + V), 15000, n + '.json').then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); })
     .then(j => { geladen++; L('daten', 'Daten ' + geladen + '/' + DATEIEN.length, geladen === DATEIEN.length ? 'ok' : 'laeuft'); return j; });
   const fehler = (schritt, text, err) => { console.error(err); L(schritt, text, 'fehler'); try { window.lxFehler(text + ': ' + (err && err.message || err)); } catch (e) {} };
   L('daten', 'Daten 0/' + DATEIEN.length, 'laeuft');
-  Promise.all(DATEIEN.map(hol).concat([u2Daten, u3Daten]))
-    .then(([ls, ll, dl, gg, qq, u2, u3]) => {
+  Promise.all(DATEIEN.map(hol).concat([u2Daten, u3Daten, u45Daten]))
+    .then(([ls, ll, dl, gg, qq, u2, u3, u45]) => {
       if (U2 && u2 && u2[0]) { try { if (U2.merge({ lernstoff: ls, lernlogik: ll, dialoge: dl, quests: qq }, { lernstoff: u2[0], dialoge: u2[1], quests: u2[2] })) L('daten', 'Daten + Unidad 2', 'ok'); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 2 · Daten: ' + e.message, 'index.html'); } catch (x) {} } }
       if (U3 && u3 && u3[0]) { try { if (U3.merge({ lernstoff: ls, lernlogik: ll, dialoge: dl, quests: qq }, { lernstoff: u3[0], dialoge: u3[1], quests: u3[2] })) L('daten', 'Daten + Unidad 2 + 3', 'ok'); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 3 · Daten: ' + e.message, 'index.html'); } catch (x) {} } }
+      U45.forEach((U, i) => { const u = u45[i]; if (!U || !u[0]) return; try { if (U.merge({ lernstoff: ls, lernlogik: ll, dialoge: dl, quests: qq }, { lernstoff: u[0], dialoge: u[1], quests: u[2] })) L('daten', 'Daten + Unidad 2 bis ' + (4 + i), 'ok'); } catch (e) { console.warn(e); try { window.lxFehler('Unidad ' + (4 + i) + ' · Daten: ' + e.message, 'index.html'); } catch (x) {} } });
       LX.initInhalte(ls, ll, dl); LX.Gegenstaende.init(gg); LX.Quests.init(qq);
       if (U2) { try { U2.vorSpielstand(); } catch (e) { console.warn(e); } }
       L('spielstand', 'Spielstand', 'laeuft');
@@ -740,6 +758,7 @@
       LX.State.load(); LX.UI.init(); L('startbild', 'Startbild', 'ok');
       if (U2) { try { U2.init(); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 2 · Start: ' + e.message, 'u2.js'); } catch (x) {} } }
       if (U3) { try { U3.init(); } catch (e) { console.warn(e); try { window.lxFehler('Unidad 3 · Start: ' + e.message, 'u3.js'); } catch (x) {} } }
+      U45.forEach((U, i) => { if (U) { try { U.init(); } catch (e) { console.warn(e); try { window.lxFehler('Unidad ' + (4 + i) + ' · Start: ' + e.message, 'u4.js'); } catch (x) {} } } });
       const weg = LX.Spielstand.entferntMeldung || [], alt = LX.Lernstoff.raw.monsterNamenAlt || {};
       if (weg.length) { LX.Spielstand.jetztSpeichern(); setTimeout(() => LX.UI.toast(weg.map(a => alt[a] || a.replace(/^mon_/, '')).join(', ') + ' gibt es in dieser Version nicht mehr. Dein Fortschritt mit den anderen Monstern bleibt.', 7000), 1200); }
       // Monster-Bilder (1.9.5) laden nebenher; die Engine startet, wenn sie da sind, spätestens nach 12 s (fehlende → Platzhalter)

@@ -19,13 +19,13 @@
     },
     {
      "wer": "npc_irene5",
-     "text": "Ach ja, und … heute ist {{w_cumpleanos|mi cumpleaños}}. Aber das ist gerade nicht wichtig. Vergiss es. Wirklich."
+     "text": "Mir fehlt nur noch {{w_idea|una idea}}, wen wir fragen. Ach ja, und … heute ist {{w_cumpleanos|mi cumpleaños}}. Aber das ist gerade nicht wichtig. Vergiss es. Wirklich."
     }
    ],
    "danach": [
     {
      "wer": "npc_irene5",
-     "text": "{{w_idea|¿Alguna idea?}} Irgendeine Idee? Wir müssen Leute fragen, die am Kino waren."
+     "text": "Wir müssen Leute fragen, die am Kino waren. Paloma, Curro, Marea."
     }
    ],
    "abschnitt": "b1_u5_acercate"
@@ -39,7 +39,7 @@
     },
     {
      "wer": "npc_paloma",
-     "text": "Jetzt sehe ich die Leute und weiß nur noch … Haare. {{w_largo|Largo}}, {{w_corto|corto}}, {{w_liso|liso}}, {{w_rizado|rizado}}. Die Gesichter dazu sind weg."
+     "text": "Jetzt sehe ich die Leute und weiß nur noch … Haare. {{w_largo|Largo}}, {{w_corto|corto}}, {{w_liso|liso}}, {{w_rizado|rizado}}. Einer hatte {{w_aparato|un aparato de dientes}}, so eine Zahnspange. Die Gesichter dazu sind weg."
     },
     {
      "wer": "npc_paloma",
@@ -47,13 +47,13 @@
     },
     {
      "wer": "npc_paloma",
-     "text": "Bist du sicher, dass du da hineinwillst? {{w_seguro_estar|¿Estás {z:segura|seguro}?}}"
+     "text": "{{w_cual|¿Cuál}} es tu Platz? Welcher ist deiner? Bist du sicher, dass du da hineinwillst? {{w_seguro_estar|¿Estás {z:segura|seguro}?}}"
     }
    ],
    "danach": [
     {
      "wer": "npc_paloma",
-     "text": "Zwei Karten? Eine? Keine? {{w_cual|¿Cuál}} es tu Platz?"
+     "text": "Zwei Karten? Eine? Keine? Popcorn?"
     }
    ],
    "abschnitt": "b1_u5_acercate"
@@ -67,7 +67,7 @@
     },
     {
      "wer": "npc_curro",
-     "text": "Irene kommt {{w_vez|una vez}} pro Woche. Einmal! Ich sage: Komm dreimal. {{w_todavia|Todavía}} klingt es wie eine Katze im Regen. Noch immer."
+     "text": "Irene kommt {{w_vez|una vez}} {{w_por|por}} semana. Einmal pro Woche! Ich sage: Komm dreimal. {{w_todavia|Todavía}} klingt es wie eine Katze im Regen. Noch immer."
     },
     {
      "wer": "npc_curro",
@@ -81,7 +81,7 @@
    "danach": [
     {
      "wer": "npc_curro",
-     "text": "{{w_por|Por}} Woche fünf Stunden üben. Pro Tag wäre noch besser."
+     "text": "Fünf Stunden üben pro Woche. Pro Tag wäre noch besser."
     }
    ],
    "abschnitt": "b1_u5_a"

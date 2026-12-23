@@ -12,7 +12,7 @@ LX.CharlaDaten = {
     { n: '¡Hola! ¿Qué tal?', de: 'Hallo! Wie geht’s?', a: [['Muy bien, gracias. ¿Y tú?', 1, '¡Fenomenal!'], ['¡Adiós!', 0, 'Schon Tschüss? Ana hat dich gefragt, wie es dir geht.'], ['Más o menos.', 1, '¡Ay! ¡Venga, ánimo!']] },
     { n: '¿Cómo te llamas?', de: 'Wie heißt du?', a: [['Soy de Alemania.', 0, 'Das war die Antwort auf „Woher kommst du?“.'], ['Me llamo {name}.', 1, '¡Hola, {name}!'], ['Sí, claro.', 0, 'Sie möchte deinen Namen wissen.']] },
     { n: '¿Hablas español, {name}?', de: 'Sprichst du Spanisch?', b: 'Sí, hablo un poco de español.', bd: 'Ja, ich spreche ein bisschen Spanisch.', x: ['hablas'], r: '¡Muy bien! ¡Hasta luego!' }] },
-  ch2_tomi: { npc: 'npc_tomi', titel: 'Im Zimmer', stufe: 1, woerter: ['w_donde', 'w_debajo'], schritte: [
+  ch2_tomi: { npc: 'npc_tomi', titel: 'Im Zimmer', stufe: 1, woerter: ['w_donde', 'w_debajo_de'], schritte: [
     { n: '¡Oye! ¿Dónde está mi móvil?', de: 'Hey! Wo ist mein Handy?', a: [['Está debajo de la cama.', 1, '¿Debajo de la cama? ¡Siempre lo mismo!'], ['Es genial.', 0, 'Er sucht sein Handy: Sag, WO es ist.'], ['Son las tres.', 0, 'Das ist eine Uhrzeit. Er fragt nach dem Ort.']] },
     { n: '¡Gracias! ¿Vemos la tele?', de: 'Danke! Sehen wir fern?', a: [['Vale. ¿Dónde?', 1, 'En el salón, claro.'], ['No, gracias. Leo una revista.', 1, '¡Qué aburrido!'], ['El sofá está aquí.', 0, 'Sag, ob du Lust hast oder nicht.']] }] },
   ch3_reme: { npc: 'npc_reme', ort: 'u3_casa', titel: 'Die Familie', stufe: 1, woerter: ['w_familia', 'w_tener_anos'], schritte: [

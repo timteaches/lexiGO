@@ -17,11 +17,11 @@ C.sprecher = Object.assign(C.sprecher || {}, { olvido: { name: 'Doctora Olvido',
 
 /* ===================== Stadtzentrum ===================== */
 C.gebiete.u5_centro = {
-  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_acercate', bereich: 'Villamar', name: 'Villamar · Centro', w: 58, h: 36, wild: [14, 16], netze: NETZE,
+  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_acercate', bereich: 'Villamar', name: 'Villamar · Centro', w: 58, h: 36, wild: [14, 16], netze: NETZE, verkehr80: [[17.4, -1], [19.4, 1]],
   ankunft: ['Villamar. Autos hupen, Möwen schreien, irgendwo spielt jemand Gitarre. Es riecht nach Meer und Popcorn.', 'Die Kinokarte aus dem Theater zittert im Wind: [[Cine Luna, seis y media]]. Hier fängt die Suche an.'],
   spawn: { x: 9, y: 21.4, dir: 'up' }, rast: { x: 31.4, y: 27.6, dir: 'down' }, spawns: { bus: { x: 9, y: 21.4, dir: 'up' }, cine: { x: 13, y: 12.6, dir: 'down' }, playa: { x: 55.4, y: 29, dir: 'left' }, jardin: { x: 45, y: 33.4, dir: 'up' } },
   ground: [{ t: 'plaza', r: [2, 11, 54, 4] }, { t: 'plaza', r: [2, 20, 54, 3] }, { t: 'plaza', r: [18, 22, 22, 11], round: 1 }, { t: 'path', r: [2, 27, 17, 4] }, { t: 'path', r: [40, 27, 18, 4] }, { t: 'path', r: [43, 30, 4, 6] }, { t: 'azul', r: [24, 24, 9, 6], round: 1 }],
-  decals29: [['strasse', 0, 15, 58, 5], ['u5zebra', 11, 15.2, 4, 4.6], ['u5zebra', 33, 15.2, 4, 4.6], ['bluetenwiese', 3, 24, 5, 2], ['bluetenwiese', 49, 24, 5, 2], ['laub', 20, 30, 4, 2]],
+  decals29: [['u5asfalt', 0, 14.9, 58, 5.3], ['u5zebra', 11, 15.2, 4, 4.8], ['u5zebra', 33, 15.2, 4, 4.8], ['bluetenwiese', 3, 24, 5, 2], ['bluetenwiese', 49, 24, 5, 2], ['laub', 20, 30, 4, 2]],
   beds: [[3, 32, 6, 1], [11, 32, 5, 1], [48, 32, 6, 1]],
   gras: [{ r: [2, 23, 8, 4], monster: ['mon_quedagato', 'mon_actividachs'] }, { r: [47, 22, 9, 4], monster: ['mon_hablarabe', 'mon_hobbee'] }, { r: [9, 32, 8, 3], monster: ['mon_erizir', 'mon_mascotiger'] }],
   areas: [{ name: 'Avenida del Mar', r: [0, 0, 58, 21] }, { name: 'Plaza del Ancla', r: [18, 21, 22, 15] }, { name: 'Parque', r: [0, 21, 18, 15] }, { name: 'Weg zum Strand', r: [40, 21, 18, 15] }],
@@ -37,7 +37,7 @@ C.gebiete.u5_centro = {
     R('u5helado', 21, 25.6, 'Eisstand', ['Fünf Sorten. „{{w_rato|Un rato}} de paz“ steht auf dem Schild: eine Weile Frieden.'], 3), R('tablon', 36.4, 24.6, 'Anschlagtafel', ['„{{w_buscar_a|Se busca a}} un chico (13 años)“ … das Foto ist grau übermalt. Nur ein Ohr ist noch zu sehen.'.replace('un chico', '{z:un chico|una chica}'), '„{{w_centro|Centro}} histórico: Führung jeden Samstag.“'], 2.2),
     R('bench', 31.4, 27.0, 'Bank am Platz', ['Eine Bank im Schatten. Hier kannst du verschnaufen.'], 1.6, { rast: true }), O('bench', 24.4, 27.6), O('bench', 34.8, 31), O('u3tische', 22, 28.4), O('schirm', 19.6, 29), O('u3tische', 35.4, 28.2), O('schirm', 38, 28.8),
     O('lantern', 6, 14.8), O('lantern', 18.4, 14.8), O('lantern', 28.4, 14.8), O('lantern', 40, 14.8), O('lantern', 50, 14.8), O('lantern', 19, 23.2), O('lantern', 38.8, 23.2), O('lantern', 48, 30.8), O('lantern', 17.6, 31.4), O('muell', 26.4, 14.2), O('muell', 39.4, 26), O('briefkasten', 38.6, 13.6), O('u5popcorn', 18.8, 13), O('rad', 29.6, 13.2), O('radstaender', 40, 13.6),
-    O('palme', 4, 22.6), O('palme', 20, 14.8), O('palme', 30.4, 14.8), O('palme', 48.4, 14.8), O('palme', 41, 33.4), O('palme', 48.6, 33.6), O('palme', 54.6, 31.8), O('palme', 53, 26.4), O('tree', 13, 26, { v: 'round' }), O('tree', 16.4, 24.4, { v: 'orange' }), O('tree', 3, 29.8, { v: 'olive' }), O('tree', 44, 25.4, { v: 'round' }), O('tree', 50, 21.8, { v: 'orange' }), O('pflanzkasten', 25, 31.8), O('pflanzkasten', 33, 31.8), O('u3kuebel', 21, 23), O('u3kuebel', 37, 23), O('hecke', 52, 33.6, { w: 6 }), O('u4auto', 24, 18.8, { kein: true })
+    O('palme', 4, 22.6), O('palme', 20, 14.8), O('palme', 30.4, 14.8), O('palme', 48.4, 14.8), O('palme', 41, 33.4), O('palme', 48.6, 33.6), O('palme', 54.6, 31.8), O('palme', 53, 26.4), O('tree', 13, 26, { v: 'round' }), O('tree', 16.4, 24.4, { v: 'orange' }), O('tree', 3, 29.8, { v: 'olive' }), O('tree', 44, 25.4, { v: 'round' }), O('tree', 50, 21.8, { v: 'orange' }), O('pflanzkasten', 25, 31.8), O('pflanzkasten', 33, 31.8), O('u3kuebel', 21, 23), O('u3kuebel', 37, 23), O('hecke', 52, 33.6, { w: 6 })
   ],
   npcs: [
     { id: 'npc_irene5', name: 'Irene', look: 'u4irene', x: 26, y: 25.4, dir: 'down', looks: ['down', 'left', 'right'], dialog: 'dlg_u5_irene', charla: 'ch5_irene' },
@@ -55,7 +55,7 @@ C.gebiete.u5_centro = {
 
 /* ===================== Strand ===================== */
 C.gebiete.u5_playa = {
-  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_a', bereich: 'Villamar', name: 'Villamar · Playa', w: 52, h: 30, wild: [14, 16], netze: NETZE, meer80: { y: 21 },
+  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_a', bereich: 'Villamar', name: 'Villamar · Playa', w: 52, h: 30, wild: [14, 16], netze: NETZE, meer80: { y: 21, steg: [7.75, 10.25], stegEnde: 25.2 },
   ankunft: ['Das Meer. Einfach so, hinter der letzten Palme. {{w_playa|La playa}} glitzert, und die Wellen flüstern.'],
   spawn: { x: 3, y: 8.4, dir: 'right' }, rast: { x: 30, y: 8.4, dir: 'down' }, spawns: { centro: { x: 3, y: 8.4, dir: 'right' } },
   ground: [], decals29: [['u5promenade', 0, 6.4, 52, 3], ['u5sandrand', 0, 9.0, 52, 1], ['u5sand', 0, 9.9, 52, 11.4], ['u5nass', 0, 20.6, 52, 1.4]], beds: [[6, 5.2, 6, 1], [20, 5.2, 6, 1], [38, 5.2, 6, 1]],

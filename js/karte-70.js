@@ -12,6 +12,7 @@ const esc = V60.esc, { W, H, P, WEGE } = B, A = LX.Art, SP = () => LX.Spielstand
 // Marken sitzen über dem Gebäude (Lage des Orts minus Höhe)
 const M = { u1_park: [48, 74], u1_eingang: [101, 72], schule_flur: [142, 30], stall: [64, 122], world: [134, 154], casa_calle: [212, 140], casa_flur: [252, 82], casa_jardin: [288, 150], casa_mio: [300, 80], u3_estacion: [152, 216], u3_pueblo: [364, 176], u3_granja: [428, 164], u3_casa: [460, 94], u3_granero: [390, 104] };
 const T = { u1_park: [40, 88], u1_eingang: [101, 90], schule_flur: [142, 64], stall: [64, 144], world: [134, 170], casa_calle: [212, 164], casa_flur: [252, 116], casa_jardin: [288, 164], casa_mio: [298, 102], u3_estacion: [152, 240], u3_pueblo: [364, 224], u3_granja: [428, 190], u3_casa: [456, 124], u3_granero: [396, 130] };
+if (B.mehr80) { Object.assign(M, B.mehr80.M); Object.assign(T, B.mehr80.T); Object.assign(MEHR, B.mehr80.MEHR); }
 const IDS = Object.keys(P), da = id => !!V60.d().orte[id] || (MEHR[id] || []).some(i => V60.d().orte[i]);
 const def = id => C.rooms[id] || C.gebiete[id] || (id === 'world' ? C : null);
 const haupt = id => IDS.find(i => i === id || (MEHR[i] || []).includes(id)) || null;
@@ -22,7 +23,7 @@ const monster = id => V60.sicher('Karte Monster', () => { const o = new Set(); [
 function route(a, b) {
   const q = [[a, []]], war = new Set([a]); while (q.length) { const [n, w] = q.shift(); if (n === b) return w; WEGE.forEach((e, i) => [[e[0], e[1], 1], [e[1], e[0], -1]].forEach(([x, y, r]) => { if (x === n && !war.has(y)) { war.add(y); q.push([y, w.concat([[i, r]])]); } })); } return null;
 }
-const punkte = r => { const o = []; r.forEach(([i, d]) => { const w = WEGE[i], k = B.kurve(B.linie(w)); (d < 0 ? k.slice().reverse() : k).forEach(([x, y]) => o.push([x, y + (w[3] ? 6 : 0), w[3] || 'fuss'])); }); return o; };
+const punkte = r => { const o = []; r.forEach(([i, d]) => { const w = WEGE[i], k = B.kurve(B.linie(w)); (d < 0 ? k.slice().reverse() : k).forEach(([x, y]) => o.push([x, y + (w[3] ? 6 : 0) - (w[3] === 'bus' ? 6 : 0), w[3] || 'fuss'])); }); return o; };
 
 /* ---------- Lebendige Schicht ---------- */
 let lauf = null;   // { cv, raf, reise }
@@ -58,6 +59,7 @@ function male(g, t, R) {
     const n = Z.pt.length, i = Math.min(n - 1, Math.floor((t - Z.t0) / Z.dauer * n)); for (let k = 0; k < n; k += 6) { const v = k <= i, [x, y] = Z.pt[k]; r(x - 1, y - 1, 3, 3, '#17393f'); r(x, y, 1, 1, v ? '#ffc93c' : '#fff6e0'); }
     const [x, y, art] = Z.pt[Math.max(0, i)], vor = Z.pt[Math.max(0, i - 3)], rechts = x >= vor[0]; Z.art = art;
     if (art === 'zug') { let bi = 0, bd = 1e9; R.bahn.forEach((q, j) => { const d = Math.abs(q[0] - x); if (d < bd) { bd = d; bi = j; } }); zug(g, R.bahn, bi / R.bahn.length, rechts ? 1 : -1, t, r); }
+    else if (art === 'bus') { const h = Math.floor(t / 110) % 2, q = Math.round(x), z = Math.round(y) - h; g.globalAlpha = 0.3; A.ell(g, x, y + 3, 12, 2, '#0c1c14'); g.globalAlpha = 1; r(q - 12, z - 12, 25, 13, '#17393f'); r(q - 11, z - 11, 23, 6, '#fff6e2'); r(q - 11, z - 5, 23, 5, '#e8443a'); for (let i = 0; i < 4; i++) r(q - 9 + i * 5, z - 10, 4, 4, '#6fb4e0'); r(rechts ? q + 11 : q - 12, z - 3, 2, 2, '#ffe9a0'); [-7, 7].forEach(o => A.ell(g, q + o, z + 1, 2.6, 2.6, '#17171e')); }
     else { const h = Math.abs(Math.sin((t - Z.t0) / 90)) * 2.4; g.globalAlpha = 0.3; A.ell(g, x, y + 2, 6, 2, '#0c1c14'); g.globalAlpha = 1; if (R.figur) { const s = R.figur, f = ((t / 130) | 0) % 2; g.save(); g.imageSmoothingEnabled = false; if (!rechts) { g.translate(Math.round(x) * 2, 0); g.scale(-1, 1); } g.drawImage(s, Math.round(x - 9), Math.round(y - 17 - h), 18, 18); void f; g.restore(); } }
     if (t - Z.t0 > Z.dauer + 180 && !Z.fertig) { Z.fertig = true; Z.dann(); }
   }
@@ -66,7 +68,7 @@ function zug(g, k, z, d, t, r) {
   const L = k.length, at = q => k[Math.max(0, Math.min(L - 1, Math.round(z * L - q * d)))];
   [[24, 'w', '#e8c14a'], [12, 'w', '#5a9ad8'], [0, 'l', '#d8432e']].forEach(([o, a, f]) => { const [x, y0] = at(o), y = y0 + 8; r(x - 6, y - 9, 12, 9, '#1c1a24'); r(x - 5, y - 8, 10, 6, f); if (a === 'w') { [-4, -1, 2].forEach(q => r(x + q, y - 7, 2, 3, '#e8f6ff')); } else { r(x + (d > 0 ? -5 : 1), y - 13, 5, 6, '#1c1a24'); r(x + (d > 0 ? -4 : 2), y - 12, 3, 3, '#ffe9a0'); r(x + (d > 0 ? 2 : -4), y - 13, 2, 5, '#1c1a24'); r(x + (d > 0 ? 5 : -7), y - 4, 2, 2, '#ffd23f'); for (let i = 0; i < 5; i++) { const q = (t / 900 + i / 5) % 1; g.globalAlpha = (1 - q) * 0.8; A.ell(g, x + (d > 0 ? 3 : -3) - d * q * 20, y - 15 - q * 9, 1.6 + q * 3, 1.4 + q * 2.6, '#ffffff'); g.globalAlpha = 1; } } r(x - 4, y - 1, 3, 2, '#5a5a66'); r(x + 2, y - 1, 3, 2, '#5a5a66'); });
 }
-const LICHT = [[125, 84], [157, 84], [125, 60], [157, 60], [104, 147], [128, 138], [153, 146], [195, 151], [214, 146], [235, 103], [245, 103], [257, 103], [266, 103], [235, 114], [266, 114], [295, 86], [140, 234], [164, 234], [338, 214], [387, 226], [371, 244], [342, 240], [439, 119], [464, 119], [98, 178], [164, 180], [228, 183], [202, 184]];
+const LICHT = (B.mehr80 ? B.mehr80.licht : []).concat([[125, 84], [157, 84], [125, 60], [157, 60], [104, 147], [128, 138], [153, 146], [195, 151], [214, 146], [235, 103], [245, 103], [257, 103], [266, 103], [235, 114], [266, 114], [295, 86], [140, 234], [164, 234], [338, 214], [387, 226], [371, 244], [342, 240], [439, 119], [464, 119], [98, 178], [164, 180], [228, 183], [202, 184]]);
 function starte(cv) {
   const R = lauf = { cv, reise: null, zeit: LX.V48 ? LX.V48.tageszeit() : 'tag', wetter: LX.V48 ? LX.V48.wetter() : 'sonne', zu: IDS.filter(i => !da(i)), bahn: B.kurve(B.linie(WEGE.find(w => w[3]))), lichter: LICHT, figur: null }, g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
   const q = document.getElementById('hudFace'); if (q) { const c = V60.cv(18, 18); c.g.fillStyle = '#17393f'; c.g.fillRect(0, 0, 18, 18); c.g.fillStyle = '#ffe9b0'; c.g.fillRect(1, 1, 16, 16); c.g.drawImage(q, 0, 0, q.width, q.height, 1, 1, 16, 16); R.figur = c.c; }
@@ -89,7 +91,7 @@ const K = LX.Karte70 = {
     };
     const fuelle = el => { const I = el.querySelector('.kt70-i'); I.innerHTML = info(); I.querySelectorAll('canvas[data-mon]').forEach(c => V70.sicher('Kartenmonster', () => { const a = c.dataset.mon, m = A.monsterBild(a, 1, 0, false), g = c.getContext('2d'); c.width = m.width; c.height = m.height; g.drawImage(m, 0, 0); if (!LX.Monster.gefangen(a)) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#5a7a78'; g.fillRect(0, 0, c.width, c.height); } })); };
     V50.fenster({ name: 'Karte', klasse: 'f60-ov kt70-ov', html: `<div class="kt70"><div class="kt70-b"><img src="${bild()}" alt="Karte von Villapalabra bis Campolindo" draggable="false"><canvas class="kt70-l" width="${W}" height="${H}"></canvas>
-      <span class="kt70-band" style="left:26%;top:93.5%">Villapalabra</span>${IDS.some(i => /^u3_(p|g|c)/.test(i) && da(i)) ? '<span class="kt70-band" style="left:78%;top:93.5%">Campolindo</span>' : ''}
+      <span class="kt70-band" style="left:${B.mehr80 ? 33 : 26}%;top:93.5%">Villapalabra</span>${B.mehr80 && ['u4_patio', 'u5_centro'].some(da) ? '<span class="kt70-band" style="left:11%;top:97%">Villamar</span>' : ''}${IDS.some(i => /^u3_(p|g|c)/.test(i) && da(i)) ? '<span class="kt70-band" style="left:78%;top:93.5%">Campolindo</span>' : ''}
       ${IDS.map(id => { const b = da(id), [x, y] = M[id], q = b && [id].concat(MEHR[id]).some(i => V60.d().orte[i] && auftraege(i).length); return `<button type="button" class="kt70-o${b ? '' : ' zu'}${id === hier ? ' ich' : ''}${id === wahl ? ' an' : ''}" data-v46="o:${id}" style="left:${(x / W * 100).toFixed(2)}%;top:${((b ? y : T[id][1]) / H * 100).toFixed(2)}%" aria-label="${b ? esc(V60.ORTE[id][0]) : 'unbekannter Ort'}"><s></s>${b ? '' : '<em>?</em>'}${q ? '<i>!</i>' : ''}${stern === id ? '<u>★</u>' : ''}</button>`; }).join('')}</div><div class="kt70-i"></div></div>`, knoepfe: [['zu', 'Schließen']],
       auf: el => {
         fuelle(el); starte(el.querySelector('.kt70-l')); const kb = el.querySelector('.kt70-b');
