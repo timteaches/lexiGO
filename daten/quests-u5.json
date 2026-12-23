@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_80.py (Version 8.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "quests": [
+  {
+   "id": "q5_busca",
+   "typ": "finde",
+   "npc": "npc_irene5",
+   "ort": "u5_centro",
+   "titel": "Se busca",
+   "kurz": "Drei Zeugen auf Spanisch nach dem Mann mit der Maske fragen",
+   "ziel": {
+    "flags": [
+     "ch_ch5_paloma",
+     "ch_ch5_curro",
+     "ch_ch5_marea"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Drei Leute haben den Mann ohne Maske gesehen: Señora Paloma am Kino, Curro im Gitarrenladen und Marea am Strand.",
+     "Frag sie, wie er aussieht. Auf Spanisch, sonst werden sie misstrauisch. Und merk dir jedes Wort!"
+    ],
+    "erinnerung": [
+     "{a} von {b} Zeugen. Paloma steht vor dem Kino, Curro vor dem Gitarrenladen, Marea am Strand. Sprich sie an und wähle „Charlar“."
+    ],
+    "abgabe": [
+     "Alto, pelo negro y corto, traje negro, guantes … Groß, kurze schwarze Haare, schwarzer Anzug, Handschuhe. Und er summt.",
+     "Jetzt kann uns keiner mehr täuschen. {name}, geh ins Kino. Die Frau im Kittel weiß, wo {zw} ist."
+    ],
+    "danach": [
+     "Groß, schwarze Haare, Handschuhe. Und eine Rose. Den erkenne ich jetzt überall."
+    ]
+   }
+  },
+  {
+   "id": "q5_retrato",
+   "typ": "sammel",
+   "npc": "npc_paloma",
+   "ort": "u5_centro",
+   "titel": "Caras perdidas",
+   "kurz": "Wörter für Palomas verlorene Gesichter sammeln",
+   "ziel": {
+    "woerter": [
+     "w_pelo",
+     "w_corto",
+     "w_largo",
+     "w_rizado",
+     "w_liso",
+     "w_rubio",
+     "w_castano",
+     "w_negro",
+     "w_alto",
+     "w_bajo"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Hilf mir, {name}. Wenn ich die Wörter für Haare und Größe zurückbekomme, kommen vielleicht auch die Gesichter.",
+     "Blond, braun, lockig, glatt … Hör den Leuten zu, in der Stadt und am Strand."
+    ],
+    "erinnerung": [
+     "{a} von {b} Wörtern. Curro spricht gern über Haare, Marea auch, und Irene fragt sowieso nach allem."
+    ],
+    "abgabe": [
+     "Ich sehe schon wieder Locken vor mir! Jetzt der Test: Ich frage, du antwortest."
+    ],
+    "danach": [
+     "Der Herr mit dem Schnurrbart! Die Dame mit den roten Schuhen! Sie sind alle wieder da."
+    ]
+   }
+  },
+  {
+   "id": "q5_regalo",
+   "typ": "besuche",
+   "npc": "npc_gael5",
+   "ort": "u5_centro",
+   "titel": "¿Qué le gusta a Irene?",
+   "kurz": "Freunde fragen, was Irene gefällt",
+   "ziel": {
+    "npcs": [
+     "npc_marea",
+     "npc_bruno5",
+     "npc_lola5"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Ich habe keine Ahnung, was Irene gefällt. Ich dachte an einen Fußball. Nuria sagt: „Nein.“",
+     "Frag Marea, Bruno und Lola. Sie sind alle am Strand. {{w_le_gusta|¿Qué le gusta a Irene?}}"
+    ],
+    "erinnerung": [
+     "{a} von {b}. Marea, Bruno und Lola sind am Strand, den Weg rechts hinunter."
+    ],
+    "besuch": {
+     "npc_marea": [
+      "Irene? Alles mit Musik! Le gusta la guitarra. Und bitte KEIN Fußball."
+     ],
+     "npc_bruno5": [
+      "Ihr gefällt … Süßes! Le gustan las golosinas. Mir übrigens auch."
+     ],
+     "npc_lola5": [
+      "Sie schreibt Lieder auf lose Zettel. Ein Heft zum Abschließen wäre perfekt."
+     ]
+    },
+    "abgabe": [
+     "Musik, Süßes, ein Heft mit Schloss. Also kein Fußball? … Na gut.",
+     "Geh zu Nuria in den Garten, sie sammelt alles für die Party."
+    ],
+    "danach": [
+     "Der Fußball ist jetzt für mich. ¡Qué sorpresa!"
+    ]
+   }
+  },
+  {
+   "id": "q5_sorpresa",
+   "typ": "finde",
+   "npc": "npc_nuria5",
+   "ort": "u5_jardin",
+   "titel": "¡Una fiesta sorpresa!",
+   "kurz": "Geschenk, Süßigkeiten und die Schachtel aus dem Kino holen",
+   "voraus": [
+    "q5_regalo"
+   ],
+   "ziel": {
+    "flags": [
+     "u5_s_regalo",
+     "u5_s_golosinas",
+     "u5BossFertig"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Wir wissen noch gar nicht, was Irene mag! Gael wollte herumfragen. Hilf ihm bitte zuerst."
+    ],
+    "auftrag": [
+     "Drei Dinge fehlen. Erstens: ein Heft mit Schloss, im Geschenkeladen in der Avenida. Zweitens: Süßigkeiten, Marea hat welche am Strand.",
+     "Drittens … Irene hat erzählt, dass du ins Kino musst. Pass auf dich auf. Und bring mit, was du dort findest."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Geschenkeladen in der Avenida, Picknicktisch am Strand, und das Kino."
+    ],
+    "abgabe": [
+     "Perfekt! Ich fülle die Piñata. Und du atmest einmal tief durch. Gleich kommt sie!"
+    ],
+    "danach": [
+     "Das war die beste Party des Jahres. Des Jahrhunderts! Bis zur nächsten."
+    ]
+   }
+  }
+ ]
+}

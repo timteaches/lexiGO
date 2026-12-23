@@ -750,5 +750,123 @@
    "mon_datortuga",
    "mon_chronologia"
   ]
+ },
+ "unidad4": {
+  "_erklaerung": [
+   "8.0: Unidad 4 „En nuestro colegio“. Braucht Unidad 3. aus: true schaltet sie ab (wie #aus-u4), offen: true = Bus sofort (wie #u4-offen).",
+   "ergaenzung: gilt nur mit Unidad 4. levelGrenze3 = höchstes Monster-Level in Stufe 3, monsterXp/spielerXp = weitere Schwellen (Monster Level 13 bis 16, Spieler Level 11 bis 15), maxLevel = höchstes Level wilder Monster und Trainer."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "ergaenzung": {
+   "monsterXp": [
+    610,
+    730,
+    860,
+    1000
+   ],
+   "spielerXp": [
+    660,
+    790,
+    930,
+    1080,
+    1240
+   ],
+   "levelGrenze3": 16,
+   "maxLevel": 16,
+   "hintergrund": [
+    {
+     "ort": "u4_teatro",
+     "bild": "teatro"
+    },
+    {
+     "ort": "u4_gym",
+     "bild": "gimnasio"
+    },
+    {
+     "ort": "u4_patio",
+     "bild": "schulhof"
+    },
+    {
+     "ort": "u4_",
+     "bild": "klasse"
+    }
+   ],
+   "trainer": {
+    "npc_telon": {
+     "fortunaBonus": 110,
+     "reserve": "mon_quedagato",
+     "team": [
+      {
+       "monster": "mon_hablarabe",
+       "level": 12,
+       "stufe": 2
+      },
+      {
+       "monster": "mon_quedagato",
+       "level": 12,
+       "stufe": 2
+      },
+      {
+       "monster": "mon_adjetivari",
+       "level": 13,
+       "stufe": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "unidad5": {
+  "_erklaerung": [
+   "8.0: Unidad 5 „En la ciudad“. Braucht Unidad 4. Schalter wie bei unidad4."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "ergaenzung": {
+   "hintergrund": [
+    {
+     "ort": "u5_cine",
+     "bild": "cine80"
+    },
+    {
+     "ort": "u5_playa",
+     "bild": "playa"
+    },
+    {
+     "ort": "u5_centro",
+     "bild": "ciudad"
+    },
+    {
+     "ort": "u5_jardin",
+     "bild": "park"
+    }
+   ],
+   "trainer": {
+    "npc_olvido": {
+     "fortunaBonus": 140,
+     "reserve": "mon_habitacioninja",
+     "team": [
+      {
+       "monster": "mon_erizir",
+       "level": 13,
+       "stufe": 2
+      },
+      {
+       "monster": "mon_habitacioninja",
+       "level": 14,
+       "stufe": 2
+      },
+      {
+       "monster": "mon_datortuga",
+       "level": 15,
+       "stufe": 2
+      }
+     ]
+    }
+   }
+  }
  }
 }

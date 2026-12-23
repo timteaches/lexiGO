@@ -134,6 +134,7 @@ function dokMini(art) {
   if (art === 'notiz') { r(16, 4, 32, 32, '#6e4425'); r(18, 5, 29, 30, '#fffdf4'); for (let y = 9; y < 34; y += 4) r(20, y, 25, 1, '#bcd6ec'); r(22, 6, 1, 28, '#e8a0a0'); for (let y = 6; y < 34; y += 4) r(15, y, 3, 2, '#8a8f98'); }
   if (art === 'weisung') { r(14, 3, 36, 34, '#efe9da'); for (let y = 8; y < 22; y += 4) r(18, y, 28, 1, '#9a9ea7'); const i = new Image(); i.src = siegel(); g.drawImage(i, 26, 20, 14, 14); A.ell(g, 33, 27, 6, 6, '#e9b941'); r(29, 24, 8, 3, '#9a7a1a'); r(27, 21, 3, 2, '#fff0a8'); r(36, 21, 3, 2, '#fff0a8'); }
   if (art === 'rose') { r(0, 0, 64, 40, '#2a2430'); for (let k = 0; k < 26; k++) r(18 + k, 26 - Math.round(k * 0.2), 1, 1, '#3f8f3c'); A.ell(g, 46, 19, 6, 5, '#a81c30'); A.ell(g, 45, 18, 4, 3, '#c8243a'); r(44, 16, 2, 2, '#ff6a7a'); }
+  if (A.dokMini80 && A.dokMini80[art]) A.dokMini80[art](r, g);   // 8.0: Kinokarte, Einladung, Zettel
   return c.toDataURL();
 }
 function maskeBild() { if (A.PK && A.u3Maske) { const u = A.PK.kritzelMaske(); if (u) return u; } const c = document.createElement('canvas'); c.width = 16; c.height = 28; const g = c.getContext('2d'); if (A.u3Maske) g.drawImage(A.u3Maske(), 0, 0, 16, 28, 0, 0, 16, 28); return c.toDataURL(); }

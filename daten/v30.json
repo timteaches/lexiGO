@@ -315,6 +315,69 @@
       ],
       "sieg": "Unerhört. Völlig unerhört. Das gibt einen Vermerk.",
       "muede": "Ihre Monster sind erschöpft. Antrag abgelehnt – kommen Sie ausgeruht wieder."
-    }
+    },
+{
+  "id": "boss_teatro",
+  "trainer": "npc_telon",
+  "gebiet": "Colegio",
+  "titel": "Boss des Theaters",
+  "regel": "parade",
+  "regelName": "Falscher Text",
+  "regelText": "Señor Telón lässt seine Monster Sätze aufsagen! Bau jeden Satz richtig nach, dann wehrst du ab und triffst zurück. Ein falscher Satz macht den Treffer härter.",
+  "werte": {
+    "jede": 2,
+    "konter": 0.6,
+    "hart": 1.25,
+    "levelPlus": 1,
+    "bonusPlus": 0.1
+  },
+  "phase2": {
+    "ab": 0.5,
+    "art": "wut",
+    "wert": 1.2,
+    "text": "Telón reißt den Vorhang auf: „¡Último acto!“ Jetzt ist jeder Angriff ein Satz, und {monster} wird stärker."
+  },
+  "bonusOhneTipp": 90,
+  "vor": [
+    "Erster Akt: Ein Kind steht auf der Bühne. Zweiter Akt: Es verliert.",
+    "Meine Monster haben Text. Hast du auch welchen?"
+  ],
+  "wieder": [
+    "Eine Zugabe? Wie … schmeichelhaft."
+  ],
+  "sieg": "Das stand nicht im Drehbuch! Das stand NICHT im Drehbuch!",
+  "muede": "Müde Darsteller? Auf meiner Bühne? Komm ausgeruht wieder."
+},
+{
+  "id": "boss_cine",
+  "trainer": "npc_olvido",
+  "gebiet": "Villamar",
+  "titel": "Boss des Kinos",
+  "regel": "doppel",
+  "regelName": "Doppelvorstellung",
+  "regelText": "Doctora Olvido zeigt zwei Monster auf einmal! Das hintere greift jede Runde mit an. Deine Treffer streifen es mit halber Kraft.",
+  "werte": {
+    "partnerSchaden": 0.45,
+    "streif": 0.5,
+    "levelPlus": 1,
+    "bonusPlus": 0.1
+  },
+  "phase2": {
+    "ab": 0.5,
+    "art": "heilen",
+    "wert": 0.3,
+    "text": "„Noch einmal von vorn!“ Der Film spult zurück. {monster} hat vergessen, dass es müde ist: +{n} LP."
+  },
+  "bonusOhneTipp": 100,
+  "vor": [
+    "Nimm Platz. Heute läuft eine Doppelvorstellung.",
+    "Zwei Monster, ein Ticket. Danach weißt du nicht einmal mehr, wie dieses Kino heißt."
+  ],
+  "wieder": [
+    "Kennen wir uns? … Ach. Leider ja."
+  ],
+  "sieg": "Ich … habe vergessen, zu gewinnen.",
+  "muede": "Deine Monster schlafen ja schon. Das ist MEIN Beruf. Komm wieder, wenn sie wach sind."
+}
   ]
 }

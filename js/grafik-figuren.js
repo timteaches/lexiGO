@@ -114,6 +114,9 @@ function drawNpc(g, L, dir, pose) {
   const hz = frisurVon(L.style, L)[dir];
   paint(g, hz, 0, pal, bob);
   if (L.style === 'curlyLong' && HAIR_LOW.sofia) paint(g, HAIR_LOW.sofia[dir], 12, pal, bob);
+  // 8.0: Brille (L.brille = Farbe) und Bart (L.bart = Farbe)
+  if (L.bart && !up) { if (side) r(4, 9 + bob, 4, 2, L.bart); else { r(5, 9 + bob, 6, 2, L.bart); r(7, 9 + bob, 2, 1, L.skinS || L.skin); } }
+  if (L.brille && !up) { if (side) { r(3, 6 + bob, 3, 1, L.brille); r(3, 8 + bob, 3, 1, L.brille); p(3, 7 + bob, L.brille); p(6, 7 + bob, L.brille); r(7, 6 + bob, 3, 1, L.brille); } else { [4, 9].forEach(x => { r(x, 5 + bob, 3, 1, L.brille); r(x, 8 + bob, 3, 1, L.brille); r(x - 1, 6 + bob, 1, 2, L.brille); r(x + 3, 6 + bob, 1, 2, L.brille); }); r(7, 6 + bob, 2, 1, L.brille); if (L.dunkel) [4, 9].forEach(x => r(x, 6 + bob, 3, 2, L.brille)); } }
   // Arme
   if (side) drawArmSide(g, pal, -cyc, bob); else { drawArmFront(g, pal, 3, cyc, bob, up, L); drawArmFront(g, pal, 12, -cyc, bob, up, L); }
 }

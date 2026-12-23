@@ -46,10 +46,11 @@ function index() {
   const orte = [['world', { npcs: C.npcs, objects: C.objects }]].concat(Object.keys(C.gebiete).map(k => [k, C.gebiete[k]]), Object.keys(C.rooms).map(k => [k, C.rooms[k]]));
   orte.forEach(([ort, d]) => { if (!d || !V60.ORTE[ort]) return; lauf(d, ort, '', false, 0); (d.npcs || []).forEach(n => { if (!I.npc[n.id]) I.npc[n.id] = { ort, name: n.name, look: n.look }; }); (d.verstecke || []).concat(d.gras || []).forEach(v => { if (v && v.monster) [].concat(v.monster).forEach(m => { const l = I.mon[m] = I.mon[m] || []; if (!l.includes(ort)) l.push(ort); }); }); });
   Q().liste.forEach(q => Object.keys((q.texte || {}).besuch || {}).forEach(n => { const p = I.npc[n]; if (p) q.texte.besuch[n].forEach(t => texte(t, p.ort, p.name, true)); }));
+  Object.keys(LX.CharlaDaten || {}).forEach(k => { const d = LX.CharlaDaten[k], p = I.npc[d.npc], o = d.ort || (p && p.ort); if (o && p && V60.ORTE[o]) (d.woerter || []).forEach(w => wort(w, o, p.name + ', im Gespräch auf Spanisch', true)); });   // 8.0
   Object.keys(TIER).forEach(w => { if (LX.Tiere) wort(w, TIER[w][0], TIER[w][1], true); }); return I;
 }
 const war = o => !!V60.d().orte[o], ortN = o => { const n = V60.ORTE[o] || [o, '']; return `[[${n[0]}]] (${n[1]})`; }, oder = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' oder ' + l[l.length - 1];
-const H = LX.Hinweise70 = {
+const H = LX.Hinweise70 = { FUND, WINK,   // 8.0: Ergänzungen aus js/neu-80.js
   index, npc: id => index().npc[id] || null,
   wort(id) { const l = (index().wort[id] || []).slice(); return l.sort((a, b) => war(b.ort) - war(a.ort) || (b.npc === true) - (a.npc === true)); },
   monster(id) { return (index().mon[id] || []).slice().sort((a, b) => war(b) - war(a)); },
@@ -63,7 +64,7 @@ const H = LX.Hinweise70 = {
     const w = (q.ziel.woerter || []).find(x => !LX.Sammlung.has(x));
     if (w) { const W = LS().wort(w), l = this.wort(w), a = l[0], alle = [...new Set(l.map(x => x.ort))].slice(0, 3); return { k: w, titel: `Gesucht: das Wort für „${W.de}“`, ort: a ? a.ort : null, tipps: [`Dir fehlt das spanische Wort für „${W.de}“. Irgendwo benutzt es jemand oder es steht irgendwo.`, alle.length ? 'Dort kommt es vor: ' + oder(alle.map(ortN)) + '.' : 'Sprich noch einmal mit allen in der Nähe von ' + ortN(q.ort) + '.', a ? (a.npc ? `Sprich mit [[${a.wer}]] in ${ortN(a.ort)}` : `Untersuche „${a.wer || 'die Dinge'}“ in ${ortN(a.ort)}`) + ' und tippe das farbige Wort an.' : 'Tippe in Gesprächen jedes farbige Wort an.'] }; }
     const fl = (q.ziel.flags || []).find(x => !SP().flag(x));
-    if (fl) { const F = FUND[fl], i = index().flag[fl], ort = (F && F[0]) || (i && i.ort) || q.ort; return { k: fl, titel: 'Etwas suchen', ort, tipps: [F ? F[1] : 'Untersuche alles, was auffällt.', 'Der Ort: ' + ortN(ort) + '.', F ? F[2] : `Untersuche „${i && i.wer || 'die Dinge dort'}“ in ${ortN(ort)}.`] }; }
+    if (fl) { const F = FUND[fl], i = index().flag[fl], ort = (F && F[0]) || (i && i.ort) || q.ort; return { k: fl, titel: (F && F[3]) || 'Etwas suchen', ort, tipps: [F ? F[1] : 'Untersuche alles, was auffällt.', 'Der Ort: ' + ortN(ort) + '.', F ? F[2] : `Untersuche „${i && i.wer || 'die Dinge dort'}“ in ${ortN(ort)}.`] }; }
     if (q.ziel.gegner) {
       const m = LS().monster(q.ziel.gegner), W = WINK[q.id]; if (W) return { k: 'wesen', titel: m.name + ' finden und fangen', ort: W[0], tipps: [W[1], 'Der Ort: ' + ortN(W[0]) + '.', W[2]] };
       const l = this.monster(q.ziel.gegner).sort((a, b) => (b === q.ort) - (a === q.ort)), mit = q.ziel.mit && LS().monster(q.ziel.mit), bg = SP().begleiter(), falsch = mit && (!bg || bg.art !== q.ziel.mit);

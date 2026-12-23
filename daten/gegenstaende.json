@@ -411,7 +411,9 @@
    "art": "belohnung",
    "fundText": "Ein Foto aus Abuelas Rahmen: du und {zw}, lachend, vor der roten Scheune. [[La foto de familia]].",
    "hinweis": "Von Abuela Reme. Damit niemand {zw} je wieder vergisst."
-  }
+  },
+    {"id": "b_invitacion", "es": "la invitación", "de": "die Einladung", "art": "belohnung", "fundText": "Eine Einladung aus dickem Papier: [[la invitación]]. „Día de las puertas abiertas“ steht darauf, und ganz klein: Bus, Línea 4.", "hinweis": "la invitación, Plural las invitaciones (ohne Akzent)."},
+    {"id": "b_entrada", "es": "la entrada de cine", "de": "die Kinokarte", "art": "belohnung", "fundText": "Eine kleine rote Karte: [[la entrada de cine]]. „Cine Luna, seis y media, fila 5“.", "hinweis": "la entrada heißt auch: der Eingang."}
  ],
  "kampfItems": {
   "maxProKampf": 2,

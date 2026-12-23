@@ -1,0 +1,572 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_80.py (Version 8.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "dialoge": {
+  "dlg_u4_quique": {
+   "zeilen": [
+    {
+     "wer": "npc_quique",
+     "text": "¡Buenos días! Ich bin Don Quique, {{w_conserje|el conserje}}. Alle Schlüssel, alle Türen, alle Geheimnisse.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_quique",
+     "text": "Morgens schließe ich auf, abends muss ich {{w_cerrar}}. Dazwischen telefoniere ich. {{w_hablar_tel|Hablar por teléfono}}, den ganzen Tag!"
+    },
+    {
+     "wer": "npc_quique",
+     "text": "Heute kommt {{w_gente|mucha gente}}. So viele Leute! Sie {{w_llegar|llegan}}, sie {{w_salir|salen}}, sie kommen an, sie gehen hinaus. Und das {{w_ya}} {{w_desde|desde}} las siete, schon seit sieben!"
+    },
+    {
+     "wer": "npc_quique",
+     "text": "Nur eines ist komisch: Der Schlüssel vom {{w_teatro|teatro}} fehlt. Ein Herr im grauen Mantel wollte ihn „nur kurz“ leihen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_quique",
+     "text": "Zweiundvierzig Schlüssel. Es waren dreiundvierzig."
+    },
+    {
+     "wer": "npc_quique",
+     "text": "¡Hasta luego! Und nicht auf dem Flur {{w_correr|correr}}, ja? Nicht rennen!"
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_olivares": {
+   "zeilen": [
+    {
+     "wer": "npc_olivares",
+     "text": "¡Bienvenidos, bienvenidas! Ich bin {{w_director|la directora}} Olivares. Das ist {{w_colegio|nuestro colegio}}.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_olivares",
+     "text": "{{w_nuestro|Nuestra}} Schule, {{w_vuestro|vuestro}} Tag! Schaut euch alles an: {{w_biblioteca|la biblioteca}}, {{w_laboratorio|el laboratorio}}, {{w_gimnasio|el gimnasio}} …"
+    },
+    {
+     "wer": "npc_olivares",
+     "text": "Ich musste sechs Monate {{w_organizar}}. Sechs! Und heute Morgen merke ich: In den Stundenplänen fehlen die Wörter."
+    },
+    {
+     "wer": "npc_olivares",
+     "text": "Einfach weg. Dabei sind die neuen {{w_alumno|alumnos}} so fleißig."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_olivares",
+     "text": "Um sechs Uhr ist {{w_concierto_final}}. Ich hoffe, bis dahin sind alle Wörter wieder da."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_irene": {
+   "zeilen": [
+    {
+     "wer": "npc_irene",
+     "text": "¡Hola! Ich bin Irene und mache heute die {{w_visita|visita}}. Rundgang, Fragen, Fluchtwege. Alles bei mir."
+    },
+    {
+     "wer": "npc_irene",
+     "text": "Moment mal. {{w_que_pasa}} Du siehst aus wie … ich kenne dich. Nein. Ich kenne jemanden, der genauso aussieht!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_irene",
+     "text": "{z:Ein Junge|Ein Mädchen}. Seit drei Tagen. {z:Er|Sie} sitzt immer woanders, immer mit einem grauen Aufpasser. Und {z:er|sie} lässt überall Zettel liegen."
+    },
+    {
+     "wer": "spieler",
+     "geste": "staunen"
+    },
+    {
+     "wer": "npc_irene",
+     "text": "Das ist {zw}? Dein Zwilling? {{w_de_repente|De repente}} ergibt alles einen Sinn. Plötzlich!"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_irene",
+     "text": "Halt die Augen offen. Die Grauen tun so, als wären sie Besucher."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_gael": {
+   "zeilen": [
+    {
+     "wer": "npc_gael",
+     "text": "¡Eh, hola! Willst du mitspielen? {{w_futbol_jugar|Jugar al fútbol}} ist das Beste auf der Welt.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_gael",
+     "text": "{{w_futbol|El fútbol}} am Montag, {{w_padel|el pádel}} am Mittwoch, und am {{w_fin_de_semana|fin de semana}} beides."
+    },
+    {
+     "wer": "npc_gael",
+     "text": "Meine Mutter sagt, ich muss auch mal {{w_deberes|los deberes}} machen. Ich sage: {{w_luego|luego}}. Später!"
+    },
+    {
+     "wer": "npc_gael",
+     "text": "{{w_me_gusta|Me gusta}} jugar, ich spiele gern. Nein: {{w_me_gusta_mucho|me gusta mucho}}! {{w_y_a_ti}}"
+    },
+    {
+     "wer": "npc_gael",
+     "text": "{{w_jugar|Jugar}} ist für Sport, {{w_tocar|tocar}} für Musik. Ich habe mal gesagt: „Ich berühre Fußball.“ Alle haben gelacht."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gael",
+     "text": "Pass! Pass! … Ach, du hast gerade keinen Ball. Egal."
+    }
+   ],
+   "abschnitt": "b1_u4_b"
+  },
+  "dlg_u4_tere": {
+   "zeilen": [
+    {
+     "wer": "npc_tere",
+     "text": "Ich bin Tere, die Mutter von Bruno. Hast du ihn gesehen? Verstrubbelt, ohne Rucksack, Blick nach oben?"
+    },
+    {
+     "wer": "npc_tere",
+     "text": "Jeden Morgen dasselbe: {{w_desayunar|desayunar}}, Zähne putzen, {{w_salir_de_casa|salir de casa}} – und an der Ecke merkt er, dass er im Schlafanzug ist."
+    },
+    {
+     "wer": "npc_tere",
+     "text": "Er ist so {{w_despistado|despistado}}. Aber ein Herz aus Gold.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_tere",
+     "text": "Wenn du ihn siehst: {{w_hasta|Hasta}} las seis bleibe ich hier, bis sechs. {{w_despues|Después}} gibt es Kuchen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_tere",
+     "text": "Bruno! … Nein, das war ein anderer Junge ohne Rucksack."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_gris": {
+   "zeilen": [
+    {
+     "wer": "npc_gris1",
+     "text": "… Ich bin ein ganz normaler Besucher. Ich mag … Schulen."
+    },
+    {
+     "wer": "npc_gris1",
+     "text": "Sehr … schulisch hier. Diese Wände. Diese … Fenster."
+    },
+    {
+     "wer": "npc_gris1",
+     "text": "¿{{w_ese|Ese}} chico? Welcher Junge da? Ich habe niemanden gesehen. Und schon gar nicht {zw}."
+    },
+    {
+     "wer": "spieler",
+     "geste": "staunen"
+    },
+    {
+     "wer": "npc_gris1",
+     "text": "Ich habe keinen Namen gesagt. Du hast keinen Namen gehört. Guten Tag."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris1",
+     "text": "Ich lese dieses … Programm. Es ist sehr … programmatisch."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_gris2": {
+   "zeilen": [
+    {
+     "wer": "npc_gris2",
+     "text": "Regenschirm? Natürlich. Es könnte regnen. Drinnen. Man weiß nie."
+    },
+    {
+     "wer": "npc_gris2",
+     "text": "Ich warte auf jemanden. Auf {{w_este|este}} oder {{w_ese|ese}}, das ist noch nicht entschieden."
+    },
+    {
+     "wer": "npc_gris2",
+     "text": "Und du? {{w_cuantos|¿Cuántos}} Leute sind mit dir hier? Nur du? … Interessant."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris2",
+     "text": "Ich notiere nichts. Das ist ein … Kreuzworträtsel."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_bruno": {
+   "zeilen": [
+    {
+     "wer": "npc_bruno",
+     "text": "Hm? Oh! Hallo. Ich war gerade {{w_en_las_nubes|en las nubes}}. In den Wolken. Schön dort.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_bruno",
+     "text": "Ich hatte {{w_mochila|una mochila}}. Ganz sicher. Heute Morgen. Oder gestern?"
+    },
+    {
+     "wer": "npc_bruno",
+     "text": "{{w_ni_idea|¡Ni idea!}} Mamá hat sie gepackt. Sieben {{w_kilo|kilos}}! Und jetzt ist alles auf der ganzen Schule verteilt."
+    },
+    {
+     "wer": "npc_bruno",
+     "text": "Aufräumen? {{w_no_me_gusta|No me gusta nada.}} Leo sagt: „{{w_a_mi_tampoco}}“ Ihm also auch nicht."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_bruno",
+     "text": "Aus den Wolken wieder herunterzukommen ist gar nicht so einfach."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_vidal": {
+   "zeilen": [
+    {
+     "wer": "npc_vidal",
+     "text": "Profesor Vidal, {{w_lengua}}. Willkommen im Aula 12 – {{w_aula|el aula}}, das Klassenzimmer, nicht die große Halle!"
+    },
+    {
+     "wer": "npc_vidal",
+     "text": "Heute wollte ich ein kleines {{w_examen|examen}} schreiben. Aber die Tafel hat meine Wörter vergessen."
+    },
+    {
+     "wer": "npc_vidal",
+     "text": "Jedes Fach hat einen Namen: {{w_asignatura|la asignatura}}. Ohne Namen weiß niemand, wohin."
+    },
+    {
+     "wer": "npc_vidal",
+     "text": "¿{{w_de_que|De qué}} redet man im Unterricht, wenn das Wort für den Unterricht fehlt?",
+     "emote": "frage"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_vidal",
+     "text": "Lies laut. Dann hören die Wörter, dass jemand sie braucht."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_mia": {
+   "zeilen": [
+    {
+     "wer": "npc_mia",
+     "text": "¡Hola! Ich bin Mía. Ich komme aus Brasilien und lerne auch Spanisch.",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_mia",
+     "text": "Mein Trick: Ich frage immer. {{w_como_se_dice|¿Cómo se dice … en español?}} Dann sagt jemand: {{w_se_dice|Se dice}} … Und schon habe ich ein neues Wort."
+    },
+    {
+     "wer": "npc_mia",
+     "text": "Und wenn ich es schreiben will: {{w_como_se_escribe}}"
+    },
+    {
+     "wer": "npc_mia",
+     "text": "In meinem {{w_estuche|estuche}} sind elf {{w_boli|bolis}} und nur einer schreibt. {{w_asi|Así}} ist das Leben. So ist das."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_mia",
+     "text": "Fragen kostet nichts. Und jedes Mal bekommt man ein Wort geschenkt."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_pons": {
+   "zeilen": [
+    {
+     "wer": "npc_pons",
+     "text": "Psst. Hier ist {{w_biblioteca|la biblioteca}}. Hier flüstern sogar die Bücher."
+    },
+    {
+     "wer": "npc_pons",
+     "text": "Ich muss alles {{w_ordenar|ordenar}}: nach Farbe, nach Größe, nach Laune. Heute nach Laune."
+    },
+    {
+     "wer": "npc_pons",
+     "text": "Du kannst hier lesen, {{w_mucho|mucho}} und lange. Jeder Platz ist {{w_libre|libre}}. Fast jeder."
+    },
+    {
+     "wer": "npc_pons",
+     "text": "Dort hinten saß jemand und hat so laut gedacht, dass die Lampe flackerte. {{w_pensar|Pensar}}: denken. Das kann hier nicht jeder."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pons",
+     "text": "Psst. … Danke."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_leo": {
+   "zeilen": [
+    {
+     "wer": "npc_leo8",
+     "text": "Ich lese {{w_comic|un cómic}} über Drachen. Bruno behauptet, es gibt gar keine. Pff."
+    },
+    {
+     "wer": "npc_leo8",
+     "text": "Auf {{w_tableta|la tableta}} geht es auch, aber Papier riecht besser."
+    },
+    {
+     "wer": "npc_leo8",
+     "text": "Weißt du, was auf dem Boden lag? Ein Zettel: „{{w_formar|Formar}} dos grupos.“ Zwei Gruppen bilden. Graue Tinte. Gruselig, oder?",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_leo8",
+     "text": "Pst, ich bin gerade im Kapitel mit dem Vulkan."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_lidia": {
+   "zeilen": [
+    {
+     "wer": "npc_lidia",
+     "text": "¡Alto! Ohne {{w_gafas|gafas}} kommt mir niemand an den Tisch. Schutzbrille auf! … Gut. ¡{z:Bienvenida|Bienvenido}!"
+    },
+    {
+     "wer": "npc_lidia",
+     "text": "Ich bin Lidia, {{w_naturales|Ciencias Naturales}}. Das grüne Zeug ist harmlos. {{w_casi|Casi}}. Fast."
+    },
+    {
+     "wer": "npc_lidia",
+     "text": "Für {{w_tiempo|un tiempo}}, eine Zeit lang, saß hier ein sehr kluges Kind. Ich fragte: „{{w_necesitar|¿Necesitas}} algo?“ – Brauchst du etwas? Kopfschütteln. Dann wieder ins Mikroskop."
+    },
+    {
+     "wer": "npc_lidia",
+     "text": "Und du? Willst du auch etwas {{w_hacer|hacer}}? Etwas machen, das zischt?",
+     "emote": "sonne"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lidia",
+     "text": "Nicht am Skelett wackeln! Paquito ist empfindlich."
+    }
+   ],
+   "abschnitt": "b1_u4_acercate"
+  },
+  "dlg_u4_tino": {
+   "zeilen": [
+    {
+     "wer": "npc_tino",
+     "text": "¡Uno, dos, uno, dos! Profe Tino, {{w_ed_fisica|Educación Física}}. Wer stehen bleibt, macht Liegestütze!"
+    },
+    {
+     "wer": "npc_tino",
+     "text": "{{w_correr|Correr}}, springen, atmen. Das ist {{w_deporte|deporte}}. {{w_hacer_deporte|Hacer deporte}} macht den Kopf frei."
+    },
+    {
+     "wer": "npc_tino",
+     "text": "Keine Lust? {{w_anda|¡Anda!}} Na komm schon! {{w_me_da_igual|Me da igual}}, ob du schnell bist. Hauptsache, du läufst."
+    },
+    {
+     "wer": "npc_tino",
+     "text": "Was magst du lieber, Ball oder Barren? {{w_preferir|¿Qué prefieres?}}"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_tino",
+     "text": "¡Uno, dos! Gestern hat hier jemand einen Ball zugenäht. Seltsames Hobby."
+    }
+   ],
+   "abschnitt": "b1_u4_a"
+  },
+  "dlg_u4_nuria": {
+   "zeilen": [
+    {
+     "wer": "npc_nuria",
+     "text": "¡Chis! Wir {{w_ensayar|ensayamos}}. Also, wir würden proben, wenn {{w_grupo|el grupo}} vollständig wäre."
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "Zwei Leute {{w_faltar|faltan}}. {{w_es_que|Es que}} … sie haben Lampenfieber. Willst du mitmachen? {{w_participar|¿Participas?}}"
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "Ach so. {{w_me_da_corte|¿Te da corte?}} Das kenne ich. Vor dem ersten Auftritt wollte ich in die Kostümkiste ziehen."
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "Unser neuer Regisseur, Señor Telón, ist … speziell. Er nimmt allen den Text weg. Wörtlich!",
+     "emote": "ausruf"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_nuria",
+     "text": "Ohne Text kann man schlecht Theater spielen. Es ist nämlich so: Man steht nur herum."
+    }
+   ],
+   "abschnitt": "b1_u4_b"
+  },
+  "dlg_u4_lola": {
+   "zeilen": [
+    {
+     "wer": "npc_lola4",
+     "text": "Ich bin Lola. {{w_tocar_piano|Toco el piano}}. Wenn das F nicht klemmt.",
+     "emote": "note"
+    },
+    {
+     "wer": "npc_lola4",
+     "text": "{{w_musica_f|Música}} ist mein {{w_favorito|favorito}}, mein Lieblingsfach. Danach kommt lange nichts. Dann Mittagessen."
+    },
+    {
+     "wer": "npc_lola4",
+     "text": "Heute spiele ich {{w_concierto|un concierto}}, und Nuria soll {{w_cantar|cantar}}. Sie singt so gern! {{w_a_mi_tambien}} Aber die Liedtexte sind weg."
+    },
+    {
+     "wer": "npc_lola4",
+     "text": "Nachts höre ich hier manchmal jemanden summen. Hinter dem Vorhang. Dieselbe Melodie wie {zw}.",
+     "emote": "frage"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lola4",
+     "text": "In meinem {{w_tiempo_libre|tiempo libre}} übe ich. Und in der übrigen Zeit auch."
+    }
+   ],
+   "abschnitt": "b1_u4_b"
+  },
+  "dlg_u4_telon": {
+   "zeilen": [
+    {
+     "wer": "telon",
+     "text": "Halt! Kein Schritt auf meine Bühne ohne Rolle. Ich bin Señor Telón, der … Regisseur."
+    },
+    {
+     "wer": "telon",
+     "text": "Mein Stück heißt „Das Schweigen“. Es dauert drei Stunden. Niemand sagt ein Wort. Ein Meisterwerk.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "telon",
+     "text": "Die Tür hinter dem Vorhang? Requisiten. Langweilig. Husch, zurück auf deinen Platz."
+    }
+   ]
+  },
+  "dlg_u4_code": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Das Schloss klickt. Einmal, zweimal, viermal. Die graue Tür springt einen Spalt weit auf."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Ein winziger Raum. Ein Stuhl, noch warm. Auf dem Boden Rosenblätter und ein halb gegessenes Bocadillo."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "{zw} war hier. Vor wenigen Minuten."
+    },
+    {
+     "wer": "telon",
+     "text": "Bravo. Bravissimo. Du hast den Text gelernt, {name}. Leider steht dein Auftritt nicht im Programm.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "telon",
+     "text": "Gestatten: Telón, Abteilung Vorführungen. Bei mir spielt jeder die Rolle, die der Jefe ihm gibt."
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "telon",
+     "text": "Kein Applaus? Dann eben … Vorhang auf für den letzten Akt!"
+    }
+   ]
+  },
+  "dlg_u4_nach": {
+   "zeilen": [
+    {
+     "wer": "telon",
+     "text": "Nein … nein! Mein Vorhang! Meine schöne Stille!",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Der Vorhang reißt. Aus den Falten rieseln Wörter wie Konfetti: Lengua, Música, amigo, teatro …"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Hinten auf der Bühne geht eine zweite Tür auf. Licht fällt herein. Und da steht jemand."
+    }
+   ]
+  },
+  "dlg_u4_zwilling": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "{zw}. Wirklich {zw}. {z:Er|Sie} sieht dich an. Für einen Moment ist es ganz still."
+    },
+    {
+     "wer": "zwilling",
+     "text": "[[¡{name}! ¡Estoy bien!]] Hör zu, wir haben keine Zeit! [[¡La ciudad! ¡El cine!]]"
+    },
+    {
+     "wer": "stier",
+     "text": "Genug geredet. Der Wagen wartet."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Der Mann mit der Stiermaske legt {zw} die Hand auf die Schulter. Rosenblätter wirbeln auf. Als sie sinken, ist die Tür zu."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Draußen heult ein Motor auf. Auf der Bühne bleibt eine kleine Karte liegen."
+    }
+   ]
+  },
+  "dlg_u4_finale": {
+   "zeilen": [
+    {
+     "wer": "npc_nuria",
+     "text": "Das war … kein Theater, oder? Das war echt.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_nuria",
+     "text": "Die Texte sind wieder da! Alle! Lola, {{w_por_que_no}} Wir spielen heute Abend doch!"
+    },
+    {
+     "wer": "irene",
+     "text": "Eine Kinokarte. Cine Luna, das ist im Zentrum von Villamar. Der Bus Nummer vier fährt direkt hin."
+    },
+    {
+     "wer": "irene",
+     "text": "Ich wohne dort. Wir treffen uns am Brunnen, ja? {name}, wir finden {z:ihn|sie}. Versprochen.",
+     "emote": "herz"
+    }
+   ]
+  }
+ }
+}

@@ -24,7 +24,7 @@ start.className = 't48-start'; start.type = 'button';
 start.innerHTML = '<span class="t48-ar">▶</span> Tippen zum Starten';
 box.appendChild(start);
 const sub = $('.ti-sub');
-const ver = $('.ti-ver'); if (ver) ver.textContent = 'v7.0';
+const ver = $('.ti-ver'); if (ver) ver.textContent = 'v8.0';
 
 let phase = 'start';
 function setPhase(p) {

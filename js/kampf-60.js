@@ -83,7 +83,7 @@ BP.fxAttack = function (word, done) {
   const treffer = () => { sicher('Wucht', () => { if (KL()) KL().wucht(); if (!V60.ruhig()) { this.cameras.main.shake(320, 0.014); ringe(this); if (LX.Kampf46) LX.Kampf46.stopp(110); } }); done(); };
   if (!voll()) return fa.call(this, word, treffer);
   const t = 1250; this._bis60 = performance.now() + t; zwischenbild(this, w);
-  setTimeout(() => { if (!B.active || B.scene !== this) return; this._bis60 = 0; fa.call(this, word, treffer); const f = B.pending; if (f) B.wait(Math.max(1500, this.angriffRest() + 700), f); }, t);
+  setTimeout(() => { if (!B.active || B.scene !== this) return; this._bis60 = 0; this.spez80 = true; fa.call(this, word, treffer); const f = B.pending; if (f) B.wait(Math.max(1500, this.angriffRest() + 700), f); }, t);
 };
 const ar = BP.angriffRest; BP.angriffRest = function () { const r = ar.apply(this, arguments), z = this._bis60 ? this._bis60 - performance.now() : 0; return z > 0 ? z + 4000 : r; };
 function ringe(sc) { const p = { x: sc.foeHome.x, y: sc.foeHome.y - (sc.foe.displayHeight || 80) / 2 }; [0, 110, 220].forEach((d, i) => sc.time.delayedCall(d, () => { const g = sc.add.graphics().setDepth(6.8).setPosition(p.x, p.y); g.lineStyle(8 - i * 2, [0xffffff, 0xffe27a, 0xff9a2e][i], 1).strokeEllipse(0, 0, 60, 40); sc.tweens.add({ targets: g, scale: 6, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => g.destroy() }); })); }
