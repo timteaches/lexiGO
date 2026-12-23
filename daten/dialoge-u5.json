@@ -1,0 +1,426 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_80.py (Version 8.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "dialoge": {
+  "dlg_u5_irene": {
+   "zeilen": [
+    {
+     "wer": "npc_irene5",
+     "text": "¡{name}! Du hast den Bus gefunden. Willkommen im {{w_centro|centro}}.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_irene5",
+     "text": "Also: ein schwarzes Auto, ein Kino, ein Mann mit Maske. Aber ohne Maske erkennt ihn niemand. Wir brauchen eine Beschreibung."
+    },
+    {
+     "wer": "npc_irene5",
+     "text": "Ist er {{w_alto|alto}} oder {{w_bajo|bajo}}? Hat er {{w_pelo|el pelo}} {{w_negro|negro}}? {{w_llevar|¿Lleva}} gafas? Trägt er eine Brille?"
+    },
+    {
+     "wer": "npc_irene5",
+     "text": "Ach ja, und … heute ist {{w_cumpleanos|mi cumpleaños}}. Aber das ist gerade nicht wichtig. Vergiss es. Wirklich."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_irene5",
+     "text": "{{w_idea|¿Alguna idea?}} Irgendeine Idee? Wir müssen Leute fragen, die am Kino waren."
+    }
+   ],
+   "abschnitt": "b1_u5_acercate"
+  },
+  "dlg_u5_paloma": {
+   "zeilen": [
+    {
+     "wer": "npc_paloma",
+     "text": "Señora Paloma, Kinokasse, seit dreißig Jahren. Ich vergesse kein Gesicht. Bis letzte Woche.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_paloma",
+     "text": "Jetzt sehe ich die Leute und weiß nur noch … Haare. {{w_largo|Largo}}, {{w_corto|corto}}, {{w_liso|liso}}, {{w_rizado|rizado}}. Die Gesichter dazu sind weg."
+    },
+    {
+     "wer": "npc_paloma",
+     "text": "Die Dame mit dem Kittel hat einen Film gezeigt, und danach war mein Kopf leer wie der Saal am Montag."
+    },
+    {
+     "wer": "npc_paloma",
+     "text": "Bist du sicher, dass du da hineinwillst? {{w_seguro_estar|¿Estás {z:segura|seguro}?}}"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_paloma",
+     "text": "Zwei Karten? Eine? Keine? {{w_cual|¿Cuál}} es tu Platz?"
+    }
+   ],
+   "abschnitt": "b1_u5_acercate"
+  },
+  "dlg_u5_curro": {
+   "zeilen": [
+    {
+     "wer": "npc_curro",
+     "text": "¡Buenas! Curro, Gitarren. {{w_guitarra|La guitarra}} ist wie ein Hund: Man muss jeden Tag mit ihr spazieren.",
+     "emote": "note"
+    },
+    {
+     "wer": "npc_curro",
+     "text": "Irene kommt {{w_vez|una vez}} pro Woche. Einmal! Ich sage: Komm dreimal. {{w_todavia|Todavía}} klingt es wie eine Katze im Regen. Noch immer."
+    },
+    {
+     "wer": "npc_curro",
+     "text": "{{w_poder|Puedes}} ruhig eine anfassen. Du kannst nichts kaputt machen. {{w_casi|Casi}} nichts."
+    },
+    {
+     "wer": "npc_curro",
+     "text": "Ein Mann hat gestern vier Saiten gekauft. {{w_castano|Pelo castaño}}, schwarzer Anzug, Handschuhe. Er hat gesummt. Schön sogar."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_curro",
+     "text": "{{w_por|Por}} Woche fünf Stunden üben. Pro Tag wäre noch besser."
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_gael": {
+   "zeilen": [
+    {
+     "wer": "npc_gael5",
+     "text": "¡Hola, {name}! {{w_adonde|¿Adónde vas?}} Wohin? Zum Strand? Ich auch gleich."
+    },
+    {
+     "wer": "npc_gael5",
+     "text": "{{w_ir|Voy}} {{w_a|a}} … hm. Eigentlich suche ich ein Geschenk für Irene. {{w_regalo|Un regalo}}. Heute ist doch {{w_feliz_cumple|¡Feliz cumpleaños!}}-Tag."
+    },
+    {
+     "wer": "npc_gael5",
+     "text": "Nuria plant eine {{w_sorpresa|sorpresa}} im Garten ihrer Großeltern. Psst! Den Weg am Ende des Platzes hinunter."
+    },
+    {
+     "wer": "npc_gael5",
+     "text": "Irene denkt, wir haben ihren Geburtstag alle vergessen. Dabei lachen wir uns seit Tagen kaputt.",
+     "emote": "smile"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gael5",
+     "text": "Nicht verraten! Ich platze gleich vor Geheimnis."
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_telmo": {
+   "zeilen": [
+    {
+     "wer": "npc_abuelo5",
+     "text": "Ich sitze hier {{w_rato|un rato}}. Eine Weile. Seit dreißig Jahren."
+    },
+    {
+     "wer": "npc_abuelo5",
+     "text": "Soll ich dir eine Geschichte {{w_contar|contar}}? Mein Hund hat einmal ein Schiff gerettet. Oder das Schiff den Hund."
+    },
+    {
+     "wer": "npc_abuelo5",
+     "text": "Früher kannte ich jede Geschichte dieser Stadt. Jetzt fehlen mir die Enden.",
+     "emote": "wolke"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_abuelo5",
+     "text": "… und dann? Tja. Das Ende ist mir entfallen."
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_gris": {
+   "zeilen": [
+    {
+     "wer": "npc_gris5",
+     "text": "Ich lese Zeitung. Siehst du? Zeitung. Sie steht nicht verkehrt herum."
+    },
+    {
+     "wer": "npc_gris5",
+     "text": "Das Kino? Kenne ich nicht. Die Doktorin? Kenne ich noch weniger. {{w_que_va|¡Qué va!}}"
+    },
+    {
+     "wer": "npc_gris5",
+     "text": "{{w_encontrar|¿Encontrar}} jemanden? Hier? In dieser Stadt findet man niemanden, Kind."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris5",
+     "text": "Seite drei ist sehr spannend. Sie ist leer."
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_marea": {
+   "zeilen": [
+    {
+     "wer": "npc_marea",
+     "text": "¡Hola! Marea, Surferin. {{w_rubio|Rubia}} von der Sonne, nicht vom Friseur.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_marea",
+     "text": "Früh morgens gehört {{w_playa|la playa}} mir allein. Und den Möwen."
+    },
+    {
+     "wer": "npc_marea",
+     "text": "Irene ist meine Cousine. Sie mag alles, was klingt: {{w_le_gusta|le gusta}} la guitarra, {{w_le_gusta|le gustan}} las canciones. Und Süßes, natürlich."
+    },
+    {
+     "wer": "npc_marea",
+     "text": "Schwarzes Auto? Ja! Gestern stand eines am {{w_centro_comercial|centro comercial}}. Der Fahrer war {{w_guapo|guapo}}, aber er hat nie gelächelt."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_marea",
+     "text": "Die Wellen sind heute klein. Aber gemein."
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_toni": {
+   "zeilen": [
+    {
+     "wer": "npc_toni",
+     "text": "Rettungsschwimmer Toni. Nicht rennen, nicht drängeln, nicht untergehen."
+    },
+    {
+     "wer": "npc_toni",
+     "text": "{{w_balon|El balón}} da draußen? Schon der dritte heute. Der Wind liebt Bälle."
+    },
+    {
+     "wer": "npc_toni",
+     "text": "Neulich ein kleiner Herr im grauen Anzug, mitten im Sand. Mit Aktenkoffer. Er fragte nach dem Weg zum {{w_polideportivo|polideportivo}}."
+    },
+    {
+     "wer": "npc_toni",
+     "text": "Und dann rief er: „{{w_cansado|¡Estoy cansado!}}“ Müde war er. Vom Lügen, wenn du mich fragst."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_toni",
+     "text": "¡Cuidado! Vorsicht, Möwe von links!"
+    }
+   ],
+   "abschnitt": "b1_u5_a"
+  },
+  "dlg_u5_bruno": {
+   "zeilen": [
+    {
+     "wer": "npc_bruno5",
+     "text": "Oh, {name}! Ich baue eine Burg für einen Krebs. Er heißt Ricardo.",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_bruno5",
+     "text": "Er ist sehr {{w_gracioso|gracioso}}. Witzig, meine ich. Er läuft nur seitwärts."
+    },
+    {
+     "wer": "npc_bruno5",
+     "text": "Irene mag {{w_golosinas|golosinas}}. {{w_me_gustan|Me gustan}} auch. Deshalb darf ich die Tüte nicht tragen, sagt Marea."
+    },
+    {
+     "wer": "npc_bruno5",
+     "text": "{{w_te_gusta|¿Te gusta}} die Burg? Sag ruhig ja."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_bruno5",
+     "text": "Ricardo möchte einen Balkon."
+    }
+   ],
+   "abschnitt": "b1_u5_b"
+  },
+  "dlg_u5_lola": {
+   "zeilen": [
+    {
+     "wer": "npc_lola5",
+     "text": "{{w_que_tal_sust|¿Qué tal}} el concierto? Du warst gar nicht mehr da! Es war {{w_guay|guay}}. Nuria hat gesungen wie eine Lerche.",
+     "emote": "note"
+    },
+    {
+     "wer": "npc_lola5",
+     "text": "{{w_contento|Estoy contenta}}. Zufrieden, weißt du? Das F hat nicht geklemmt."
+    },
+    {
+     "wer": "npc_lola5",
+     "text": "Für Irene schreibe ich ein Lied. Sie sammelt Lieder. In lauter losen Zetteln! Sie bräuchte ein Heft mit Schloss."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lola5",
+     "text": "La la laaa … Nein, noch mal."
+    }
+   ],
+   "abschnitt": "b1_u5_b"
+  },
+  "dlg_u5_nuria": {
+   "zeilen": [
+    {
+     "wer": "npc_nuria5",
+     "text": "¡Chis, {name}! Leise! Das hier ist {{w_sorpresa|la sorpresa}} für Irene.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_nuria5",
+     "text": "Sie glaubt, wir haben ihren Geburtstag vergessen. Dabei {{w_buscar_a|busco a}} … ich suche seit gestern jemanden, der mir hilft!"
+    },
+    {
+     "wer": "npc_nuria5",
+     "text": "Der {{w_jardin|jardín}} ist fertig, die Torte auch. Fast. Ein Stück musste ich probieren."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_nuria5",
+     "text": "Wenn sie kommt, rufen alle: {{w_felicidades}}"
+    }
+   ],
+   "abschnitt": "b1_u5_b"
+  },
+  "dlg_u5_carmen": {
+   "zeilen": [
+    {
+     "wer": "npc_abu5",
+     "text": "Ich bin Irenes Oma. Zwölf Tortillas habe ich gemacht. Zwölf!",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_abu5",
+     "text": "Früher war {{w_pinata|la piñata}} aus Ton. Heute aus {{w_carton|cartón}}. Besser für den Kopf der Gäste."
+    },
+    {
+     "wer": "npc_abu5",
+     "text": "{{w_enfermo|¿Estás enfermo?}} Nein? Dann iss! Du bist ganz blass."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_abu5",
+     "text": "Noch eine Tortilla? Das war keine Frage."
+    }
+   ],
+   "abschnitt": "b1_u5_b"
+  },
+  "dlg_u5_olvido": {
+   "zeilen": [
+    {
+     "wer": "olvido",
+     "text": "Psst. Der Film läuft.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "olvido",
+     "text": "Ich bin Doctora Olvido, Abteilung Vergessen. Bei mir sieht man einen Film und verlässt den Saal wie neu. Ganz leer."
+    },
+    {
+     "wer": "olvido",
+     "text": "Du suchst jemanden? Beschreib ihn mir. … Siehst du, du kannst es nicht. Komm wieder, wenn du weißt, wie er aussieht."
+    }
+   ]
+  },
+  "dlg_u5_boss_vor": {
+   "zeilen": [
+    {
+     "wer": "olvido",
+     "text": "Groß, schwarze Haare, schwarzer Anzug. Sieh an. Jemand hat geübt.",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "olvido",
+     "text": "Schade um die Arbeit. Gleich läuft der zweite Film, und du vergisst ihn wieder. Alles. Auch {zw}."
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "olvido",
+     "text": "Nicht? Dann zeige ich dir eine Doppelvorstellung. Zwei Monster zum Preis von einem!"
+    }
+   ]
+  },
+  "dlg_u5_boss_nach": {
+   "zeilen": [
+    {
+     "wer": "olvido",
+     "text": "Der Projektor … er läuft rückwärts!",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Auf der Leinwand flackern Gesichter, hundert, tausend. Draußen auf der Avenida bleiben Leute stehen und rufen sich plötzlich beim Namen."
+    },
+    {
+     "wer": "olvido",
+     "text": "Der Jefe hat {zw} längst weggebracht. Aber {z:er|sie} hat eine Schachtel mit Süßigkeiten für irgendein Fest bemalt. Mehr weiß ich nicht. Ich habe es … vergessen."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Doctora Olvido verschwindet durch den Notausgang. Auf ihrem Sitz liegt eine Schachtel. Darauf, in der Handschrift von {zw}: „Para Irene“."
+    }
+   ]
+  },
+  "dlg_u5_fest": {
+   "zeilen": [
+    {
+     "wer": "npc_nuria5",
+     "text": "Du hast alles! Das Geschenk, die Süßigkeiten, und die Schachtel aus dem Kino. Dann los, alle verstecken!"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Lampions gehen an. Schritte auf dem Kies. Das Gartentor quietscht."
+    },
+    {
+     "wer": "irene",
+     "text": "Hallo? Nuria? Oma? Warum ist es hier so du–",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "npc_nuria5",
+     "text": "{{w_feliz_cumple|¡FELIZ CUMPLEAÑOS, IRENE!}}",
+     "emote": "herz"
+    },
+    {
+     "wer": "irene",
+     "text": "Ihr … ihr habt es NICHT vergessen! Ich bringe euch um. Ich liebe euch. In dieser Reihenfolge."
+    },
+    {
+     "wer": "irene",
+     "text": "Eine {{w_pinata|piñata}}! {name}, du zuerst. Augen zu, Stock in die Hand!"
+    }
+   ]
+  },
+  "dlg_u5_nachpinata": {
+   "zeilen": [
+    {
+     "wer": "irene",
+     "text": "¡{{w_guay|Qué guay!}} Es regnet Bonbons! … Warte. Was ist das?",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Zwischen den Süßigkeiten liegt ein zusammengerollter Zettel. Du kennst die Schrift."
+    },
+    {
+     "wer": "irene",
+     "text": "Lies vor, {name}. Bitte."
+    }
+   ]
+  }
+ }
+}

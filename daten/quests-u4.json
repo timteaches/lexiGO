@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_80.py (Version 8.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "quests": [
+  {
+   "id": "q4_visita",
+   "typ": "besuche",
+   "npc": "npc_olivares",
+   "ort": "u4_patio",
+   "titel": "La visita",
+   "kurz": "Alle Räume der Schule besuchen",
+   "ziel": {
+    "npcs": [
+     "npc_vidal",
+     "npc_pons",
+     "npc_lidia",
+     "npc_tino",
+     "npc_nuria"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "{name}, richtig? Du hast ein gutes Gesicht zum Fragen. Mach bitte einen Rundgang für mich.",
+     "Geh in jeden Raum: Aula, Bibliothek, Labor, Turnhalle, Theater. Sprich mit den Leuten dort und finde heraus, was ihnen fehlt.",
+     "Fremde Besucher fragen sie nicht. Aber Kinder schon."
+    ],
+    "erinnerung": [
+     "{a} von {b} Räumen hast du besucht. Alle Türen gehen vom Flur ab: Aula, Bibliothek, Labor, Gimnasio, Teatro."
+    ],
+    "besuch": {
+     "npc_vidal": [
+      "Was fehlt? Der Stundenplan! Sag der Directora, ohne Fächer kein Unterricht."
+     ],
+     "npc_pons": [
+      "Mir fehlt … Ruhe. Und zwei Bücher über das Vergessen. Ausgeliehen von einem Herrn „J.“"
+     ],
+     "npc_lidia": [
+      "Eine Flasche fehlt. „Erinnerung, 3 ml“. Ich dachte, das Etikett sei ein Witz."
+     ],
+     "npc_tino": [
+      "Mir fehlt Kondition bei den Besuchern! Und ein Ball. Der ist zwar da, aber komisch schwer."
+     ],
+     "npc_nuria": [
+      "Uns fehlen zwei Leute und alle Texte. Und der Schlüssel. Und ein normaler Regisseur."
+     ]
+    },
+    "abgabe": [
+     "Stundenplan, Bücher, eine Flasche, die Texte … Das ist kein Zufall. Jemand nimmt meiner Schule das Gedächtnis.",
+     "Danke, {name}. Behalte die Augen offen. Und sprich mit Irene, sie weiß mehr, als sie sagt."
+    ],
+    "danach": [
+     "Eine Schule ohne Wörter ist nur ein Haus mit vielen Stühlen."
+    ]
+   }
+  },
+  {
+   "id": "q4_mochila",
+   "typ": "sammel",
+   "npc": "npc_bruno",
+   "ort": "u4_pasillo",
+   "titel": "La mochila de Bruno",
+   "kurz": "Wörter für Brunos Rucksack sammeln",
+   "ziel": {
+    "woerter": [
+     "w_mochila",
+     "w_cuaderno",
+     "w_libro",
+     "w_lapiz",
+     "w_boli",
+     "w_estuche",
+     "w_tableta",
+     "w_ordenador"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Hilfst du mir, {name}? Ich weiß nicht einmal mehr, WAS ich verloren habe.",
+     "Wenn du die Wörter findest, fällt mir alles wieder ein. Schau in der Aula, in der Bibliothek, frag Mía und Leo."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Heft, Buch, Stift … da war noch mehr. In der Aula liegt viel herum, Mía hat ein Mäppchen, Leo ein Tablet."
+    ],
+    "abgabe": [
+     "Ja! Das alles war drin! Warte, ich prüfe, ob du es auch wirklich weißt. Nicht, dass ich gleich wieder alles vergesse."
+    ],
+    "danach": [
+     "Mein Rucksack hat jetzt eine Klingel. Mamás Idee."
+    ]
+   }
+  },
+  {
+   "id": "q4_horario",
+   "typ": "sammel",
+   "npc": "npc_vidal",
+   "ort": "u4_aula",
+   "titel": "El horario vacío",
+   "kurz": "Den Stundenplan mit Schulfächern füllen",
+   "voraus": [
+    "q4_visita"
+   ],
+   "ziel": {
+    "woerter": [
+     "w_asignatura",
+     "w_lengua",
+     "w_matematicas",
+     "w_naturales",
+     "w_sociales",
+     "w_ed_fisica",
+     "w_musica_f",
+     "w_plasticas",
+     "w_horario"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Sprich zuerst mit der Directora auf dem Hof, {name}. Sie koordiniert heute alles."
+    ],
+    "auftrag": [
+     "Schau dir unseren Stundenplan an. Leer! Kannst du mir die Namen der Fächer zurückbringen?",
+     "Hör dich um: Jede Lehrkraft kennt ihr Fach. Auch an den Ständen und Wänden steht noch etwas."
+    ],
+    "erinnerung": [
+     "{a} von {b} Wörtern. Das Labor kennt eines, die Turnhalle, das Theater, das Wandbild draußen – und unser blasser Stundenplan."
+    ],
+    "abgabe": [
+     "Wunderbar. Ich trage sie ein. Du diktierst, ich schreibe. Und ich frage nach!"
+    ],
+    "danach": [
+     "Montag, erste Stunde: Lengua. Wie schön das aussieht."
+    ]
+   }
+  },
+  {
+   "id": "q4_pistas",
+   "typ": "finde",
+   "npc": "npc_irene",
+   "ort": "u4_patio",
+   "titel": "Cuatro números",
+   "kurz": "Die vier Zahlen von {zw} finden",
+   "voraus": [
+    "q4_visita"
+   ],
+   "ziel": {
+    "flags": [
+     "u4_pista_aula",
+     "u4_pista_biblio",
+     "u4_pista_lab",
+     "u4_pista_gym"
+    ]
+   },
+   "texte": {
+    "gesperrt": [
+     "Die Directora sucht jemanden für den Rundgang. Mach das zuerst. Dann schöpft keiner Verdacht, wenn du überall herumläufst."
+    ],
+    "auftrag": [
+     "{zw} hat Zettel versteckt. Ich habe gesehen, wie {z:er|sie} einen ins Regal geschoben hat. Und einen in die Turnhalle.",
+     "Vier Räume, vier Tage. Such in der Aula, in der Bibliothek, im Labor und in der Turnhalle. Schau dir alles an, was komisch aussieht."
+    ],
+    "erinnerung": [
+     "{a} von {b} Zetteln. Eine Schulbank, ein Regal, das Mikroskop, die Bälle … {z:Er|Sie} versteckt Dinge dort, wo nur du nachsehen würdest."
+    ],
+    "abgabe": [
+     "SEIS, OCHO, DOS, NUEVE. Sechs, acht, zwei, neun. Das ist ein Code!",
+     "Hinter dem Vorhang im Theater ist ein Zahlenschloss. Don Quiques fehlender Schlüssel, der komische Regisseur … Geh! Aber mach dein Team fit."
+    ],
+    "danach": [
+     "6 – 8 – 2 – 9. Das Schloss ist im Theater, auf der Bühne, hinten rechts."
+    ]
+   }
+  },
+  {
+   "id": "q4_hobbys",
+   "typ": "finde",
+   "npc": "npc_olivares",
+   "ort": "u4_patio",
+   "titel": "¿Qué te gusta hacer?",
+   "kurz": "Vier Leute auf Spanisch nach ihren Hobbys fragen",
+   "voraus": [
+    "q4_visita"
+   ],
+   "ziel": {
+    "flags": [
+     "ch_ch4_gael",
+     "ch_ch4_bruno",
+     "ch_ch4_nuria",
+     "ch_ch4_lola"
+    ]
+   },
+   "texte": {
+    "gesperrt": [],
+    "auftrag": [
+     "Für die Schülerzeitung brauche ich eine Umfrage: „¿{{w_que_te_gusta|Qué te gusta hacer?}}“",
+     "Rede mit Gael, Bruno, Nuria und Lola. Auf Spanisch! Keine Angst, sie warten, bis du die passende Antwort gefunden hast."
+    ],
+    "erinnerung": [
+     "{a} von {b} Gesprächen. Gael ist auf dem Sportplatz, Bruno im Flur, Nuria und Lola im Theater. Sprich sie an und wähle „Charlar“."
+    ],
+    "abgabe": [
+     "Vier Interviews, komplett auf Spanisch! Weißt du eigentlich, wie gut du geworden bist?",
+     "Die Zeitung druckt es auf Seite eins."
+    ],
+    "danach": [
+     "Die Schülerzeitung war in zehn Minuten vergriffen."
+    ]
+   }
+  },
+  {
+   "id": "q4_jagd",
+   "typ": "jagd",
+   "npc": "npc_quique",
+   "ort": "u4_patio",
+   "titel": "Ruhe auf dem Schulhof",
+   "kurz": "Zwei wilde Mascotiger auf dem Schulgelände besiegen",
+   "ziel": {
+    "gegner": "mon_mascotiger",
+    "anzahl": 2
+   },
+   "texte": {
+    "auftrag": [
+     "Du hast Monster dabei? Gut. Auf der Wiese lauern gestreifte. Sie fressen die Luftballons!",
+     "Besieg zwei davon. Dann schließe ich auch zu, wenn die Party vorbei ist. Versprochen."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Die gestreiften sitzen im hohen Gras links, bei der Portería."
+    ],
+    "abgabe": [
+     "Kein Knall mehr seit zehn Minuten. ¡Muchas gracias!"
+    ],
+    "danach": [
+     "Die Ballons hängen noch. Alle siebenunddreißig."
+    ]
+   }
+  }
+ ]
+}

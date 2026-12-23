@@ -1,0 +1,2120 @@
+{
+ "schema": 1,
+ "stand": "23.12.2026 (Version 8.0)",
+ "_hinweis": "Unidad 4 (Buch 1). Vokabeln und deutsche Bedeutung aus der Liste; alle Sätze, Merkhilfen und Rätsel sind eigene. Erzeugt von werkzeuge/lernstoff_80.py. Die Monster dieser Unidad sind noch Vorschläge (js/vorschau-80.js), die Netze haben deshalb monster: null.",
+ "einheit": {
+  "id": "b1_u4",
+  "typ": "unidad",
+  "nummer": 4,
+  "titel": "En nuestro colegio",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u4_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Räume, Schulsachen, nuestro/vuestro",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u4_patio",
+    "wortnetze": [
+     "netz_colegio",
+     "netz_mochila",
+     "netz_asignaturas",
+     "netz_nuestro"
+    ]
+   },
+   {
+    "id": "b1_u4_a",
+    "typ": "A",
+    "titel": "¿Qué hay hoy?",
+    "thema": "Schulfächer, Tagesablauf",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u4_patio",
+    "wortnetze": [
+     "netz_colegio",
+     "netz_mochila",
+     "netz_asignaturas",
+     "netz_dia",
+     "netz_opinar",
+     "netz_nuestro"
+    ]
+   },
+   {
+    "id": "b1_u4_b",
+    "typ": "B",
+    "titel": "¡Yo paso!",
+    "thema": "tener que, preferir, Hobbys mit gustar",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u4_patio",
+    "wortnetze": [
+     "netz_dia",
+     "netz_teatro",
+     "netz_opinar",
+     "netz_nuestro",
+     "netz_hobbys"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_colegio",
+   "titel": "Die Schule: Räume und Leute",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_acercate",
+    "b1_u4_a"
+   ]
+  },
+  {
+   "id": "netz_mochila",
+   "titel": "Schulsachen (Módulo 1)",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_acercate",
+    "b1_u4_a"
+   ]
+  },
+  {
+   "id": "netz_asignaturas",
+   "titel": "Schulfächer",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_a",
+    "b1_u4_acercate"
+   ]
+  },
+  {
+   "id": "netz_dia",
+   "titel": "Mein Schultag",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_a",
+    "b1_u4_b"
+   ]
+  },
+  {
+   "id": "netz_teatro",
+   "titel": "Mitmachen: Theater, Musik, Gruppe",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_b"
+   ]
+  },
+  {
+   "id": "netz_opinar",
+   "titel": "Ja, nein, keine Ahnung",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_a",
+    "b1_u4_b"
+   ]
+  },
+  {
+   "id": "netz_nuestro",
+   "titel": "Unser, euer, dieser",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_acercate",
+    "b1_u4_a",
+    "b1_u4_b"
+   ]
+  },
+  {
+   "id": "netz_hobbys",
+   "titel": "Hobbys: Was machst du gern? (Módulo 4)",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u4_b"
+   ]
+  }
+ ],
+ "monster": [],
+ "woerter": [
+  {
+   "id": "w_porteria",
+   "es": "la portería",
+   "de": "die Pförtnerloge",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "Los visitantes entran por la ___.",
+   "kontext": "Das kleine Büro am Eingang der Schule",
+   "hinweis": "portería kommt von puerta: das Zimmer an der Tür.",
+   "raetsel": "Hier sitzt, wer am Schultor aufpasst.",
+   "lueckeLoesung": "portería"
+  },
+  {
+   "id": "w_conserje",
+   "es": "el conserje, la conserje",
+   "de": "der Pförtner, die Pförtnerin",
+   "wortnetz": "netz_colegio",
+   "gruppe": "person",
+   "luecke": "El ___ abre la puerta a las ocho.",
+   "kontext": "Er hat alle Schlüssel der Schule",
+   "hinweis": "conserje – fast wie „Concierge“ im Hotel.",
+   "raetsel": "Diese Person hat alle Schlüssel und schließt die Schule auf.",
+   "lueckeLoesung": "conserje"
+  },
+  {
+   "id": "w_cerrar",
+   "es": "cerrar algo (e → ie)",
+   "de": "etw. schließen",
+   "wortnetz": "netz_colegio",
+   "gruppe": "verb",
+   "luecke": "El conserje ___ la puerta a las cinco.",
+   "kontext": "Eine Tür zumachen",
+   "hinweis": "cerrar – e wird zu ie: cierro, cierras, cierra.",
+   "raetsel": "Das Gegenteil von öffnen.",
+   "konj": {
+    "es": [
+     "cierro",
+     "cierras",
+     "cierra",
+     "cerramos",
+     "cerráis",
+     "cierran"
+    ],
+    "de": [
+     "schließe",
+     "schließt",
+     "schließt",
+     "schließen",
+     "schließt",
+     "schließen"
+    ]
+   },
+   "lueckeLoesung": "cierra"
+  },
+  {
+   "id": "w_aula",
+   "es": "el aula (f.)",
+   "de": "das Klassenzimmer",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "En el ___ trece hay treinta sillas.",
+   "kontext": "Hier findet der Unterricht statt",
+   "hinweis": "aula wie die deutsche „Aula“, aber es ist das Klassenzimmer. Weiblich, trotzdem el aula.",
+   "raetsel": "Ein Raum mit Tafel und vielen Tischen.",
+   "lueckeLoesung": "aula"
+  },
+  {
+   "id": "w_biblioteca",
+   "es": "la biblioteca",
+   "de": "die Bibliothek",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "En la ___ hay muchos libros.",
+   "kontext": "Ein Raum voller Bücher",
+   "hinweis": "biblioteca – fast wie „Bibliothek“.",
+   "raetsel": "Hier leihst du Bücher aus und bist leise.",
+   "lueckeLoesung": "biblioteca"
+  },
+  {
+   "id": "w_gimnasio",
+   "es": "el gimnasio",
+   "de": "die Turnhalle",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "En el ___ jugamos al baloncesto.",
+   "kontext": "Hier hat man Sport",
+   "hinweis": "gimnasio – hier macht man Gymnastik. Kein Gymnasium!",
+   "raetsel": "Eine große Halle mit Matten und Körben.",
+   "lueckeLoesung": "gimnasio"
+  },
+  {
+   "id": "w_laboratorio",
+   "es": "el laboratorio",
+   "de": "das Labor",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay plantas y agua de colores.",
+   "kontext": "Hier macht man Versuche",
+   "hinweis": "laboratorio – „Labor“ steckt schon drin.",
+   "raetsel": "Hier blubbert und zischt es in Gläsern.",
+   "lueckeLoesung": "laboratorio"
+  },
+  {
+   "id": "w_teatro",
+   "es": "el teatro",
+   "de": "das Theater",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "El ___ del colegio tiene cien sillas.",
+   "kontext": "Hier wird gespielt und gesungen",
+   "hinweis": "teatro – ein „Theater“ ohne h.",
+   "raetsel": "Ein Raum mit Bühne und Vorhang.",
+   "lueckeLoesung": "teatro"
+  },
+  {
+   "id": "w_direccion",
+   "es": "la dirección (Pl. las direcciones)",
+   "de": "das Sekretariat",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ort",
+   "luecke": "La directora está en la ___.",
+   "kontext": "Hier arbeitet die Schulleitung",
+   "hinweis": "dirección – hier wird die Schule dirigiert, also geleitet.",
+   "raetsel": "Hier gehst du hin, wenn du ein Formular brauchst.",
+   "lueckeLoesung": "dirección"
+  },
+  {
+   "id": "w_director",
+   "es": "el director, la directora",
+   "de": "der Direktor, die Direktorin",
+   "wortnetz": "netz_colegio",
+   "gruppe": "person",
+   "luecke": "La ___ presenta el programa.",
+   "kontext": "Leitet die Schule",
+   "hinweis": "director, directora – wie „Direktor“, nur mit weicherem Ende.",
+   "raetsel": "Diese Person leitet die ganze Schule.",
+   "lueckeLoesung": "directora"
+  },
+  {
+   "id": "w_puertas_abiertas",
+   "es": "el Día de las puertas abiertas",
+   "de": "der Tag der offenen Tür",
+   "wortnetz": "netz_colegio",
+   "gruppe": "ausdruck",
+   "luecke": "Hoy es el Día de las puertas ___.",
+   "kontext": "Alle dürfen die Schule besuchen",
+   "hinweis": "Wörtlich: Tag der geöffneten Türen.",
+   "raetsel": "An diesem Tag darf jeder die Schule anschauen.",
+   "lueckeLoesung": "abiertas"
+  },
+  {
+   "id": "w_visita",
+   "es": "la visita",
+   "de": "der Besuch",
+   "wortnetz": "netz_colegio",
+   "gruppe": "sache",
+   "luecke": "La ___ empieza en la portería.",
+   "kontext": "Ein Rundgang mit Gästen",
+   "hinweis": "visita – wie „Visite“ beim Arzt: Er kommt zu Besuch.",
+   "raetsel": "Gäste kommen vorbei und sehen sich alles an.",
+   "lueckeLoesung": "visita"
+  },
+  {
+   "id": "w_programa",
+   "es": "el programa (m.)",
+   "de": "das Programm",
+   "wortnetz": "netz_colegio",
+   "gruppe": "sache",
+   "luecke": "En el ___ hay teatro, música y fútbol.",
+   "kontext": "Was wann stattfindet",
+   "hinweis": "el programa endet auf -a und ist trotzdem männlich.",
+   "raetsel": "Darin steht, was es heute alles gibt.",
+   "lueckeLoesung": "programa"
+  },
+  {
+   "id": "w_gente",
+   "es": "la gente",
+   "de": "die Leute",
+   "wortnetz": "netz_colegio",
+   "gruppe": "person",
+   "luecke": "En el colegio hay mucha ___.",
+   "kontext": "Viele Menschen auf einmal",
+   "hinweis": "la gente ist Einzahl: La gente es … – die Leute sind …",
+   "raetsel": "Viele Menschen zusammen, im Spanischen Einzahl.",
+   "lueckeLoesung": "gente"
+  },
+  {
+   "id": "w_presentar",
+   "es": "presentar algo",
+   "de": "etw. präsentieren, zeigen",
+   "wortnetz": "netz_colegio",
+   "gruppe": "verb",
+   "luecke": "Los alumnos ___ el laboratorio.",
+   "kontext": "Etwas vor anderen vorstellen",
+   "hinweis": "presentar – wie „präsentieren“.",
+   "raetsel": "Du stehst vorn und zeigst allen etwas.",
+   "konj": {
+    "es": [
+     "presento",
+     "presentas",
+     "presenta",
+     "presentamos",
+     "presentáis",
+     "presentan"
+    ],
+    "de": [
+     "präsentiere",
+     "präsentierst",
+     "präsentiert",
+     "präsentieren",
+     "präsentiert",
+     "präsentieren"
+    ]
+   },
+   "lueckeLoesung": "presentan"
+  },
+  {
+   "id": "w_organizar",
+   "es": "organizar algo",
+   "de": "etw. organisieren",
+   "wortnetz": "netz_colegio",
+   "gruppe": "verb",
+   "luecke": "Los profesores ___ una fiesta.",
+   "kontext": "Alles planen und vorbereiten",
+   "hinweis": "organizar – „organisieren“ mit z.",
+   "raetsel": "Planen, einladen, Tische aufstellen.",
+   "konj": {
+    "es": [
+     "organizo",
+     "organizas",
+     "organiza",
+     "organizamos",
+     "organizáis",
+     "organizan"
+    ],
+    "de": [
+     "organisiere",
+     "organisierst",
+     "organisiert",
+     "organisieren",
+     "organisiert",
+     "organisieren"
+    ]
+   },
+   "lueckeLoesung": "organizan"
+  },
+  {
+   "id": "w_abierto",
+   "es": "estar abierto, estar abierta",
+   "de": "geöffnet",
+   "wortnetz": "netz_colegio",
+   "gruppe": "adjektiv",
+   "luecke": "La puerta del teatro está ___.",
+   "kontext": "Man kann hineingehen",
+   "hinweis": "abierto gehört zu abrir: aufgemacht, also offen.",
+   "raetsel": "So ist eine Tür, durch die jeder gehen kann.",
+   "lueckeLoesung": "abierta"
+  },
+  {
+   "id": "w_colegio",
+   "es": "el colegio",
+   "de": "die Schule (in Spanien: Grundschule und mehr)",
+   "wortnetz": "netz_mochila",
+   "gruppe": "ort",
+   "luecke": "El ___ está en Villamar.",
+   "kontext": "Hier lernt man",
+   "hinweis": "colegio – wie „Kolleg“. Kurz: el cole.",
+   "raetsel": "Hier verbringst du jeden Vormittag.",
+   "lueckeLoesung": "colegio"
+  },
+  {
+   "id": "w_alumno",
+   "es": "el alumno, la alumna",
+   "de": "der Schüler, die Schülerin",
+   "wortnetz": "netz_mochila",
+   "gruppe": "person",
+   "luecke": "Los ___ escriben en la pizarra.",
+   "kontext": "Wer in die Schule geht",
+   "hinweis": "alumno – wer „Alumni“ kennt: ehemalige Schüler.",
+   "raetsel": "Sitzt in der Klasse und lernt.",
+   "lueckeLoesung": "alumnos"
+  },
+  {
+   "id": "w_mochila",
+   "es": "la mochila",
+   "de": "der Rucksack",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "En la ___ hay tres libros.",
+   "kontext": "Darin trägst du deine Schulsachen",
+   "hinweis": "mochila – mollig und schwer auf dem Rücken.",
+   "raetsel": "Du trägst ihn auf dem Rücken, voll mit Heften.",
+   "lueckeLoesung": "mochila"
+  },
+  {
+   "id": "w_cuaderno",
+   "es": "el cuaderno",
+   "de": "das Heft",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Lola escribe en el ___ azul.",
+   "kontext": "Zum Hineinschreiben",
+   "hinweis": "cuaderno – cuatro (vier) steckt drin: gefaltete Blätter.",
+   "raetsel": "Viele leere Seiten, dünner Umschlag.",
+   "lueckeLoesung": "cuaderno"
+  },
+  {
+   "id": "w_libro",
+   "es": "el libro",
+   "de": "das Buch",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Este ___ es de Matemáticas.",
+   "kontext": "Zum Lesen",
+   "hinweis": "libro – wie „Libretto“, das kleine Buch zur Oper.",
+   "raetsel": "Es hat Seiten und erzählt Geschichten.",
+   "lueckeLoesung": "libro"
+  },
+  {
+   "id": "w_lapiz",
+   "es": "el lápiz (Pl. los lápices)",
+   "de": "der Stift, Bleistift",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Escribo con un ___.",
+   "kontext": "Zum Schreiben und Zeichnen",
+   "hinweis": "lápiz, lápices – aus z wird vor e ein c.",
+   "raetsel": "Man spitzt ihn, und er wird kürzer.",
+   "lueckeLoesung": "lápiz"
+  },
+  {
+   "id": "w_boli",
+   "es": "el boli (= el bolígrafo)",
+   "de": "der Kuli",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "¿Tienes un ___ azul?",
+   "kontext": "Schreibt mit Tinte",
+   "hinweis": "boli – eine kleine bola (Kugel) rollt an der Spitze.",
+   "raetsel": "Schreibt blau und macht klick.",
+   "lueckeLoesung": "boli"
+  },
+  {
+   "id": "w_estuche",
+   "es": "el estuche",
+   "de": "die Federmappe",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "En el ___ hay cinco bolis.",
+   "kontext": "Darin sind die Stifte",
+   "hinweis": "estuche – das „Etui“ für Stifte.",
+   "raetsel": "Alle deine Stifte wohnen darin.",
+   "lueckeLoesung": "estuche"
+  },
+  {
+   "id": "w_pizarra",
+   "es": "la pizarra",
+   "de": "die Tafel, das Whiteboard",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "La profesora escribe en la ___.",
+   "kontext": "Vorn an der Wand im Klassenzimmer",
+   "hinweis": "pizarra – keine Pizza, aber man schreibt die Bestellung darauf.",
+   "raetsel": "Groß, vorn an der Wand, voller Kreide.",
+   "lueckeLoesung": "pizarra"
+  },
+  {
+   "id": "w_ejercicio",
+   "es": "el ejercicio",
+   "de": "die Aufgabe, Übung",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "El ___ dos es difícil.",
+   "kontext": "Das löst man im Unterricht",
+   "hinweis": "ejercicio – „exerzieren“ heißt üben.",
+   "raetsel": "Davon stehen viele im Buch, mit Nummern.",
+   "lueckeLoesung": "ejercicio"
+  },
+  {
+   "id": "w_deberes",
+   "es": "los deberes",
+   "de": "die Hausaufgaben",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Por la tarde hago los ___.",
+   "kontext": "Das macht man nach der Schule zu Hause",
+   "hinweis": "deber heißt müssen: Das, was man machen muss.",
+   "raetsel": "Die Lehrerin gibt sie auf, du machst sie daheim.",
+   "lueckeLoesung": "deberes"
+  },
+  {
+   "id": "w_horario",
+   "es": "el horario (de clase)",
+   "de": "der Stundenplan",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "En el ___ hay dos horas de Música.",
+   "kontext": "Wann welches Fach dran ist",
+   "hinweis": "horario kommt von hora: der Stunden-Plan.",
+   "raetsel": "Montag erste Stunde Mathe, zweite Stunde Sport …",
+   "lueckeLoesung": "horario"
+  },
+  {
+   "id": "w_examen",
+   "es": "el examen (Pl. los exámenes)",
+   "de": "die Prüfung, Klassenarbeit",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "El ___ de Lengua es el martes.",
+   "kontext": "Hier zeigt man, was man kann",
+   "hinweis": "examen – wie „Examen“.",
+   "raetsel": "Alle sind still und schwitzen ein bisschen.",
+   "lueckeLoesung": "examen"
+  },
+  {
+   "id": "w_ordenador",
+   "es": "el ordenador",
+   "de": "der Computer",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "En la biblioteca hay un ___ nuevo.",
+   "kontext": "Mit Bildschirm und Tastatur",
+   "hinweis": "ordenador – er „ordnet“ alles für dich.",
+   "raetsel": "Bildschirm, Tastatur, Maus.",
+   "lueckeLoesung": "ordenador"
+  },
+  {
+   "id": "w_tableta",
+   "es": "la tableta",
+   "de": "das Tablet",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Leo un libro en la ___.",
+   "kontext": "Flach und zum Wischen",
+   "hinweis": "tableta – ein kleines Brett, das leuchtet.",
+   "raetsel": "Man wischt darüber, zum Beispiel für dieses Spiel.",
+   "lueckeLoesung": "tableta"
+  },
+  {
+   "id": "w_pagina_web",
+   "es": "la página web",
+   "de": "die Webseite",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "El colegio tiene una ___.",
+   "kontext": "Im Internet",
+   "hinweis": "página = Seite, web = Web.",
+   "raetsel": "Du besuchst sie im Internet.",
+   "lueckeLoesung": "página web"
+  },
+  {
+   "id": "w_desayuno",
+   "es": "el desayuno",
+   "de": "das Frühstück",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "El ___ es a las siete y media.",
+   "kontext": "Die erste Mahlzeit am Tag",
+   "hinweis": "des-ayuno: das Ende vom Fasten in der Nacht.",
+   "raetsel": "Mit Brot und Kakao beginnt der Tag.",
+   "lueckeLoesung": "desayuno"
+  },
+  {
+   "id": "w_quiosco",
+   "es": "el quiosco",
+   "de": "der Kiosk",
+   "wortnetz": "netz_mochila",
+   "gruppe": "ort",
+   "luecke": "En el ___ compro una revista.",
+   "kontext": "Ein kleiner Laden für Zeitungen",
+   "hinweis": "quiosco – „Kiosk“ mit qu.",
+   "raetsel": "Ein Häuschen mit Zeitungen und Kaugummi.",
+   "lueckeLoesung": "quiosco"
+  },
+  {
+   "id": "w_alfabeto",
+   "es": "el alfabeto",
+   "de": "das Alphabet",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "El ___ español tiene la letra ñ.",
+   "kontext": "Von A bis Z",
+   "hinweis": "alfabeto – mit f statt ph.",
+   "raetsel": "Es beginnt mit A, B, C …",
+   "lueckeLoesung": "alfabeto"
+  },
+  {
+   "id": "w_cede",
+   "es": "el cedé (Pl. los cedés)",
+   "de": "die CD",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "Mi abuela escucha un ___.",
+   "kontext": "Rund, glänzend, mit Musik",
+   "hinweis": "ce-dé: So spricht man C-D auf Spanisch aus.",
+   "raetsel": "Eine silberne Scheibe mit Musik.",
+   "lueckeLoesung": "cedé"
+  },
+  {
+   "id": "w_kilo",
+   "es": "el kilo",
+   "de": "das Kilo",
+   "wortnetz": "netz_mochila",
+   "gruppe": "sache",
+   "luecke": "La mochila pesa siete ___.",
+   "kontext": "So misst man Gewicht",
+   "hinweis": "el kilo – wie im Deutschen, nur männlich.",
+   "raetsel": "Tausend Gramm.",
+   "lueckeLoesung": "kilos"
+  },
+  {
+   "id": "w_como_se_dice",
+   "es": "¿Cómo se dice … en español?",
+   "de": "Wie sagt man … auf Spanisch?",
+   "wortnetz": "netz_mochila",
+   "gruppe": "frage",
+   "luecke": "¿___ «Heft» en español?",
+   "kontext": "Nach einem Wort fragen",
+   "hinweis": "se dice = man sagt. Die wichtigste Frage im Unterricht!",
+   "raetsel": "Das fragst du, wenn dir ein spanisches Wort fehlt.",
+   "lueckeLoesung": "Cómo se dice",
+   "lueckeOptionen": [
+    "Cómo se dice",
+    "Cómo te llamas",
+    "Cómo se escribe",
+    "Qué tal"
+   ]
+  },
+  {
+   "id": "w_se_dice",
+   "es": "Se dice …",
+   "de": "Man sagt …",
+   "wortnetz": "netz_mochila",
+   "gruppe": "ausdruck",
+   "luecke": "___ «cuaderno».",
+   "kontext": "Die Antwort auf ¿Cómo se dice …?",
+   "hinweis": "decir = sagen, se dice = man sagt.",
+   "raetsel": "So beginnt die Antwort, wenn jemand nach einem Wort fragt.",
+   "lueckeLoesung": "Se dice",
+   "lueckeOptionen": [
+    "Se dice",
+    "Se escribe",
+    "Se llama",
+    "Yo paso"
+   ]
+  },
+  {
+   "id": "w_como_se_escribe",
+   "es": "¿Cómo se escribe …?",
+   "de": "Wie schreibt man …?",
+   "wortnetz": "netz_mochila",
+   "gruppe": "frage",
+   "luecke": "¿___ tu nombre?",
+   "kontext": "Nach der Schreibweise fragen",
+   "hinweis": "escribir = schreiben, se escribe = man schreibt.",
+   "raetsel": "Das fragst du, wenn du ein Wort hörst und notieren willst.",
+   "lueckeLoesung": "Cómo se escribe",
+   "lueckeOptionen": [
+    "Cómo se escribe",
+    "Cómo se dice",
+    "Cómo estás",
+    "De dónde"
+   ]
+  },
+  {
+   "id": "w_asignatura",
+   "es": "la asignatura",
+   "de": "das Schulfach",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "Mi ___ favorita es Música.",
+   "kontext": "Mathe, Sport, Kunst …",
+   "hinweis": "asignatura – ein Fach, das dir „zugewiesen“ wird.",
+   "raetsel": "Mathe ist eins, Sport auch.",
+   "lueckeLoesung": "asignatura"
+  },
+  {
+   "id": "w_lengua",
+   "es": "Lengua (Castellana)",
+   "de": "Spanischunterricht",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En ___ leemos un libro de aventuras.",
+   "kontext": "Das Fach, in dem Spanier ihre Sprache lernen",
+   "hinweis": "lengua heißt auch Zunge: Mit ihr spricht man.",
+   "raetsel": "In Spanien das Fach für Lesen und Schreiben.",
+   "lueckeLoesung": "Lengua"
+  },
+  {
+   "id": "w_matematicas",
+   "es": "Matemáticas (= Mates)",
+   "de": "Mathematik",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En ___ escribimos muchos números.",
+   "kontext": "Das Fach mit den Zahlen",
+   "hinweis": "Kurz sagt man einfach Mates.",
+   "raetsel": "Rechnen, Dreiecke, Zahlen.",
+   "lueckeLoesung": "Matemáticas"
+  },
+  {
+   "id": "w_naturales",
+   "es": "Ciencias Naturales",
+   "de": "Naturwissenschaften",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En Ciencias ___ trabajamos en el laboratorio.",
+   "kontext": "Das Fach über Tiere, Pflanzen und Stoffe",
+   "hinweis": "ciencias = Wissenschaften, naturales = von der Natur.",
+   "raetsel": "Im Labor, mit Mikroskop.",
+   "lueckeLoesung": "Naturales"
+  },
+  {
+   "id": "w_sociales",
+   "es": "Ciencias Sociales",
+   "de": "Geschichte und Erdkunde (Gesellschaftslehre)",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En Ciencias ___ hay un mapa grande.",
+   "kontext": "Das Fach über Länder und Geschichte",
+   "hinweis": "sociales – es geht um Menschen und Gesellschaft.",
+   "raetsel": "Landkarten, Könige, alte Zeiten.",
+   "lueckeLoesung": "Sociales"
+  },
+  {
+   "id": "w_ed_fisica",
+   "es": "Educación Física (f.)",
+   "de": "Sportunterricht",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En Educación ___ corremos mucho.",
+   "kontext": "Das Fach in der Turnhalle",
+   "hinweis": "física – der Körper lernt mit.",
+   "raetsel": "Dafür brauchst du Turnschuhe.",
+   "lueckeLoesung": "Física"
+  },
+  {
+   "id": "w_musica_f",
+   "es": "Música (Schulfach)",
+   "de": "Musikunterricht",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En ___ cantamos y tocamos el piano.",
+   "kontext": "Das Fach mit Liedern und Instrumenten",
+   "hinweis": "Als Fach großgeschrieben: Música.",
+   "raetsel": "In diesem Fach singt die ganze Klasse.",
+   "lueckeLoesung": "Música"
+  },
+  {
+   "id": "w_plasticas",
+   "es": "Artes Plásticas",
+   "de": "Kunstunterricht",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En Artes ___ hacemos un póster.",
+   "kontext": "Das Fach mit Farbe und Pinsel",
+   "hinweis": "artes = Künste. Plastisch heißt: Man formt etwas.",
+   "raetsel": "Farbe an den Fingern, Bilder an der Wand.",
+   "lueckeLoesung": "Plásticas"
+  },
+  {
+   "id": "w_religion",
+   "es": "Religión",
+   "de": "Religion (Schulfach)",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "schulfach",
+   "luecke": "En ___ hablamos de fiestas y de historias antiguas.",
+   "kontext": "Das Fach über Glauben",
+   "hinweis": "Religión mit Akzent auf dem o.",
+   "raetsel": "In diesem Fach geht es um Glauben und Feste.",
+   "lueckeLoesung": "Religión"
+  },
+  {
+   "id": "w_favorito",
+   "es": "favorito, favorita",
+   "de": "Lieblings-",
+   "wortnetz": "netz_asignaturas",
+   "gruppe": "adjektiv",
+   "luecke": "El teatro es mi lugar ___.",
+   "kontext": "Was man am liebsten mag",
+   "hinweis": "favorito – dein Favorit.",
+   "raetsel": "Von allen das Liebste.",
+   "lueckeLoesung": "favorito"
+  },
+  {
+   "id": "w_desayunar",
+   "es": "desayunar",
+   "de": "frühstücken",
+   "wortnetz": "netz_dia",
+   "gruppe": "verb",
+   "luecke": "Por la mañana Nuria ___ con su abuela.",
+   "kontext": "Morgens essen",
+   "hinweis": "desayunar ist das Verb zu el desayuno.",
+   "raetsel": "Das macht man morgens mit Brot und Kakao.",
+   "konj": {
+    "es": [
+     "desayuno",
+     "desayunas",
+     "desayuna",
+     "desayunamos",
+     "desayunáis",
+     "desayunan"
+    ],
+    "de": [
+     "frühstücke",
+     "frühstückst",
+     "frühstückt",
+     "frühstücken",
+     "frühstückt",
+     "frühstücken"
+    ]
+   },
+   "lueckeLoesung": "desayuna"
+  },
+  {
+   "id": "w_salir",
+   "es": "salir",
+   "de": "(hinaus)gehen",
+   "wortnetz": "netz_dia",
+   "gruppe": "verb",
+   "luecke": "Los alumnos ___ de la clase.",
+   "kontext": "Einen Ort verlassen",
+   "hinweis": "salir – ich gehe raus: salgo, mit g!",
+   "raetsel": "Von drinnen nach draußen.",
+   "konj": {
+    "es": [
+     "salgo",
+     "sales",
+     "sale",
+     "salimos",
+     "salís",
+     "salen"
+    ],
+    "de": [
+     "gehe hinaus",
+     "gehst hinaus",
+     "geht hinaus",
+     "gehen hinaus",
+     "geht hinaus",
+     "gehen hinaus"
+    ]
+   },
+   "lueckeLoesung": "salen"
+  },
+  {
+   "id": "w_salir_de_casa",
+   "es": "salir de casa",
+   "de": "aus dem Haus gehen",
+   "wortnetz": "netz_dia",
+   "gruppe": "ausdruck",
+   "luecke": "A las ocho menos cuarto ___.",
+   "kontext": "Morgens auf dem Weg zur Schule",
+   "hinweis": "salir de = hinausgehen aus.",
+   "raetsel": "Jacke an, Tür zu, los geht's.",
+   "lueckeLoesung": "salgo de casa",
+   "lueckeOptionen": [
+    "salgo de casa",
+    "estoy en casa",
+    "hago deporte",
+    "tengo ganas"
+   ]
+  },
+  {
+   "id": "w_correr",
+   "es": "correr",
+   "de": "rennen, laufen",
+   "wortnetz": "netz_dia",
+   "gruppe": "verb",
+   "luecke": "Dani ___ por el gimnasio.",
+   "kontext": "Schnell zu Fuß",
+   "hinweis": "correr – der Kurier rennt.",
+   "raetsel": "Schneller als gehen.",
+   "konj": {
+    "es": [
+     "corro",
+     "corres",
+     "corre",
+     "corremos",
+     "corréis",
+     "corren"
+    ],
+    "de": [
+     "renne",
+     "rennst",
+     "rennt",
+     "rennen",
+     "rennt",
+     "rennen"
+    ]
+   },
+   "lueckeLoesung": "corre"
+  },
+  {
+   "id": "w_llegar",
+   "es": "llegar (a)",
+   "de": "(an)kommen (in)",
+   "wortnetz": "netz_dia",
+   "gruppe": "verb",
+   "luecke": "El autobús ___ a Villamar a las nueve.",
+   "kontext": "Am Ziel sein",
+   "hinweis": "llegar mit doppeltem l: „jegar“.",
+   "raetsel": "Du bist da!",
+   "konj": {
+    "es": [
+     "llego",
+     "llegas",
+     "llega",
+     "llegamos",
+     "llegáis",
+     "llegan"
+    ],
+    "de": [
+     "komme an",
+     "kommst an",
+     "kommt an",
+     "kommen an",
+     "kommt an",
+     "kommen an"
+    ]
+   },
+   "lueckeLoesung": "llega"
+  },
+  {
+   "id": "w_luego",
+   "es": "luego",
+   "de": "dann, später, nachher",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeitwort",
+   "luecke": "Primero la clase, ___ el recreo.",
+   "kontext": "Etwas kommt danach",
+   "hinweis": "Kennst du von ¡Hasta luego! – Bis später!",
+   "raetsel": "Nicht jetzt, sondern etwas später.",
+   "lueckeLoesung": "luego"
+  },
+  {
+   "id": "w_despues",
+   "es": "después",
+   "de": "danach, später",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeitwort",
+   "luecke": "Cantamos y ___ hablamos con la gente.",
+   "kontext": "Etwas kommt danach",
+   "hinweis": "después – das „Spät“ hörst du fast.",
+   "raetsel": "Erst das eine, … das andere.",
+   "lueckeLoesung": "después"
+  },
+  {
+   "id": "w_mucho",
+   "es": "mucho (adv.)",
+   "de": "viel, sehr",
+   "wortnetz": "netz_dia",
+   "gruppe": "menge",
+   "luecke": "En la biblioteca leo ___.",
+   "kontext": "Eine große Menge",
+   "hinweis": "mucho – „mucho macho“: viel Mann.",
+   "raetsel": "Das Gegenteil von wenig.",
+   "lueckeLoesung": "mucho"
+  },
+  {
+   "id": "w_ya",
+   "es": "ya",
+   "de": "schon",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeitwort",
+   "luecke": "Son las nueve, la visita ___ empieza.",
+   "kontext": "Früher als gedacht",
+   "hinweis": "ya no = nicht mehr, ya = schon.",
+   "raetsel": "Ein ganz kurzes Wort für: früher als gedacht.",
+   "lueckeLoesung": "ya"
+  },
+  {
+   "id": "w_de_repente",
+   "es": "de repente",
+   "de": "plötzlich",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeitwort",
+   "luecke": "Hay luz en el teatro. ___ todo está negro.",
+   "kontext": "Ohne Vorwarnung",
+   "hinweis": "repente – repetier das nicht, es kommt überraschend!",
+   "raetsel": "Huch! Ohne Vorwarnung.",
+   "lueckeLoesung": "De repente",
+   "lueckeOptionen": [
+    "De repente",
+    "Por la mañana",
+    "A veces",
+    "De todo"
+   ]
+  },
+  {
+   "id": "w_de_a",
+   "es": "de … a …",
+   "de": "von … bis … (Wochentage)",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeit",
+   "luecke": "Tengo clase ___ lunes ___ viernes.",
+   "kontext": "Von einem Tag bis zum anderen",
+   "hinweis": "de lunes a viernes: die ganze Schulwoche.",
+   "raetsel": "So sagst du: Montag bis Freitag.",
+   "lueckeLoesung": "de … a",
+   "lueckeOptionen": [
+    "de … a",
+    "en … con",
+    "por … sin",
+    "y … o"
+   ]
+  },
+  {
+   "id": "w_desde_hasta",
+   "es": "desde la/las … hasta la/las …",
+   "de": "von … bis … (Uhrzeit)",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeit",
+   "luecke": "La visita es ___ nueve ___ once.",
+   "kontext": "Von einer Uhrzeit bis zur anderen",
+   "hinweis": "hasta kennst du: ¡Hasta luego!",
+   "raetsel": "So sagst du: 9 Uhr bis 11 Uhr.",
+   "lueckeLoesung": "desde las … hasta las",
+   "lueckeOptionen": [
+    "desde las … hasta las",
+    "a las … con las",
+    "en las … por las",
+    "de … a"
+   ]
+  },
+  {
+   "id": "w_desde",
+   "es": "desde",
+   "de": "von, seit",
+   "wortnetz": "netz_dia",
+   "gruppe": "praeposition",
+   "luecke": "Se ve el mar ___ la ventana.",
+   "kontext": "Der Startpunkt",
+   "hinweis": "desde – der Punkt, von dem aus es losgeht.",
+   "raetsel": "Das Gegenstück zu hasta: der Anfang.",
+   "lueckeLoesung": "desde"
+  },
+  {
+   "id": "w_hasta",
+   "es": "hasta",
+   "de": "bis",
+   "wortnetz": "netz_dia",
+   "gruppe": "praeposition",
+   "luecke": "El teatro está abierto ___ las seis.",
+   "kontext": "Der Endpunkt",
+   "hinweis": "¡Hasta luego! – Bis später!",
+   "raetsel": "Weiter als dahin geht es nicht.",
+   "lueckeLoesung": "hasta"
+  },
+  {
+   "id": "w_fin_de_semana",
+   "es": "el fin de semana (Pl. los fines de semana)",
+   "de": "das Wochenende",
+   "wortnetz": "netz_dia",
+   "gruppe": "zeitraum",
+   "luecke": "El ___ no tengo clase.",
+   "kontext": "Samstag und Sonntag",
+   "hinweis": "fin = Ende, semana = Woche.",
+   "raetsel": "Samstag und Sonntag zusammen.",
+   "lueckeLoesung": "fin de semana"
+  },
+  {
+   "id": "w_telefono",
+   "es": "el teléfono",
+   "de": "das Telefon",
+   "wortnetz": "netz_dia",
+   "gruppe": "sache",
+   "luecke": "El ___ está en la portería.",
+   "kontext": "Es klingelt",
+   "hinweis": "teléfono – mit f statt ph.",
+   "raetsel": "Ring, ring!",
+   "lueckeLoesung": "teléfono"
+  },
+  {
+   "id": "w_hablar_tel",
+   "es": "hablar por teléfono",
+   "de": "telefonieren",
+   "wortnetz": "netz_dia",
+   "gruppe": "ausdruck",
+   "luecke": "La directora ___.",
+   "kontext": "Mit jemandem sprechen, der weit weg ist",
+   "hinweis": "Wörtlich: durch das Telefon sprechen.",
+   "raetsel": "Du redest, aber niemand steht vor dir.",
+   "lueckeLoesung": "habla por teléfono",
+   "lueckeOptionen": [
+    "habla por teléfono",
+    "hace deporte",
+    "está en las nubes",
+    "toca el piano"
+   ]
+  },
+  {
+   "id": "w_email",
+   "es": "el e-mail",
+   "de": "die E-Mail",
+   "wortnetz": "netz_dia",
+   "gruppe": "sache",
+   "luecke": "Irene escribe un ___ a su prima.",
+   "kontext": "Digitale Post",
+   "hinweis": "el e-mail ist männlich.",
+   "raetsel": "Post ohne Briefmarke.",
+   "lueckeLoesung": "e-mail"
+  },
+  {
+   "id": "w_grupo",
+   "es": "el grupo (de teatro)",
+   "de": "die (Theater-)Gruppe",
+   "wortnetz": "netz_teatro",
+   "gruppe": "person",
+   "luecke": "El ___ de teatro tiene once chicos.",
+   "kontext": "Mehrere, die zusammen etwas machen",
+   "hinweis": "grupo – „Gruppe“ mit o.",
+   "raetsel": "Alleine ist man keine.",
+   "lueckeLoesung": "grupo"
+  },
+  {
+   "id": "w_ensayar",
+   "es": "ensayar",
+   "de": "üben, proben",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "El grupo ___ todos los martes.",
+   "kontext": "Vor der Aufführung",
+   "hinweis": "ensayar – ein Essay ist auch ein Versuch.",
+   "raetsel": "Noch mal von vorn, bis alles sitzt.",
+   "konj": {
+    "es": [
+     "ensayo",
+     "ensayas",
+     "ensaya",
+     "ensayamos",
+     "ensayáis",
+     "ensayan"
+    ],
+    "de": [
+     "probe",
+     "probst",
+     "probt",
+     "proben",
+     "probt",
+     "proben"
+    ]
+   },
+   "lueckeLoesung": "ensaya"
+  },
+  {
+   "id": "w_participar",
+   "es": "participar (en algo)",
+   "de": "(an etw.) teilnehmen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Veinte alumnos ___ en el concierto.",
+   "kontext": "Mitmachen",
+   "hinweis": "participar – Partizipation: Teil sein.",
+   "raetsel": "Nicht nur zuschauen, sondern mitmachen.",
+   "konj": {
+    "es": [
+     "participo",
+     "participas",
+     "participa",
+     "participamos",
+     "participáis",
+     "participan"
+    ],
+    "de": [
+     "nehme teil",
+     "nimmst teil",
+     "nimmt teil",
+     "nehmen teil",
+     "nehmt teil",
+     "nehmen teil"
+    ]
+   },
+   "lueckeLoesung": "participan"
+  },
+  {
+   "id": "w_cantar",
+   "es": "cantar",
+   "de": "singen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Nuria ___ muy bien.",
+   "kontext": "Musik mit der Stimme",
+   "hinweis": "cantar – eine Kantate wird gesungen.",
+   "raetsel": "Unter der Dusche machen es viele.",
+   "konj": {
+    "es": [
+     "canto",
+     "cantas",
+     "canta",
+     "cantamos",
+     "cantáis",
+     "cantan"
+    ],
+    "de": [
+     "singe",
+     "singst",
+     "singt",
+     "singen",
+     "singt",
+     "singen"
+    ]
+   },
+   "lueckeLoesung": "canta"
+  },
+  {
+   "id": "w_formar",
+   "es": "formar algo",
+   "de": "etw. bilden",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Los profesores ___ cinco grupos.",
+   "kontext": "Aus Teilen ein Ganzes machen",
+   "hinweis": "formar – etwas in Form bringen.",
+   "raetsel": "Aus vielen Einzelnen eine Gruppe machen.",
+   "konj": {
+    "es": [
+     "formo",
+     "formas",
+     "forma",
+     "formamos",
+     "formáis",
+     "forman"
+    ],
+    "de": [
+     "bilde",
+     "bildest",
+     "bildet",
+     "bilden",
+     "bildet",
+     "bilden"
+    ]
+   },
+   "lueckeLoesung": "forman"
+  },
+  {
+   "id": "w_faltar",
+   "es": "faltar",
+   "de": "fehlen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "En el grupo ___ una guitarra.",
+   "kontext": "Nicht da sein",
+   "hinweis": "faltar – eine Falte, wo etwas fehlt.",
+   "raetsel": "Alle sind da, nur einer nicht.",
+   "konj": {
+    "es": [
+     "falto",
+     "faltas",
+     "falta",
+     "faltamos",
+     "faltáis",
+     "faltan"
+    ],
+    "de": [
+     "fehle",
+     "fehlst",
+     "fehlt",
+     "fehlen",
+     "fehlt",
+     "fehlen"
+    ]
+   },
+   "lueckeLoesung": "falta"
+  },
+  {
+   "id": "w_necesitar",
+   "es": "necesitar algo",
+   "de": "etw. brauchen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "___ un lápiz, por favor.",
+   "kontext": "Ohne geht es nicht",
+   "hinweis": "necesitar – „necessary“ ist im Englischen notwendig.",
+   "raetsel": "Ohne das kannst du nicht weitermachen.",
+   "konj": {
+    "es": [
+     "necesito",
+     "necesitas",
+     "necesita",
+     "necesitamos",
+     "necesitáis",
+     "necesitan"
+    ],
+    "de": [
+     "brauche",
+     "brauchst",
+     "braucht",
+     "brauchen",
+     "braucht",
+     "brauchen"
+    ]
+   },
+   "lueckeLoesung": "Necesito"
+  },
+  {
+   "id": "w_preferir",
+   "es": "preferir + inf. (e → ie)",
+   "de": "etw. lieber wollen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Dani ___ jugar al fútbol.",
+   "kontext": "Das eine mehr mögen als das andere",
+   "hinweis": "preferir: prefiero, prefieres, prefiere – e wird zu ie.",
+   "raetsel": "Lieber das eine als das andere.",
+   "konj": {
+    "es": [
+     "prefiero",
+     "prefieres",
+     "prefiere",
+     "preferimos",
+     "preferís",
+     "prefieren"
+    ],
+    "de": [
+     "will lieber",
+     "willst lieber",
+     "will lieber",
+     "wollen lieber",
+     "wollt lieber",
+     "wollen lieber"
+    ]
+   },
+   "lueckeLoesung": "prefiere"
+  },
+  {
+   "id": "w_tener_que",
+   "es": "tener que + inf. (e → ie)",
+   "de": "etw. tun müssen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Hoy ___ estudiar.",
+   "kontext": "Es ist Pflicht",
+   "hinweis": "tener que: ich habe etwas zu tun, also muss ich.",
+   "raetsel": "Ob du willst oder nicht.",
+   "lueckeLoesung": "tengo que",
+   "lueckeOptionen": [
+    "tengo que",
+    "tengo ganas",
+    "me gusta",
+    "puedo"
+   ]
+  },
+  {
+   "id": "w_ordenar",
+   "es": "ordenar algo",
+   "de": "etw. aufräumen",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "Los sábados ___ mi habitación.",
+   "kontext": "Alles an seinen Platz",
+   "hinweis": "ordenar – Ordnung machen.",
+   "raetsel": "Danach findest du alles wieder.",
+   "konj": {
+    "es": [
+     "ordeno",
+     "ordenas",
+     "ordena",
+     "ordenamos",
+     "ordenáis",
+     "ordenan"
+    ],
+    "de": [
+     "räume auf",
+     "räumst auf",
+     "räumt auf",
+     "räumen auf",
+     "räumt auf",
+     "räumen auf"
+    ]
+   },
+   "lueckeLoesung": "ordeno"
+  },
+  {
+   "id": "w_pensar",
+   "es": "pensar algo, pensar en algo/alguien (e → ie)",
+   "de": "etw. denken, an etw./jdn denken",
+   "wortnetz": "netz_teatro",
+   "gruppe": "verb",
+   "luecke": "___ mucho en mis abuelos.",
+   "kontext": "Im Kopf",
+   "hinweis": "pensar en: Ich denke AN. Pensiv heißt nachdenklich.",
+   "raetsel": "Das passiert im Kopf und niemand hört es.",
+   "konj": {
+    "es": [
+     "pienso",
+     "piensas",
+     "piensa",
+     "pensamos",
+     "pensáis",
+     "piensan"
+    ],
+    "de": [
+     "denke",
+     "denkst",
+     "denkt",
+     "denken",
+     "denkt",
+     "denken"
+    ]
+   },
+   "lueckeLoesung": "Pienso"
+  },
+  {
+   "id": "w_concierto_final",
+   "es": "el concierto final",
+   "de": "das Abschlusskonzert",
+   "wortnetz": "netz_teatro",
+   "gruppe": "sache",
+   "luecke": "El ___ es a las seis.",
+   "kontext": "Das letzte Konzert am Schluss",
+   "hinweis": "final = am Ende, wie im Finale.",
+   "raetsel": "Die letzte Musik des Tages.",
+   "lueckeLoesung": "concierto final"
+  },
+  {
+   "id": "w_concierto",
+   "es": "el concierto",
+   "de": "das Konzert",
+   "wortnetz": "netz_teatro",
+   "gruppe": "sache",
+   "luecke": "El ___ empieza a las ocho.",
+   "kontext": "Musik live",
+   "hinweis": "concierto – „Konzert“ mit c.",
+   "raetsel": "Bühne, Musik, Applaus.",
+   "lueckeLoesung": "concierto"
+  },
+  {
+   "id": "w_futbol",
+   "es": "el fútbol",
+   "de": "der Fußball (Sportart)",
+   "wortnetz": "netz_teatro",
+   "gruppe": "sache",
+   "luecke": "El ___ es mi deporte favorito.",
+   "kontext": "Elf gegen elf",
+   "hinweis": "fútbol – so klingt „football“ auf Spanisch.",
+   "raetsel": "Zwei Tore, ein Ball, 22 Beine … mal zwei.",
+   "lueckeLoesung": "fútbol"
+  },
+  {
+   "id": "w_quijote",
+   "es": "Don Quijote",
+   "de": "Romanfigur, die gegen Windmühlen kämpft",
+   "wortnetz": "netz_teatro",
+   "gruppe": "figur",
+   "luecke": "___ tiene un caballo.",
+   "kontext": "Ritter aus einem berühmten spanischen Roman",
+   "hinweis": "Sein Pferd heißt Rocinante, sein Freund Sancho Panza.",
+   "raetsel": "Dieser Ritter hält Windmühlen für Riesen.",
+   "lueckeLoesung": "Don Quijote"
+  },
+  {
+   "id": "w_ni_idea",
+   "es": "¡Ni idea!",
+   "de": "Keine Ahnung!",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausruf",
+   "luecke": "¿Dónde está el conserje? – ¡Ni ___!",
+   "kontext": "Wenn du etwas nicht weißt",
+   "hinweis": "ni = nicht einmal: nicht einmal eine Idee.",
+   "raetsel": "Schulterzucken in zwei Wörtern.",
+   "lueckeLoesung": "idea"
+  },
+  {
+   "id": "w_yo_paso",
+   "es": "¡Yo paso!",
+   "de": "Ich passe.",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausruf",
+   "luecke": "¿Cantar? No, ¡yo ___!",
+   "kontext": "Nicht mitmachen wollen",
+   "hinweis": "Wie beim Kartenspiel: Ich passe.",
+   "raetsel": "Danke, ohne mich!",
+   "lueckeLoesung": "paso"
+  },
+  {
+   "id": "w_me_da_igual",
+   "es": "Me da igual.",
+   "de": "Das ist mir egal.",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausdruck",
+   "luecke": "¿Teatro o música? Me da ___.",
+   "kontext": "Beides ist recht",
+   "hinweis": "igual – alles gleich, also egal.",
+   "raetsel": "Weder dafür noch dagegen.",
+   "lueckeLoesung": "igual"
+  },
+  {
+   "id": "w_por_que_no",
+   "es": "¿Por qué no?",
+   "de": "Warum nicht?",
+   "wortnetz": "netz_opinar",
+   "gruppe": "frage",
+   "luecke": "¿Vamos al concierto? – Bueno, ¿___?",
+   "kontext": "Halb überzeugt zustimmen",
+   "hinweis": "por qué = warum, no = nicht.",
+   "raetsel": "So stimmst du zu, wenn du eigentlich keinen Grund dagegen hast.",
+   "lueckeLoesung": "por qué no",
+   "lueckeOptionen": [
+    "por qué no",
+    "qué tal",
+    "y tú",
+    "de qué"
+   ]
+  },
+  {
+   "id": "w_me_da_corte",
+   "es": "me da corte + inf.",
+   "de": "es ist mir peinlich, … zu …",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausdruck",
+   "luecke": "Me da ___ cantar.",
+   "kontext": "Man wird rot",
+   "hinweis": "corte = Schnitt: Es schneidet einem das Wort ab.",
+   "raetsel": "Die Wangen werden rot.",
+   "lueckeLoesung": "corte"
+  },
+  {
+   "id": "w_tener_ganas",
+   "es": "tener ganas (de) algo / + inf.",
+   "de": "Lust auf etw. haben",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausdruck",
+   "luecke": "¿Tienes ___ de ver el teatro?",
+   "kontext": "Etwas gern tun wollen",
+   "hinweis": "ganas = Lust. No tengo ganas: keine Lust.",
+   "raetsel": "Du willst es richtig gern.",
+   "lueckeLoesung": "ganas"
+  },
+  {
+   "id": "w_anda",
+   "es": "¡Anda!",
+   "de": "Komm schon!",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausruf",
+   "luecke": "¡___, participa en el grupo!",
+   "kontext": "Jemanden überreden",
+   "hinweis": "andar = gehen: Na los, geh schon!",
+   "raetsel": "So überredest du einen Freund.",
+   "lueckeLoesung": "Anda"
+  },
+  {
+   "id": "w_es_que",
+   "es": "Es que …",
+   "de": "Es ist nämlich so, dass …",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausdruck",
+   "luecke": "No puedo. ___ tengo un examen.",
+   "kontext": "Eine Ausrede oder Erklärung beginnt",
+   "hinweis": "Es que … ist der Anfang jeder guten Ausrede.",
+   "raetsel": "So fängt fast jede Ausrede an.",
+   "lueckeLoesung": "Es que",
+   "lueckeOptionen": [
+    "Es que",
+    "Ya no",
+    "Sí que",
+    "De qué"
+   ]
+  },
+  {
+   "id": "w_que_pasa",
+   "es": "¿Qué pasa?",
+   "de": "Was ist los?, Was gibt's?",
+   "wortnetz": "netz_opinar",
+   "gruppe": "frage",
+   "luecke": "¿Qué ___? ¿Por qué corres?",
+   "kontext": "Wenn etwas komisch ist",
+   "hinweis": "pasar = passieren: Was passiert?",
+   "raetsel": "Das fragst du, wenn alle aufgeregt sind.",
+   "lueckeLoesung": "pasa"
+  },
+  {
+   "id": "w_en_las_nubes",
+   "es": "estar en las nubes",
+   "de": "in Gedanken sein",
+   "wortnetz": "netz_opinar",
+   "gruppe": "ausdruck",
+   "luecke": "Iván no escucha, está en las ___.",
+   "kontext": "Nicht aufpassen, träumen",
+   "hinweis": "Wörtlich: in den Wolken sein.",
+   "raetsel": "Der Kopf ist weit oben am Himmel.",
+   "lueckeLoesung": "nubes"
+  },
+  {
+   "id": "w_despistado",
+   "es": "despistado, despistada",
+   "de": "zerstreut, schusselig",
+   "wortnetz": "netz_opinar",
+   "gruppe": "adjektiv",
+   "luecke": "Leo busca su mochila. Es muy ___.",
+   "kontext": "Vergisst ständig etwas",
+   "hinweis": "des-pista: ohne Spur, von der Piste abgekommen.",
+   "raetsel": "Die Brille auf der Nase suchen.",
+   "lueckeLoesung": "despistado"
+  },
+  {
+   "id": "w_asi",
+   "es": "así",
+   "de": "so",
+   "wortnetz": "netz_opinar",
+   "gruppe": "gespraech",
+   "luecke": "¡Mira! Se escribe ___.",
+   "kontext": "Auf diese Weise",
+   "hinweis": "así – mit Akzent: a-SÍ.",
+   "raetsel": "Du zeigst es vor und sagst: …!",
+   "lueckeLoesung": "así"
+  },
+  {
+   "id": "w_de_que",
+   "es": "¿de qué?",
+   "de": "über was?, worüber?",
+   "wortnetz": "netz_opinar",
+   "gruppe": "fragewort",
+   "luecke": "¿___ habláis?",
+   "kontext": "Nach dem Thema fragen",
+   "hinweis": "de = über, qué = was.",
+   "raetsel": "Zwei reden, du willst das Thema wissen.",
+   "lueckeLoesung": "De qué",
+   "lueckeOptionen": [
+    "De qué",
+    "De dónde",
+    "Por qué",
+    "A qué"
+   ]
+  },
+  {
+   "id": "w_nuestro",
+   "es": "nuestro, nuestra",
+   "de": "unser, unsere",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "begleiter",
+   "luecke": "___ directora es muy simpática.",
+   "kontext": "Was uns gehört",
+   "hinweis": "nuestro mit n wie nosotros.",
+   "raetsel": "Es gehört dir und mir.",
+   "lueckeLoesung": "Nuestra"
+  },
+  {
+   "id": "w_vuestro",
+   "es": "vuestro, vuestra",
+   "de": "euer, eure",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "begleiter",
+   "luecke": "Chicos, ¿dónde está ___ libro?",
+   "kontext": "Was euch gehört",
+   "hinweis": "vuestro mit v wie vosotros.",
+   "raetsel": "Es gehört euch.",
+   "lueckeLoesung": "vuestro"
+  },
+  {
+   "id": "w_este",
+   "es": "este, esta",
+   "de": "dieser, diese (hier)",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "begleiter",
+   "luecke": "___ cuaderno es de Lola.",
+   "kontext": "Ganz nah",
+   "hinweis": "este – ganz nah, ich kann es anfassen.",
+   "raetsel": "Direkt hier bei mir.",
+   "lueckeLoesung": "Este"
+  },
+  {
+   "id": "w_ese",
+   "es": "ese, esa",
+   "de": "dieser, diese da",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "begleiter",
+   "luecke": "¿Quién es ___ hombre del traje gris?",
+   "kontext": "Etwas weiter weg",
+   "hinweis": "ese – ohne t, dafür weiter weg.",
+   "raetsel": "Nicht hier, sondern da drüben.",
+   "lueckeLoesung": "ese"
+  },
+  {
+   "id": "w_cuantos",
+   "es": "¿cuántos?, ¿cuántas?",
+   "de": "wie viel(e)?",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "fragewort",
+   "luecke": "¿___ alumnos hay en el grupo?",
+   "kontext": "Nach der Zahl fragen",
+   "hinweis": "cuántos – Quantum: die Menge.",
+   "raetsel": "Die Antwort ist eine Zahl.",
+   "lueckeLoesung": "Cuántos"
+  },
+  {
+   "id": "w_para",
+   "es": "para",
+   "de": "für",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "praeposition",
+   "luecke": "El regalo es ___ mi hermana.",
+   "kontext": "Wer es bekommt",
+   "hinweis": "para – parat für dich.",
+   "raetsel": "Nicht von mir, sondern … dich.",
+   "lueckeLoesung": "para"
+  },
+  {
+   "id": "w_gafas",
+   "es": "las gafas",
+   "de": "die Brille",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "sache",
+   "luecke": "En el laboratorio llevamos ___.",
+   "kontext": "Auf der Nase",
+   "hinweis": "gafas ist im Spanischen Mehrzahl: zwei Gläser.",
+   "raetsel": "Zwei Gläser auf der Nase.",
+   "lueckeLoesung": "gafas"
+  },
+  {
+   "id": "w_querido",
+   "es": "Querido …, Querida …",
+   "de": "Lieber …, Liebe … (im Brief)",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "ausdruck",
+   "luecke": "___ abuela: ¿Qué tal?",
+   "kontext": "So beginnt ein Brief",
+   "hinweis": "querido kommt von querer: gemocht.",
+   "raetsel": "Das erste Wort in einem Brief.",
+   "lueckeLoesung": "Querida"
+  },
+  {
+   "id": "w_abrazo",
+   "es": "el abrazo",
+   "de": "die Umarmung; im Brief: Herzliche Grüße",
+   "wortnetz": "netz_nuestro",
+   "gruppe": "sache",
+   "luecke": "Un ___ de tu amiga Nuria.",
+   "kontext": "Arme um jemanden legen",
+   "hinweis": "brazo = Arm. Ein a-brazo sind zwei davon.",
+   "raetsel": "Zwei Arme, ganz fest.",
+   "lueckeLoesung": "abrazo"
+  },
+  {
+   "id": "w_hacer",
+   "es": "hacer algo",
+   "de": "etw. machen",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "verb",
+   "luecke": "¿Qué ___ por la tarde?",
+   "kontext": "Etwas tun",
+   "hinweis": "hacer – ich mache: hago, mit g.",
+   "raetsel": "Das häufigste Verb für: etwas tun.",
+   "konj": {
+    "es": [
+     "hago",
+     "haces",
+     "hace",
+     "hacemos",
+     "hacéis",
+     "hacen"
+    ],
+    "de": [
+     "mache",
+     "machst",
+     "macht",
+     "machen",
+     "macht",
+     "machen"
+    ]
+   },
+   "lueckeLoesung": "haces"
+  },
+  {
+   "id": "w_tiempo",
+   "es": "el tiempo",
+   "de": "die Zeit",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "sache",
+   "luecke": "Hoy no tengo ___.",
+   "kontext": "Sie vergeht",
+   "hinweis": "tiempo – das Tempo, mit dem die Zeit vergeht.",
+   "raetsel": "Man kann sie haben, aber nicht festhalten.",
+   "lueckeLoesung": "tiempo"
+  },
+  {
+   "id": "w_tiempo_libre",
+   "es": "el tiempo libre",
+   "de": "die Freizeit",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "En mi ___ toco el piano.",
+   "kontext": "Nach Schule und Hausaufgaben",
+   "hinweis": "tiempo = Zeit, libre = frei.",
+   "raetsel": "Zeit, in der du machst, was du willst.",
+   "lueckeLoesung": "tiempo libre"
+  },
+  {
+   "id": "w_libre",
+   "es": "libre",
+   "de": "frei",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "adjektiv",
+   "luecke": "Esta silla está ___.",
+   "kontext": "Niemand sitzt dort",
+   "hinweis": "libre – liberal heißt freiheitlich.",
+   "raetsel": "Nicht besetzt.",
+   "lueckeLoesung": "libre"
+  },
+  {
+   "id": "w_jugar",
+   "es": "jugar a algo (u → ue)",
+   "de": "etw. spielen (Sport, Spiel)",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "verb",
+   "luecke": "Dani y Leo ___ al fútbol.",
+   "kontext": "Mit Ball oder Karten",
+   "hinweis": "jugar: juego, juegas, juega – aus u wird ue.",
+   "raetsel": "Mit Ball, Karten oder Würfeln.",
+   "konj": {
+    "es": [
+     "juego",
+     "juegas",
+     "juega",
+     "jugamos",
+     "jugáis",
+     "juegan"
+    ],
+    "de": [
+     "spiele",
+     "spielst",
+     "spielt",
+     "spielen",
+     "spielt",
+     "spielen"
+    ]
+   },
+   "lueckeLoesung": "juegan"
+  },
+  {
+   "id": "w_futbol_jugar",
+   "es": "jugar al fútbol",
+   "de": "Fußball spielen",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "En el recreo jugamos al ___.",
+   "kontext": "In der Pause auf dem Hof",
+   "hinweis": "a + el = al: jugar al fútbol.",
+   "raetsel": "Rennen, passen, Tor!",
+   "lueckeLoesung": "fútbol"
+  },
+  {
+   "id": "w_padel",
+   "es": "el pádel",
+   "de": "das Padel (Sportart)",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "sache",
+   "luecke": "El ___ es como el tenis, pero con paredes.",
+   "kontext": "Tennis mit Wänden",
+   "hinweis": "pádel – mit Schlägern ohne Saiten.",
+   "raetsel": "Wie Tennis, nur prallt der Ball von Wänden ab.",
+   "lueckeLoesung": "pádel"
+  },
+  {
+   "id": "w_deporte",
+   "es": "el deporte",
+   "de": "der Sport",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "sache",
+   "luecke": "Mi ___ favorito es el baloncesto.",
+   "kontext": "Bewegung und Spiel",
+   "hinweis": "deporte – „Sport“ steckt fast drin.",
+   "raetsel": "Danach bist du verschwitzt.",
+   "lueckeLoesung": "deporte"
+  },
+  {
+   "id": "w_hacer_deporte",
+   "es": "hacer deporte",
+   "de": "Sport treiben",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "Los sábados ___ en el parque.",
+   "kontext": "Sich bewegen",
+   "hinweis": "Im Spanischen MACHT man Sport.",
+   "raetsel": "Rennen, springen, schwitzen.",
+   "lueckeLoesung": "hacemos deporte",
+   "lueckeOptionen": [
+    "hacemos deporte",
+    "tocamos el piano",
+    "tenemos tiempo",
+    "estamos en las nubes"
+   ]
+  },
+  {
+   "id": "w_tocar",
+   "es": "tocar + instrumento",
+   "de": "ein Instrument spielen",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "verb",
+   "luecke": "Marta ___ la guitarra.",
+   "kontext": "Musik machen",
+   "hinweis": "tocar heißt eigentlich berühren: Man berührt die Tasten.",
+   "raetsel": "Nicht jugar! So spielt man ein Instrument.",
+   "konj": {
+    "es": [
+     "toco",
+     "tocas",
+     "toca",
+     "tocamos",
+     "tocáis",
+     "tocan"
+    ],
+    "de": [
+     "spiele",
+     "spielst",
+     "spielt",
+     "spielen",
+     "spielt",
+     "spielen"
+    ]
+   },
+   "lueckeLoesung": "toca"
+  },
+  {
+   "id": "w_piano",
+   "es": "el piano",
+   "de": "das Klavier",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "sache",
+   "luecke": "El ___ está en el teatro.",
+   "kontext": "88 Tasten",
+   "hinweis": "el piano – leise heißt auf Italienisch piano.",
+   "raetsel": "Schwarze und weiße Tasten.",
+   "lueckeLoesung": "piano"
+  },
+  {
+   "id": "w_tocar_piano",
+   "es": "tocar el piano",
+   "de": "Klavier spielen",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "Lola ___ en el concierto.",
+   "kontext": "Finger auf den Tasten",
+   "hinweis": "tocar für Instrumente, jugar für Sport.",
+   "raetsel": "Zehn Finger, 88 Tasten.",
+   "lueckeLoesung": "toca el piano",
+   "lueckeOptionen": [
+    "toca el piano",
+    "juega al fútbol",
+    "hace deporte",
+    "habla por teléfono"
+   ]
+  },
+  {
+   "id": "w_comic",
+   "es": "el cómic (Pl. los cómics)",
+   "de": "der Comic",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "sache",
+   "luecke": "Leo lee un ___ de dragones.",
+   "kontext": "Bilder mit Sprechblasen",
+   "hinweis": "el cómic – mit Akzent auf dem o.",
+   "raetsel": "Eine Geschichte in Bildern mit Sprechblasen.",
+   "lueckeLoesung": "cómic"
+  },
+  {
+   "id": "w_casi",
+   "es": "casi",
+   "de": "fast",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "menge",
+   "luecke": "Son ___ las cinco.",
+   "kontext": "Beinahe",
+   "hinweis": "casi – quasi!",
+   "raetsel": "Es fehlt nur ganz wenig.",
+   "lueckeLoesung": "casi"
+  },
+  {
+   "id": "w_me_gusta",
+   "es": "me gusta + inf.",
+   "de": "ich … gern",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "Me ___ leer en el parque.",
+   "kontext": "Etwas gern tun",
+   "hinweis": "gustar = gefallen: Lesen gefällt mir.",
+   "raetsel": "So sagst du, was du gern machst.",
+   "lueckeLoesung": "gusta"
+  },
+  {
+   "id": "w_me_gusta_mucho",
+   "es": "Me gusta mucho.",
+   "de": "Das gefällt mir sehr.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "¿El teatro? Me gusta ___.",
+   "kontext": "Große Begeisterung",
+   "hinweis": "mucho macht es stärker.",
+   "raetsel": "Nicht nur ein bisschen, sondern richtig.",
+   "lueckeLoesung": "mucho"
+  },
+  {
+   "id": "w_no_me_gusta",
+   "es": "No me gusta (nada).",
+   "de": "Das gefällt mir (gar) nicht.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "¿Correr? No me gusta ___.",
+   "kontext": "Überhaupt nicht mögen",
+   "hinweis": "nada = nichts: kein bisschen.",
+   "raetsel": "Daumen ganz nach unten.",
+   "lueckeLoesung": "nada"
+  },
+  {
+   "id": "w_que_te_gusta",
+   "es": "¿Qué te gusta hacer?",
+   "de": "Was machst du gern?",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "frage",
+   "luecke": "¿Qué te ___ hacer en tu tiempo libre?",
+   "kontext": "Nach Hobbys fragen",
+   "hinweis": "te gusta = dir gefällt.",
+   "raetsel": "Damit fragst du nach Hobbys.",
+   "lueckeLoesung": "gusta"
+  },
+  {
+   "id": "w_y_a_ti",
+   "es": "¿Y a ti?",
+   "de": "Und dir?",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "frage",
+   "luecke": "A mí me gusta cantar. ¿Y a ___?",
+   "kontext": "Zurückfragen",
+   "hinweis": "Bei gustar fragt man ¿Y a ti?, sonst ¿Y tú?",
+   "raetsel": "Die Gegenfrage bei gustar.",
+   "lueckeLoesung": "ti"
+  },
+  {
+   "id": "w_a_mi_tambien",
+   "es": "A mí también.",
+   "de": "Mir auch.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "Me gusta el pádel. – A mí ___.",
+   "kontext": "Zustimmen bei me gusta",
+   "hinweis": "Auf „me gusta“ antwortet man mit a mí, nicht mit yo.",
+   "raetsel": "Du magst es genauso.",
+   "lueckeLoesung": "también"
+  },
+  {
+   "id": "w_a_mi_tampoco",
+   "es": "A mí tampoco.",
+   "de": "Mir auch nicht.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "No me gusta correr. – A mí ___.",
+   "kontext": "Zustimmen bei no me gusta",
+   "hinweis": "tampoco = auch nicht.",
+   "raetsel": "Ihr mögt es beide nicht.",
+   "lueckeLoesung": "tampoco"
+  },
+  {
+   "id": "w_a_mi_no",
+   "es": "A mí no.",
+   "de": "Mir nicht.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "Me gusta el examen. – ¿Sí? ¡A mí ___!",
+   "kontext": "Widersprechen",
+   "hinweis": "Der andere mag es, du nicht.",
+   "raetsel": "Der andere mag es, du aber nicht.",
+   "lueckeLoesung": "no"
+  },
+  {
+   "id": "w_a_mi_si",
+   "es": "A mí sí.",
+   "de": "Mir schon.",
+   "wortnetz": "netz_hobbys",
+   "gruppe": "ausdruck",
+   "luecke": "No me gusta leer. – ¡A mí ___!",
+   "kontext": "Widersprechen",
+   "hinweis": "sí mit Akzent: doch!",
+   "raetsel": "Der andere mag es nicht, du schon.",
+   "lueckeLoesung": "sí"
+  }
+ ]
+}

@@ -1,0 +1,1002 @@
+{
+ "schema": 1,
+ "stand": "23.12.2026 (Version 8.0)",
+ "_hinweis": "Unidad 5 (Buch 1). Vokabeln und deutsche Bedeutung aus der Liste; alle Sätze, Merkhilfen und Rätsel sind eigene. Erzeugt von werkzeuge/lernstoff_80.py. Die Monster dieser Unidad sind noch Vorschläge (js/vorschau-80.js), die Netze haben deshalb monster: null.",
+ "einheit": {
+  "id": "b1_u5",
+  "typ": "unidad",
+  "nummer": 5,
+  "titel": "En la ciudad",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u5_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Aussehen beschreiben",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u5_centro",
+    "wortnetze": [
+     "netz_aspecto"
+    ]
+   },
+   {
+    "id": "b1_u5_a",
+    "typ": "A",
+    "titel": "¿Adónde vamos?",
+    "thema": "ir a, poder, Orte in der Stadt",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u5_centro",
+    "wortnetze": [
+     "netz_aspecto",
+     "netz_ciudad",
+     "netz_ocio",
+     "netz_animo"
+    ]
+   },
+   {
+    "id": "b1_u5_b",
+    "typ": "B",
+    "titel": "¡Feliz cumpleaños!",
+    "thema": "gustar, Geburtstag, estar + Adjektiv",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u5_centro",
+    "wortnetze": [
+     "netz_ciudad",
+     "netz_fiesta",
+     "netz_animo"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_aspecto",
+   "titel": "Aussehen: Wie sieht jemand aus?",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u5_acercate",
+    "b1_u5_a"
+   ]
+  },
+  {
+   "id": "netz_ciudad",
+   "titel": "In der Stadt",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u5_a",
+    "b1_u5_b"
+   ]
+  },
+  {
+   "id": "netz_ocio",
+   "titel": "Freizeit und Zeit",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u5_a"
+   ]
+  },
+  {
+   "id": "netz_fiesta",
+   "titel": "Geburtstag und Überraschung",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u5_b"
+   ]
+  },
+  {
+   "id": "netz_animo",
+   "titel": "Wie geht es dir? Was gefällt dir?",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u5_a",
+    "b1_u5_b"
+   ]
+  }
+ ],
+ "monster": [],
+ "woerter": [
+  {
+   "id": "w_pelo",
+   "es": "el pelo",
+   "de": "das Haar",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "sache",
+   "luecke": "Irene tiene el ___ negro.",
+   "kontext": "Auf dem Kopf",
+   "hinweis": "pelo – es „pellt“ sich vom Kopf.",
+   "raetsel": "Man kämmt und schneidet es.",
+   "lueckeLoesung": "pelo"
+  },
+  {
+   "id": "w_corto",
+   "es": "corto, corta",
+   "de": "kurz",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "Mi abuelo tiene el pelo ___.",
+   "kontext": "Nicht lang",
+   "hinweis": "corto – kurz, das klingt fast gleich.",
+   "raetsel": "Das Gegenteil von lang.",
+   "lueckeLoesung": "corto"
+  },
+  {
+   "id": "w_largo",
+   "es": "largo, larga",
+   "de": "lang",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "La playa es muy ___.",
+   "kontext": "Nicht kurz",
+   "hinweis": "largo heißt lang, nicht groß!",
+   "raetsel": "Das Gegenteil von kurz.",
+   "lueckeLoesung": "larga"
+  },
+  {
+   "id": "w_negro",
+   "es": "negro, negra",
+   "de": "schwarz",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "El gato ___ vive en el cine.",
+   "kontext": "Die Farbe der Nacht",
+   "hinweis": "negro ist die Farbe Schwarz, zum Beispiel bei Haar oder Kaffee.",
+   "raetsel": "Die Farbe von Kohle.",
+   "lueckeLoesung": "negro"
+  },
+  {
+   "id": "w_castano",
+   "es": "castaño, castaña",
+   "de": "braun (Haar)",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "Dani tiene el pelo ___.",
+   "kontext": "Die Farbe von Kastanien",
+   "hinweis": "castaño kommt von der Kastanie.",
+   "raetsel": "So braun wie eine Kastanie.",
+   "lueckeLoesung": "castaño"
+  },
+  {
+   "id": "w_rubio",
+   "es": "rubio, rubia",
+   "de": "blond",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "La chica ___ toca la guitarra.",
+   "kontext": "Helles Haar",
+   "hinweis": "rubio – hell und golden, nicht rubinrot.",
+   "raetsel": "Haar wie Weizen.",
+   "lueckeLoesung": "rubia"
+  },
+  {
+   "id": "w_rizado",
+   "es": "rizado, rizada",
+   "de": "lockig",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "Marta tiene el pelo ___.",
+   "kontext": "Voller Locken",
+   "hinweis": "rizado – das Haar macht Risse und Kurven.",
+   "raetsel": "Haar wie kleine Spiralen.",
+   "lueckeLoesung": "rizado"
+  },
+  {
+   "id": "w_liso",
+   "es": "liso, lisa",
+   "de": "glatt",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "El pelo de Lola es ___.",
+   "kontext": "Ohne Locken",
+   "hinweis": "liso – leise und glatt wie Seide.",
+   "raetsel": "Das Gegenteil von lockig.",
+   "lueckeLoesung": "liso"
+  },
+  {
+   "id": "w_alto",
+   "es": "alto, alta",
+   "de": "groß (Menschen), hoch",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "El hombre ___ no entra por la puerta.",
+   "kontext": "Weit oben",
+   "hinweis": "alto – der Alt in der Musik heißt auch „hoch“.",
+   "raetsel": "So ist ein Turm oder ein Basketballspieler.",
+   "lueckeLoesung": "alto"
+  },
+  {
+   "id": "w_bajo",
+   "es": "bajo, baja",
+   "de": "klein (Menschen), niedrig",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "Rubén es ___, pero corre mucho.",
+   "kontext": "Weit unten",
+   "hinweis": "bajo – debajo heißt darunter.",
+   "raetsel": "Das Gegenteil von alto.",
+   "lueckeLoesung": "bajo"
+  },
+  {
+   "id": "w_guapo",
+   "es": "guapo, guapa",
+   "de": "hübsch",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "adjektiv",
+   "luecke": "¡Qué ___ estás en la foto!",
+   "kontext": "Sieht gut aus",
+   "hinweis": "guapo – das sagt in Spanien jede Oma zu dir.",
+   "raetsel": "Das hört jeder gern über sein Gesicht.",
+   "lueckeLoesung": "guapo"
+  },
+  {
+   "id": "w_llevar",
+   "es": "llevar algo",
+   "de": "etw. tragen (Kleidung)",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "verb",
+   "luecke": "El hombre ___ un traje gris.",
+   "kontext": "Jacke, Brille, Hut",
+   "hinweis": "llevar mit ll: „jewar“.",
+   "raetsel": "Das macht man mit Kleidung oder Brille.",
+   "konj": {
+    "es": [
+     "llevo",
+     "llevas",
+     "lleva",
+     "llevamos",
+     "lleváis",
+     "llevan"
+    ],
+    "de": [
+     "trage",
+     "trägst",
+     "trägt",
+     "tragen",
+     "tragt",
+     "tragen"
+    ]
+   },
+   "lueckeLoesung": "lleva"
+  },
+  {
+   "id": "w_aparato",
+   "es": "el aparato de dientes",
+   "de": "die Zahnspange",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "sache",
+   "luecke": "Irene lleva ___ de dientes.",
+   "kontext": "Glänzt beim Lachen",
+   "hinweis": "diente = Zahn: der Apparat für die Zähne.",
+   "raetsel": "Sie macht Zähne gerade.",
+   "lueckeLoesung": "aparato"
+  },
+  {
+   "id": "w_cual",
+   "es": "¿cuál?, ¿cuáles?",
+   "de": "welche(r, s)?",
+   "wortnetz": "netz_aspecto",
+   "gruppe": "fragewort",
+   "luecke": "¿___ es tu color favorito?",
+   "kontext": "Aus mehreren auswählen",
+   "hinweis": "cuál – die Qual der Wahl!",
+   "raetsel": "Damit fragst du, wenn es mehrere gibt.",
+   "lueckeLoesung": "Cuál"
+  },
+  {
+   "id": "w_ir",
+   "es": "ir (a)",
+   "de": "gehen (zu, nach)",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "verb",
+   "luecke": "Los domingos ___ a la playa.",
+   "kontext": "Zu einem Ort",
+   "hinweis": "ir ist unregelmäßig: voy, vas, va, vamos.",
+   "raetsel": "Zu Fuß oder mit dem Bus zu einem Ort.",
+   "konj": {
+    "es": [
+     "voy",
+     "vas",
+     "va",
+     "vamos",
+     "vais",
+     "van"
+    ],
+    "de": [
+     "gehe",
+     "gehst",
+     "geht",
+     "gehen",
+     "geht",
+     "gehen"
+    ]
+   },
+   "lueckeLoesung": "vamos"
+  },
+  {
+   "id": "w_a",
+   "es": "a",
+   "de": "zu, nach, an",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "praeposition",
+   "luecke": "Voy ___ la tienda.",
+   "kontext": "Die Richtung",
+   "hinweis": "a + el = al: Voy al cine.",
+   "raetsel": "Nur ein Buchstabe, zeigt die Richtung.",
+   "lueckeLoesung": "a",
+   "lueckeOptionen": [
+    "a",
+    "de",
+    "con",
+    "en"
+   ]
+  },
+  {
+   "id": "w_adonde",
+   "es": "¿adónde?",
+   "de": "wohin?",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "fragewort",
+   "luecke": "¿___ vamos hoy?",
+   "kontext": "Nach dem Ziel fragen",
+   "hinweis": "a + dónde: wo-hin.",
+   "raetsel": "Die Antwort beginnt mit a: A la playa.",
+   "lueckeLoesung": "Adónde",
+   "lueckeOptionen": [
+    "Adónde",
+    "Dónde",
+    "De dónde",
+    "Cuándo"
+   ]
+  },
+  {
+   "id": "w_centro",
+   "es": "el centro",
+   "de": "das Zentrum",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay muchas tiendas.",
+   "kontext": "Mitten in der Stadt",
+   "hinweis": "centro – Zentrum mit c.",
+   "raetsel": "Mitten in der Stadt.",
+   "lueckeLoesung": "centro"
+  },
+  {
+   "id": "w_playa",
+   "es": "la playa",
+   "de": "der Strand",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "En la ___ jugamos al balón.",
+   "kontext": "Sand und Meer",
+   "hinweis": "playa – hier wird geplanscht.",
+   "raetsel": "Sand, Wellen, Handtuch.",
+   "lueckeLoesung": "playa"
+  },
+  {
+   "id": "w_cine",
+   "es": "el cine",
+   "de": "das Kino",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay una película de dragones.",
+   "kontext": "Große Leinwand",
+   "hinweis": "cine – Cineast heißt Kinofreund.",
+   "raetsel": "Popcorn und große Leinwand.",
+   "lueckeLoesung": "cine"
+  },
+  {
+   "id": "w_centro_comercial",
+   "es": "el centro comercial",
+   "de": "das Einkaufszentrum",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay treinta tiendas.",
+   "kontext": "Viele Läden unter einem Dach",
+   "hinweis": "comercial – Kommerz: hier wird verkauft.",
+   "raetsel": "Viele Läden unter einem Dach.",
+   "lueckeLoesung": "centro comercial"
+  },
+  {
+   "id": "w_polideportivo",
+   "es": "el polideportivo",
+   "de": "das Sportzentrum",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "En el ___ hacemos deporte.",
+   "kontext": "Halle, Plätze, Becken",
+   "hinweis": "poli = viel, deporte = Sport.",
+   "raetsel": "Für viele Sportarten gebaut.",
+   "lueckeLoesung": "polideportivo"
+  },
+  {
+   "id": "w_tienda",
+   "es": "la tienda",
+   "de": "das Geschäft",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "La ___ de guitarras está abierta.",
+   "kontext": "Hier kauft man ein",
+   "hinweis": "tienda heißt auch Zelt: Früher verkaufte man im Zelt.",
+   "raetsel": "Hier gibt es Regale, Preise und eine Kasse.",
+   "lueckeLoesung": "tienda"
+  },
+  {
+   "id": "w_jardin",
+   "es": "el jardín (Pl. los jardines)",
+   "de": "der Garten",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "ort",
+   "luecke": "La fiesta es en el ___.",
+   "kontext": "Blumen und Rasen",
+   "hinweis": "jardín – fast wie „Garten“.",
+   "raetsel": "Rasen, Blumen und ein Baum.",
+   "lueckeLoesung": "jardín"
+  },
+  {
+   "id": "w_dinero",
+   "es": "el dinero",
+   "de": "das Geld",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "sache",
+   "luecke": "No tengo ___ para el cine.",
+   "kontext": "Münzen und Scheine",
+   "hinweis": "dinero – Denare hießen die Münzen in Rom.",
+   "raetsel": "In diesem Spiel heißt es Fortuna.",
+   "lueckeLoesung": "dinero"
+  },
+  {
+   "id": "w_comprar",
+   "es": "comprar algo",
+   "de": "etw. kaufen",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "verb",
+   "luecke": "Dani ___ un regalo.",
+   "kontext": "Im Laden mit Geld",
+   "hinweis": "comprar – Geld geben, Ding bekommen.",
+   "raetsel": "Du gibst Geld und bekommst etwas dafür.",
+   "konj": {
+    "es": [
+     "compro",
+     "compras",
+     "compra",
+     "compramos",
+     "compráis",
+     "compran"
+    ],
+    "de": [
+     "kaufe",
+     "kaufst",
+     "kauft",
+     "kaufen",
+     "kauft",
+     "kaufen"
+    ]
+   },
+   "lueckeLoesung": "compra"
+  },
+  {
+   "id": "w_poder",
+   "es": "poder (o → ue)",
+   "de": "können",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "verb",
+   "luecke": "¿___ ir al cine hoy?",
+   "kontext": "Möglich sein",
+   "hinweis": "poder: puedo, puedes, puede – aus o wird ue.",
+   "raetsel": "Es ist möglich.",
+   "konj": {
+    "es": [
+     "puedo",
+     "puedes",
+     "puede",
+     "podemos",
+     "podéis",
+     "pueden"
+    ],
+    "de": [
+     "kann",
+     "kannst",
+     "kann",
+     "können",
+     "könnt",
+     "können"
+    ]
+   },
+   "lueckeLoesung": "Puedes"
+  },
+  {
+   "id": "w_trabajo",
+   "es": "el trabajo",
+   "de": "die Arbeit",
+   "wortnetz": "netz_ciudad",
+   "gruppe": "sache",
+   "luecke": "El ___ de mi madre es interesante.",
+   "kontext": "Beruf oder Aufgabe",
+   "hinweis": "trabajo – Trab, Trab, an die Arbeit!",
+   "raetsel": "Dafür bekommen Erwachsene Geld.",
+   "lueckeLoesung": "trabajo"
+  },
+  {
+   "id": "w_baloncesto",
+   "es": "el baloncesto",
+   "de": "der Basketball (Sportart)",
+   "wortnetz": "netz_ocio",
+   "gruppe": "sache",
+   "luecke": "El ___ es para gente alta y baja.",
+   "kontext": "Ball und Korb",
+   "hinweis": "balón = Ball, cesto = Korb.",
+   "raetsel": "Der Ball muss von oben in den Korb.",
+   "lueckeLoesung": "baloncesto"
+  },
+  {
+   "id": "w_balon",
+   "es": "el balón (Pl. los balones)",
+   "de": "der Ball",
+   "wortnetz": "netz_ocio",
+   "gruppe": "sache",
+   "luecke": "El ___ está en el agua.",
+   "kontext": "Rund, zum Spielen",
+   "hinweis": "balón – wie ein Ballon, nur schwerer.",
+   "raetsel": "Rund, rollt und springt.",
+   "lueckeLoesung": "balón"
+  },
+  {
+   "id": "w_guitarra",
+   "es": "la guitarra",
+   "de": "die Gitarre",
+   "wortnetz": "netz_ocio",
+   "gruppe": "sache",
+   "luecke": "La ___ tiene seis cuerdas.",
+   "kontext": "Sechs Saiten",
+   "hinweis": "guitarra – Gitarre mit u, das man nicht hört.",
+   "raetsel": "Sechs Saiten und ein Loch im Bauch.",
+   "lueckeLoesung": "guitarra"
+  },
+  {
+   "id": "w_clases_guitarra",
+   "es": "las clases de guitarra",
+   "de": "der Gitarrenunterricht",
+   "wortnetz": "netz_ocio",
+   "gruppe": "sache",
+   "luecke": "Las ___ de guitarra son los jueves.",
+   "kontext": "Hier lernt man Akkorde",
+   "hinweis": "clases im Plural: Unterricht.",
+   "raetsel": "Dort lernst du deine ersten Akkorde.",
+   "lueckeLoesung": "clases"
+  },
+  {
+   "id": "w_idea",
+   "es": "la idea",
+   "de": "die Idee",
+   "wortnetz": "netz_ocio",
+   "gruppe": "sache",
+   "luecke": "¡Qué buena ___!",
+   "kontext": "Ein Einfall",
+   "hinweis": "la idea – Idee mit a.",
+   "raetsel": "Eine Glühbirne geht im Kopf an.",
+   "lueckeLoesung": "idea"
+  },
+  {
+   "id": "w_vez",
+   "es": "la vez (Pl. las veces)",
+   "de": "das Mal",
+   "wortnetz": "netz_ocio",
+   "gruppe": "zeitraum",
+   "luecke": "Es la primera ___ que veo el mar.",
+   "kontext": "Einmal, zweimal …",
+   "hinweis": "vez, veces – aus z wird c. a veces = manchmal.",
+   "raetsel": "Einmal, zweimal, dreimal …",
+   "lueckeLoesung": "vez"
+  },
+  {
+   "id": "w_tres_veces",
+   "es": "tres veces por semana",
+   "de": "drei Mal pro Woche",
+   "wortnetz": "netz_ocio",
+   "gruppe": "ausdruck",
+   "luecke": "Hago deporte ___ por semana.",
+   "kontext": "Montag, Mittwoch, Freitag",
+   "hinweis": "por semana = pro Woche.",
+   "raetsel": "Zum Beispiel Montag, Mittwoch und Freitag.",
+   "lueckeLoesung": "tres veces",
+   "lueckeOptionen": [
+    "tres veces",
+    "a veces",
+    "un rato",
+    "muchas gracias"
+   ]
+  },
+  {
+   "id": "w_por",
+   "es": "por",
+   "de": "pro, durch",
+   "wortnetz": "netz_ocio",
+   "gruppe": "praeposition",
+   "luecke": "Voy al cine una vez ___ mes.",
+   "kontext": "Wie oft?",
+   "hinweis": "por klingt wie pro und heißt es hier auch.",
+   "raetsel": "Zweimal … Woche.",
+   "lueckeLoesung": "por",
+   "lueckeOptionen": [
+    "por",
+    "para",
+    "con",
+    "sin"
+   ]
+  },
+  {
+   "id": "w_todavia",
+   "es": "todavía",
+   "de": "noch (immer)",
+   "wortnetz": "netz_ocio",
+   "gruppe": "zeitwort",
+   "luecke": "¿___ estás en la playa?",
+   "kontext": "Es dauert an",
+   "hinweis": "toda-vía: den ganzen Weg über, immer noch.",
+   "raetsel": "Es hat noch nicht aufgehört.",
+   "lueckeLoesung": "Todavía"
+  },
+  {
+   "id": "w_rato",
+   "es": "el rato",
+   "de": "die Weile",
+   "wortnetz": "netz_ocio",
+   "gruppe": "zeitraum",
+   "luecke": "Esperamos un ___ en la plaza.",
+   "kontext": "Eine kurze Zeit",
+   "hinweis": "rato – keine Ratte, nur ein Moment.",
+   "raetsel": "Nicht lange, nicht kurz.",
+   "lueckeLoesung": "rato"
+  },
+  {
+   "id": "w_cumpleanos",
+   "es": "el cumpleaños",
+   "de": "der Geburtstag",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "Hoy es el ___ de Irene.",
+   "kontext": "Einmal im Jahr",
+   "hinweis": "cumple años: Man erfüllt Jahre. Kurz: el cumple.",
+   "raetsel": "Einmal im Jahr wirst du älter.",
+   "lueckeLoesung": "cumpleaños"
+  },
+  {
+   "id": "w_feliz_cumple",
+   "es": "¡Feliz cumpleaños!",
+   "de": "Alles Gute zum Geburtstag!",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "ausruf",
+   "luecke": "¡___ cumpleaños, Irene!",
+   "kontext": "Gratulieren",
+   "hinweis": "feliz = glücklich.",
+   "raetsel": "Das rufen alle, wenn die Torte kommt.",
+   "lueckeLoesung": "Feliz"
+  },
+  {
+   "id": "w_felicidades",
+   "es": "¡Felicidades!",
+   "de": "Herzlichen Glückwunsch!",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "ausruf",
+   "luecke": "¡___! ¿Cuántos años tienes ahora?",
+   "kontext": "Gratulieren",
+   "hinweis": "felicidad = Glück.",
+   "raetsel": "Ein einziges Wort zum Gratulieren.",
+   "lueckeLoesung": "Felicidades"
+  },
+  {
+   "id": "w_regalo",
+   "es": "el regalo",
+   "de": "das Geschenk",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "El ___ está en la mochila.",
+   "kontext": "Mit Schleife",
+   "hinweis": "regalo – es steht nicht im Regal, es kommt mit Schleife.",
+   "raetsel": "Buntes Papier und eine Schleife.",
+   "lueckeLoesung": "regalo"
+  },
+  {
+   "id": "w_sorpresa",
+   "es": "la sorpresa",
+   "de": "die Überraschung",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "¡Chis! La fiesta es una ___.",
+   "kontext": "Keiner darf es verraten",
+   "hinweis": "sorpresa – „surprise“ auf Spanisch.",
+   "raetsel": "Psst! Nicht verraten!",
+   "lueckeLoesung": "sorpresa"
+  },
+  {
+   "id": "w_pinata",
+   "es": "la piñata",
+   "de": "die Piñata (mit Süßigkeiten gefüllte Figur)",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "La ___ tiene forma de estrella.",
+   "kontext": "Man schlägt mit verbundenen Augen darauf",
+   "hinweis": "piñata mit ñ: pin-JA-ta.",
+   "raetsel": "Augen zu, Stock in die Hand, zuschlagen!",
+   "lueckeLoesung": "piñata"
+  },
+  {
+   "id": "w_figura",
+   "es": "la figura",
+   "de": "die Figur",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "La ___ es un burro de papel.",
+   "kontext": "Eine Gestalt",
+   "hinweis": "figura – Figur mit a.",
+   "raetsel": "Ein Tier oder Mensch aus Holz, Ton oder Papier.",
+   "lueckeLoesung": "figura"
+  },
+  {
+   "id": "w_carton",
+   "es": "el cartón (Pl. los cartones)",
+   "de": "der Karton, die Pappe",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "La piñata es de ___.",
+   "kontext": "Daraus macht man Schachteln",
+   "hinweis": "cartón – Karton mit c.",
+   "raetsel": "Leicht, braun, daraus sind Pakete.",
+   "lueckeLoesung": "cartón"
+  },
+  {
+   "id": "w_golosinas",
+   "es": "las golosinas",
+   "de": "die Süßigkeiten",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "sache",
+   "luecke": "En la piñata hay ___.",
+   "kontext": "Bonbons und Schokolade",
+   "hinweis": "golosinas – da wird man zum Gourmet.",
+   "raetsel": "Schlecht für die Zähne, gut für die Laune.",
+   "lueckeLoesung": "golosinas"
+  },
+  {
+   "id": "w_gracioso",
+   "es": "gracioso, graciosa",
+   "de": "witzig",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "adjektiv",
+   "luecke": "El periquito es muy ___.",
+   "kontext": "Bringt alle zum Lachen",
+   "hinweis": "gracioso heißt witzig, nicht graziös.",
+   "raetsel": "Darüber lachen alle.",
+   "lueckeLoesung": "gracioso"
+  },
+  {
+   "id": "w_guay",
+   "es": "guay (fam.)",
+   "de": "toll",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "adjektiv",
+   "luecke": "¡Qué ___ es la fiesta!",
+   "kontext": "Umgangssprache unter Freunden",
+   "hinweis": "guay spricht man wie „why“.",
+   "raetsel": "So sagt man unter Freunden: cool.",
+   "lueckeLoesung": "guay"
+  },
+  {
+   "id": "w_que_va",
+   "es": "¡Qué va!",
+   "de": "Quatsch!",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "ausruf",
+   "luecke": "¿Estás cansado? – ¡Qué ___!",
+   "kontext": "Etwas verneinen",
+   "hinweis": "Wörtlich: Was geht! Gemeint ist: Ach was!",
+   "raetsel": "Ach was! Stimmt doch gar nicht!",
+   "lueckeLoesung": "va"
+  },
+  {
+   "id": "w_contar",
+   "es": "contar algo (o → ue)",
+   "de": "etw. erzählen",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "verb",
+   "luecke": "El abuelo ___ una historia.",
+   "kontext": "Eine Geschichte",
+   "hinweis": "contar heißt auch zählen: er-zählen!",
+   "raetsel": "Es war einmal …",
+   "konj": {
+    "es": [
+     "cuento",
+     "cuentas",
+     "cuenta",
+     "contamos",
+     "contáis",
+     "cuentan"
+    ],
+    "de": [
+     "erzähle",
+     "erzählst",
+     "erzählt",
+     "erzählen",
+     "erzählt",
+     "erzählen"
+    ]
+   },
+   "lueckeLoesung": "cuenta"
+  },
+  {
+   "id": "w_encontrar",
+   "es": "encontrar algo/a alguien (o → ue)",
+   "de": "etw./jdn finden",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "verb",
+   "luecke": "No ___ mi mochila.",
+   "kontext": "Das Ende der Suche",
+   "hinweis": "encontrar: encuentro, encuentras – aus o wird ue.",
+   "raetsel": "Endlich! Da ist es ja!",
+   "konj": {
+    "es": [
+     "encuentro",
+     "encuentras",
+     "encuentra",
+     "encontramos",
+     "encontráis",
+     "encuentran"
+    ],
+    "de": [
+     "finde",
+     "findest",
+     "findet",
+     "finden",
+     "findet",
+     "finden"
+    ]
+   },
+   "lueckeLoesung": "encuentro"
+  },
+  {
+   "id": "w_buscar_a",
+   "es": "buscar a alguien",
+   "de": "jdn suchen",
+   "wortnetz": "netz_fiesta",
+   "gruppe": "verb",
+   "luecke": "___ mi hermano.",
+   "kontext": "Personen brauchen ein a",
+   "hinweis": "Bei Personen kommt ein a dazu: Busco a Irene.",
+   "raetsel": "Wo steckt diese Person bloß?",
+   "lueckeLoesung": "Busco a",
+   "lueckeOptionen": [
+    "Busco a",
+    "Busco",
+    "Voy a",
+    "Tengo a"
+   ]
+  },
+  {
+   "id": "w_enfermo",
+   "es": "estar enfermo, estar enferma",
+   "de": "krank sein",
+   "wortnetz": "netz_animo",
+   "gruppe": "verb",
+   "luecke": "Leo está ___ y no va al cole.",
+   "kontext": "Im Bett mit Tee",
+   "hinweis": "enfermo – in-firm: nicht fest auf den Beinen.",
+   "raetsel": "Fieber, Bett und Tee.",
+   "lueckeLoesung": "enfermo"
+  },
+  {
+   "id": "w_cansado",
+   "es": "estar cansado, estar cansada",
+   "de": "müde sein",
+   "wortnetz": "netz_animo",
+   "gruppe": "verb",
+   "luecke": "Después del partido Dani está ___.",
+   "kontext": "Man gähnt",
+   "hinweis": "cansado – ich KANN SO nicht mehr.",
+   "raetsel": "Gääähn.",
+   "lueckeLoesung": "cansado"
+  },
+  {
+   "id": "w_contento",
+   "es": "estar contento, estar contenta",
+   "de": "zufrieden sein",
+   "wortnetz": "netz_animo",
+   "gruppe": "verb",
+   "luecke": "Irene está ___ con el regalo.",
+   "kontext": "Man lächelt",
+   "hinweis": "contento – mit dem Inhalt zufrieden.",
+   "raetsel": "Alles ist gut, du lächelst.",
+   "lueckeLoesung": "contenta"
+  },
+  {
+   "id": "w_seguro_estar",
+   "es": "estar seguro, estar segura",
+   "de": "sicher sein",
+   "wortnetz": "netz_animo",
+   "gruppe": "verb",
+   "luecke": "¿Estás ___, Nuria? – Sí, claro.",
+   "kontext": "Kein Zweifel",
+   "hinweis": "seguro kennst du schon: sicher, bestimmt.",
+   "raetsel": "Du hast keinen Zweifel.",
+   "lueckeLoesung": "segura"
+  },
+  {
+   "id": "w_que_tal_sust",
+   "es": "¿Qué tal + sust.?",
+   "de": "Wie ist …?",
+   "wortnetz": "netz_animo",
+   "gruppe": "frage",
+   "luecke": "¿___ la película?",
+   "kontext": "Nach der Meinung fragen",
+   "hinweis": "Wie ¿Qué tal?, nur mit einem Ding dahinter.",
+   "raetsel": "So fragst du, ob der Film gut war.",
+   "lueckeLoesung": "Qué tal",
+   "lueckeOptionen": [
+    "Qué tal",
+    "Qué hora",
+    "Qué va",
+    "De qué"
+   ]
+  },
+  {
+   "id": "w_me_gustan",
+   "es": "me gusta + sust., me gustan + sust.",
+   "de": "mir gefällt …, mir gefallen …",
+   "wortnetz": "netz_animo",
+   "gruppe": "ausdruck",
+   "luecke": "Me ___ las golosinas.",
+   "kontext": "Mehrere Dinge: gustan mit n",
+   "hinweis": "Ein Ding: gusta. Viele Dinge: gustan.",
+   "raetsel": "So sagst du, dass du viele Dinge magst.",
+   "lueckeLoesung": "gustan",
+   "lueckeOptionen": [
+    "gustan",
+    "gusta",
+    "gusto",
+    "gustas"
+   ]
+  },
+  {
+   "id": "w_te_gusta",
+   "es": "¿Te gusta …?, ¿Te gustan …?",
+   "de": "Gefällt dir …?, Gefallen dir …?",
+   "wortnetz": "netz_animo",
+   "gruppe": "frage",
+   "luecke": "¿Te ___ el cine?",
+   "kontext": "Nach dem Geschmack fragen",
+   "hinweis": "te = dir.",
+   "raetsel": "Damit fragst du, ob jemand etwas mag.",
+   "lueckeLoesung": "gusta",
+   "lueckeOptionen": [
+    "gusta",
+    "gustan",
+    "gusto",
+    "gustamos"
+   ]
+  },
+  {
+   "id": "w_le_gusta",
+   "es": "le gusta …, le gustan …",
+   "de": "ihm/ihr gefällt …, … gefallen",
+   "wortnetz": "netz_animo",
+   "gruppe": "ausdruck",
+   "luecke": "A Irene le ___ la guitarra.",
+   "kontext": "Über den Geschmack anderer sprechen",
+   "hinweis": "A Irene le gusta: Der Name kommt mit a davor.",
+   "raetsel": "So sagst du, was einer anderen Person gefällt.",
+   "lueckeLoesung": "gusta",
+   "lueckeOptionen": [
+    "gusta",
+    "gustan",
+    "gusto",
+    "gustas"
+   ]
+  }
+ ]
+}
