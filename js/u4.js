@@ -64,6 +64,8 @@ function nachher(scene, def) {
       if (o.pinata80) { const alt = it.onUse; it.onUse = (t, done) => { if (LX.Pinata80 && LX.Pinata80.bereit()) { done(); LX.Pinata80.frage(scene); return; } if (alt) alt(t, done); else LX.UI.openDialog(it.name, it.pages, done); }; } });
     if (def.verkehr80) verkehr(scene, def.verkehr80);
     if (LX.Story80) LX.Story80.bereich(scene, def);
+    // Gespräche abgeschaltet (#aus-charla80): Der normale Dialog zählt dann für die Aufträge
+    if (!LX.Charla80) (scene.npcs || []).forEach(n => { const id = n.def.charla, it = id && scene.interactables.find(i => i.npc === n), alt = it && it.onUse; if (alt) it.onUse = (t, done) => alt(t, () => { done(); if (!flag('ch_' + id)) { SP().setFlag('ch_' + id, true); if (LX.Quests) LX.Quests.pruefe(); if (scene.updateQuestIcons) scene.updateQuestIcons(); } }); });
   });
 }
 

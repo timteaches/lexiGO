@@ -7,7 +7,7 @@
 'use strict';
 const V80 = LX.V80, V60 = LX.V60, B = LX.KarteBild70, C = LX.Content; if (!V80 || !V60 || !B || !C.u4) return;
 const u5 = !!C.u5, f = k => !!LX.Spielstand.flag(k);
-Object.assign(V60.ORTE, { u4_patio: ['Colegio Pablo Picasso', 'die Schule in Villamar'], u4_pasillo: ['El pasillo', 'der Schulflur'], u4_aula: ['El aula 12', 'das Klassenzimmer'], u4_biblio: ['La biblioteca', 'die Bibliothek'], u4_lab: ['El laboratorio', 'das Labor'], u4_gym: ['El gimnasio', 'die Turnhalle'], u4_teatro: ['El teatro', 'das Theater'],
+Object.assign(V60.ORTE, { u4_patio: ['El colegio', 'die Schule in Villamar'], u4_pasillo: ['El pasillo', 'der Schulflur'], u4_aula: ['El aula 12', 'das Klassenzimmer'], u4_biblio: ['La biblioteca', 'die Bibliothek'], u4_lab: ['El laboratorio', 'das Labor'], u4_gym: ['El gimnasio', 'die Turnhalle'], u4_teatro: ['El teatro', 'das Theater'],
   u5_centro: ['El centro', 'die Stadtmitte von Villamar'], u5_playa: ['La playa', 'der Strand'], u5_cine: ['El Cine Luna', 'das Kino'], u5_jardin: ['El jardín de Irene', 'Irenes Garten'] });
 Object.assign(B.P, { u4_patio: [34, 220] }, u5 ? { u5_centro: [84, 246], u5_jardin: [112, 218], u5_playa: [50, 268] } : {});
 B.WEGE.push(['u3_estacion', u5 ? 'u5_centro' : 'u4_patio', u5 ? [[134, 258], [108, 252]] : [[120, 256], [70, 244]], 'bus']); if (u5) B.WEGE.push(['u5_centro', 'u4_patio', [[62, 242], [44, 232]], 'bus'], ['u5_centro', 'u5_playa', [[68, 258]]], ['u5_centro', 'u5_jardin', [[102, 234]]]);

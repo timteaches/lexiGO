@@ -997,6 +997,7 @@ class GebietScene extends MapScene {
     else this.durch = null;
     // Übergänge in andere Teilkarten (z. B. durch das Parktor)
     this.portale = (G.portale || []).filter(q => !q.nachTutorial || fertig);
+    this.torScharf = false;   // 8.0: Ausgänge lösen erst aus, wenn die Figur nach der Ankunft einmal draußen stand (kein Hin und Her)
     if (fertig) this.oeffneDurchgang();
     // NPCs (Señora Luz und die neuen Figuren stehen erst nach dem Tutorial hier)
     this.byId = {};
@@ -1136,8 +1137,11 @@ class GebietScene extends MapScene {
     this.areaTimer -= dt; if (this.areaTimer <= 0) { this.areaTimer = 300; this.updateArea(); this.updateZaehler(); }
     // durch ein Tor in die nächste Teilkarte
     const p = this.player;
-    if (!this.transitioning && !this.cutscene && !LX.UI.isBlocking()) for (const q of this.portale) { const [x, y, w, h] = q.r;
-      if (p.x >= tp(x) && p.x < tp(x + w) && p.y >= tp(y) && p.y < tp(y + h)) { this.goTo(q.ziel); break; } }
+    if (!this.transitioning && !this.cutscene && !LX.UI.isBlocking()) { let drin = null; for (const q of this.portale) { let [x, y, w, h] = q.r;
+      // 8.0: Ausgänge am Kartenrand liegen hinter der Randmauer (20 px seitlich, 34 px oben). Der Auslöser reicht deshalb bis an die Mauer heran.
+      if (x + w >= this.G.w) { const l = Math.min(x, this.G.w - 1.8); w = x + w - l; x = l; } if (x <= 0) w = Math.max(w, 1.8 - x); if (y <= 0) h = Math.max(h, 2.7 - y);
+      if (p.x >= tp(x) && p.x < tp(x + w) && p.y >= tp(y) && p.y < tp(y + h)) { drin = q; break; } }
+      if (!drin) this.torScharf = true; else if (this.torScharf) this.goTo(drin.ziel); }
   }
   afterTalk() { this.updateZaehler(); }
 }

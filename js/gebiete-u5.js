@@ -17,15 +17,15 @@ C.sprecher = Object.assign(C.sprecher || {}, { olvido: { name: 'Doctora Olvido',
 
 /* ===================== Stadtzentrum ===================== */
 C.gebiete.u5_centro = {
-  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_acercate', bereich: 'Villamar', name: 'Villamar · Centro', w: 58, h: 36, wild: [14, 16], netze: NETZE, verkehr80: [[17.4, -1], [19.4, 1]],
+  u2: true, u5: true, keinWald: true, abschnitt: 'b1_u5_acercate', bereich: 'Villamar', name: 'Villamar · Centro', w: 58, h: 39, wild: [14, 16], netze: NETZE, verkehr80: [[17.4, -1], [19.4, 1]],
   ankunft: ['Villamar. Autos hupen, Möwen schreien, irgendwo spielt jemand Gitarre. Es riecht nach Meer und Popcorn.', 'Die Kinokarte aus dem Theater zittert im Wind: [[Cine Luna, seis y media]]. Hier fängt die Suche an.'],
-  spawn: { x: 9, y: 21.4, dir: 'up' }, rast: { x: 31.4, y: 27.6, dir: 'down' }, spawns: { bus: { x: 9, y: 21.4, dir: 'up' }, cine: { x: 13, y: 12.6, dir: 'down' }, playa: { x: 55.4, y: 29, dir: 'left' }, jardin: { x: 45, y: 33.4, dir: 'up' } },
-  ground: [{ t: 'plaza', r: [2, 11, 54, 4] }, { t: 'plaza', r: [2, 20, 54, 3] }, { t: 'plaza', r: [18, 22, 22, 11], round: 1 }, { t: 'path', r: [2, 27, 17, 4] }, { t: 'path', r: [40, 27, 18, 4] }, { t: 'path', r: [43, 30, 4, 6] }, { t: 'azul', r: [24, 24, 9, 6], round: 1 }],
+  spawn: { x: 9, y: 21.4, dir: 'up' }, rast: { x: 31.4, y: 27.6, dir: 'down' }, spawns: { bus: { x: 9, y: 21.4, dir: 'up' }, cine: { x: 13, y: 12.6, dir: 'down' }, playa: { x: 55.4, y: 29, dir: 'left' }, jardin: { x: 45, y: 36.6, dir: 'up' } },
+  ground: [{ t: 'plaza', r: [2, 11, 54, 4] }, { t: 'plaza', r: [2, 20, 54, 3] }, { t: 'plaza', r: [18, 22, 22, 11], round: 1 }, { t: 'path', r: [2, 27, 17, 4] }, { t: 'path', r: [40, 27, 18, 4] }, { t: 'path', r: [43, 30, 4, 9] }, { t: 'path', r: [2, 36, 42, 2] }, { t: 'azul', r: [24, 24, 9, 6], round: 1 }],
   decals29: [['u5asfalt', 0, 14.9, 58, 5.3], ['u5zebra', 11, 15.2, 4, 4.8], ['u5zebra', 33, 15.2, 4, 4.8], ['bluetenwiese', 3, 24, 5, 2], ['bluetenwiese', 49, 24, 5, 2], ['laub', 20, 30, 4, 2]],
-  beds: [[3, 32, 6, 1], [11, 32, 5, 1], [48, 32, 6, 1]],
-  gras: [{ r: [2, 23, 8, 4], monster: ['mon_quedagato', 'mon_actividachs'] }, { r: [47, 22, 9, 4], monster: ['mon_hablarabe', 'mon_hobbee'] }, { r: [9, 32, 8, 3], monster: ['mon_erizir', 'mon_mascotiger'] }],
-  areas: [{ name: 'Avenida del Mar', r: [0, 0, 58, 21] }, { name: 'Plaza del Ancla', r: [18, 21, 22, 15] }, { name: 'Parque', r: [0, 21, 18, 15] }, { name: 'Weg zum Strand', r: [40, 21, 18, 15] }],
-  portale: [{ r: [57, 27, 1, 4], ziel: { szene: 'gebiet', id: 'u5_playa', spawn: 'centro' } }, { r: [43, 35.2, 4, 0.8], ziel: { szene: 'gebiet', id: 'u5_jardin', spawn: 'centro' } }],
+  beds: [[48, 32, 6, 1]],
+  gras: [{ r: [2, 23, 8, 4], monster: ['mon_quedagato', 'mon_actividachs'] }, { r: [47, 22, 9, 4], monster: ['mon_hablarabe', 'mon_hobbee'] }, { r: [48, 34, 9, 4], monster: ['mon_erizir', 'mon_mascotiger'] }],
+  areas: [{ name: 'Avenida del Mar', r: [0, 0, 58, 21] }, { name: 'Calle de la Fuente', r: [0, 35.6, 43, 4] }, { name: 'Plaza del Ancla', r: [18, 21, 22, 15] }, { name: 'Parque', r: [0, 21, 18, 15] }, { name: 'Weg zum Strand', r: [40, 21, 18, 18] }],
+  portale: [{ r: [57, 27, 1, 4], ziel: { szene: 'gebiet', id: 'u5_playa', spawn: 'centro' } }, { r: [43, 38.2, 4, 0.8], ziel: { szene: 'gebiet', id: 'u5_jardin', spawn: 'centro' } }],
   objects: [
     O('u5cine', 13, 11.4), R('u2leer', 13, 11.7, 'Cine Luna', ['{{w_cine|El cine}} Luna. Heute: „El dragón de la luna“, um halb sieben.', 'Ein Pfeil zeigt auf den Eingang. „¡{{w_abierto|Abierto}}!“'], 3, { u2ziel: { szene: 'room', id: 'u5_cine', spawn: 'centro' }, u2act: 'Eintreten' }),
     O('u5tienda', 23, 11.4), R('u2leer', 23, 11.7, 'Gitarrenladen', ['{{w_tienda|La tienda}} von Curro. Im Schaufenster hängen vier Gitarren.', '„{{w_clases_guitarra}}: {{w_tres_veces}}, por la tarde.“ Gitarrenunterricht, dreimal pro Woche.'], 3),
@@ -49,7 +49,7 @@ C.gebiete.u5_centro = {
     { id: 'npc_gris5', name: 'Mann hinter der Zeitung', look: 'u4gris', x: 34.8, y: 32, dir: 'down', looks: ['down', 'left', 'down', 'right'], dialog: 'dlg_u5_gris' }
   ],
   verstecke: [{ id: 'vs_u5_busch1', monster: ['mon_quedagato', 'mon_actividachs'], k: 'bush', x: 11, y: 24.6 }, { id: 'vs_u5_busch2', monster: ['mon_hobbee', 'mon_hablarabe'], k: 'bush', x: 47, y: 25.8, v: 1 }],
-  leben: { voegel: [[25, 28.6, 'taube'], [27, 29.4, 'taube'], [31, 25, 'taube'], [22, 24, 'taube']], falter: [[5, 25], [51, 24], [13, 32]] },
+  leben: { voegel: [[25, 28.6, 'taube'], [27, 29.4, 'taube'], [31, 25, 'taube'], [22, 24, 'taube']], falter: [[5, 25], [51, 24], [50, 36]] },
   u2leben: [{ k: 'blase', npc: 'npc_curro', emote: 'note', min: 4000, max: 9000 }, { k: 'blase', npc: 'npc_gris5', emote: 'frage', min: 8000, max: 15000 }]
 };
 

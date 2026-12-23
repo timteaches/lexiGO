@@ -1,6 +1,6 @@
-# lexiGÓ · Version 7.0 „Wortarten“
+# lexiGÓ · Version 8.0 „En nuestro colegio“
 
-Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa und die Granja laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
+Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio und die Stadt Villamar laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
 ## Veröffentlichen (Vercel)
 
@@ -14,6 +14,18 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 8.0 („En nuestro colegio“)
+
+- **Unidad 4** (`js/u4.js`, `js/gebiete-u4.js`, `js/grafik-u4.js`, `daten/*-u4.json`): Colegio Pablo Picasso in Villamar mit Schulhof, Flur, Aula, Bibliothek, Labor, Turnhalle und Theater. 129 Wörter (Unidad 4, dazu Módulo 1 Schulsachen und Módulo 4 Hobbys), 6 Aufträge, Zahlenschloss, Boss Señor Telón. Schalter `#aus-u4`, zum Testen `#u4-offen`.
+- **Unidad 5** (`js/gebiete-u5.js`, `js/grafik-u5.js`, `daten/*-u5.json`): Stadtmitte mit Verkehr, Strand, Kino, Irenes Garten. 61 Wörter, 4 Aufträge, Boss Doctora Olvido, Überraschungsfest mit Piñata (`js/pinata-80.js`). Schalter `#aus-u5`, `#u5-offen`.
+- **Bus Línea 4** (`js/bus-80.js`), Story (`js/story-80.js`), Villamar auf der Reisekarte (`js/karte-80.js`).
+- **Gespräche auf Spanisch** (`js/charla-80.js`, Inhalte in `js/charla-daten-80.js`): 14 kurze Dialoge mit Antwortwahl und Satzbau, ein bis drei Sterne. Schalter `#aus-charla80`.
+- **Kampfbewegungen** (`js/attacken-80*.js`, `js/klang-80.js`, `js/fx-kern.js`): Monster springen, fliegen, drehen sich und stürzen herab, der Gegner wird weggeschleudert. Fünf neue Arenen (`js/arenen-80.js`). Schalter `#aus-kampf80`.
+- **Monstervorschläge** (`js/vorschau-80.js`): neun Ideen mit Schattenbild und „Coming Soon“ im Monsterbuch. Schalter `#aus-vorschau80`.
+- **Repariert:** Ausgänge am Kartenrand (Campolindo–Granja, Bahnhof–Villapalabra) lösen beim Laufen wieder aus.
+
+Wortschatz und Texte entstehen aus `werkzeuge/lernstoff_80.py` und `werkzeuge/dialoge_80.py`. Spielstand bleibt Schema 5, neu ist nur `daten.v80`. Alles aus: `#aus-80`.
 
 ## Neu in 7.0 („Wortarten“)
 
