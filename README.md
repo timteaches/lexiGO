@@ -1,4 +1,4 @@
-# lexiGÓ · Version 8.0 „En nuestro colegio“
+# lexiGÓ · Version 8.1 „Café Limón“
 
 Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio und die Stadt Villamar laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
@@ -14,6 +14,13 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 8.1 („Café Limón“)
+
+- **Meister-Sterne** (`js/sterne-81.js`): Monster auf Stufe 3 sammeln im Kampf Sternpunkte (120 / 300 / 600). Je Stern steigen die Werte (+6 / +12 / +20 %), mit drei Sternen goldene Aura und „¡Golpe maestro!“. Manche Gegner auf Stufe 3 tragen dann auch Sterne. Schalter `#aus-sterne81`.
+- **Gegenstände zum Tragen** (`js/tragen-81.js`, `daten/gegenstaende.json`, art `tragen`): zehn Einzelstücke von Bossen (auch rückwirkend), aus Schatzkisten, aus dem Café und zum ersten Stern. Schalter `#aus-tragen81`.
+- **Café Limón** (`js/cafe-81.js`, `js/cafe-daten-81.js`, `js/cafe-grafik-81.js`, `js/kellner-81.js`): neues Haus in Villapalabra, Auftrag „La merienda“, Kellnerjob mit drei Rängen, Speisekarte mit 16 Bonuswörtern. Schalter `#aus-cafe81`.
+- **Grafik** (`js/grafik-81.js`, `js/wald-81.js`): Häuser von Unidad 4 und 5 mit Ziegeln, Putz und Balkonen, Häuserzeilen und Waldränder, neue Blumenbeete, Tore, Pádel-Platz, Tapeten, Schilder. Schalter `#aus-grafik81`. Alles zusammen: `#aus-81`.
 
 ## Neu in 8.0 („En nuestro colegio“)
 

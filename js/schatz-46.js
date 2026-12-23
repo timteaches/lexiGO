@@ -49,6 +49,7 @@ A.LOOKS.vicente46 = { skin: '#c98d63', skinS: '#a8714c', style: 'hat', hair: '#8
 
 /* ---------- Inhalt ---------- */
 function inhalt() {
+  const t81 = LX.Tragen81 && LX.Tragen81.schatz(); if (t81) return { art: 'tragen', g: t81 };   // 8.1
   const C = V.cfg('schatz'), g = Object.assign({}, C.inhalt), kl = G().art('kleidung').filter(x => x.nur && !INV().hat(x.id)), max = ((G().raw && G().raw.kampfItems) || {}).maxImBesitz || 5, it = G().art('kampf').filter(x => INV().anzahl(x.id) < max), PK = LX.Postkarten46;
   if (!kl.length) g.kleidung = 0; if (!it.length) g.item = 0; if (!PK || !PK.offen().length) g.karte = 0; const w = V.los(g), [a, b] = C.fortuna;
   if (w === 'item') return { art: w, g: V.pick(it) }; if (w === 'kleidung') return { art: w, g: V.pick(kl) }; if (w === 'training') return { art: w, g: V.pick(G().art('training')) }; if (w === 'karte') return { art: w };
@@ -57,7 +58,7 @@ function inhalt() {
 function geben(i) {
   const v = V.d(); v.schatzAm = Date.now(); v.schaetze = (v.schaetze || 0) + 1; if (i.g) { INV().dazu(i.g.id, 1); LX.UI.bumpInvBtn(); } else if (i.art === 'fortuna') SP().fortunaPlus(i.n, 'schatz', 'erkunden'); SP().vorgang({ typ: 'fund', item: i.g ? i.g.id : i.art }, 'schatz');
   const bild = id => `<img class="s46-ic" alt="" src="${A.itemIconUrl(id, 6)}">`, g = i.g; let h = '';
-  if (g) h = bild(g.id) + `<b class="s46-es" lang="es">${esc(g.es)}</b><span>${esc(g.de)}</span><p>${esc(i.art === 'kleidung' ? T.kleid : i.art === 'training' ? T.training : T.item)}</p>`; else if (i.art === 'fortuna') h = bild('fortuna') + `<b class="s46-es">${esc(tx(T.fort, { n: i.n }))}</b>`; else h = `<b class="s46-es">${esc(T.karte)}</b>`;
+  if (g) h = bild(g.id) + `<b class="s46-es" lang="es">${esc(g.es)}</b><span>${esc(g.de)}</span><p>${esc(i.art === 'tragen' ? 'Ein Monster kann es tragen: ' + g.wirk : i.art === 'kleidung' ? T.kleid : i.art === 'training' ? T.training : T.item)}</p>`; else if (i.art === 'fortuna') h = bild('fortuna') + `<b class="s46-es">${esc(tx(T.fort, { n: i.n }))}</b>`; else h = `<b class="s46-es">${esc(T.karte)}</b>`;
   V.zeige({ name: 'Schatz', klasse: 'v46-schatz', html: `<div class="panel px s46-fund"><h2 lang="es">${T.titel}</h2><p class="sub">${T.sub}</p>${h}</div>`, knoepfe: [['zu', i.art === 'karte' ? 'Ansehen' : 'Einstecken', true]], auf: () => { V.klang(V.KL.kiste); V.funken(innerWidth / 2, innerHeight / 2 - 60, 'gold', 30, 200); if (g) LX.Speech.speak(g.es); }, zu: () => { if (i.art === 'karte') LX.Postkarten46.geben(null, true); } });
 }
 LX.Schatz46.inhalt = inhalt; LX.Schatz46.geben = geben;

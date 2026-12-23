@@ -6,7 +6,8 @@
   "Gegenstände zählen (vorläufig) nicht zu den 97 Wörtern der Unidad 1, nicht zum Wortzähler und nicht zum Dojo.",
   "art belohnung (1.9): Gegenstände, die es nur als Quest-Belohnung gibt.",
   "4.6: nur: \"schatz\" = gibt es nicht im Mercado, nur in Schatzkisten, goldenen Büschen und beim wandernden Händler. form = Zeichnung (sombrero, boina).",
-  "2.9.1: art kampf = Kampf-Items (im Mercado, teuer, höchstens maxImBesitz Stück; im Kampf über den Knopf „Items“, kostet die Runde, höchstens kampfItems.maxProKampf je Kampf). wirkung.typ: heilen (anteil der LP), atk (anteil mehr ATK bis Kampfende), schutz (anteil weniger Schaden bis Kampfende), netz (Fangen schon unter fangLpUnter, fangAufgabenWeniger Aufgaben weniger; nur Wildkämpfe). Trainingsitems wirken dauerhaft auf den Begleiter: plus je Benutzung, höchstens max je Monster."
+  "2.9.1: art kampf = Kampf-Items (im Mercado, teuer, höchstens maxImBesitz Stück; im Kampf über den Knopf „Items“, kostet die Runde, höchstens kampfItems.maxProKampf je Kampf). wirkung.typ: heilen (anteil der LP), atk (anteil mehr ATK bis Kampfende), schutz (anteil weniger Schaden bis Kampfende), netz (Fangen schon unter fangLpUnter, fangAufgabenWeniger Aufgaben weniger; nur Wildkämpfe). Trainingsitems wirken dauerhaft auf den Begleiter: plus je Benutzung, höchstens max je Monster.",
+  "8.1: art tragen = Einzelstücke, die ein Monster im Kampf trägt (js/tragen-81.js). wirk = Erklärung, quelle = Hinweis auf den Fundort, bonuswort = steht nicht in der Vokabelliste des Buchs."
  ],
  "_vorlaeufig": true,
  "gegenstaende": [
@@ -412,8 +413,131 @@
    "fundText": "Ein Foto aus Abuelas Rahmen: du und {zw}, lachend, vor der roten Scheune. [[La foto de familia]].",
    "hinweis": "Von Abuela Reme. Damit niemand {zw} je wieder vergisst."
   },
-    {"id": "b_invitacion", "es": "la invitación", "de": "die Einladung", "art": "belohnung", "fundText": "Eine Einladung aus dickem Papier: [[la invitación]]. „Día de las puertas abiertas“ steht darauf, und ganz klein: Bus, Línea 4.", "hinweis": "la invitación, Plural las invitaciones (ohne Akzent)."},
-    {"id": "b_entrada", "es": "la entrada de cine", "de": "die Kinokarte", "art": "belohnung", "fundText": "Eine kleine rote Karte: [[la entrada de cine]]. „Cine Luna, seis y media, fila 5“.", "hinweis": "la entrada heißt auch: der Eingang."}
+  {
+   "id": "b_invitacion",
+   "es": "la invitación",
+   "de": "die Einladung",
+   "art": "belohnung",
+   "fundText": "Eine Einladung aus dickem Papier: [[la invitación]]. „Día de las puertas abiertas“ steht darauf, und ganz klein: Bus, Línea 4.",
+   "hinweis": "la invitación, Plural las invitaciones (ohne Akzent)."
+  },
+  {
+   "id": "b_entrada",
+   "es": "la entrada de cine",
+   "de": "die Kinokarte",
+   "art": "belohnung",
+   "fundText": "Eine kleine rote Karte: [[la entrada de cine]]. „Cine Luna, seis y media, fila 5“.",
+   "hinweis": "la entrada heißt auch: der Eingang."
+  },
+  {
+   "id": "t_anillo",
+   "es": "el anillo",
+   "de": "der Ring",
+   "art": "tragen",
+   "wirk": "ATK +12 %.",
+   "quelle": "Preis für Coach Moreno, den Boss der Schule",
+   "hinweis": "anillo – der kleine Kreis am Finger.",
+   "fundText": "[[el anillo]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_espejo",
+   "es": "el espejo",
+   "de": "der Spiegel",
+   "art": "tragen",
+   "wirk": "Wirft ein Viertel des Schadens zurück.",
+   "quelle": "Preis für Iván, den Boss des Parks",
+   "hinweis": "espejo – ein Spiegel spiegelt: espejo.",
+   "fundText": "[[el espejo]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_bufanda",
+   "es": "la bufanda",
+   "de": "der Schal",
+   "art": "tragen",
+   "wirk": "Jede ganz richtige Antwort heilt ein bisschen.",
+   "quelle": "Preis für Rocío, den Boss der Calle del Sol",
+   "hinweis": "bufanda – warm wie ein buntes Band um den Hals.",
+   "fundText": "[[la bufanda]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_corazon",
+   "es": "el corazón",
+   "de": "das Herz",
+   "art": "tragen",
+   "wirk": "LP +15 %.",
+   "quelle": "Preis für den Boss der Granja",
+   "hinweis": "Plural: los corazones, ohne Akzent.",
+   "fundText": "[[el corazón]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_gafas",
+   "es": "las gafas",
+   "de": "die Brille",
+   "art": "tragen",
+   "wirk": "Ab und zu trifft eine richtige Antwort 50 % härter.",
+   "quelle": "Preis für Señor Telón, den Boss im Theater",
+   "hinweis": "gafas steht immer im Plural, wie „glasses“.",
+   "fundText": "[[las gafas]]. Den Gegenstand kann ein Monster tragen."
+  },
+  {
+   "id": "t_corona",
+   "es": "la corona",
+   "de": "die Krone",
+   "art": "tragen",
+   "wirk": "Doppelte Sternpunkte.",
+   "quelle": "Preis für Doctora Olvido, den Boss im Kino",
+   "hinweis": "corona = Krone, fast wie im Deutschen.",
+   "fundText": "[[la corona]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_campana",
+   "es": "la campana",
+   "de": "die Glocke",
+   "art": "tragen",
+   "wirk": "Die Wortkraft beginnt mit zwei Feldern.",
+   "quelle": "Aus dem Café in Villapalabra",
+   "hinweis": "campana – in der campana klingt es: Kling, Klang.",
+   "fundText": "[[la campana]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_capa",
+   "es": "la capa",
+   "de": "der Umhang",
+   "art": "tragen",
+   "wirk": "Gegner treffen 15 % schwächer.",
+   "quelle": "Kellnerjob im Café oder Schatzkiste",
+   "hinweis": "capa – Superhelden tragen eine Cape: capa.",
+   "fundText": "[[la capa]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_reloj",
+   "es": "el reloj",
+   "de": "die Uhr",
+   "art": "tragen",
+   "wirk": "Der erste Schlag des Gegners trifft nur halb.",
+   "quelle": "Selten in Schatzkisten",
+   "hinweis": "reloj – am Ende hört man das j kaum.",
+   "fundText": "[[el reloj]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  },
+  {
+   "id": "t_amuleto",
+   "es": "el amuleto",
+   "de": "das Amulett",
+   "art": "tragen",
+   "wirk": "Übersteht einmal pro Kampf einen K.-o.-Schlag mit 1 LP.",
+   "quelle": "Geschenk zum ersten Meister-Stern",
+   "hinweis": "amuleto = Amulett, ein Glücksbringer.",
+   "fundText": "[[el amuleto]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
+  }
  ],
  "kampfItems": {
   "maxProKampf": 2,

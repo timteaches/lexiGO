@@ -8,7 +8,7 @@
 (function () {
 'use strict';
 const V60 = LX.V60, V50 = LX.V50, V70 = LX.V70, V = LX.V46, C = LX.Content, B = LX.KarteBild70, K6 = LX.Karte60; if (!V70 || !B || !K6 || V70.aus('karte70')) return;
-const esc = V60.esc, { W, H, P, WEGE } = B, A = LX.Art, SP = () => LX.Spielstand, MEHR = {}; K6.PL.forEach(q => { MEHR[q[0]] = q[3] || []; }); MEHR.world = ['raum_b1_u1_acercate'];
+const esc = V60.esc, { W, H, P, WEGE } = B, A = LX.Art, SP = () => LX.Spielstand, MEHR = {}; K6.PL.forEach(q => { MEHR[q[0]] = q[3] || []; }); MEHR.world = ['raum_b1_u1_acercate', 'cafe81'];
 // Marken sitzen über dem Gebäude (Lage des Orts minus Höhe)
 const M = { u1_park: [48, 74], u1_eingang: [101, 72], schule_flur: [142, 30], stall: [64, 122], world: [134, 154], casa_calle: [212, 140], casa_flur: [252, 82], casa_jardin: [288, 150], casa_mio: [300, 80], u3_estacion: [152, 216], u3_pueblo: [364, 176], u3_granja: [428, 164], u3_casa: [460, 94], u3_granero: [390, 104] };
 const T = { u1_park: [40, 88], u1_eingang: [101, 90], schule_flur: [142, 64], stall: [64, 144], world: [134, 170], casa_calle: [212, 164], casa_flur: [252, 116], casa_jardin: [288, 164], casa_mio: [298, 102], u3_estacion: [152, 240], u3_pueblo: [364, 224], u3_granja: [428, 190], u3_casa: [456, 124], u3_granero: [396, 130] };

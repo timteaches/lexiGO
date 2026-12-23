@@ -80,7 +80,7 @@ document.documentElement.classList.add('v60'); V60.rahmenSetzen();
 
 /* ---------- Orte: spanischer Name, deutscher Name, Lage auf der Karte ---------- */
 V60.ORTE = {
-  world: ['Villapalabra', 'der Dorfplatz'], stall: ['El establo', 'der Monsterstall'], raum_b1_u1_acercate: ['El umbral', 'der Zwischenraum'],
+  world: ['Villapalabra', 'der Dorfplatz'], stall: ['El establo', 'der Monsterstall'], cafe81: ['Café Limón', 'das Café im Dorf'], raum_b1_u1_acercate: ['El umbral', 'der Zwischenraum'],
   u1_eingang: ['Delante de la escuela', 'vor der Schule'], u1_park: ['El parque', 'der Park'], schule_flur: ['La escuela', 'Flur und Pausenhof'], schule_klasse: ['La clase', 'das Klassenzimmer'], schule_lehrer: ['La sala de profesores', 'das Lehrerzimmer'],
   casa_calle: ['Calle del Sol', 'die Sonnenstraße'], casa_flur: ['La entrada', 'der Eingangsflur'], casa_salon: ['El salón', 'das Wohnzimmer'], casa_cocina: ['La cocina', 'die Küche'], casa_bano: ['El baño', 'das Bad'], casa_arriba: ['El pasillo', 'der Flur oben'], casa_habitacion: ['La habitación', 'das Zimmer'], casa_padres: ['El dormitorio', 'das Schlafzimmer'], casa_estudio: ['El estudio', 'das Arbeitszimmer'], casa_terraza: ['La terraza', 'die Dachterrasse'], casa_jardin: ['El jardín', 'der Garten'], casa_mio: ['Mi cuarto', 'mein Zimmer'],
   u3_estacion: ['La estación', 'der Bahnhof'], u3_pueblo: ['Campolindo', 'das Dorf auf dem Land'], u3_granja: ['Granja Los Girasoles', 'der Sonnenblumenhof'], u3_casa: ['La casa de los abuelos', 'das Haus der Großeltern'], u3_cuarto: ['El cuarto de invitados', 'das Gästezimmer'], u3_granero: ['El granero', 'die Scheune']

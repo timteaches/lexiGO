@@ -24,7 +24,7 @@ function checkliste(q) {
   const z = Q.zustand(q.id) || {}, L = [], T = q.ziel;
   (T.npcs || []).forEach(n => { const p = H.npc(n); L.push([(z.besucht || []).includes(n), 'Mit ' + esc(p ? p.name : n) + ' sprechen']); });
   (T.woerter || []).forEach(w => { const W = LX.Lernstoff.wort(w), h = LX.Sammlung.has(w); L.push([h, h ? `<b lang="es">${esc(W.es)}</b> = ${esc(W.de)}` : `¿…? = ${esc(W.de)}`]); });
-  (T.flags || []).forEach((f, i) => L.push([SP().flag(f), SP().flag(f) ? 'Fund ' + (i + 1) + ' gesichert' : 'Fund ' + (i + 1) + ' fehlt noch']));
+  (T.flags || []).forEach((f, i) => L.push([SP().flag(f), H.FUND && H.FUND[f] && H.FUND[f][3] ? esc(H.FUND[f][3]) : SP().flag(f) ? 'Fund ' + (i + 1) + ' gesichert' : 'Fund ' + (i + 1) + ' fehlt noch']));
   if (T.gegner) { const m = LX.Lernstoff.monster(T.gegner), bg = SP().begleiter(); if (T.mit) L.push([!!bg && bg.art === T.mit, LX.Lernstoff.monster(T.mit).name + ' ist dein Begleiter']); L.push([Q.fortschritt(q).fertig, m.name + (q.typ === 'begegnung' ? ' fangen' : q.typ === 'jagd' ? ' besiegen oder fangen' : ' besiegen')]); }
   return `<ul class="qb-check">${L.map(([a, t]) => `<li class="${a ? 'ok' : ''}"><i></i><span>${t}</span></li>`).join('')}</ul>`;
 }
