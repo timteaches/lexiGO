@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "_erklaerung": "3.0: eigene einfache Sätze für das Satzbau-Puzzle (A5). Jeder Satz gehört zu einem Wort (wort) und kommt erst, wenn dieses Wort entdeckt ist. Die Steine sind die Wörter des Satzes (Satzzeichen bleiben am Wort).",
+ "_erklaerung": "3.0: eigene einfache Sätze für das Satzbau-Puzzle (A5). Jeder Satz gehört zu einem Wort (wort) und kommt erst, wenn dieses Wort entdeckt ist. Die Steine sind die Wörter des Satzes (Satzzeichen bleiben am Wort). 8.0: s73 bis s104 für Unidad 4 und 5.",
  "saetze": [
   {
    "id": "s01",
@@ -433,6 +433,198 @@
    "wort": "w_invierno",
    "es": "En invierno leo en mi habitación.",
    "de": "Im Winter lese ich in meinem Zimmer."
+  },
+  {
+   "id": "s73",
+   "wort": "w_mochila",
+   "es": "Mi mochila es muy grande.",
+   "de": "Mein Rucksack ist sehr groß."
+  },
+  {
+   "id": "s74",
+   "wort": "w_libro",
+   "es": "El libro está en la mochila.",
+   "de": "Das Buch ist im Rucksack."
+  },
+  {
+   "id": "s75",
+   "wort": "w_boli",
+   "es": "Busco mi boli azul.",
+   "de": "Ich suche meinen blauen Kuli."
+  },
+  {
+   "id": "s76",
+   "wort": "w_biblioteca",
+   "es": "Leemos en la biblioteca.",
+   "de": "Wir lesen in der Bibliothek."
+  },
+  {
+   "id": "s77",
+   "wort": "w_gimnasio",
+   "es": "El gimnasio está abierto.",
+   "de": "Die Turnhalle ist offen."
+  },
+  {
+   "id": "s78",
+   "wort": "w_favorito",
+   "es": "Mi libro favorito es Don Quijote.",
+   "de": "Mein Lieblingsbuch ist Don Quijote."
+  },
+  {
+   "id": "s79",
+   "wort": "w_nuestro",
+   "es": "Nuestro colegio es genial.",
+   "de": "Unsere Schule ist genial."
+  },
+  {
+   "id": "s80",
+   "wort": "w_deberes",
+   "es": "No tengo ganas de hacer los deberes.",
+   "de": "Ich habe keine Lust, die Hausaufgaben zu machen."
+  },
+  {
+   "id": "s81",
+   "wort": "w_tener_que",
+   "es": "Tengo que ordenar mi habitación.",
+   "de": "Ich muss mein Zimmer aufräumen."
+  },
+  {
+   "id": "s82",
+   "wort": "w_en_las_nubes",
+   "es": "Bruno siempre está en las nubes.",
+   "de": "Bruno ist immer in den Wolken."
+  },
+  {
+   "id": "s83",
+   "wort": "w_como_se_dice",
+   "es": "¿Cómo se dice «Heft» en español?",
+   "de": "Wie sagt man „Heft“ auf Spanisch?"
+  },
+  {
+   "id": "s84",
+   "wort": "w_de_a",
+   "es": "El colegio está abierto de lunes a viernes.",
+   "de": "Die Schule ist von Montag bis Freitag offen."
+  },
+  {
+   "id": "s85",
+   "wort": "w_preferir",
+   "es": "Prefiero cantar en el teatro.",
+   "de": "Ich singe lieber im Theater."
+  },
+  {
+   "id": "s86",
+   "wort": "w_futbol_jugar",
+   "es": "Me gusta jugar al fútbol.",
+   "de": "Ich spiele gern Fußball."
+  },
+  {
+   "id": "s87",
+   "wort": "w_tocar_piano",
+   "es": "Lola toca el piano todos los días.",
+   "de": "Lola spielt jeden Tag Klavier."
+  },
+  {
+   "id": "s88",
+   "wort": "w_no_me_gusta",
+   "es": "No me gusta nada estudiar.",
+   "de": "Lernen gefällt mir gar nicht."
+  },
+  {
+   "id": "s89",
+   "wort": "w_a_mi_tambien",
+   "es": "A mí también me gusta leer.",
+   "de": "Mir gefällt Lesen auch."
+  },
+  {
+   "id": "s90",
+   "wort": "w_que_te_gusta",
+   "es": "¿Qué te gusta hacer los domingos?",
+   "de": "Was machst du gern am Sonntag?"
+  },
+  {
+   "id": "s91",
+   "wort": "w_pelo",
+   "es": "Tiene el pelo corto y negro.",
+   "de": "Er hat kurze schwarze Haare."
+  },
+  {
+   "id": "s92",
+   "wort": "w_alto",
+   "es": "El hombre es alto y guapo.",
+   "de": "Der Mann ist groß und sieht gut aus."
+  },
+  {
+   "id": "s93",
+   "wort": "w_llevar",
+   "es": "Mi abuelo lleva gafas.",
+   "de": "Mein Opa trägt eine Brille."
+  },
+  {
+   "id": "s94",
+   "wort": "w_ir",
+   "es": "Vamos a la playa el sábado.",
+   "de": "Wir gehen am Samstag an den Strand."
+  },
+  {
+   "id": "s95",
+   "wort": "w_adonde",
+   "es": "¿Adónde vas con el balón?",
+   "de": "Wohin gehst du mit dem Ball?"
+  },
+  {
+   "id": "s96",
+   "wort": "w_cine",
+   "es": "Voy al cine con mis amigos.",
+   "de": "Ich gehe mit meinen Freunden ins Kino."
+  },
+  {
+   "id": "s97",
+   "wort": "w_poder",
+   "es": "No puedo ir al centro hoy.",
+   "de": "Ich kann heute nicht ins Zentrum gehen."
+  },
+  {
+   "id": "s98",
+   "wort": "w_guitarra",
+   "es": "Curro toca la guitarra muy bien.",
+   "de": "Curro spielt sehr gut Gitarre."
+  },
+  {
+   "id": "s99",
+   "wort": "w_le_gusta",
+   "es": "A Irene le gusta la música.",
+   "de": "Irene mag Musik."
+  },
+  {
+   "id": "s100",
+   "wort": "w_le_gusta",
+   "es": "A Bruno le gustan las golosinas.",
+   "de": "Bruno mag Süßigkeiten."
+  },
+  {
+   "id": "s101",
+   "wort": "w_regalo",
+   "es": "Compramos un regalo para Irene.",
+   "de": "Wir kaufen ein Geschenk für Irene."
+  },
+  {
+   "id": "s102",
+   "wort": "w_sorpresa",
+   "es": "La fiesta es una sorpresa.",
+   "de": "Die Party ist eine Überraschung."
+  },
+  {
+   "id": "s103",
+   "wort": "w_cansado",
+   "es": "Hoy estoy muy cansado.",
+   "de": "Heute bin ich sehr müde."
+  },
+  {
+   "id": "s104",
+   "wort": "w_contento",
+   "es": "Estamos contentos con el regalo.",
+   "de": "Wir freuen uns über das Geschenk."
   }
  ]
 }

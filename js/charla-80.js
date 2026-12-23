@@ -17,7 +17,7 @@ let el = null, L = null;
 function bau() {
   if (el) return el; el = document.createElement('div'); el.className = 'overlay ch80'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Gespräch auf Spanisch');
   el.innerHTML = `<div class="ch80-b"><div class="ch80-kopf"><b class="ch80-t"></b><span class="ch80-st" aria-hidden="true"></span><button class="ch80-x" data-c="zu" aria-label="Gespräch beenden">×</button></div>
-    <div class="ch80-m"><canvas class="ch80-p" width="16" height="16"></canvas><div class="ch80-v" aria-live="polite"></div><canvas class="ch80-ich" width="16" height="16"></canvas></div>
+    <canvas class="ch80-sz" aria-hidden="true"></canvas><div class="ch80-m"><canvas class="ch80-p" width="16" height="16"></canvas><div class="ch80-v" aria-live="polite"></div></div>
     <div class="ch80-u"><div class="ch80-hin"></div><div class="ch80-a"></div></div></div>`;
   document.body.appendChild(el);
   el.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; e.stopPropagation(); const [a, i] = b.dataset.c.split(':'); if (a === 'zu') zu(false); else if (a === 'sag') LX.Speech.speak(b.dataset.t); else if (a === 'de') hilfe(b); else if (a === 'a') antwort(+i, b); else if (a === 's') stein(+i); else if (a === 'z') zurueck(+i); else if (a === 'ok') pruefen(); else if (a === 'fertig') zu(true); });
@@ -25,6 +25,20 @@ function bau() {
   return el;
 }
 const kopf = (cv, look) => V80.sicher('Bild', () => { const g = cv.getContext('2d'); g.clearRect(0, 0, 16, 16); LX.Art.portrait(cv, look); });
+/* ---------- Bühne: beide Personen stehen sich am Ort gegenüber (Hintergrund aus js/arena-bild.js, Figuren aus der Welt) ---------- */
+const ORTB = [[/^u4_patio|^schule_flur|^u1_/, 'schulhof'], [/^u4_teatro/, 'teatro'], [/^u4_gym/, 'gimnasio'], [/^u5_cine/, 'cine80'], [/^u5_playa/, 'playa'], [/^u5_centro/, 'ciudad'], [/^u5_jardin/, 'park'], [/^u3_(granja|pueblo|estacion)|^casa_(calle|jardin)/, 'dorf']];
+let buehne = null;
+function stelle() {
+  const cv = el.querySelector('.ch80-sz'), b = cv.clientWidth, h = cv.clientHeight; buehne = null; if (!b || !h || !LX.ArenaBild) return; const sk = b > 560 ? 3 : 2, cw = cv.width = Math.round(b / sk), ch = cv.height = Math.round(h / sk), sc = LX.Game.active, ort = sc && sc.ortId ? sc.ortId() : '', th = (ORTB.find(q => q[0].test(ort)) || [0, 'klasse'])[1], AB = LX.ArenaBild;
+  const yH = Math.round(ch * 0.66), B = AB.bau(AB.MUSTER[th] ? th : 'klasse', { cw, ch, yH, pcx: cw / 2, pcy: ch * 0.88, prx: cw * 0.3, pry: ch * 0.075 }), tex = k => { const t = sc && sc.textures.exists('chr-' + k) ? sc.textures.get('chr-' + k) : null; return t && t.getSourceImage ? t : null; };
+  buehne = { g: cv.getContext('2d'), cw, ch, B, npc: tex(L.n.look), ich: tex(LX.State.figur), t: 0, hops: { npc: 0, ich: 0 } }; buehne.g.imageSmoothingEnabled = false; const id = buehne; const zieh = () => { if (buehne !== id || !C80.offen) return; malBuehne(id); setTimeout(() => requestAnimationFrame(zieh), 60); }; zieh();
+}
+function malBuehne(Q) {
+  const { g, cw, ch, B } = Q; Q.t++; g.clearRect(0, 0, cw, ch); if (B.himmel) g.drawImage(B.himmel, 0, 0); (B.wolken || []).forEach((w, i) => g.drawImage(w, Math.round((Q.t * (0.12 + i * 0.05) + i * cw * 0.4) % (cw + 60) - 60), 2 + i * 6)); g.drawImage(B.statisch, 0, 0);
+  const wer = (t, x, richt, hop, ph) => { if (!t) return; const pose = (Q.t + ph) % 70 < 3 ? 32 : (Q.t + ph) % 26 < 13 ? 0 : 3, f = t.get(pose === 32 ? 32 + richt * 4 + 2 : richt * 4 + pose) || t.get(richt * 4), y = ch - 5 - Math.round(Math.abs(Math.sin(hop / 9 * Math.PI)) * 7); g.fillStyle = 'rgba(12,28,34,.3)'; g.fillRect(x + 5, ch - 7, 22, 3); g.drawImage(t.getSourceImage(), f.cutX, f.cutY, f.cutWidth, f.cutHeight, x, y - f.cutHeight * 2, f.cutWidth * 2, f.cutHeight * 2); };
+  const m = Math.round(cw / 2), ab = Math.round(Math.min(cw * 0.17, 56)); wer(Q.npc, m - ab - 16, 2, Q.hops.npc, 9); wer(Q.ich, m + ab - 16, 1, Q.hops.ich, 0); ['npc', 'ich'].forEach(k => { if (Q.hops[k] > 0) Q.hops[k]--; });
+}
+const huepf = wer => { if (buehne) buehne.hops[wer] = 9; };
 const sterne = n => '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n);
 const blase = (wer, html) => { const v = el.querySelector('.ch80-v'), d = document.createElement('div'); d.className = 'ch80-z ' + wer; d.innerHTML = html; v.appendChild(d); while (v.children.length > 5) v.firstChild.remove(); requestAnimationFrame(() => { d.classList.add('da'); v.scrollTop = v.scrollHeight; }); return d; };
 const sprecher = t => LX.Speech && LX.Speech.ok ? `<button class="ch80-sp" data-c="sag" data-t="${esc(t)}" aria-label="Vorlesen">${LX.UI.speakerSvg}</button>` : '';
@@ -35,21 +49,21 @@ const C80 = LX.Charla80 = {
   hat: (npc, ort) => Object.keys(D).find(k => D[k].npc === npc && (!D[k].ort || D[k].ort === ort)) || null,
   start(id, n, fertig) {
     const d = D[id]; if (!d) { if (fertig) fertig(false); return; } bau(); L = { id, d, n, i: -1, patzer: 0, hilfen: 0, fertig }; C80.offen = true; el.hidden = false; if (LX.UI.el.hint) LX.UI.el.hint.hidden = true;
-    el.querySelector('.ch80-t').textContent = n.name + ' · ' + d.titel; el.querySelector('.ch80-v').innerHTML = ''; kopf(el.querySelector('.ch80-p'), n.look); kopf(el.querySelector('.ch80-ich'), LX.State.figur); weiter();
+    el.querySelector('.ch80-t').textContent = n.name + ' · ' + d.titel; el.querySelector('.ch80-v').innerHTML = ''; kopf(el.querySelector('.ch80-p'), n.look); V80.sicher('Bühne', stelle); weiter();
   }
 };
 function zeigSterne() { el.querySelector('.ch80-st').textContent = sterne(note()); }
 const note = () => Math.max(1, 3 - (L.patzer ? 1 : 0) - (L.patzer > 2 || L.hilfen > 1 ? 1 : 0));
 function weiter() {
   L.i++; const s = L.d.schritte[L.i]; hinweis(''); zeigSterne(); if (!s) return ende(); L.s = s; const t = tx(s.n);
-  blase('npc', `<span lang="es">${esc(t)}</span>${sprecher(t)}<button class="ch80-de" data-c="de" data-de="${esc(tx(s.de))}">Was heißt das?</button>`); if (KL() && KL().piep) KL().piep(L.n.look); LX.Speech.speak(t);
+  blase('npc', `<span lang="es">${esc(t)}</span>${sprecher(t)}<button class="ch80-de" data-c="de" data-de="${esc(tx(s.de))}">Was heißt das?</button>`); huepf('npc'); if (KL() && KL().piep) KL().piep(L.n.look); LX.Speech.speak(t);
   if (s.a) { L.wahl = mische(s.a); el.querySelector('.ch80-a').className = 'ch80-a'; el.querySelector('.ch80-a').innerHTML = L.wahl.map((a, i) => `<button class="ch80-k" data-c="a:${i}" data-n="${i + 1}" lang="es"><i>${i + 1}</i>${esc(tx(a[0]))}</button>`).join(''); }
   else { const w = tx(s.b).split(' '); L.steine = mische(w.concat(s.x || [])).map(t => ({ t, weg: false })); L.satz = []; L.ziel = w; steine(); }
 }
 function hilfe(b) { if (b.dataset.offen) return; b.dataset.offen = 1; L.hilfen++; b.outerHTML = `<small class="ch80-ue">${esc(b.dataset.de)}</small>`; zeigSterne(); }
 function gutGesagt(ich, reaktion) {
-  if (KL()) KL().ton([[660, 0, 0.07, 0.05, 'square'], [880, 0.07, 0.12, 0.05, 'square']]); blase('ich', `<span lang="es">${esc(ich)}</span>`); el.querySelector('.ch80-a').innerHTML = ''; hinweis('');
-  const id = L.id, i = L.i; const r = reaktion && tx(reaktion); setTimeout(() => { if (!C80.offen || L.id !== id || L.i !== i) return; if (r) { blase('npc', `<span lang="es">${esc(r)}</span>${sprecher(r)}`); LX.Speech.speak(r); } setTimeout(() => { if (C80.offen && L.id === id && L.i === i) weiter(); }, r ? 1500 : 500); }, 650);
+  if (KL()) KL().ton([[660, 0, 0.07, 0.05, 'square'], [880, 0.07, 0.12, 0.05, 'square']]); huepf('ich'); blase('ich', `<span lang="es">${esc(ich)}</span>`); el.querySelector('.ch80-a').innerHTML = ''; hinweis('');
+  const id = L.id, i = L.i; const r = reaktion && tx(reaktion); setTimeout(() => { if (!C80.offen || L.id !== id || L.i !== i) return; if (r) { huepf('npc'); blase('npc', `<span lang="es">${esc(r)}</span>${sprecher(r)}`); LX.Speech.speak(r); } setTimeout(() => { if (C80.offen && L.id === id && L.i === i) weiter(); }, r ? 1500 : 500); }, 650);
 }
 function daneben(text) { L.patzer++; zeigSterne(); if (KL()) KL().ton([[240, 0, 0.12, 0.05, 'square', 170]]); hinweis('<b></b>' && text, 'nein'); const p = el.querySelector('.ch80-p'); p.classList.remove('wippt'); void p.offsetWidth; p.classList.add('wippt'); }
 function antwort(i, b) { const a = L.wahl[i]; if (!a) return; if (a[1]) return gutGesagt(tx(a[0]), a[2]); b.disabled = true; b.classList.add('nein'); daneben(tx(a[2] || 'Das passt nicht zur Frage.')); }

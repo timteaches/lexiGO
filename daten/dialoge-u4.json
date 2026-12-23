@@ -530,7 +530,7 @@
     },
     {
      "wer": "zwilling",
-     "text": "¡{name}! ¡Estoy bien! {{w_por_que_no|¿Por qué no}} … nein, keine Zeit! Hör zu: ¡[[la ciudad]]! ¡[[El cine]]!"
+     "text": "[[¡{name}! ¡Estoy bien!]] Hör zu, wir haben keine Zeit! [[¡La ciudad! ¡El cine!]]"
     },
     {
      "wer": "stier",
