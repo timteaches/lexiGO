@@ -1266,7 +1266,7 @@ class BattleScene extends Phaser.Scene {
     const h = LX.Darstellung.sicher('Angriffsanimation', () => LX.AngriffAnim.spiele(this, {
       angreifer: att, ziel: tgt, angreiferInfo: ally ? this.allyInfo : this.foeInfo, zielInfo: ally ? this.foeInfo : this.allyInfo,
       von: ally ? this.allyHome : this.foeHome, zielPos: ally ? this.foeHome : this.allyHome, buehne: this.buehneAnim(),
-      mitziehen: [ally ? this.schAlly : this.schFoe].filter(o => o && this.lay2).map(obj => ({ obj, boden: true })).concat(!ally && this.kette ? [this.kette] : []), onHit, onDone }), null);
+      mitziehen: [ally ? this.schAlly : this.schFoe].filter(o => o && this.lay2).map(obj => ({ obj, boden: true })).concat(!ally && this.kette ? [this.kette] : []), mitZiel: this.lay2 ? [ally ? this.schFoe : this.schAlly] : [], onHit, onDone }), null);
     if (!h) { if (onHit) onHit(); if (onDone) onDone(); return; }   // Animation fehlgeschlagen: Kampf läuft trotzdem weiter
     this.angriff = h; h.tick();
   }

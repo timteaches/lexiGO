@@ -86,8 +86,13 @@ class Plan {
     const sort = K => { K.sort((a, b) => a.t - b.t); if (!K.length || K[0].t > 0) K.unshift({ t: 0, dx: 0, dy: 0, f: 'base', e: 'lin' }); return K; };
     sort(this.att); sort(this.tgt);
     // Angreifer bleibt in der Bühne (Mitte x, Fuß y)
-    this.att.forEach(q => { const x = clamp(c.von.x + q.dx, B.x + aw / 2 + 1, B.x + B.w - aw / 2 - 1), y = clamp(c.von.y + q.dy, B.y + ah * 0.55, B.y + B.h - 1); q.dx = Math.round(x - c.von.x); q.dy = Math.round(y - c.von.y); if (q.h) q.h = Math.max(0, Math.min(q.h, c.von.y + q.dy - (B.y + ah * 0.9))); });
-    const dauer = Math.max(...this.att.map(q => q.t), ...this.tgt.map(q => q.t), ...this.items.map(q => q.k === 'pt' ? q.t0 + q.life : q.k === 'imp' || q.k === 'sch' || q.k === 'zoom' ? q.t0 + q.dauer : q.t1 == null ? 0 : q.t1));
+    this.att.forEach(q => { if (q.frei) return; const x = clamp(c.von.x + q.dx, B.x + aw / 2 + 1, B.x + B.w - aw / 2 - 1), y = clamp(c.von.y + q.dy, B.y + ah * 0.55, B.y + B.h - 1); q.dx = Math.round(x - c.von.x); q.dy = Math.round(y - c.von.y); if (q.h) q.h = Math.max(0, Math.min(q.h, c.von.y + q.dy - (B.y + ah * 0.9))); });   // 8.0: frei = darf die Bühne verlassen
+    if (this.knapp) {   // 8.0: Nachglühen endet kurz nach den Körpern, damit der Kampf zügig weitergeht
+      const E = Math.max(this.att[this.att.length - 1].t, this.tgt[this.tgt.length - 1].t) + 90;
+      this.items.forEach(q => { if (q.k === 'pt') { if (q.t0 + q.life > E) q.life = Math.max(40, E - q.t0); } else if (q.t1 != null && q.t1 > E && q.t0 < E && !/^l(schl|riss|glt|uhr|wort|sog|inv)$/.test(q.k)) { q.t1 = E; if (q.fout) q.fout = Math.min(q.fout, (E - q.t0) / 2); } }); this.items = this.items.filter(q => q.t0 < E); }
+    if (this.tempo) { const f = this.tempo, F = v => Math.round(v * f), geaendert = new Set(); this.att.forEach(q => { q.t = F(q.t); }); this.tgt.forEach(q => { q.t = F(q.t); }); this.tr = this.tr.map(F); this.items.forEach(q => { if (geaendert.has(q)) return; geaendert.add(q); ['t0', 't1', 'dauer', 'wachs', 'halt', 'aus', 'stop', 'rueckAb'].forEach(k => { if (typeof q[k] === 'number') q[k] = F(q[k]); }); if (q.k === 'pt') q.life = Math.max(40, F(q.life)); }); }
+    if (this.knapp && LX.V60 && LX.V60.ruhig && LX.V60.ruhig()) this.items = this.items.filter(q => !['imp', 'fl', 'lin', 'sch', 'zoom'].includes(q.k));   // Option „Effekte: ruhig“
+    const dauer = Math.max(...this.att.map(q => q.t), ...this.tgt.map(q => q.t), ...this.items.map(q => q.k === 'pt' ? q.t0 + q.life : q.k === 'ton' ? 0 : q.k === 'imp' || q.k === 'sch' || q.k === 'zoom' ? q.t0 + q.dauer : q.t1 == null ? 0 : q.t1));
     return { dauer: Math.round(dauer + 30), schaden: this.tr[0] == null ? Math.round(dauer / 2) : this.tr[0], treffer: this.tr, att: this.att, tgt: this.tgt, items: this.items };
   }
 }
@@ -124,14 +129,16 @@ function baue(scene, o) {
   const pl = new Plan(c), id = schluessel(ai && ai.art), reg = CH[id], fn = typeof reg === 'function' ? reg : reg && (reg[Math.min(3, c.stufe)] || reg[1]);
   // 7.0: gewählte Attacke (scene.zug70 = { ally, foe }): zweite und Meisterattacke mit der Choreografie ihrer Wortart, sonst wie bisher
   const Z70 = scene.zug70 && scene.zug70[o.angreifer === scene.ally ? 'ally' : 'foe'], wa = Z70 && Z70.art !== 'eigen' && LX.Attacken.WA && LX.Attacken.WA[Z70.t];
-  if (wa) wa(pl, c, Z70.art === 'meister' ? 2 : 1); else (fn || CH.standard)(pl, c);
+  // 8.0: neue Körperbewegungen (js/attacken-80*.js); ohne sie (#aus-kampf80) die Choreografien aus 2.6 bis 7.0
+  const N80 = LX.Attacken.N80 && LX.Attacken.N80(scene, c, Z70, id), sp80 = !!(scene.spez80 && o.angreifer === scene.ally); scene.spez80 = o.angreifer === scene.ally ? false : scene.spez80; c.spezial = sp80;
+  if (N80) N80(pl, c, sp80 ? 3 : Z70 && Z70.art === 'meister' ? 2 : 1); else if (wa) wa(pl, c, Z70.art === 'meister' ? 2 : 1); else (fn || CH.standard)(pl, c);
   const plan = pl.fertig();
   return { plan, c, F, FT, ai, ti, s };
 }
 function spiele(scene, o) {
   const b = baue(scene, o), ai = b.ai, ti = b.ti;
   const atk = ai ? { key: A.angriffKey(scene, ai.art, ai.stufe, ai.korrupt) } : null, tz = ti ? { key: A.angriffKey(scene, ti.art, ti.stufe, ti.korrupt) } : null;
-  const sp = new FX.Spieler(scene, { plan: b.plan, att: o.angreifer, tgt: o.ziel, von: o.von, zielPos: o.zielPos, mit: o.mitziehen, atk, tz, arena: scene.arena, s: b.s, buehne: o.buehne, onHit: o.onHit, onDone: o.onDone });
+  const sp = new FX.Spieler(scene, { plan: b.plan, att: o.angreifer, tgt: o.ziel, von: o.von, zielPos: o.zielPos, mit: o.mitziehen, mitZiel: o.mitZiel, atk, tz, arena: scene.arena, s: b.s, buehne: o.buehne, onHit: o.onHit, onDone: o.onDone });
   sp.plan = b.plan; sp.notbremse = setTimeout(() => sp.ende(), b.plan.dauer + 500); return sp;
 }
 LX.Attacken = { CH, STD, Plan, baue, spiele, kontext, hat: art => !!CH[schluessel(art)] };

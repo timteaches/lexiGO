@@ -50,4 +50,5 @@ function umlegen(id, schicht) {
   neu.__leg = true; CH[id] = neu;
 }
 umlegen('mon_prepositum', raumSchicht); umlegen('mon_chronologia', zeitSchicht);
+A.schichten = { mon_prepositum: raumSchicht, mon_chronologia: zeitSchicht };   // 8.0: auch für die neuen Bewegungen
 })();

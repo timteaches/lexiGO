@@ -6,6 +6,8 @@
 
    PLAN  { dauer, schaden (ms des ersten Treffers), treffer: [ms], att: [Schlüsselbilder Angreifer], tgt: [… Ziel], items: [Effekte], … }
      Schlüsselbild  { t, dx, dy, f (Bild), e (Übergang zum nächsten: lin|in|out|inout|back), al (Deckkraft), tint (0xRRGGBB | null) }
+                    8.0: h (Höhe über dem Boden, Schatten bleibt unten), r (Drehung in Grad), sx/sy (Stauchung), eh/er (eigene Kurve für h und r)
+     Neu in 8.0     lin (Tempolinien), str (Strahl), ton (Klang im Takt, js/klang-80.js)
      Effekte (Feld k)
        sp    Pixel-Sprite aus einem Streifen (fx-muster.js): name, par, t0, t1, a{x,y} → b{x,y}, e, sc, fx/fy (Spiegeln), add, d (Tiefe), fin/fout (ms), modus (dehnen|schleife), fps
        pt    Teilchen (Quadrate in Pixelgröße): t0, life, x0, y0, vx, vy, ay (px/s, px/s²), c (Farbfolge), g0, g1 (Größe in Bildpunkten), fin, fout, add
@@ -69,6 +71,8 @@ class Spieler {
     if (o.atk) { if (this.att.anims) this.att.anims.stop(); this.att.setTexture(o.atk.key, 'base'); }
     if (o.tz) { if (this.tgt.anims) this.tgt.anims.stop(); this.tgt.setTexture(o.tz.key, 'base'); }
     this.mit = (o.mit || []).filter(Boolean).map(e => e.obj ? { obj: e.obj, boden: !!e.boden, x: e.obj.x, y: e.obj.y, sx: e.obj.scaleX, sy: e.obj.scaleY, al: e.obj.alpha } : { obj: e, x: e.x, y: e.y });
+    this.mitZ = (o.mitZiel || []).filter(Boolean).map(q => ({ obj: q, x: q.x, y: q.y, sx: q.scaleX, sy: q.scaleY, al: q.alpha }));   // 8.0: Schatten des Ziels
+    this.gA = { x: this.att.scaleX, y: this.att.scaleY, fx: !!this.att.flipX }; this.gZ = { x: this.tgt.scaleX, y: this.tgt.scaleY, fx: !!this.tgt.flipX }; this.toene = (o.plan.items || []).filter(q => q.k === 'ton').sort((a, b) => a.t0 - b.t0); this.tonI = 0;
     this.camHome = { x: this.cam.scrollX, y: this.cam.scrollY, z: this.cam.zoom };
     this.ueber = scene.add.rectangle(0, 0, 10, 10, 0xffffff, 1).setOrigin(0, 0).setDepth(4.7).setVisible(false);   // Impact-Frame hinter den Monstern
     this.blitz = scene.add.rectangle(0, 0, 10, 10, 0xffffff, 1).setOrigin(0, 0).setDepth(9).setVisible(false);     // Aufblitzen vor allem
@@ -76,19 +80,27 @@ class Spieler {
   }
   nimm(key, frame) {
     let im = this.pool[this.n]; if (!im) { im = this.scene.add.image(0, 0, key, frame); this.pool.push(im); }
-    this.n++; if (im.texture.key !== key || frame !== undefined) im.setTexture(key, frame); im.setVisible(true).clearTint().setBlendMode(0).setAlpha(1).setFlip(false, false).setOrigin(0.5, 0.5).setScale(this.s).setDepth(8); return im;
+    this.n++; if (im.texture.key !== key || frame !== undefined) im.setTexture(key, frame); im.setVisible(true).clearTint().setBlendMode(0).setAlpha(1).setFlip(false, false).setOrigin(0.5, 0.5).setScale(this.s).setRotation(0).setDepth(8); return im;
+  }
+  // 8.0: Fußpunkt, Höhe, Stauchung und Drehung um die Körpermitte (Anker bleibt unten in der Mitte; Drehung in 7,5°-Schritten)
+  lage(sp, pos, S, G, hoehe) {
+    const sx = S.sx || 1, sy = S.sy || 1, x = pos.x + S.dx, y = pos.y + S.dy - (S.h || 0); sp.setScale(G.x * sx, G.y * sy);
+    if (S.r) { const w = Math.round(S.r / 7.5) * 7.5 * Math.PI / 180, m = hoehe * G.y * sy * 0.46; sp.setRotation(w); sp.setPosition(Math.round(x - Math.sin(w) * m), Math.round(y - m + Math.cos(w) * m)); }
+    else { if (sp.rotation) sp.setRotation(0); sp.setPosition(Math.round(x), Math.round(y)); }
   }
   pose(K, t) {   // Schlüsselbilder → Zustand zur Zeit t
     let i = 0; while (i < K.length - 1 && K[i + 1].t <= t) i++;
     const a = K[i], b = K[Math.min(K.length - 1, i + 1)], f = b.t > a.t ? clamp((t - a.t) / (b.t - a.t), 0, 1) : 1, ef = (EASE[b.e || 'lin'] || EASE.lin)(f);
-    return { dx: lerp(a.dx, b.dx, ef), dy: lerp(a.dy, b.dy, ef), h: lerp(a.h || 0, b.h || 0, ef), f: t >= b.t ? b.f : a.f, al: lerp(a.al == null ? 1 : a.al, b.al == null ? 1 : b.al, f), tint: t >= b.t ? b.tint : a.tint, sx: a.sx || 1 };
+    const hf = b.eh ? (EASE[b.eh] || EASE.lin)(f) : ef, rf = b.er ? (EASE[b.er] || EASE.lin)(f) : ef;   // 8.0: eigene Kurve für Höhe (eh) und Drehung (er)
+    return { dx: lerp(a.dx, b.dx, ef), dy: lerp(a.dy, b.dy, ef), h: lerp(a.h || 0, b.h || 0, hf), f: t >= b.t ? b.f : a.f, al: lerp(a.al == null ? 1 : a.al, b.al == null ? 1 : b.al, f), tint: t >= b.t ? b.tint : a.tint, sx: lerp(a.sx || 1, b.sx || 1, ef), sy: lerp(a.sy || 1, b.sy || 1, ef), r: lerp(a.r || 0, b.r || 0, rf), fl: t >= b.t ? b.fl : a.fl };
   }
   zeige(t) {
     const P = this.P, o = this.o, s = this.s, B = this.B; this.n = 0;
     // --- Körper ---
     const A = this.pose(P.att, t), Z = this.pose(P.tgt, t);
-    const setze = (sp, pos, S, hat) => { sp.setPosition(Math.round(pos.x + S.dx), Math.round(pos.y + S.dy - S.h)); if (hat) sp.setFrame(S.f); sp.setAlpha(S.al); if (S.tint != null) sp.setTintFill(S.tint); else sp.clearTint(); };
-    setze(this.att, o.von, A, !!o.atk); setze(this.tgt, o.zielPos, Z, !!o.tz);
+    const setze = (sp, pos, S, hat, G) => { if (hat) sp.setFrame(S.f); if (S.fl != null) sp.setFlipX(S.fl ? !G.fx : G.fx); this.lage(sp, pos, S, G, sp.height); sp.setAlpha(S.al); if (S.tint != null) sp.setTintFill(S.tint); else sp.clearTint(); };
+    setze(this.att, o.von, A, !!o.atk, this.gA); setze(this.tgt, o.zielPos, Z, !!o.tz, this.gZ);
+    this.mitZ.forEach(m => { const fa = clamp(1 - Z.h / (this.tgt.height * s * 1.3), 0.4, 1); m.obj.setPosition(m.x + Math.round(Z.dx), m.y + Math.round(Z.dy)).setScale(m.sx * fa, m.sy * fa).setAlpha(m.al * (0.4 + 0.6 * fa) * Z.al); });
     this.mit.forEach(m => { if (!m.boden) { m.obj.setPosition(m.x + Math.round(A.dx), m.y + Math.round(A.dy)); return; }
       const fa = clamp(1 - A.h / (this.att.height * s * 1.3), 0.45, 1);   // Schatten bleibt am Boden (folgt dem Bodenweg dx, dy) und schrumpft beim Sprung
       m.obj.setPosition(m.x + Math.round(A.dx), m.y + Math.round(A.dy)).setScale(m.sx * fa, m.sy * fa).setAlpha(m.al * (0.5 + 0.5 * fa) * A.al); });
@@ -112,13 +124,22 @@ class Spieler {
         const cl = q.col == null ? 0xc9b8ff : q.col, last = Math.max(1, Math.round(nseg * wach));
         for (let pass = 0; pass < 3; pass++) for (let i = 0; i < last; i++) { const p0 = pts[i], p1 = pts[i + 1], L = Math.hypot(p1.x - p0.x, p1.y - p0.y), sz = pass === 0 ? px + 4 * s : pass === 1 ? px + 2 * s : px, st = Math.max(1, Math.ceil(L / (sz * 0.8)));   // Schrittweite ~ Quadratgröße: weniger Bilder, Linie bleibt lückenlos
           for (let k = 0; k < st; k++) { const f = k / st, im = this.nimm('lx-px'); im.setPosition(Math.round((p0.x + (p1.x - p0.x) * f) / s) * s, Math.round((p0.y + (p1.y - p0.y) * f) / s) * s).setScale(sz).setTint(pass === 0 ? 0x2a1f5c : pass === 1 ? cl : 0xffffff).setAlpha((pass === 0 ? 0.8 : 1) * al).setDepth((q.d || 8.2) + pass * 0.001); } }
+      } else if (q.k === 'lin') { if (t < q.t0 || t > q.t1) continue;   // 8.0: Tempolinien über die ganze Bühne (w: Winkel in Grad, v: Tempo)
+        const al = Math.min(1, (t - q.t0) / (q.fin || 60)) * Math.min(1, (q.t1 - t) / (q.fout || 90)) * (q.a == null ? 0.55 : q.a); if (al <= 0.02) continue;
+        const w = (q.w || 90) * Math.PI / 180, ux = Math.cos(w), uy = Math.sin(w), D = Math.hypot(B.w, B.h) * 1.1, cx = B.x + B.w / 2, cy = B.y + B.h / 2, Rn = rng(q.seed || 5), n = q.n || 26;
+        for (let i = 0; i < n; i++) { const quer = (Rn() - 0.5) * D, len = (q.len || 60) * (0.5 + Rn()) * s, tempo = (q.v || 2.4) * (0.7 + Rn() * 0.7), ph = Rn() * D * 1.6, f = ((ph + (t - q.t0) * tempo) % (D * 1.6)) - D * 0.8, im = this.nimm('lx-px'), c = (q.cols || [0xffffff])[i % (q.cols || [1]).length];
+          im.setPosition(Math.round(cx + ux * f - uy * quer), Math.round(cy + uy * f + ux * quer)).setRotation(w).setScale(len, (i % 4 ? 1 : 2) * s * (q.dick || 1)).setTint(hexInt(c)).setAlpha(al * (0.4 + 0.6 * Rn())).setDepth(q.d || 4.75); }
+      } else if (q.k === 'str') { if (t < q.t0 || t > q.t1) continue;   // 8.0: Strahl von a nach b (Schichten von außen nach innen, pulsiert)
+        const auf = clamp((t - q.t0) / (q.wachs || 90), 0, 1), zu = clamp((q.t1 - t) / (q.fout || 140), 0, 1), dx = (q.b.x - q.a.x) * auf, dy = (q.b.y - q.a.y) * auf, L = Math.hypot(dx, dy) || 1, w = Math.atan2(dy, dx), puls = 1 + 0.12 * Math.sin(t / 22);
+        q.cols.forEach((c, i) => { const im = this.nimm('lx-px'), dk = Math.max(1, Math.round((q.dick || 12) * (1 - i / q.cols.length) * zu * puls)) * s; im.setPosition(Math.round(q.a.x + dx / 2), Math.round(q.a.y + dy / 2)).setRotation(w).setScale(L, dk).setTint(hexInt(c)).setAlpha((i ? 1 : 0.75)).setDepth((q.d || 8.2) + i * 0.001); });
+        if (!q.glatt) for (let i = 0; i < 7; i++) { const f = ((i / 7) + t / 260) % 1, im = this.nimm('lx-px'), dk = (q.dick || 12) * zu * s; im.setPosition(Math.round(q.a.x + dx * f), Math.round(q.a.y + dy * f)).setRotation(w + Math.PI / 2).setScale(dk * 1.35, 2 * s).setTint(hexInt(q.cols[1] || 0xffffff)).setAlpha(0.8 * zu).setDepth((q.d || 8.2) + 0.01); }
       } else if (q.k === 'kl') { if (t < q.t0 || t > q.t1) continue;   // Klon: verkleinerte Kopie des Angreifers (z. B. Mini-Hablarabe) fliegt von a nach b (bogen = Flugbogen in Bildpunkten)
         const g = clamp((t - q.t0) / Math.max(1, q.t1 - q.t0), 0, 1), eg = (EASE[q.e || 'lin'] || EASE.lin)(g), al = (q.fin && t - q.t0 < q.fin ? (t - q.t0) / q.fin : 1) * (q.fout && q.t1 - t < q.fout ? (q.t1 - t) / q.fout : 1) * (q.al == null ? 1 : q.al); if (al <= 0.02) continue;
         const im = this.nimm(this.att.texture.key, q.f || 'streck'), k = (q.sc || 0.5);
         im.setOrigin(0.5, 1).setScale(this.att.scaleX * k, this.att.scaleY * k).setFlipX(q.fx != null ? q.fx : this.att.flipX).setAlpha(al).setDepth(q.d || 5.6).setPosition(Math.round(lerp(q.a.x, q.b.x, eg) / s) * s, Math.round((lerp(q.a.y, q.b.y, eg) - Math.sin(Math.PI * g) * (q.bogen || 0) * s) / s) * s); if (q.tint != null) im.setTintFill(q.tint);
       } else if (q.k === 'geist') { if (t < q.t0) continue; const att = q.wer !== 'z', K = att ? P.att : P.tgt, sp = att ? this.att : this.tgt, pos = att ? o.von : o.zielPos;
         for (let tt = q.t0; tt <= Math.min(q.t1, t); tt += q.schritt) { const age = t - tt; if (age > q.leben || age < 0) continue; const S = this.pose(K, tt), im = this.nimm(sp.texture.key, S.f);
-          im.setOrigin(0.5, 1).setScale(sp.scaleX, sp.scaleY).setFlipX(sp.flipX).setPosition(Math.round(pos.x + S.dx), Math.round(pos.y + S.dy)).setAlpha((q.a == null ? 0.5 : q.a) * (1 - age / q.leben)).setDepth(q.d || (att ? 5.4 : 4.9)); if (q.tint != null) im.setTintFill(q.tint); if (q.add) im.setBlendMode(1); } }
+          { const G = att ? this.gA : this.gZ; im.setOrigin(0.5, 1).setFlipX(S.fl ? !G.fx : G.fx); } this.lage(im, pos, S, att ? this.gA : this.gZ, sp.height); im.setAlpha((q.a == null ? 0.5 : q.a) * (1 - age / q.leben)).setDepth(q.d || (att ? 5.4 : 4.9)); if (q.tint != null) im.setTintFill(q.tint); if (q.add) im.setBlendMode(1); } }
       else if (q.k === 'imp') { if (t >= q.t0 && t <= q.t0 + q.dauer) imp = q; }
       else if (q.k === 'fl') { if (t >= q.t0 && t <= q.t1) { const g = (t - q.t0) / Math.max(1, q.t1 - q.t0), a = q.a * (1 - g); if (!flash || a > flash.a) flash = { farbe: q.farbe, a }; } }
       else if (q.k === 'dim') { if (t >= q.t0 && t <= q.t1) { const fi = q.fin ? clamp((t - q.t0) / q.fin, 0, 1) : 1, fo = q.fout ? clamp((q.t1 - t) / q.fout, 0, 1) : 1; dim = Math.max(dim, q.a * fi * fo); } }
@@ -146,6 +167,7 @@ class Spieler {
     if (this.fertig) return; if (!(this.scene && this.scene.sys && (!this.scene.sys.isActive || this.scene.sys.isActive()))) { this.ende(); return; }
     const now = performance.now(); if (this.t0 == null) this.t0 = now; const t = now - this.t0;
     if (!this.treffer && t >= this.P.schaden) { this.treffer = true; if (this.o.onHit) LX.Darstellung.sicher('Angriff Treffer', this.o.onHit); }
+    while (this.tonI < this.toene.length && this.toene[this.tonI].t0 <= t) { const q = this.toene[this.tonI++]; if (LX.Klang80) LX.Darstellung.sicher('Klang', () => LX.Klang80.spiele(q.n, q.v)); }   // 8.0
     if (t >= this.P.dauer) { this.ende(); return; }
     this.zeige(t);
   }
@@ -155,6 +177,7 @@ class Spieler {
     try {
       this.pool.forEach(im => { try { im.destroy(); } catch (e) {} }); this.pool = []; if (this.ueber) this.ueber.destroy(); if (this.blitz) this.blitz.destroy();
       this.att.clearTint(); this.tgt.clearTint(); this.att.setAlpha(1); this.tgt.setAlpha(1);
+      this.att.setRotation(0).setScale(this.gA.x, this.gA.y).setFlipX(this.gA.fx); this.tgt.setRotation(0).setScale(this.gZ.x, this.gZ.y).setFlipX(this.gZ.fx); this.mitZ.forEach(m => m.obj.setPosition(m.x, m.y).setScale(m.sx, m.sy).setAlpha(m.al));   // 8.0
       this.att.setPosition(o.von.x, o.von.y); this.tgt.setPosition(o.zielPos.x, o.zielPos.y);
       this.mit.forEach(m => { m.obj.setPosition(m.x, m.y); if (m.sx != null) { m.obj.setScale(m.sx, m.sy); m.obj.setAlpha(m.al); } });
       if (o.atk) { this.att.setTexture(this.rest.a.key, 0); if (this.rest.a.anim && this.att.play) this.att.play(this.rest.a.anim); }
