@@ -408,6 +408,34 @@
       ],
       "sieg": "Blubb …",
       "muede": "Deine Monster sind ja schon ganz aufgeweicht. Komm wieder, wenn sie trocken sind."
+    },
+    {
+      "id": "boss_torre",
+      "trainer": "npc_jacinto",
+      "gebiet": "Escarrilla",
+      "titel": "Der Mann mit der Maske",
+      "regel": "silencio",
+      "regelName": "Silencio",
+      "regelText": "Er stiehlt dir Wörter! Bei jedem seiner Züge verstummt eine deiner Attacken für zwei Runden. Wer ein Wort schreibt oder einen Satz baut, holt sich alles zurück. Und du bist nicht allein: Jemand ruft dir Wörter zu.",
+      "werte": {
+        "levelPlus": 1,
+        "bonusPlus": 0.12
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "verstummen",
+        "wert": 1,
+        "text": "„Still. Bitte. Seid endlich still.“ Die Farben verschwinden. Jetzt verstummen zwei Attacken auf einmal."
+      },
+      "bonusOhneTipp": 200,
+      "vor": [
+        "Gib mir deine Wörter. Eins davon muss das richtige sein."
+      ],
+      "wieder": [
+        "Noch einmal? Du hast wirklich keine Angst vor der Stille."
+      ],
+      "sieg": "…",
+      "muede": "Du bist müde. Ich höre es an deinen Schritten. Ruh dich aus. Ich gehe nirgendwohin."
     }
   ]
 }

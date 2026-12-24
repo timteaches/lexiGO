@@ -1,6 +1,6 @@
-# lexiGÓ · Version 9.0 „En Valencia“
+# lexiGÓ · Version 10.0 „Las últimas palabras“
 
-Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio die Stadt Villamar und Valencia laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
+Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio, die Stadt Villamar, Valencia und die Pyrenäen laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
 ## Veröffentlichen (Vercel)
 
@@ -14,6 +14,15 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 10.0 („Las últimas palabras“)
+
+- **Unidad 7**: Mit dem Bus ins Sommercamp Escarrilla: Camp, Bergsee, Wald, Spielhütte, Turm der Stille und Plattform. 54 neue Wörter, sieben Aufträge, vier Gespräche auf Spanisch. Der Zwilling läuft mit. (`js/gebiete-u7.js`, `js/grafik-u7.js`, `js/u7.js`)
+- **Wetter, das entscheidet**: Klettern bei Sonne, Schwimmbad bei Hitze, Parejas bei Regen, Kakao bei Kälte. Dazu die Kanutour. (`js/wetter-100.js`, `js/spiele-100.js`)
+- **Postkarten und Telefon**: Fünf Karten an alte Freunde, ein Anruf zu Hause. (`js/postales-100.js`, `js/charla-daten-100.js`)
+- **Finale**: Lagerfeuer, vier Duelle im Turm, der Mann mit der Stiermaske mit der Regel „Silencio“, sieben Sätze, Abspann, Gran Diploma und eine Szene danach. (`js/hoguera-100.js`, `js/duelo-100.js`, `js/boss-100.js`, `js/finale-100.js`, `js/abspann-100.js`, `js/story-100.js`)
+- **El Archivo Infinito**: ein Turm ohne letzte Etage, offen nach dem Finale. (`js/archivo-100.js`)
+- Schalter: `#aus-100`, `#aus-u7`, `#aus-wetter100`, `#aus-reisefilm`, `#aus-archivo`. Testen: `#u7-offen`
 
 ## Neu in 9.0 („En Valencia“)
 

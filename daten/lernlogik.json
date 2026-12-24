@@ -942,5 +942,71 @@
     }
    }
   }
+ },
+ "unidad7": {
+  "_erklaerung": [
+   "10.0: Unidad 7 „¡Por fin, vacaciones!“ und Finale. Braucht Unidad 6. Schalter wie bei unidad4."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "ergaenzung": {
+   "monsterXp": [
+    1900,
+    2110,
+    2330,
+    2560
+   ],
+   "spielerXp": [
+    2470,
+    2710,
+    2960,
+    3220,
+    3490
+   ],
+   "levelGrenze3": 24,
+   "maxLevel": 24,
+   "hintergrund": [
+    {
+     "ort": "u7_cima",
+     "bild": "torre100"
+    },
+    {
+     "ort": "u7_torre",
+     "bild": "torre100"
+    },
+    {
+     "ort": "u7_sala",
+     "bild": "zuhause"
+    },
+    {
+     "ort": "u7_",
+     "bild": "montana100"
+    }
+   ],
+   "trainer": {
+    "npc_jacinto": {
+     "fortunaBonus": 300,
+     "reserve": "mon_mascotiger",
+     "team": [
+      {
+       "monster": "mon_erizir",
+       "level": 19,
+       "stufe": 3
+      },
+      {
+       "monster": "mon_chronologia",
+       "level": 20,
+       "stufe": 3
+      },
+      {
+       "monster": "mon_prepositum",
+       "level": 21,
+       "stufe": 3
+      }
+     ]
+    }
+   }
+  }
  }
 }

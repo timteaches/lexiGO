@@ -25,6 +25,7 @@ const L90 = {
   u7oriol: LK(0, 'curlyShort', '#8a5a2a', '#3f7fb8', '#5a4632', { bart: '#a87440', chest: streifen('#e8443a', 3) }),
   u7nil: LK(4, 'short', '#1a120f', '#ff9a2e', '#2f4a5a', { shoe: '#5fc0d0', shoeS: '#3a8a9a', chest: (r, p, y) => { r(5, y, 2, 6, '#ffd23f'); r(9, y, 2, 6, '#ffd23f'); } }),
   u7pilar: LK(1, 'hat', '#d8d4cc', '#5a7a4a', '#5a4a3a', { hat: '#6a5a3a', hatS: '#4a3e26', hatL: '#8a7850', band: '#c8a03a', chest: (r, p, y) => { r(5, y + 1, 2, 2, '#8a9a6a'); r(9, y + 1, 2, 2, '#8a9a6a'); } }),
+  u7archivar: LK(0, 'cap', '#8a8478', '#5a3a6a', '#3a3448', { brille: '#2a2430', cap: '#8a2440', capS: '#5e162a', chest: knoepfe('#ffe27a') }),
   u7jofre: LK(3, 'cap', '#e0d8c8', '#c0392b', '#3a3a48', { cap: '#3a5a8a', capS: '#26406a', bart: '#f0ece0', chest: knoepfe('#ffe27a') }),
   // Don Jacinto ohne Maske
   u7jacinto: LK(1, 'short', '#17131f', '#17141f', '#0f0d16', { chest: (r, p, y) => { r(7, y, 2, 5, '#f4f1e8'); p(7, y + 1, '#8e1426'); p(8, y + 1, '#8e1426'); r(10, y + 1, 1, 1, '#e8344a'); p(10, y + 2, '#3f8a45'); } })

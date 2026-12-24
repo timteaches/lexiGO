@@ -1,0 +1,25 @@
+/* lexiGÓ 10.0 – Gespräche auf Spanisch im Camp und am Telefon (Ergänzung zu js/charla-daten-80.js, gleiche Form) */
+(function () {
+'use strict';
+if (!LX.CharlaDaten || !LX.V100) return;
+Object.assign(LX.CharlaDaten, {
+  ch7_tel: { npc: 'npc_tel7', ort: 'u7_camp', titel: 'Am Telefon', stufe: 3, woerter: ['w_si_diga', 'w_cobertura', 'w_todo_bien', 'w_de_acuerdo', 'w_te'], schritte: [
+    { n: '¿Sí, diga?', de: 'Ja, hallo?', a: [['¡Hola, mamá! Soy {name}.', 1, '¡{name}, cariño! ¿Qué tal en el campamento?'], ['Sí, diga.', 0, 'Das sagt nur, wer den Hörer abnimmt. Du rufst ja an.'], ['Hasta luego, mamá.', 0, 'Schon auflegen? Sag erst mal, wer dran ist.']] },
+    { n: '¿Qué tiempo hace en los Pirineos?', de: 'Wie ist das Wetter in den Pyrenäen?', a: [['Hace sol, pero por la noche hace frío.', 1, 'Entonces, ¡ponte el jersey!'], ['Es sol y es frío.', 0, 'Beim Wetter sagt man [[hace]]: Hace sol, hace frío.'], ['Son las cinco y media.', 0, 'Mamá fragt nach dem Wetter, nicht nach der Uhrzeit.']] },
+    { n: '¿Y tu herman{z:o|a}? ¿Está bien?', de: 'Und {z:dein Bruder|deine Schwester}? Geht es {z:ihm|ihr} gut?', a: [['Sí, por aquí todo bien.', 1, '¡Qué alegría! Le mando un beso.'], ['Sí, por aquí es una calle.', 0, '[[Por aquí todo bien]] heißt: Hier ist alles in Ordnung.'], ['No importa.', 0, 'Das heißt „macht nichts, egal“. Das hört Mamá nicht gern.']] },
+    { n: '… ¿{name}? … ¿Me oyes?', de: '… {name}? … Hörst du mich?', a: [['Un momento, no hay cobertura.', 1, 'Ah, ahora te oigo mejor.'], ['Un momento, no hay hoguera.', 0, 'Das Lagerfeuer ist nicht das Problem. Was fehlt, wenn es im Hörer knistert?'], ['Te llamo desde ayer.', 0, 'Seit gestern? Dann wird das eine teure Rechnung.']] },
+    { n: 'Dime, ¿qué necesitas?', de: 'Sag, was brauchst du?', b: 'Esta noche vamos a cantar en la hoguera.', bd: 'Heute Nacht werden wir am Lagerfeuer singen.', x: ['cantamos', 'por'], r: '¿Hasta las doce? Bueno … ¡de acuerdo! Pero mañana, a dormir.' }] },
+  ch7_irene: { npc: 'npc_irene7', ort: 'u7_camp', titel: 'Pläne für morgen', stufe: 3, woerter: ['w_ir_a_inf', 'w_viajar', 'w_cuando', 'w_primera_vez', 'w_pasada'], schritte: [
+    { n: '¿Qué vas a hacer mañana?', de: 'Was wirst du morgen machen?', a: [['Voy a escalar con Oriol.', 1, '¿Tú? ¡Qué valiente!'], ['Escalé con Oriol.', 0, 'Irene fragt nach morgen. Pläne: [[voy a …]]'], ['Voy a dormir hasta las doce.', 1, 'Jaja, ¡yo también!']] },
+    { n: '¿Es la primera vez que haces camping?', de: 'Zeltest du zum ersten Mal?', a: [['Sí, es la primera vez. ¡Es una pasada!', 1, '¿Verdad? Me encanta.'], ['Sí, es la primera calle.', 0, 'Das ist die erste Straße. Du meinst [[la primera vez]].'], ['No, en mi casa hay un jardín y hago camping allí.', 1, '¡Eso también cuenta!']] },
+    { n: '¿Adónde quieres viajar después?', de: 'Wohin möchtest du danach reisen?', b: 'Quiero viajar a Mallorca por primera vez.', bd: 'Ich möchte zum ersten Mal nach Mallorca reisen.', x: ['viajo', 'para'], r: '¡Yo voy contigo! Pero sin Herr Becker.' }] },
+  ch7_oriol: { npc: 'npc_oriol', ort: 'u7_bosque', titel: 'Der Himmel über den Bergen', stufe: 3, woerter: ['w_hace_sol', 'w_hace_frio', 'w_llover', 'w_mal_tiempo', 'w_cuando'], schritte: [
+    { n: '¿Qué haces cuando llueve?', de: 'Was machst du, wenn es regnet?', a: [['Cuando llueve, juego en la sala de juegos.', 1, 'Muy bien. Yo hago sopa.'], ['Cuando llueve, hace sol.', 0, 'Das nennt man Regenbogen. Oriol fragt, was DU machst.'], ['Cuando llueve, leo en la tienda.', 1, '¡Con una linterna! Perfecto.']] },
+    { n: '¿Te gusta el frío o el calor?', de: 'Magst du die Kälte oder die Hitze?', a: [['Me gusta el calor, porque voy a la piscina.', 1, 'Claro. ¡Al agua!'], ['Me gusta el frío, porque hay chocolate.', 1, 'Eres una persona inteligente.'], ['Me gustan el calor.', 0, '[[El calor]] ist Einzahl: me gusta.']] },
+    { n: '¿Subimos a la montaña mañana?', de: 'Steigen wir morgen auf den Berg?', b: 'Sí, pero solo cuando hace buen tiempo.', bd: 'Ja, aber nur, wenn das Wetter gut ist.', x: ['es', 'mal'], r: 'Así se habla. La montaña no tiene prisa.' }] },
+  ch7_rosario: { npc: 'npc_rosario', ort: 'u7_lago', titel: 'Am Bootssteg', stufe: 3, woerter: ['w_barca', 'w_alquilar', 'w_piragua', 'w_pescar', 'w_de_acuerdo'], schritte: [
+    { n: 'Buenos días. ¿Qué quieres alquilar?', de: 'Guten Tag. Was möchtest du mieten?', a: [['Una barca para dos, por favor.', 1, 'Para dos … Muy bien.'], ['Una barca, de acuerdo no.', 0, '[[De acuerdo]] heißt „einverstanden“. Bestell lieber: Una barca, por favor.'], ['Quiero ir en piragua.', 1, '¡Con chaleco, eh!']] },
+    { n: '¿Te gusta cantar?', de: 'Singst du gern?', a: [['Sí, pero canto muy mal.', 1, 'No importa. Lo importante es cantar.'], ['Sí, soy cantado.', 0, 'Ich singe: [[canto]].'], ['¿Y a usted?', 1, 'A mí … antes, mucho.']] },
+    { n: 'Antes cantaba con un amigo. Ahora no hablamos.', de: 'Früher habe ich mit einem Freund gesungen. Jetzt reden wir nicht mehr.', b: 'Dos palabras son suficientes a veces.', bd: 'Manchmal genügen zwei Wörter.', x: ['es', 'vez'], r: 'Sí … A veces, sí.' }] }
+});
+})();

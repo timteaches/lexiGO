@@ -35,7 +35,7 @@ const ZW = {   // wo {zw} nach der Rettung zu finden ist
 };
 const S90 = LX.Story90 = {
   dazu, weg, ZW,
-  zwilling(scene) { if (!flag('u6Finale') || (LX.U7 && LX.U7.an() && flag('u7Reise'))) return; const o = scene.gebietId || scene.roomId, z = ZW[o]; if (!z) return; if (A.u2Texturen && !scene.textures.exists('chr-' + zwLook())) return; dazu(scene, { id: 'npc_zw90', name: S.zwName(), look: zwLook(), x: z.x, y: z.y, dir: z.dir, looks: [z.dir, 'down'], pages: z.pages }); },
+  zwilling(scene) { if (!flag('u6Finale') || (LX.U7 && LX.U7.an() && flag('u7Reise') && !flag('u7Finale'))) return; const o = scene.gebietId || scene.roomId, z = ZW[o]; if (!z) return; if (A.u2Texturen && !scene.textures.exists('chr-' + zwLook())) return; dazu(scene, { id: 'npc_zw90', name: S.zwName(), look: zwLook(), x: z.x, y: z.y, dir: z.dir, looks: [z.dir, 'down'], pages: z.pages }); },
   bereich(scene) {
     if (scene.roomId === 'u6_tiburones') {
       const n = (scene.npcs || []).find(x => x.def.id === 'npc_abismo'); if (n) { if (flag('u6BossFertig')) weg(scene, n); else { scene.boss90 = n; const it = scene.interactables.find(i => i.npc === n), alt = it && it.onUse; if (it) { it.act = 'Herausfordern'; it.onUse = (t, done) => { if (!flag('u6BossVor')) { done(); scene.talkScene('dlg_u6_abismo', () => { setFlag('u6BossVor'); alt(t, () => {}); }); return; } alt(t, done); }; }

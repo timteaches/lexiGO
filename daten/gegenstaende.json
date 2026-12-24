@@ -580,6 +580,49 @@
    "hinweis": "perla – eine Perle mit a.",
    "fundText": "[[la perla]]. Den Gegenstand kann ein Monster tragen.",
    "bonuswort": true
+  },
+  {
+   "id": "b_folleto",
+   "es": "el folleto",
+   "de": "der Prospekt",
+   "art": "belohnung",
+   "fundText": "Ein Prospekt vom Sommercamp: Berge, ein See, ein sehr orangefarbenes Zelt. [[el folleto]].",
+   "hinweis": "el folleto kennst du aus Valencia."
+  },
+  {
+   "id": "b_boton",
+   "es": "el botón",
+   "de": "der Knopf",
+   "art": "belohnung",
+   "fundText": "Ein alter Knopf aus Messing, darauf eine Rose: [[el botón]].",
+   "hinweis": "botón heißt auch: der Knopf zum Drücken."
+  },
+  {
+   "id": "b_lena",
+   "es": "la leña",
+   "de": "das Brennholz",
+   "art": "belohnung",
+   "fundText": "Kiefernholz, zwei Jahre getrocknet: [[la leña]]. Es riecht nach Harz und Abenteuer.",
+   "hinweis": "leña – das ñ spricht man wie „nj“."
+  },
+  {
+   "id": "b_cancion",
+   "es": "la canción",
+   "de": "das Lied",
+   "art": "belohnung",
+   "fundText": "Ein vergilbtes Notenblatt: [[la canción]]. „Canción para dos“, von J. und R.",
+   "hinweis": "la canción, las canciones: In der Mehrzahl verschwindet der Akzent."
+  },
+  {
+   "id": "t_rosa",
+   "es": "la rosa",
+   "de": "die Rose",
+   "art": "tragen",
+   "wirk": "ATK, DEF und LP +12 %.",
+   "quelle": "Preis für den Sieg im Turm der Stille",
+   "hinweis": "rosa ist auch eine Farbe.",
+   "fundText": "[[la rosa]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
   }
  ],
  "kampfItems": {

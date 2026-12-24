@@ -149,8 +149,10 @@ function pruefeSoll() {
   A.sollOpt = {};
 }
 // Musik kurz leiser (Impact, Level-Up)
+// 10.0: Musik ganz aus- und wieder einblenden (Stille am Lagerfeuer)
+let still100 = false; A.stille = function (an) { still100 = !!an; if (!ctx) return; const t = jetzt(), g = duckGain.gain; try { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(an ? 0.0001 : 1, t + (an ? 0.25 : 1.6)); } catch (e) {} };
 function ducken(dauer) {
-  if (!ctx) return; const t = jetzt(), g = duckGain.gain;
+  if (!ctx || still100) return; const t = jetzt(), g = duckGain.gain;
   try { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(CFG.ducken, t + 0.06); g.setValueAtTime(CFG.ducken, t + dauer); g.linearRampToValueAtTime(1, t + dauer + 0.5); } catch (e) {}
 }
 

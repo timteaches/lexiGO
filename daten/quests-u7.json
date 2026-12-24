@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_90.py (Version 9.0/10.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "quests": [
+  {
+   "id": "q7_ultima",
+   "typ": "finde",
+   "npc": "npc_sara7",
+   "ort": "u7_camp",
+   "titel": "La última noche",
+   "kurz": "Holz, Lied, Erlaubnis und Kundschafter für die letzte Nacht am Feuer",
+   "ziel": {
+    "flags": [
+     "u7_lena",
+     "u7_cancion",
+     "u7_permiso",
+     "u7_luz"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Am letzten Abend machen wir ein riesiges Feuer. Mit Musik! Das machen wir jedes Jahr. Aber dieses Jahr hat keiner mehr richtig Lust. Hilfst du mir, dass es doch klappt?",
+     "Ich brauche trockenes Holz: Frag Oriol am Kletterfelsen. Ein Lied, das alle rührt: Jofre von der Post hat eine Kiste mit alten Sachen. Und die Erlaubnis von eurer Mutter, dass ihr so lange aufbleibt: Der Empfang ist oben auf dem Felsen.",
+     "Und Rosario am See sagt, auf der Insel brennt nachts Licht. Könntest du nachsehen? Nur damit ich ruhig schlafe."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Holz: Oriol im Wald. Lied: Jofre bei der Post. Erlaubnis: anrufen auf dem Felsen. Licht auf der Insel: Rosario am See."
+    ],
+    "abgabe": [
+     "Holz, Lied, Erlaubnis. Und auf der Insel nur leere Kisten und Stiefelspuren zum Turm? Seltsam. Na, darum kümmern wir uns morgen.",
+     "Heute Abend singen wir! Komm zur Feuerstelle in der Mitte vom Platz, wenn du so weit bist. Und gib deinen Monstern vorher etwas Gutes zu essen."
+    ],
+    "danach": [
+     "¡Buenos días! Ich darf das jetzt so laut sagen, wie ich will."
+    ]
+   }
+  },
+  {
+   "id": "q7_tiempo",
+   "typ": "finde",
+   "npc": "npc_oriol",
+   "ort": "u7_bosque",
+   "titel": "¿Qué tiempo hace?",
+   "kurz": "Bei vier Wetterlagen das Richtige tun",
+   "ziel": {
+    "flags": [
+     "u7_w_sol",
+     "u7_w_calor",
+     "u7_w_lluvia",
+     "u7_w_frio"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Du willst Holz? Dann musst du erst den Himmel verstehen. In den Bergen gibt es vier Sorten Tag, und zu jeder gehört etwas.",
+     "{{w_hace_sol|Hace sol}}: Da wird geklettert, hier am Felsen. Hace mucho calor: Ab in die Piscina. {{w_llover|Llueve}}: Spielen, in der Hütte. {{w_hace_frio|Hace frío}}, es ist kalt: heißer Kakao an der Feuerstelle.",
+     "Das Wetter steht auf der Tafel im Camp. Es ändert sich von allein. Oder du schläfst eine Runde im Zelt, danach ist der Himmel meistens anders."
+    ],
+    "erinnerung": [
+     "{a} von {b} Wetterlagen. Sonne: Kletterfelsen. Hitze: Schwimmbad. Regen: Spielzimmer in der Hütte. Kälte: Kakao an der Feuerstelle. Im Zelt schlafen ändert das Wetter."
+    ],
+    "abgabe": [
+     "Sonne, Hitze, Regen, Kälte. Jetzt redet der Himmel mit dir. Und du antwortest.",
+     "Hier: Kiefernholz, zwei Jahre getrocknet. Das knistert, dass man es bis Frankreich hört."
+    ],
+    "danach": [
+     "Heute ist ein Tag für alles."
+    ]
+   }
+  },
+  {
+   "id": "q7_piragua",
+   "typ": "finde",
+   "npc": "npc_rosario",
+   "ort": "u7_lago",
+   "titel": "La luz de la isla",
+   "kurz": "Mit dem Kanu zur Insel fahren",
+   "ziel": {
+    "flags": [
+     "u7_kanu"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Auf der Insel ist nachts Licht. Dort wohnt niemand, nur Enten. Ich bin zu alt, um nachts zu paddeln. Aber ihr zwei …",
+     "Nimm das rote Kanu am Steg. Aber nur bei gutem Wetter! Bei {{w_llover|Regen}} und {{w_frio|Kälte}} bleibt das Boot an Land. So sind die Regeln. {{w_de_acuerdo|¿De acuerdo?}} Einverstanden?"
+    ],
+    "erinnerung": [
+     "Das rote Kanu liegt am Steg. Bei Sonne oder Hitze könnt ihr los."
+    ],
+    "abgabe": [
+     "Kisten? Leere Kisten, und Fußspuren, die zum alten Turm führen. Hm. Und das hier lag dabei?",
+     "Ein Knopf mit einer Rose darauf. … Solche Knöpfe hat früher jemand getragen, den ich kannte. Behalte ihn. Und pass auf dich auf."
+    ],
+    "danach": [
+     "Er singt immer noch einen halben Ton zu hoch. Sag ihm das nicht. Er weiß es."
+    ]
+   }
+  },
+  {
+   "id": "q7_postales",
+   "typ": "finde",
+   "npc": "npc_jofre",
+   "ort": "u7_camp",
+   "titel": "Recuerdos desde Escarrilla",
+   "kurz": "Fünf Postkarten an alte Freunde schreiben",
+   "ziel": {
+    "flags": [
+     "u7_post1",
+     "u7_post2",
+     "u7_post3",
+     "u7_post4",
+     "u7_post5"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Seit einer Woche schreibt keiner mehr Karten. Die Leute sitzen vor dem Papier und wissen nicht, was sie sagen sollen. Einundvierzig Jahre, und so etwas habe ich noch nie erlebt!",
+     "Schreib du welche! {{w_recuerdos_desde|Recuerdos desde …}} heißt „Grüße aus …“. {{w_recuerdo|Un recuerdo}} ist ein Gruß, eine Erinnerung. Fünf Karten an fünf Leute, die du unterwegs getroffen hast. Papier liegt am gelben Schalter."
+    ],
+    "erinnerung": [
+     "{a} von {b} Karten sind geschrieben. Der Schreibtisch steht gleich hier, am gelben Schalter."
+    ],
+    "abgabe": [
+     "Fünf Karten! Die Tinte ist noch nass. Ich trage sie persönlich zum Bus.",
+     "Ein Lied sucht ihr? In dieser Posttasche liegt etwas, seit vierzig Jahren. Nie abgeholt. „Canción para dos“, von J. und R. Wer immer das war: Es wird Zeit, dass es jemand singt."
+    ],
+    "danach": [
+     "{{w_todo_bien|Por aquí todo bien.}} Hier ist alles in Ordnung. Wieder."
+    ]
+   }
+  },
+  {
+   "id": "q7_telefono",
+   "typ": "finde",
+   "npc": "npc_irene7",
+   "ort": "u7_camp",
+   "titel": "Sin cobertura",
+   "kurz": "Auf dem Felsen zu Hause anrufen",
+   "ziel": {
+    "flags": [
+     "u7_tel"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Du musst zu Hause anrufen, wegen heute Nacht. Mein Handy hat hier genau null Striche.",
+     "Hinter den Zelten ist ein Felsen. Da oben sitzt immer jemand mit einem Handy in der Luft. Inma geht bestimmt ran, sie sagt immer {{w_si_diga|¿Sí, diga?}} Ja, hallo? Und dann musst du Spanisch reden. Mit Mamá am Telefon geht nur Spanisch!"
+    ],
+    "erinnerung": [
+     "Der Felsen steht rechts oben, hinter den Zelten. Sprich deutlich, die Leitung knistert."
+    ],
+    "abgabe": [
+     "Sie hat Ja gesagt? Bis Mitternacht? Deine Familie ist die beste. Meine Mutter sagt immer „mal sehen“, und dann sieht sie nichts."
+    ],
+    "danach": [
+     "Ich schreibe ein Lied über das alles. Es hat schon neunzehn Strophen."
+    ]
+   }
+  },
+  {
+   "id": "q7_palabras",
+   "typ": "sammel",
+   "npc": "npc_becker7",
+   "ort": "u7_camp",
+   "titel": "El diccionario de Becker",
+   "kurz": "Zehn Ferienwörter für Herrn Beckers Wörterbuch sammeln",
+   "ziel": {
+    "woerter": [
+     "w_campamento",
+     "w_taller",
+     "w_piscina",
+     "w_bosque",
+     "w_estanque",
+     "w_barca",
+     "w_hoguera",
+     "w_calor",
+     "w_frio",
+     "w_postal"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Ich schreibe ein kleines Wörterbuch. „Beckers Spanisch für Verirrte“. Aber mir fehlen die Ferienwörter!",
+     "Kannst du mir zehn Stück sammeln? Im Camp, am See, im Wald. Ich traue mich nicht so weit weg, ich verlaufe mich ja schon auf dem Weg zum Waschraum."
+    ],
+    "erinnerung": [
+     "{a} von {b} Wörtern. Schilder, Tafeln, Boote, Feuerstelle: Lies alles, was herumsteht."
+    ],
+    "abgabe": [
+     "Wunderbar! Jetzt nur noch die Prüfung. Die ist für mich, nicht für dich. Du fragst, ich … nein, andersherum."
+    ],
+    "danach": [
+     "Seite eins: hola. Seite zwei: disculpa. Seite drei: Danke, {name}."
+    ]
+   }
+  },
+  {
+   "id": "q7_jagd",
+   "typ": "jagd",
+   "npc": "npc_vela7",
+   "ort": "u7_bosque",
+   "titel": "¡Turbo!",
+   "kurz": "Drei wilde Datortugas im Wald besiegen",
+   "ziel": {
+    "gegner": "mon_datortuga",
+    "anzahl": 3
+   },
+   "texte": {
+    "auftrag": [
+     "Da oben im hohen Gras raschelt es. Dreimal. Das ist nicht Turbo. Turbo raschelt nicht, er schnauft.",
+     "Verjagst du sie? Dann traut er sich vielleicht heraus."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Das hohe Gras am Waldweg."
+    ],
+    "abgabe": [
+     "Turbo! Da bist du ja! … Er lag die ganze Zeit hinter mir. Er schläft."
+    ],
+    "danach": [
+     "Er hat heute gebellt! Einmal. Ganz leise. Wir haben gefeiert."
+    ]
+   }
+  }
+ ]
+}

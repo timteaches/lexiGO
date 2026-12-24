@@ -1,0 +1,530 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_90.py (Version 9.0/10.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "dialoge": {
+  "dlg_u7_sara": {
+   "zeilen": [
+    {
+     "wer": "npc_sara7",
+     "text": "¡{name}! ¡{zw}! {{w_por_fin|¡Por fin!}} Endlich! Ich bin Sara, ich leite {{w_campamento_verano|el campamento de verano}}. Das Sommercamp, meine ich.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_sara7",
+     "text": "{{w_vacaciones|¡Vacaciones!}} Ferien! Kein Wecker, keine Hausaufgaben, nur Berge. Und Mücken. Aber hauptsächlich Berge."
+    },
+    {
+     "wer": "npc_sara7",
+     "text": "Es ist schon {{w_ultima_semana|la última semana}}, die letzte Woche. Bis jetzt war es toll, aber seit gestern ist etwas komisch: Die Kinder singen leiser."
+    },
+    {
+     "wer": "npc_sara7",
+     "text": "{{w_pasada|¡Es una pasada!}} Fantastisch, meine ich, ist es hier trotzdem. Schaut euch um: der See, der Wald, die Hütte. Fühlt euch wie zu Hause."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_sara7",
+     "text": "Zähne geputzt? Sonnencreme? Nein? Ich sehe alles."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_nil": {
+   "zeilen": [
+    {
+     "wer": "npc_nil",
+     "text": "Ich bin Nil! Ich bin sechs. Fast sieben. Ich habe hier jedes {{w_juego|juego}} gewonnen. Jedes Spiel! Außer die, die ich verloren habe.",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_nil",
+     "text": "Wenn es regnet, gehen wir in {{w_sala_juegos|la sala de juegos}}, das Spielzimmer. {{w_cuando|Cuando}} heißt „immer wenn“. {{w_llover|Cuando llueve}}: immer wenn es regnet!"
+    },
+    {
+     "wer": "npc_nil",
+     "text": "Und wenn es heiß ist, springe ich in {{w_piscina|la piscina}}. Mit Schwimmweste. Mir ist nie kalt. Doch. Nachts."
+    },
+    {
+     "wer": "npc_nil",
+     "text": "Ich habe meinen Zahn verloren. {{w_no_importa|¡No importa!}} Egal, da kommt ein neuer."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_nil",
+     "text": "Willst du meinen Zahn sehen? Ich habe ihn wiedergefunden."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_oriol": {
+   "zeilen": [
+    {
+     "wer": "npc_oriol",
+     "text": "¡Buenas! Oriol, Bergführer. {{w_pirineos|Los Pirineos}} sind mein Wohnzimmer. Die Decke ist dreitausend Meter hoch.",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_oriol",
+     "text": "Wer will heute {{w_escalar|escalar}}? Klettern! {{w_primera_vez|¿Por primera vez?}} Zum ersten Mal? Dann halt dich gut fest. An den Griffen, nicht an mir."
+    },
+    {
+     "wer": "npc_oriol",
+     "text": "{{w_hace_sol|Hace sol}}, die Sonne scheint: klettern. {{w_buen_tiempo|Hace buen tiempo}}, das Wetter ist gut: {{w_excursion|una excursión}}, ein Ausflug. {{w_mal_tiempo|Hace mal tiempo}}, schlechtes Wetter: Suppe."
+    },
+    {
+     "wer": "npc_oriol",
+     "text": "In den Bergen entscheidet nicht die Uhr, was du tust. Sondern der Himmel."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_oriol",
+     "text": "Schau nach oben, dann weißt du, was heute geht."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_jofre": {
+   "zeilen": [
+    {
+     "wer": "npc_jofre",
+     "text": "Jofre, Lagerpost! Seit einundvierzig Jahren. Hier kommt jede {{w_carta|carta}} an, jeder Brief. Und jede {{w_postal|postal}}, jede Postkarte."
+    },
+    {
+     "wer": "npc_jofre",
+     "text": "Willst du etwas {{w_mandar|mandar}}? Schicken? {{w_le|Le}} mando una postal: ihm oder ihr. {{w_te|Te}} mando una postal: dir. {{w_me|Me}} manda una postal: Hurra, mir!",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_jofre",
+     "text": "Am Ende immer {{w_saludo|un saludo}}, ein Gruß, oder {{w_beso|un beso}}, ein Küsschen. Je nachdem, wie sehr du die Leute magst."
+    },
+    {
+     "wer": "npc_jofre",
+     "text": "Telefonieren? Ha! {{w_cobertura|No hay cobertura}}, kein Empfang. Nur oben auf dem Felsen hinter den Zelten. Ein Strich. Wenn du die Nase in den Wind hältst."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_jofre",
+     "text": "Eine Karte ohne Briefmarke ist nur ein Bild mit Meinung."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_irene": {
+   "zeilen": [
+    {
+     "wer": "npc_irene7",
+     "text": "Ihr seid da! Ich bin schon seit gestern hier, mit dem ersten Bus. Ich {{w_hacer_camping|hago camping}}! Ich zelte! Mein Zelt ist das mit dem Loch.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_irene7",
+     "text": "Dieses {{w_ano|año}}, dieses Jahr, war das verrückteste meines Lebens. {{w_viajar|Viajar}} nach Valencia, nachts im Aquarium, und jetzt {{w_viajar|viajamos}} wir in die Berge."
+    },
+    {
+     "wer": "npc_irene7",
+     "text": "Und morgen {{w_ir_a_inf|vamos a nadar}}. Wir werden schwimmen! Voy a, vas a, vamos a: So redet man über später. Endlich gibt es wieder ein „später“."
+    },
+    {
+     "wer": "npc_irene7",
+     "text": "Aber der Poststempel, {name}. Escarrilla. Er ist HIER. Irgendwo."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_irene7",
+     "text": "Ich habe eine Liste gemacht: Leute mit Rose im Knopfloch. Sie ist noch leer."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_becker": {
+   "zeilen": [
+    {
+     "wer": "npc_becker7",
+     "text": "¡Disculpa! Ach, DU bist es! ¡Hola, hola! Wir wollten eigentlich nach {{w_mallorca|Mallorca}}. An den Strand!",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_becker7",
+     "text": "Ich habe dem Mann am Schalter ganz genau erklärt, wohin. Auf Spanisch! Und jetzt sind wir in {{w_escarrilla|Escarrilla}}. Meine Frau redet seit gestern nicht mit mir."
+    },
+    {
+     "wer": "npc_becker7",
+     "text": "Aber ohne {{w_calor|el calor}}, ohne diese Hitze, ist es auch schön. In Madrid waren wir auch: {{w_retiro|El Retiro}}, ein Park mit Booten. Da bin ich ins Wasser gefallen."
+    },
+    {
+     "wer": "npc_becker7",
+     "text": "Weißt du, was seltsam ist? Meine Frau redet wirklich nicht. Seit gestern Abend. Sie macht den Mund auf, und es kommt nichts heraus."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_becker7",
+     "text": "Ich lerne jeden Tag drei Wörter. Und verliere vier."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_gael": {
+   "zeilen": [
+    {
+     "wer": "npc_gael7",
+     "text": "¡{name}! Hier gibt es eine {{w_piscina|piscina}}! Und einen Kiosk! Und keine Kunstlehrerin!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_gael7",
+     "text": "{{w_hace_calor|¡Hace mucho calor!}} Wenn es so heiß ist, macht das Wasser „pssss“, wenn ich reinspringe. Ehrlich!"
+    },
+    {
+     "wer": "npc_gael7",
+     "text": "Komm wieder, wenn die Hitze da ist. Dann springen wir vom Brett. Aber mit Anlauf!"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gael7",
+     "text": "Arschbombe ist kein Schimpfwort, das ist Sport."
+    }
+   ],
+   "abschnitt": "b1_u7_acercate"
+  },
+  "dlg_u7_gris": {
+   "zeilen": [
+    {
+     "wer": "npc_gris7",
+     "text": "Ich bin ein Baum. Bäume reden nicht. Bitte geh weiter.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_gris7",
+     "text": "… Meine Schuhe? Das sind Wurzeln. Schwarze, geputzte Wurzeln."
+    },
+    {
+     "wer": "npc_gris7",
+     "text": "Der Jefe sagt, {{w_ultima_semana|la última semana}} ist die letzte Woche. Danach dürfen wir alle nach Hause. Ich vermisse meine Katze."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris7",
+     "text": "Raschel, raschel."
+    }
+   ],
+   "abschnitt": "b1_u7_a"
+  },
+  "dlg_u7_rosario": {
+   "zeilen": [
+    {
+     "wer": "npc_rosario",
+     "text": "Guten Tag. Ich bin Rosario. Hier kann man {{w_barca|una barca}} {{w_alquilar|alquilar}}, ein Boot mieten. Oder {{w_piragua|ir en piragua}}, Kanu fahren. Seit vierzig Jahren."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Meine Schwester Consuelo wohnt in Valencia. Früher habe ich sie jeden Sonntag besucht. Aber in letzter Zeit … vergesse ich die Straßen."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Man kann hier auch {{w_pescar|pescar}}. Angeln. Die Forellen sind sehr höflich, sie beißen nur ganz selten."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Jedes Jahr, am ersten Tag vom Sommer, liegt eine rote Rose in meinem Boot. Ohne Karte. Ohne ein Wort. Seit vierzig Jahren.",
+     "emote": "herz"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_rosario",
+     "text": "Der See ist heute sehr still. Früher hat hier abends immer jemand gesungen. Zu zweit klang es am schönsten."
+    }
+   ],
+   "abschnitt": "b1_u7_a"
+  },
+  "dlg_u7_cabra": {
+   "zeilen": [
+    {
+     "wer": "npc_vela7",
+     "text": "Señor Vela, wir kennen uns aus Valencia! Turbo hat eine Reise gewonnen. Fragen Sie nicht, wie. Es war ein Preisausschreiben für Hundefutter."
+    },
+    {
+     "wer": "npc_vela7",
+     "text": "Er ist im {{w_bosque|bosque}} verschwunden. Im Wald! Dabei läuft er sonst nie schneller als ich."
+    },
+    {
+     "wer": "npc_vela7",
+     "text": "Da oben am Weg steht ein alter Turm. Früher war das die Wetterstation. Seit einer Woche ist dort nachts Licht. Und es ist so still, dass mir die Ohren rauschen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_vela7",
+     "text": "Turbo! … Turbo! … Er hört nicht. Er hat noch nie gehört."
+    }
+   ],
+   "abschnitt": "b1_u7_a"
+  },
+  "dlg_u7_ankunft": {
+   "zeilen": [
+    {
+     "wer": "zwilling",
+     "text": "Riechst du das? Kiefern! Und Pfannkuchen! Und nirgends ein Aquarium!",
+     "emote": "herz"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Der Bus schnauft davon. Vor euch liegen Zelte, ein See und Berge, auf denen im Sommer noch Schnee liegt."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Zusammen Ferien. Das haben wir uns im Januar versprochen. Weißt du noch?"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "{zw} drückt kurz deine Hand. Dann rennt {z:er|sie} los und stolpert über eine Zeltschnur."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Nichts passiert! … Der Poststempel war von hier, {name}. Diesmal finden wir ihn. Nicht er uns."
+    }
+   ]
+  },
+  "dlg_u7_hoguera": {
+   "zeilen": [
+    {
+     "wer": "npc_sara7",
+     "text": "Alle da? {{w_primero|Primero}}, zuerst: Holz. Dann Streichhölzer. Und dann singen wir, bis die Sterne wackeln!",
+     "emote": "note"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "{{w_hoguera|La hoguera}} knistert. Das ganze Camp sitzt im Kreis: Irene mit der Gitarre, Nil mit drei Marshmallows am Stock, sogar die Beckers."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Das Lied, das Jofre in der alten Posttasche gefunden hat. „Canción para dos“. Kennst du die Melodie?"
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "… Woher habt ihr dieses Lied?"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Rosario steht am Rand vom Feuerschein. Sie hat die Hand vor dem Mund. Irene spielt den ersten Akkord."
+    }
+   ]
+  },
+  "dlg_u7_stille": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Nichts."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Irenes Finger bewegen sich über die Saiten. Kein Ton. Sara ruft etwas. Kein Ton. Sogar das Feuer brennt lautlos."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Oben am Waldrand steht ein Mann. Schwarzer Mantel, die Maske eines Stiers, eine Rose. Er sieht nicht zu dir. Er sieht zu Rosario."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Dann dreht er sich um und geht den Weg hinauf zum Turm."
+    },
+    {
+     "wer": "zwilling",
+     "text": "… …",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Du verstehst {z:ihn|sie} trotzdem. Das ging schon immer, ganz ohne Wörter: Zusammen."
+    }
+   ]
+  },
+  "dlg_u7_turm": {
+   "zeilen": [
+    {
+     "wer": "zwilling",
+     "text": "Oh! Hier drin kann ich reden! Hallo? HALLO? Er hat alle Stimmen hierher gebracht.",
+     "emote": "herz"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Regale bis unter die Decke. In jedem Fach steht eine Flasche, in jeder Flasche schwebt ein Wort und klopft ans Glas."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Schau mal, wer da steht. Die kennen wir doch. Alle vier. Auf jeder Treppe einer."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Diesmal bist du nicht allein. Bei jeder zweiten Frage helfe ich dir. Abgemacht?"
+    },
+    {
+     "wer": "spieler",
+     "geste": "nicken"
+    }
+   ]
+  },
+  "dlg_u7_jacinto": {
+   "zeilen": [
+    {
+     "wer": "jacinto",
+     "text": "… Ihr seid laut."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Der Mann mit der Stiermaske steht am Rand der Plattform. Unter ihm liegt das Tal, dunkel und ohne einen einzigen Laut."
+    },
+    {
+     "wer": "jacinto",
+     "text": "Achtzehntausend Wörter habe ich gesammelt. Die schönsten. Die längsten. Solche, die nur noch ein Mensch auf der Welt kannte. Und keins war das richtige."
+    },
+    {
+     "wer": "jacinto",
+     "text": "Heute Nacht habe ich auch die letzten geholt. Jetzt ist es still genug. Jetzt muss sie mich hören."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Wer? Wer muss dich hören?"
+    },
+    {
+     "wer": "jacinto",
+     "text": "Vierzig Jahre. Ich habe gedacht, wenn ich nur genug Wörter habe … dann ist das eine dabei.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "jacinto",
+     "text": "Du hast noch welche. Ich höre sie klappern, in deinem Kopf. Gib sie mir. Bitte."
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Dann hol sie dir. Aber du musst an uns beiden vorbei!"
+    }
+   ]
+  },
+  "dlg_u7_maske": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Darunter ist kein Ungeheuer. Darunter ist ein alter Mann mit roten Augen."
+    },
+    {
+     "wer": "jacinto",
+     "text": "Jacinto. Ich heiße Jacinto. Ich hatte … eine Stimme. Wir hatten eine. Zusammen."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Hinter ihm fängt die große Glocke aus Glas an zu zittern. Achtzehntausend Wörter wollen nach Hause."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Sie finden den Weg nicht allein! Wir müssen sie rufen. Mit ganzen Sätzen! {name}, du kennst sie alle!"
+    }
+   ]
+  },
+  "dlg_u7_wertlos": {
+   "zeilen": [
+    {
+     "wer": "zwilling",
+     "text": "Es wird leiser … sie fliegen heim!",
+     "emote": "herz"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Das Glas ist leer. Fast. Ganz unten liegt eine kleine Schachtel aus Pappe. Mit rotem Stempel: SIN VALOR. Wertlos."
+    },
+    {
+     "wer": "jacinto",
+     "text": "Das? Das ist nichts. Zwei winzige Wörter. Die sagt jeder, wenn er jemandem auf den Fuß tritt. Ich habe sie gleich aussortiert."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Zwei winzige Wörter …"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Unten auf der Treppe sind Schritte. Langsame. Jemand kommt herauf, der den Weg kennt."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Jacinto."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Er macht den Mund auf. Und wieder zu. Achtzehntausend Wörter, und keins kommt heraus. Er schaut dich an."
+    }
+   ]
+  },
+  "dlg_u7_losiento": {
+   "zeilen": [
+    {
+     "wer": "jacinto",
+     "text": "{{w_lo_siento|Lo siento}}.",
+     "emote": "herz"
+    },
+    {
+     "wer": "jacinto",
+     "text": "Lo siento, Rosario. Es tut mir leid. Was ich damals am Feuer gesagt habe. Und dass ich gegangen bin. Und die Rosen ohne ein Wort."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Es ist so still, dass man den See hört."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Vierzig Jahre, du alter Esel. Zwei Wörter."
+    },
+    {
+     "wer": "npc_rosario",
+     "text": "Und du suchst sie bei fremden Leuten."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Sie nimmt ihm die Rose aus dem Knopfloch. Und steckt sie sich ins Haar."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Weinst du? Ich weine nicht. Das ist der Rauch. … Hier oben ist kein Rauch, oder?",
+     "emote": "smile"
+    }
+   ]
+  },
+  "dlg_u7_morgen": {
+   "zeilen": [
+    {
+     "wer": "npc_sara7",
+     "text": "¡Buenos días, campamento! ¡Aaah! Ich kann wieder RUFEN! ¡Buenos días! ¡BUENOS DÍAS!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Es ist der lauteste Morgen in der Geschichte der Pyrenäen. Alle reden gleichzeitig. Herr Becker redet auch im Schlaf. Seine Frau redet zurück."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Er bringt sie alle zurück. Jede Flasche, jedes Wort, persönlich. Mit Entschuldigung. Er übt schon den ganzen Morgen."
+    },
+    {
+     "wer": "npc_irene7",
+     "text": "Und abends singen sie wieder. Am See. Zu zweit. Hast du das gehört? Ich habe eine Gänsehaut bis zu den Zehen."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Weißt du was, {name}? Wir haben noch drei Tage {{w_vacaciones|vacaciones}}. Und ich habe noch kein einziges Mal gewonnen."
+    }
+   ]
+  }
+ }
+}
