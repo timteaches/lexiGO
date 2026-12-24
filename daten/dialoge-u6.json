@@ -1,0 +1,629 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_90.py (Version 9.0/10.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "dialoge": {
+  "dlg_u6_irene": {
+   "zeilen": [
+    {
+     "wer": "npc_irene6",
+     "text": "¡{name}! {{w_por_cierto|Por cierto}}, übrigens: Ich bin schon seit einer Stunde hier. Ich habe drei Eis gegessen.",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "Das Aquarium ist in der {{w_artes_ciencias|Ciudad de las Artes}}, am Ende vom Park. Geschlossen, sagen sie. Aber {{w_pasar_noche|pasan la noche}} dort Leute, sie übernachten. Ich habe Licht gesehen!"
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "{zw} hat geschrieben: um Mitternacht. {{w_por_eso|Por eso}} müssen wir uns vorbereiten. Deswegen, verstehst du?"
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "Wir brauchen {{w_mucho_adj|mucha}} Hilfe, {{w_sobre_todo|sobre todo}} von Leuten, die sich hier auskennen. Vor allem von denen!"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_irene6",
+     "text": "Vier Dinge: ein Plan, ein Schlüssel, Licht, und jemand, der etwas gesehen hat."
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "{{w_pronto|¡Hasta pronto!}} Bis bald! Ich halte hier die Stellung. Und ein viertes Eis."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_consuelo": {
+   "zeilen": [
+    {
+     "wer": "npc_consuelo",
+     "text": "Ich bin die Yaya Consuelo. Früher hat mich meine Schwester jeden Sonntag besucht. {{w_visitar|Visitar}} heißt das doch, besuchen, oder?",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_consuelo",
+     "text": "Danach haben wir {{w_paseo|un paseo}} gemacht, einen Spaziergang {{w_por_durch|por}} la ciudad, durch die ganze Stadt. Jetzt vergisst sie den Weg."
+    },
+    {
+     "wer": "npc_consuelo",
+     "text": "Seit die Grauen hier sind, fehlen die Straßennamen. {{w_edificio|Los edificios}} stehen noch, aber keiner weiß, wie sie heißen."
+    },
+    {
+     "wer": "npc_consuelo",
+     "text": "Auf Valencianisch sagen wir zum Abschied {{w_adeu|Adéu}}. Das haben sie noch nicht geklaut."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_consuelo",
+     "text": "{{w_adeu|Adéu}}, mein Kind. Und zieh dir etwas an, nachts wird es frisch."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_becker": {
+   "zeilen": [
+    {
+     "wer": "npc_becker",
+     "text": "Äh, ¡hola! Sprechen Sie … oh, du sprichst Deutsch? Gott sei Dank! Becker, aus Kassel.",
+     "emote": "smile"
+    },
+    {
+     "wer": "npc_becker",
+     "text": "Ich habe nur zwei Wörter gelernt: hola und {{w_disculpa|disculpa}}. Entschuldige! Damit kommt man in {{w_autobus|den autobús}} hinein, aber nicht ans Ziel."
+    },
+    {
+     "wer": "npc_becker",
+     "text": "Alle sind so freundlich und sagen mir etwas mit {{w_izquierda|izquierda}} und {{w_derecha|derecha}}. Links, rechts, ich weiß nie, was was ist."
+    },
+    {
+     "wer": "npc_becker",
+     "text": "Meine Frau ist schon {{w_a_pie|a pie}} losgelaufen, zu Fuß. Vor zwei Stunden. Sie hat den Plan."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_becker",
+     "text": "¡Disculpa! ¡Disculpa! … Es funktioniert, sie bleiben alle stehen. Aber was sage ich dann?"
+    }
+   ],
+   "abschnitt": "b1_u6_a"
+  },
+  "dlg_u6_gris": {
+   "zeilen": [
+    {
+     "wer": "npc_gris6",
+     "text": "Ich esse {{w_helado|un helado}}. Wie ein ganz normaler Mensch. Es schmeckt nach … Temperatur."
+    },
+    {
+     "wer": "npc_gris6",
+     "text": "Das Aquarium? Es ist sehr {{w_lejos|lejos}}. Unendlich weit. Man kommt dort nie an. Spar dir die Mühe."
+    },
+    {
+     "wer": "npc_gris6",
+     "text": "¿{{w_que_te_pasa|Qué te pasa?}} Was ist los mit dir, warum schaust du so? Ich tropfe? … Oh."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris6",
+     "text": "Es tropft immer noch."
+    }
+   ],
+   "abschnitt": "b1_u6_a"
+  },
+  "dlg_u6_ximo": {
+   "zeilen": [
+    {
+     "wer": "npc_ximo",
+     "text": "¡Eh, hola! Ximo, Pakete aller Art. Ich {{w_dejar|dejo}} sie vor der Tür, ich {{w_sacar|saco}} sie aus dem Rucksack. Lassen, herausholen, fertig. Normalerweise."
+    },
+    {
+     "wer": "npc_ximo",
+     "text": "Aber seit gestern sind die Straßenschilder leer! Ich weiß die Wege nur noch im Kopf: {{w_primera_calle|la primera calle}}, {{w_segunda_calle|la segunda}}, {{w_tercera_calle|la tercera}}. Erste, zweite, dritte."
+    },
+    {
+     "wer": "npc_ximo",
+     "text": "{{w_seguir|Sigue}} heißt: geh weiter. {{w_todo_recto|Todo recto}}: geradeaus. {{w_girar|Gira}}: bieg ab. {{w_coger|Coge}}: nimm. {{w_cruzar|Cruza}}: geh hinüber. Mehr braucht kein Bote."
+    },
+    {
+     "wer": "npc_ximo",
+     "text": "{{w_izquierda|A la izquierda}} ist links, da schlägt das Herz. {{w_derecha|A la derecha}} ist rechts, da klebt mein Kaugummi."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_ximo",
+     "text": "Ein Paket ohne Weg ist nur ein Karton."
+    }
+   ],
+   "abschnitt": "b1_u6_a"
+  },
+  "dlg_u6_neus": {
+   "zeilen": [
+    {
+     "wer": "npc_neus6",
+     "text": "Suchst du jemanden? {{w_por_aqui|Por aquí}} wohnen alle. Hier in der Gegend, meine ich."
+    },
+    {
+     "wer": "npc_neus6",
+     "text": "Meine Tante ist ganz {{w_cerca|cerca}}, zwei Türen weiter. In der Nähe eben. Und mein Onkel {{w_enfrente_de|enfrente de}} la tía, genau gegenüber."
+    },
+    {
+     "wer": "npc_neus6",
+     "text": "{{w_ten_cuidado|¡Ten cuidado!}} In der dritten Straße wohnt ein Papagei. Er wiederholt alles."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_neus6",
+     "text": "Bäcker? Zweite Tür. Nein, dritte. Nein …"
+    }
+   ],
+   "abschnitt": "b1_u6_a"
+  },
+  "dlg_u6_vela": {
+   "zeilen": [
+    {
+     "wer": "npc_vela",
+     "text": "{{w_ven|¡Ven, ven!}} Komm her, komm! … Entschuldige, ich meinte den Hund. Er kommt nie."
+    },
+    {
+     "wer": "npc_vela",
+     "text": "{{w_tener_cuidado|Tienes que tener cuidado}}, du musst aufpassen: Auf der Wiese da unten lauern Monster. Sie haben mir die Zeitung geklaut!"
+    },
+    {
+     "wer": "npc_vela",
+     "text": "{{w_venir|Vienen}} jeden Abend. Sie kommen, sie rascheln, sie gehen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_vela",
+     "text": "Haben Sie … hast du meinen Hund gesehen? Er heißt Turbo. Er ist sehr langsam."
+    }
+   ],
+   "abschnitt": "b1_u6_a"
+  },
+  "dlg_u6_lluc": {
+   "zeilen": [
+    {
+     "wer": "npc_lluc",
+     "text": "¡Buenas! Lluc, Fahrräder. Früher war hier Wasser, heute sind hier Räder. {{w_imposible|Imposible}}? Nichts ist unmöglich!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_lluc",
+     "text": "{{w_ir_en_bici|Ir en bici}} ist einfach: treten, lenken, klingeln. Und immer {{w_haz|¡haz!}} statt warten. Mach!"
+    },
+    {
+     "wer": "npc_lluc",
+     "text": "Durch den Park fährst du in zehn Minuten. Mit {{w_poco|poca}} Bremse in fünf. Aber bitte mit Bremse."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_lluc",
+     "text": "Pling, pling! So sagen Fahrräder Guten Tag."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_gael": {
+   "zeilen": [
+    {
+     "wer": "npc_gael6",
+     "text": "¡{name}! Ich habe Karten für {{w_mestalla|Mestalla}}! {{w_estadio|El estadio}}! Vierzigtausend Leute!",
+     "emote": "sonne"
+    },
+    {
+     "wer": "npc_gael6",
+     "text": "{{w_mas|¡Más!}} Mehr Tore, mehr Lärm, mehr Pommes! Das Stadion hat {{w_mucho_adj|muchas}} Stufen, meine Beine sind Gummi."
+    },
+    {
+     "wer": "npc_gael6",
+     "text": "Nuria ist an der {{w_malvarrosa|Malvarrosa}}, am Strand, {{w_tomar_el_sol|tomando el sol}}. Sie liegt in der Sonne und sagt, das ist auch Sport."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gael6",
+     "text": "Pass! … Diesmal habe ich sogar einen Ball. Er liegt im Baum."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_toya": {
+   "zeilen": [
+    {
+     "wer": "npc_toya",
+     "text": "Hi, ich bin Toya. Wir machen hier {{w_actividad|una actividad}} für {{w_joven|jóvenes}}. Eine Aktion für Jugendliche: Jonglieren!"
+    },
+    {
+     "wer": "npc_toya",
+     "text": "Ich {{w_pasar_zeit|paso}} jeden Nachmittag hier. Ich verbringe hier mehr Zeit als zu Hause."
+    },
+    {
+     "wer": "npc_toya",
+     "text": "¿Quieres {{w_algo|algo}}? Etwas zu trinken? {{w_tener_sed|Tengo sed}}, ich habe Durst, aber {{w_botella|la botella}} ist leer. Eine Flasche, null Wasser."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_toya",
+     "text": "Drei Bälle gehen. Vier Bälle gehen auf die Nase."
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_marina": {
+   "zeilen": [
+    {
+     "wer": "npc_marina",
+     "text": "Ich bin Marina, Tierpflegerin. Seit einer Woche darf ich nicht mehr zu meinen Tieren. „Renovierung.“ Von wegen!",
+     "emote": "wolke"
+    },
+    {
+     "wer": "npc_marina",
+     "text": "Da drin leben {{w_animal_marino|quinientos animales marinos}}. Fünfhundert Meerestiere! Und {{w_tiburon|los tiburones}} haben bestimmt Hunger."
+    },
+    {
+     "wer": "npc_marina",
+     "text": "{{w_dormir|Duermen}} die Haie? Nein, sie schwimmen auch nachts. Ich {{w_aprender|aprendo}} jeden Tag etwas {{w_sobre|sobre}} sie. Ich lerne ständig über sie dazu."
+    },
+    {
+     "wer": "npc_marina",
+     "text": "Alles, was ich will: dass sie zurück ins {{w_mar|mar}} dürfen, wenn sie groß sind. Ins Meer. Und dass jemand mit ihnen {{w_nadar|nada}}, der sie mag."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_marina",
+     "text": "Nachts gehen da drin Leute herum. Mit Kisten voller Flaschen. Leeren Flaschen!"
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_gris2": {
+   "zeilen": [
+    {
+     "wer": "npc_gris6a",
+     "text": "{{w_sal|¡Sal!}} Geh raus hier! Äh, ich meine: Achtung, Baustelle."
+    },
+    {
+     "wer": "npc_gris6a",
+     "text": "¿Qué {{w_que_pinta|pinta}} … wie sehe ich denn aus? Wie ein Bauarbeiter! Siehst du? Ein Hammer. Er ist aus Gummi."
+    },
+    {
+     "wer": "npc_gris6a",
+     "text": "Hier passiert nichts. Schon gar nicht um Mitternacht."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_gris6a",
+     "text": "Klopf, klopf. Hörst du? Ich arbeite."
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_amparo": {
+   "zeilen": [
+    {
+     "wer": "npc_amparo",
+     "text": "¡Hola, guap{o|a}! Ich bin Amparo. Seit vierzig Jahren koche ich {{w_paella|la paella valenciana}}. Hier, unter dieser Kuppel.",
+     "emote": "herz"
+    },
+    {
+     "wer": "npc_amparo",
+     "text": "Du hast {{w_hambre|hambre}}. Hunger! Das sehe ich an den Ohren. Setz dich. Ach nein, es gibt ja noch nichts."
+    },
+    {
+     "wer": "npc_amparo",
+     "text": "Mein Tono ist Nachtwächter im Aquarium. Gestern haben ihn graue Herren nach Hause geschickt. Einfach so. „{{w_para_inf|Para}} descansar“, zum Ausruhen, haben sie gesagt."
+    },
+    {
+     "wer": "npc_amparo",
+     "text": "Er sitzt da und isst nicht. Ein Sohn von mir! Und isst nicht!"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_amparo",
+     "text": "Käse in der Paella? Wer hat das gesagt? Hast DU das gesagt?"
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_vicenta": {
+   "zeilen": [
+    {
+     "wer": "npc_vicenta",
+     "text": "¡{{w_naranja|Naranjas}}, naranjas! Die besten Orangen der Welt, heute Morgen noch am Baum!"
+    },
+    {
+     "wer": "npc_vicenta",
+     "text": "Ich bin {{w_vendedor|vendedora}}, seit ich über die Theke schauen kann. Verkäuferin mit Leib und Seele."
+    },
+    {
+     "wer": "npc_vicenta",
+     "text": "Ich frage immer: {{w_algo_mas}} Noch etwas? Und alle nehmen noch etwas. Das ist Magie."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_vicenta",
+     "text": "¡Buenos días! Heute süß, morgen auch."
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_pau": {
+   "zeilen": [
+    {
+     "wer": "npc_pau",
+     "text": "{{w_queso|Queso}} links, {{w_jamon|jamón}} rechts, Pau in der Mitte. Käse, Schinken, ich."
+    },
+    {
+     "wer": "npc_pau",
+     "text": "Der Schinken hängt drei Jahre. Ich stehe hier schon länger, aber ich werde nicht besser."
+    },
+    {
+     "wer": "npc_pau",
+     "text": "Wenn jemand bezahlt, sagt er {{w_aqui_tiene}} Bitte schön! Dann bin ich glücklich."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_pau",
+     "text": "Probier mal. Und? Siehst du."
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_rosa": {
+   "zeilen": [
+    {
+     "wer": "npc_rosa6",
+     "text": "Brot von heute Nacht, {{w_tortilla|tortilla}} von heute Früh. Mit Zwiebel! Wer sie ohne will, muss woanders hin."
+    },
+    {
+     "wer": "npc_rosa6",
+     "text": "Ich frage jeden: {{w_y_para_ti}} Und für dich? Auch die, die nur schauen."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_rosa6",
+     "text": "Mit Zwiebel. Immer mit Zwiebel."
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_rafa": {
+   "zeilen": [
+    {
+     "wer": "npc_rafa",
+     "text": "{{w_de_beber}} Zu trinken? Bei mir! Wasser, Saft, noch mehr Saft."
+    },
+    {
+     "wer": "npc_rafa",
+     "text": "Die Leute fragen {{w_cuanto_es}} Wie viel macht das? Und ich sage: ein Lächeln und zwei Euro."
+    },
+    {
+     "wer": "npc_rafa",
+     "text": "Gestern hat ein Grauer hundert {{w_botella|botellas}} gekauft. Leere Flaschen! Wer kauft denn leere Flaschen?"
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_rafa",
+     "text": "Schütteln vor dem Öffnen. Nein! Nicht bei Sprudel!"
+    }
+   ],
+   "abschnitt": "b1_u6_b"
+  },
+  "dlg_u6_blasco": {
+   "zeilen": [
+    {
+     "wer": "npc_blasco",
+     "text": "Señora Blasco, Direktorin. {{w_pasar_rein|¡Pasa, pasa!}} Komm herein! Fass bitte nichts an. Außer den Dingen zum Anfassen."
+    },
+    {
+     "wer": "npc_blasco",
+     "text": "{{w_arte|El arte}} braucht Wörter. Ein Bild ohne Titel ist wie ein Hund ohne Namen: Man kann ihn nicht rufen."
+    },
+    {
+     "wer": "npc_blasco",
+     "text": "Heute Nacht haben die Grauen unsere Schilder ausgeräumt. {{w_obra|Una obra}}, dreißig {{w_obra|obras}}, alle namenlos."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_blasco",
+     "text": "Schau dir die Bilder an. Ganz in Ruhe. Bilder laufen nicht weg. Meistens."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_leo": {
+   "zeilen": [
+    {
+     "wer": "npc_leo6",
+     "text": "Psst. Ich zeichne einen Comic {{w_sobre|sobre}} das Museum. Über den Drachen da hinten. Er ist der Held."
+    },
+    {
+     "wer": "npc_leo6",
+     "text": "Unser {{w_autobus|autobús}} von der Schule fährt erst um sechs. {{w_metro|Ir en metro}} wäre schneller, aber dann verpasse ich das {{w_experimento|experimento}} mit der Kugel."
+    },
+    {
+     "wer": "npc_leo6",
+     "text": "Moderne Bilder sind mein Ding. Aber der alte Kram ist auch {{w_bonito|bonito}}. Sag das nicht weiter."
+    }
+   ],
+   "danach": [
+    {
+     "wer": "npc_leo6",
+     "text": "Seite acht: Der Drache frisst die Kasse."
+    }
+   ],
+   "abschnitt": "b1_u6_acercate"
+  },
+  "dlg_u6_warten": {
+   "zeilen": [
+    {
+     "wer": "npc_irene6",
+     "text": "Plan, Schlüssel, Lampe. Wir haben alles. ¡{name}, das machen wir wirklich!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Ihr wartet auf der Bank am Becken. Die Lichter gehen aus, eins nach dem anderen. Irgendwo schlägt eine Uhr zwölfmal."
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "Ich bleibe hier und passe auf. Wenn jemand kommt, klingle ich mit dem Fahrrad. Zweimal. Los!"
+    }
+   ]
+  },
+  "dlg_u6_rohr": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Dunkelheit. Blaues Licht wandert über den Boden. Es riecht nach Salz."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "In der Wand sitzt ein altes Sprechrohr aus Messing. Daraus kommt ein Flüstern, das du überall erkennen würdest."
+    },
+    {
+     "wer": "zwilling",
+     "text": "[[¡{name}! ¿Eres tú?]] Ich sitze hinter dem Haibecken fest. Ich höre die Wachen durch die Rohre."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Zwischen den Becken gibt es immer drei Lücken. Eine ist frei, bei den anderen warten sie. Ich sage dir, welche. Auf Spanisch, das verstehen die nicht mehr!"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Und {{w_ten_cuidado|¡ten cuidado!}} Bleib aus dem Lichtkegel!"
+    }
+   ]
+  },
+  "dlg_u6_abismo": {
+   "zeilen": [
+    {
+     "wer": "abismo",
+     "text": "Pssst. Du weckst die Stille.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "abismo",
+     "text": "Ich bin Don Abismo, Abteilung Tiefenlager. Jedes gestohlene Wort bekommt eine Flasche und einen Platz auf dem Grund. Ordentlich. Beschriftet. Ach nein, unbeschriftet natürlich."
+    },
+    {
+     "wer": "zwilling",
+     "text": "{name}! Hier oben, hinter der Scheibe! [[¡Estoy aquí!]]"
+    },
+    {
+     "wer": "abismo",
+     "text": "Das Kind redet ununterbrochen. Drei Wochen lang. Ich habe ihm sogar Ohrstöpsel angeboten. Für mich."
+    },
+    {
+     "wer": "spieler",
+     "geste": "kopfschuetteln"
+    },
+    {
+     "wer": "abismo",
+     "text": "Du möchtest es mitnehmen? Dann halte die Luft an. Das Wasser steigt schon."
+    }
+   ]
+  },
+  "dlg_u6_nach": {
+   "zeilen": [
+    {
+     "wer": "abismo",
+     "text": "Der Hebel … nicht den Hebel! Meine Sammlung!",
+     "emote": "ausruf"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Das Wasser rauscht ab. Hundert Flaschen rollen über den Boden, eine nach der anderen springt auf. Wörter fliegen heraus wie Glühwürmchen: calle, plaza, puente, abuela …"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Oben in der Stadt leuchten die leeren Straßenschilder auf. Eins nach dem anderen bekommt seinen Namen zurück."
+    },
+    {
+     "wer": "abismo",
+     "text": "Der Jefe wird … Der Jefe ist gar nicht hier. Er ist in die Berge gefahren. Er hat gesagt, er braucht nur noch ein einziges Wort.",
+     "emote": "wolke"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Don Abismo rutscht auf einer Alge aus und verschwindet durch den Notausgang. Hinter der Scheibe klickt ein Schloss."
+    }
+   ]
+  },
+  "dlg_u6_frei": {
+   "zeilen": [
+    {
+     "wer": "erzaehler",
+     "text": "Und dann steht {zw} vor dir. Ohne Scheibe. Ohne Schatten. Mit Algen im Haar."
+    },
+    {
+     "wer": "zwilling",
+     "text": "[[¡{name}!]]",
+     "emote": "herz"
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Keiner sagt etwas. Zum ersten Mal ist das eine schöne Stille."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Du hast alle meine Zettel gefunden. ALLE. Ich wusste es. Ich habe es ihm jeden Tag gesagt: {name} kommt."
+    },
+    {
+     "wer": "zwilling",
+     "text": "Ich habe ihm Wörter suchen müssen. Für einen Brief. Hunderte. Und bei jedem hat er den Kopf geschüttelt und gesagt: „Fast.“"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Er ist nicht böse, glaube ich. Er ist nur … sehr traurig. Und sehr laut dabei, wenn er singt.",
+     "emote": "smile"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Können wir jetzt bitte nach Hause? Ich habe {{w_hambre|hambre}} auf alles außer Fisch."
+    }
+   ]
+  },
+  "dlg_u6_draussen": {
+   "zeilen": [
+    {
+     "wer": "npc_irene6",
+     "text": "Pling, pling! Ich habe zweimal geklingelt, weil … {zw}?! ¡{zw}!",
+     "emote": "herz"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Du bist Irene! Du hast meine Zettel in der Schule liegen lassen, damit {name} sie findet. Das war genial."
+    },
+    {
+     "wer": "npc_irene6",
+     "text": "Du bist wirklich {z:der andere|die andere}. Ihr habt sogar dieselbe Art, die Augenbraue hochzuziehen."
+    },
+    {
+     "wer": "erzaehler",
+     "text": "Auf dem Platz vor dem Aquarium liegt eine Rose im Mondlicht. Daneben eine Karte mit einer Zeile: „Noch ein Wort. Nur eins. – J.“"
+    },
+    {
+     "wer": "zwilling",
+     "text": "Darüber denken wir morgen nach. Heute fahren wir heim."
+    }
+   ]
+  }
+ }
+}

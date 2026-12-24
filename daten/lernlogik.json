@@ -697,7 +697,7 @@
     "mon_adjetivari": "familie",
     "mon_mascotiger": "tiere",
     "mon_datortuga": "zeit",
-     "mon_chronologia": "zeit"
+    "mon_chronologia": "zeit"
    },
    "hintergrund": [
     {
@@ -862,6 +862,80 @@
       {
        "monster": "mon_datortuga",
        "level": 15,
+       "stufe": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "unidad6": {
+  "_erklaerung": [
+   "9.0: Unidad 6 „En Valencia“. Braucht Unidad 5. Schalter wie bei unidad4. levelGrenze3 = höchstes Monster-Level in Stufe 3."
+  ],
+  "_vorlaeufig": true,
+  "aus": false,
+  "offen": false,
+  "ergaenzung": {
+   "monsterXp": [
+    1160,
+    1330,
+    1510,
+    1700
+   ],
+   "spielerXp": [
+    1420,
+    1610,
+    1810,
+    2020,
+    2240
+   ],
+   "levelGrenze3": 20,
+   "maxLevel": 20,
+   "hintergrund": [
+    {
+     "ort": "u6_acuario",
+     "bild": "acuario90"
+    },
+    {
+     "ort": "u6_tiburones",
+     "bild": "acuario90"
+    },
+    {
+     "ort": "u6_turia",
+     "bild": "park"
+    },
+    {
+     "ort": "u6_museo",
+     "bild": "zuhause"
+    },
+    {
+     "ort": "u6_mercado",
+     "bild": "ciudad"
+    },
+    {
+     "ort": "u6_",
+     "bild": "ciudad"
+    }
+   ],
+   "trainer": {
+    "npc_abismo": {
+     "fortunaBonus": 170,
+     "reserve": "mon_casaki",
+     "team": [
+      {
+       "monster": "mon_datortuga",
+       "level": 17,
+       "stufe": 3
+      },
+      {
+       "monster": "mon_mascotiger",
+       "level": 17,
+       "stufe": 3
+      },
+      {
+       "monster": "mon_prepositum",
+       "level": 18,
        "stufe": 2
       }
      ]

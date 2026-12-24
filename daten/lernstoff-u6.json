@@ -1,0 +1,1922 @@
+{
+ "schema": 1,
+ "stand": "24.12.2026 (Version 9.0)",
+ "_hinweis": "Unidad 6 (Buch 1). Vokabeln und deutsche Bedeutung aus der Liste; alle Sätze, Merkhilfen und Rätsel sind eigene. Erzeugt von werkzeuge/lernstoff_90.py. Monster: noch Vorschläge (js/vorschau-90.js), die Netze haben deshalb monster: null.",
+ "einheit": {
+  "id": "b1_u6",
+  "typ": "unidad",
+  "nummer": 6,
+  "titel": "En Valencia",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u6_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Stadt, Meer, Museum, mucho/poco",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u6_plaza",
+    "wortnetze": [
+     "netz_valencia",
+     "netz_lugares",
+     "netz_museo",
+     "netz_mar",
+     "netz_ademas"
+    ]
+   },
+   {
+    "id": "b1_u6_a",
+    "typ": "A",
+    "titel": "¡Gira a la derecha!",
+    "thema": "Wegbeschreibung, Imperativ, seguir",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u6_plaza",
+    "wortnetze": [
+     "netz_valencia",
+     "netz_camino",
+     "netz_vamos"
+    ]
+   },
+   {
+    "id": "b1_u6_b",
+    "typ": "B",
+    "titel": "¿Algo más?",
+    "thema": "Einkaufen, venir, unregelmäßige Imperative",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u6_plaza",
+    "wortnetze": [
+     "netz_museo",
+     "netz_vamos",
+     "netz_pedir",
+     "netz_ademas"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_valencia",
+   "titel": "Unterwegs in der Stadt",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_acercate",
+    "b1_u6_a"
+   ]
+  },
+  {
+   "id": "netz_lugares",
+   "titel": "Berühmte Orte in Valencia",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_acercate"
+   ]
+  },
+  {
+   "id": "netz_museo",
+   "titel": "Museum: alt, modern, schön",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_acercate",
+    "b1_u6_b"
+   ]
+  },
+  {
+   "id": "netz_mar",
+   "titel": "Meer und Aquarium",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_acercate"
+   ]
+  },
+  {
+   "id": "netz_camino",
+   "titel": "Der Weg: rechts, links, geradeaus",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_a"
+   ]
+  },
+  {
+   "id": "netz_vamos",
+   "titel": "Komm! Geh! Pass auf!",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_a",
+    "b1_u6_b"
+   ]
+  },
+  {
+   "id": "netz_pedir",
+   "titel": "Einkaufen und bestellen",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_b"
+   ]
+  },
+  {
+   "id": "netz_ademas",
+   "titel": "Deswegen, übrigens, vor allem",
+   "art": "G",
+   "monster": null,
+   "abschnitte": [
+    "b1_u6_acercate",
+    "b1_u6_b"
+   ]
+  }
+ ],
+ "monster": [],
+ "woerter": [
+  {
+   "id": "w_ciudad",
+   "es": "la ciudad",
+   "de": "die Stadt",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "Valencia es una ___ grande.",
+   "kontext": "Viele Häuser, viele Menschen",
+   "hinweis": "ciudad: Im Englischen heißt es city, der Anfang klingt fast gleich.",
+   "raetsel": "Größer als ein Dorf, mit Metro und Museen.",
+   "lueckeLoesung": "ciudad"
+  },
+  {
+   "id": "w_calle",
+   "es": "la calle",
+   "de": "die Straße",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "Mi ___ tiene muchos árboles.",
+   "kontext": "Hier fahren Autos und stehen Häuser",
+   "hinweis": "calle sprichst du „KA-je“.",
+   "raetsel": "Sie hat einen Namen, und jedes Haus hat eine Nummer.",
+   "lueckeLoesung": "calle"
+  },
+  {
+   "id": "w_barrio",
+   "es": "el barrio",
+   "de": "das Stadtviertel",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "En mi ___ hay dos parques.",
+   "kontext": "Ein Teil der Stadt",
+   "hinweis": "barrio, die eigene Ecke der Stadt.",
+   "raetsel": "Ein Stück Stadt, in dem sich die Nachbarn kennen.",
+   "lueckeLoesung": "barrio"
+  },
+  {
+   "id": "w_edificio",
+   "es": "el edificio",
+   "de": "das Gebäude",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "Este ___ tiene diez pisos.",
+   "kontext": "Es hat Wände, Türen und Stockwerke",
+   "hinweis": "edificio: Denk an Edith, sie wohnt im edificio.",
+   "raetsel": "Haus, Turm oder Schule, alles ist eins davon.",
+   "lueckeLoesung": "edificio"
+  },
+  {
+   "id": "w_museo",
+   "es": "el museo",
+   "de": "das Museum",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay dragones de papel.",
+   "kontext": "Man geht hinein, um etwas anzusehen",
+   "hinweis": "museo ist das Museum ohne m am Ende.",
+   "raetsel": "Hier hängen Bilder, und anfassen ist verboten.",
+   "lueckeLoesung": "museo"
+  },
+  {
+   "id": "w_mercado",
+   "es": "el mercado",
+   "de": "der Markt",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "Compramos la fruta en el ___.",
+   "kontext": "Viele Stände mit Essen",
+   "hinweis": "mercado, dort kauft man Merkwürdiges und Leckeres.",
+   "raetsel": "Obst, Fisch und Käse, alles unter einem Dach.",
+   "lueckeLoesung": "mercado"
+  },
+  {
+   "id": "w_estadio",
+   "es": "el estadio",
+   "de": "das Stadion",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ort",
+   "luecke": "El partido es en el ___.",
+   "kontext": "Hier spielen Fußballmannschaften",
+   "hinweis": "estadio ist das Stadion mit einem e davor.",
+   "raetsel": "Vierzigtausend Menschen rufen ¡Gol!",
+   "lueckeLoesung": "estadio"
+  },
+  {
+   "id": "w_paseo",
+   "es": "el paseo",
+   "de": "der Spaziergang",
+   "wortnetz": "netz_valencia",
+   "gruppe": "sache",
+   "luecke": "Hacemos un ___ por el parque.",
+   "kontext": "Langsam gehen, ohne Eile",
+   "hinweis": "paseo: Man passiert dabei viele schöne Ecken.",
+   "raetsel": "Gehen ohne Ziel, nur weil es schön ist.",
+   "lueckeLoesung": "paseo"
+  },
+  {
+   "id": "w_folleto",
+   "es": "el folleto",
+   "de": "der Prospekt",
+   "wortnetz": "netz_valencia",
+   "gruppe": "sache",
+   "luecke": "En el ___ hay un plano de la ciudad.",
+   "kontext": "Gefaltetes Papier mit Informationen",
+   "hinweis": "folleto ist ein kleines Blatt, wie eine Folie zum Falten.",
+   "raetsel": "Den bekommt man in der Touristeninformation.",
+   "lueckeLoesung": "folleto"
+  },
+  {
+   "id": "w_visitar",
+   "es": "visitar a alguien",
+   "de": "jdn besuchen",
+   "wortnetz": "netz_valencia",
+   "gruppe": "verb",
+   "luecke": "El domingo ___ a la abuela.",
+   "kontext": "Zu jemandem hingehen",
+   "hinweis": "visitar passt zu la visita, dem Besuch.",
+   "raetsel": "Du klingelst bei Oma und bleibst zum Kaffee.",
+   "konj": {
+    "es": [
+     "visito",
+     "visitas",
+     "visita",
+     "visitamos",
+     "visitáis",
+     "visitan"
+    ],
+    "de": [
+     "besuche",
+     "besuchst",
+     "besucht",
+     "besuchen",
+     "besucht",
+     "besuchen"
+    ]
+   },
+   "lueckeLoesung": "visitamos"
+  },
+  {
+   "id": "w_bicicleta",
+   "es": "la bicicleta (= la bici)",
+   "de": "das Fahrrad",
+   "wortnetz": "netz_valencia",
+   "gruppe": "sache",
+   "luecke": "Mi ___ es roja.",
+   "kontext": "Zwei Räder, zwei Pedale",
+   "hinweis": "bicicleta: bi heißt zwei, also zwei Räder.",
+   "raetsel": "Es hat zwei Räder und eine Klingel.",
+   "lueckeLoesung": "bicicleta"
+  },
+  {
+   "id": "w_ir_en_bici",
+   "es": "ir en bicicleta",
+   "de": "Fahrrad fahren",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ausdruck",
+   "luecke": "Los domingos ___ por el parque.",
+   "kontext": "Unterwegs auf zwei Rädern",
+   "hinweis": "ir en plus Fahrzeug: So sagst du, womit du fährst.",
+   "raetsel": "Treten, lenken, klingeln.",
+   "lueckeLoesung": "voy en bicicleta",
+   "lueckeOptionen": [
+    "voy en bicicleta",
+    "estoy en casa",
+    "tomo el sol",
+    "tengo sed"
+   ]
+  },
+  {
+   "id": "w_autobus",
+   "es": "ir en autobús (= en bus)",
+   "de": "Bus fahren",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ausdruck",
+   "luecke": "Hoy ___ al cole.",
+   "kontext": "Unterwegs mit vielen Leuten auf der Straße",
+   "hinweis": "autobús, der Akzent sitzt auf dem u.",
+   "raetsel": "Du wartest an der Haltestelle und steigst ein.",
+   "lueckeLoesung": "vamos en autobús",
+   "lueckeOptionen": [
+    "vamos en autobús",
+    "vamos a pie",
+    "vamos en bicicleta",
+    "estamos en clase"
+   ]
+  },
+  {
+   "id": "w_metro",
+   "es": "ir en metro",
+   "de": "Metro fahren",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ausdruck",
+   "luecke": "___ al centro.",
+   "kontext": "Unterwegs unter der Erde",
+   "hinweis": "metro ist die Untergrundbahn, nicht das Maßband.",
+   "raetsel": "Unter der Stadt rauscht ein Zug.",
+   "lueckeLoesung": "Voy en metro",
+   "lueckeOptionen": [
+    "Voy en metro",
+    "Voy a pie",
+    "Voy en bicicleta",
+    "Voy a clase"
+   ]
+  },
+  {
+   "id": "w_a_pie",
+   "es": "ir a pie",
+   "de": "zu Fuß gehen",
+   "wortnetz": "netz_valencia",
+   "gruppe": "ausdruck",
+   "luecke": "El cole está cerca, ___.",
+   "kontext": "Unterwegs ohne Fahrzeug",
+   "hinweis": "pie heißt Fuß: ir A pie, nicht en pie.",
+   "raetsel": "Ohne Bus, ohne Rad, ohne Metro.",
+   "lueckeLoesung": "voy a pie",
+   "lueckeOptionen": [
+    "voy a pie",
+    "voy en metro",
+    "voy en autobús",
+    "voy en bicicleta"
+   ]
+  },
+  {
+   "id": "w_artes_ciencias",
+   "es": "la Ciudad de las Artes y de las Ciencias",
+   "de": "weiße, moderne Museumsstadt in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "La Ciudad de las ___ y de las Ciencias es muy moderna.",
+   "kontext": "Weiße Gebäude, die wie Schiffe aussehen",
+   "hinweis": "Wörtlich: Stadt der Künste und der Wissenschaften.",
+   "raetsel": "Weiße Gebäude in Valencia, die aussehen wie Raumschiffe.",
+   "lueckeLoesung": "Artes",
+   "lueckeOptionen": [
+    "Artes",
+    "Casas",
+    "Plazas",
+    "Playas"
+   ]
+  },
+  {
+   "id": "w_oceanografic",
+   "es": "el Oceanogràfic",
+   "de": "großes Aquarium in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay animales marinos.",
+   "kontext": "Haie, Quallen und Pinguine",
+   "hinweis": "Oceanogràfic: der Ozean steckt vorne drin.",
+   "raetsel": "Hier schwimmen in Valencia die Haie hinter Glas.",
+   "lueckeLoesung": "Oceanogràfic",
+   "lueckeOptionen": [
+    "Oceanogràfic",
+    "Mestalla",
+    "Mercado Central",
+    "Turia"
+   ]
+  },
+  {
+   "id": "w_malvarrosa",
+   "es": "la Playa de la Malvarrosa",
+   "de": "Strand in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "En la Playa de la ___ tomamos el sol.",
+   "kontext": "Sand mitten in der Stadt",
+   "hinweis": "malva und rosa sind zwei Farben: ein Strand wie ein Sonnenuntergang.",
+   "raetsel": "Der bekannteste Strand von Valencia.",
+   "lueckeLoesung": "Malvarrosa",
+   "lueckeOptionen": [
+    "Malvarrosa",
+    "Virgen",
+    "Plaza",
+    "Naranja"
+   ]
+  },
+  {
+   "id": "w_plaza_virgen",
+   "es": "la Plaza de la Virgen",
+   "de": "Platz im Zentrum von Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "En la Plaza de la ___ hay una fuente.",
+   "kontext": "Das Herz der Altstadt",
+   "hinweis": "Hier steht der Brunnen, an dem sich alle treffen.",
+   "raetsel": "Ein Platz mit Brunnen mitten in der Altstadt.",
+   "lueckeLoesung": "Virgen",
+   "lueckeOptionen": [
+    "Virgen",
+    "Playa",
+    "Bici",
+    "Naranja"
+   ]
+  },
+  {
+   "id": "w_mercado_central",
+   "es": "el Mercado Central",
+   "de": "große Markthalle in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "En el Mercado ___ compramos naranjas.",
+   "kontext": "Kuppeln, Kacheln und tausend Gerüche",
+   "hinweis": "central heißt: mitten in der Stadt.",
+   "raetsel": "Die Halle in Valencia mit den meisten Orangen.",
+   "lueckeLoesung": "Central",
+   "lueckeOptionen": [
+    "Central",
+    "Moderno",
+    "Marino",
+    "Final"
+   ]
+  },
+  {
+   "id": "w_turia",
+   "es": "el Jardín del Turia",
+   "de": "Stadtpark in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "En el Jardín del ___ vamos en bici.",
+   "kontext": "Ein Park in einem alten Flussbett",
+   "hinweis": "Früher floss hier der Fluss Turia. Heute fahren dort Räder.",
+   "raetsel": "Ein langer Park, in dem früher ein Fluss war.",
+   "lueckeLoesung": "Turia",
+   "lueckeOptionen": [
+    "Turia",
+    "Teatro",
+    "Tenis",
+    "Trabajo"
+   ]
+  },
+  {
+   "id": "w_mestalla",
+   "es": "el Estadio de Mestalla",
+   "de": "Stadion in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "ort",
+   "luecke": "El partido es en el Estadio de ___.",
+   "kontext": "Steile Tribünen, laute Fans",
+   "hinweis": "Mestalla ist das Zuhause vom Valencia Club de Fútbol.",
+   "raetsel": "In diesem Stadion in Valencia wird Fußball gespielt.",
+   "lueckeLoesung": "Mestalla",
+   "lueckeOptionen": [
+    "Mestalla",
+    "Mallorca",
+    "Malvarrosa",
+    "Medianoche"
+   ]
+  },
+  {
+   "id": "w_valencia_cf",
+   "es": "el Valencia Club de Fútbol",
+   "de": "Fußballverein aus Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "sache",
+   "luecke": "El Valencia ___ de Fútbol tiene un murciélago en el escudo.",
+   "kontext": "Elf Leute und eine Fledermaus im Wappen",
+   "hinweis": "Club de Fútbol heißt Fußballclub.",
+   "raetsel": "Elf Spieler und eine Fledermaus im Wappen.",
+   "lueckeLoesung": "Club",
+   "lueckeOptionen": [
+    "Club",
+    "Cine",
+    "Curso",
+    "Campo"
+   ]
+  },
+  {
+   "id": "w_paella",
+   "es": "la paella valenciana",
+   "de": "Reisgericht aus Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "essen",
+   "luecke": "La ___ valenciana es un plato de arroz.",
+   "kontext": "Aus der großen flachen Pfanne",
+   "hinweis": "paella heißt eigentlich die Pfanne.",
+   "raetsel": "Gelber Reis aus einer riesigen Pfanne.",
+   "lueckeLoesung": "paella"
+  },
+  {
+   "id": "w_fallas",
+   "es": "las Fallas",
+   "de": "Frühlingsfest in Valencia",
+   "wortnetz": "netz_lugares",
+   "gruppe": "sache",
+   "luecke": "En marzo hay ___ en Valencia.",
+   "kontext": "Riesige Figuren aus Pappe und viel Feuerwerk",
+   "hinweis": "Fallas: Am Ende fallen die Figuren den Flammen zum Opfer.",
+   "raetsel": "Riesige Figuren aus Pappe, und am Ende brennt alles.",
+   "lueckeLoesung": "Fallas",
+   "lueckeOptionen": [
+    "Fallas",
+    "Mates",
+    "Naturales",
+    "gafas"
+   ]
+  },
+  {
+   "id": "w_moderno",
+   "es": "moderno, moderna",
+   "de": "modern",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "El museo es nuevo y muy ___.",
+   "kontext": "Aus der heutigen Zeit",
+   "hinweis": "moderno, wie modern, nur mit o oder a.",
+   "raetsel": "Glas, Stahl und nichts Verstaubtes.",
+   "lueckeLoesung": "moderno"
+  },
+  {
+   "id": "w_antiguo",
+   "es": "antiguo, antigua",
+   "de": "alt",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "El castillo es muy ___.",
+   "kontext": "Aus einer lange vergangenen Zeit",
+   "hinweis": "antiguo ist wie „antik“.",
+   "raetsel": "So ist eine Burg, aber nicht dein Handy.",
+   "lueckeLoesung": "antiguo"
+  },
+  {
+   "id": "w_historico",
+   "es": "histórico, histórica",
+   "de": "historisch",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "El centro ___ tiene calles pequeñas.",
+   "kontext": "Wo viel Geschichte passiert ist",
+   "hinweis": "histórico, das h bleibt stumm.",
+   "raetsel": "So nennt man den Teil der Stadt mit viel Geschichte.",
+   "lueckeLoesung": "histórico"
+  },
+  {
+   "id": "w_bonito",
+   "es": "bonito, bonita",
+   "de": "schön, hübsch",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "¡Qué ___ es la playa!",
+   "kontext": "Etwas gefällt den Augen",
+   "hinweis": "bonito, ein Bonbon für die Augen.",
+   "raetsel": "Das sagst du zu einem Sonnenuntergang.",
+   "lueckeLoesung": "bonita"
+  },
+  {
+   "id": "w_ideal",
+   "es": "ideal",
+   "de": "ideal",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "El parque es ___ para ir en bici.",
+   "kontext": "Genau richtig, besser geht es nicht",
+   "hinweis": "Gleich geschrieben, aber betont wird das a.",
+   "raetsel": "Es könnte nicht besser passen.",
+   "lueckeLoesung": "ideal"
+  },
+  {
+   "id": "w_caro",
+   "es": "caro, cara",
+   "de": "teuer",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "Un helado por siete euros es muy ___.",
+   "kontext": "Kostet viel Geld",
+   "hinweis": "caro, das Geld ist ganz schnell gar.",
+   "raetsel": "So ist etwas, wenn dein Taschengeld nicht reicht.",
+   "lueckeLoesung": "caro"
+  },
+  {
+   "id": "w_mono",
+   "es": "mono, mona (fam.)",
+   "de": "niedlich",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "¡Tu gatito es muy ___!",
+   "kontext": "Klein und zum Knuddeln",
+   "hinweis": "un mono ist auch ein Affe. Und der ist niedlich.",
+   "raetsel": "Kätzchen, Babys und kleine Enten sind das.",
+   "lueckeLoesung": "mono"
+  },
+  {
+   "id": "w_arte",
+   "es": "el arte",
+   "de": "die Kunst",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "Me gusta el ___ moderno.",
+   "kontext": "Bilder, Skulpturen, Musik",
+   "hinweis": "arte, wer es macht, ist ein Artist.",
+   "raetsel": "Maler und Bildhauer machen sie.",
+   "lueckeLoesung": "arte"
+  },
+  {
+   "id": "w_obra",
+   "es": "la obra",
+   "de": "das Werk",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "Esta ___ es de una artista joven.",
+   "kontext": "Etwas, das jemand geschaffen hat",
+   "hinweis": "obra: Die Oper ist auch ein Werk.",
+   "raetsel": "Ein Bild, ein Buch oder ein Theaterstück ist eins.",
+   "lueckeLoesung": "obra"
+  },
+  {
+   "id": "w_obra_de_arte",
+   "es": "la obra de arte",
+   "de": "das Kunstwerk",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "En el museo hay una ___ de papel.",
+   "kontext": "Hängt im Museum an der Wand",
+   "hinweis": "obra ist das Werk, arte die Kunst.",
+   "raetsel": "Der Künstler schuf es, das Museum bewacht es.",
+   "lueckeLoesung": "obra de arte"
+  },
+  {
+   "id": "w_experimento",
+   "es": "el experimento",
+   "de": "das Experiment",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "El ___ hace ¡bum!",
+   "kontext": "Man probiert aus, was passiert",
+   "hinweis": "Ein Experiment mit o am Ende.",
+   "raetsel": "Zwei Flüssigkeiten, ein Knall, viel Rauch.",
+   "lueckeLoesung": "experimento"
+  },
+  {
+   "id": "w_pelicula_3d",
+   "es": "la película 3D",
+   "de": "der 3D-Film",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "Para la ___ 3D necesitas gafas.",
+   "kontext": "Kino mit besonderer Brille",
+   "hinweis": "3D liest man „tres de“.",
+   "raetsel": "Der Hai kommt aus der Leinwand auf dich zu.",
+   "lueckeLoesung": "película",
+   "lueckeOptionen": [
+    "película",
+    "botella",
+    "tortilla",
+    "calle"
+   ]
+  },
+  {
+   "id": "w_actividad",
+   "es": "la actividad (Pl. las actividades)",
+   "de": "die Aktivität, die Beschäftigung",
+   "wortnetz": "netz_museo",
+   "gruppe": "sache",
+   "luecke": "El museo tiene una ___ para jóvenes.",
+   "kontext": "Etwas, das man unternimmt",
+   "hinweis": "actividad, dabei ist man aktiv.",
+   "raetsel": "Klettern, Basteln, Tanzen: alles ist eine.",
+   "lueckeLoesung": "actividad"
+  },
+  {
+   "id": "w_joven",
+   "es": "el/la joven (Pl. los jóvenes)",
+   "de": "der/die Jugendliche",
+   "wortnetz": "netz_museo",
+   "gruppe": "person",
+   "luecke": "En el taller hay veinte ___.",
+   "kontext": "Kein Kind mehr, noch nicht erwachsen",
+   "hinweis": "joven heißt auch jung. Plural mit Akzent: jóvenes.",
+   "raetsel": "Zwischen Kind und Erwachsenem.",
+   "lueckeLoesung": "jóvenes"
+  },
+  {
+   "id": "w_imposible",
+   "es": "imposible",
+   "de": "unmöglich",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "Ir a pie a la Luna es ___.",
+   "kontext": "Es geht nicht",
+   "hinweis": "im-posible: nicht möglich.",
+   "raetsel": "Ein Elefant im Rucksack? Das ist es.",
+   "lueckeLoesung": "imposible"
+  },
+  {
+   "id": "w_mucho_adj",
+   "es": "mucho, mucha",
+   "de": "viel, viele",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "En la playa hay ___ gente.",
+   "kontext": "Eine große Menge",
+   "hinweis": "Vor einem Nomen passt es sich an: mucho, mucha, muchos, muchas.",
+   "raetsel": "Das Gegenteil von wenig.",
+   "lueckeLoesung": "mucha",
+   "lueckeOptionen": [
+    "mucha",
+    "muy",
+    "mucho",
+    "poco"
+   ]
+  },
+  {
+   "id": "w_poco",
+   "es": "poco, poca",
+   "de": "wenig, wenige",
+   "wortnetz": "netz_museo",
+   "gruppe": "adjektiv",
+   "luecke": "Tengo ___ dinero, solo un euro.",
+   "kontext": "Eine kleine Menge",
+   "hinweis": "un poco kennst du schon: ein bisschen.",
+   "raetsel": "Fast nichts mehr da.",
+   "lueckeLoesung": "poco",
+   "lueckeOptionen": [
+    "poco",
+    "poca",
+    "muy",
+    "mucha"
+   ]
+  },
+  {
+   "id": "w_mar",
+   "es": "el mar",
+   "de": "das Meer",
+   "wortnetz": "netz_mar",
+   "gruppe": "ort",
+   "luecke": "Nadamos en el ___.",
+   "kontext": "Salzig und riesig",
+   "hinweis": "el mar ist männlich, obwohl das Meer weit und weich ist.",
+   "raetsel": "Salziges Wasser bis zum Horizont.",
+   "lueckeLoesung": "mar"
+  },
+  {
+   "id": "w_sol",
+   "es": "el sol",
+   "de": "die Sonne",
+   "wortnetz": "netz_mar",
+   "gruppe": "sache",
+   "luecke": "El ___ es muy fuerte a las dos.",
+   "kontext": "Scheint am Tag",
+   "hinweis": "Der Solarstrom kommt vom sol.",
+   "raetsel": "Morgens geht sie auf, abends unter.",
+   "lueckeLoesung": "sol"
+  },
+  {
+   "id": "w_tomar_el_sol",
+   "es": "tomar el sol",
+   "de": "sonnenbaden",
+   "wortnetz": "netz_mar",
+   "gruppe": "ausdruck",
+   "luecke": "En la playa me gusta ___.",
+   "kontext": "Auf dem Handtuch liegen",
+   "hinweis": "Wörtlich: die Sonne nehmen.",
+   "raetsel": "Handtuch, Sonnencreme, nichts tun.",
+   "lueckeLoesung": "tomar el sol",
+   "lueckeOptionen": [
+    "tomar el sol",
+    "tomar algo",
+    "tocar el piano",
+    "tener sed"
+   ]
+  },
+  {
+   "id": "w_nadar",
+   "es": "nadar",
+   "de": "schwimmen",
+   "wortnetz": "netz_mar",
+   "gruppe": "verb",
+   "luecke": "Marea ___ en el mar.",
+   "kontext": "Sich im Wasser bewegen",
+   "hinweis": "nada heißt auch „nichts“: Ohne Schwimmen geht im Meer nichts.",
+   "raetsel": "Fische können es, ohne es zu lernen.",
+   "konj": {
+    "es": [
+     "nado",
+     "nadas",
+     "nada",
+     "nadamos",
+     "nadáis",
+     "nadan"
+    ],
+    "de": [
+     "schwimme",
+     "schwimmst",
+     "schwimmt",
+     "schwimmen",
+     "schwimmt",
+     "schwimmen"
+    ]
+   },
+   "lueckeLoesung": "nada"
+  },
+  {
+   "id": "w_acuario",
+   "es": "el acuario",
+   "de": "das Aquarium",
+   "wortnetz": "netz_mar",
+   "gruppe": "ort",
+   "luecke": "En el ___ vive un pulpo.",
+   "kontext": "Fische hinter Glas",
+   "hinweis": "acuario, da steckt agua drin, das Wasser.",
+   "raetsel": "Wasser hinter Glas, und jemand schaut zurück.",
+   "lueckeLoesung": "acuario"
+  },
+  {
+   "id": "w_animal_marino",
+   "es": "el animal marino",
+   "de": "das Meerestier",
+   "wortnetz": "netz_mar",
+   "gruppe": "tier",
+   "luecke": "El pulpo es un ___.",
+   "kontext": "Lebt im Meer",
+   "hinweis": "marino kommt von mar.",
+   "raetsel": "Krake, Hai und Qualle sind das.",
+   "lueckeLoesung": "animal marino",
+   "lueckeOptionen": [
+    "animal marino",
+    "animal de granja",
+    "gatito",
+    "amigo"
+   ]
+  },
+  {
+   "id": "w_tiburon",
+   "es": "el tiburón (Pl. los tiburones)",
+   "de": "der Haifisch",
+   "wortnetz": "netz_mar",
+   "gruppe": "tier",
+   "luecke": "El ___ tiene muchos dientes.",
+   "kontext": "Drei Reihen Zähne",
+   "hinweis": "tiburón, im Plural fällt der Akzent weg: tiburones.",
+   "raetsel": "Er hat drei Reihen Zähne und eine dreieckige Flosse.",
+   "lueckeLoesung": "tiburón"
+  },
+  {
+   "id": "w_dormir",
+   "es": "dormir (o → ue)",
+   "de": "schlafen",
+   "wortnetz": "netz_mar",
+   "gruppe": "verb",
+   "luecke": "El gato ___ todo el día.",
+   "kontext": "Nachts mit geschlossenen Augen",
+   "hinweis": "dormir: Im Dornröschenschloss tun es alle.",
+   "raetsel": "Augen zu, bis morgen.",
+   "konj": {
+    "es": [
+     "duermo",
+     "duermes",
+     "duerme",
+     "dormimos",
+     "dormís",
+     "duermen"
+    ],
+    "de": [
+     "schlafe",
+     "schläfst",
+     "schläft",
+     "schlafen",
+     "schlaft",
+     "schlafen"
+    ]
+   },
+   "lueckeLoesung": "duerme"
+  },
+  {
+   "id": "w_pasar_noche",
+   "es": "pasar la noche",
+   "de": "übernachten",
+   "wortnetz": "netz_mar",
+   "gruppe": "ausdruck",
+   "luecke": "Vamos a ___ en el campamento.",
+   "kontext": "Bis zum Morgen bleiben",
+   "hinweis": "Wörtlich: die Nacht verbringen.",
+   "raetsel": "Schlafsack, Zahnbürste und erst morgen heim.",
+   "lueckeLoesung": "pasar la noche",
+   "lueckeOptionen": [
+    "pasar la noche",
+    "pasar la tarde",
+    "abrir la puerta",
+    "tomar el sol"
+   ]
+  },
+  {
+   "id": "w_aprender",
+   "es": "aprender",
+   "de": "lernen",
+   "wortnetz": "netz_mar",
+   "gruppe": "verb",
+   "luecke": "En clase ___ español.",
+   "kontext": "Danach weiß man mehr",
+   "hinweis": "aprender: Der Lehrling heißt auf Französisch „apprenti“.",
+   "raetsel": "Vorher kannst du es nicht, danach schon.",
+   "konj": {
+    "es": [
+     "aprendo",
+     "aprendes",
+     "aprende",
+     "aprendemos",
+     "aprendéis",
+     "aprenden"
+    ],
+    "de": [
+     "lerne",
+     "lernst",
+     "lernt",
+     "lernen",
+     "lernt",
+     "lernen"
+    ]
+   },
+   "lueckeLoesung": "aprendemos"
+  },
+  {
+   "id": "w_sobre",
+   "es": "sobre",
+   "de": "über",
+   "wortnetz": "netz_mar",
+   "gruppe": "gruppe",
+   "luecke": "Leo un libro ___ animales marinos.",
+   "kontext": "Das Thema nennen",
+   "hinweis": "sobre sagt, worum es geht.",
+   "raetsel": "Ein Buch … Haie.",
+   "lueckeLoesung": "sobre",
+   "lueckeOptionen": [
+    "sobre",
+    "desde",
+    "hasta",
+    "debajo"
+   ]
+  },
+  {
+   "id": "w_disculpa",
+   "es": "¡Disculpa!",
+   "de": "Entschuldige!",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausruf",
+   "luecke": "¡___! ¿Dónde está el museo?",
+   "kontext": "So sprichst du jemanden höflich an",
+   "hinweis": "dis-culpa: ohne Schuld.",
+   "raetsel": "Damit beginnst du, wenn du nach dem Weg fragst.",
+   "lueckeLoesung": "Disculpa"
+  },
+  {
+   "id": "w_por_aqui",
+   "es": "por aquí",
+   "de": "hier (in der Nähe)",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "¿Hay un quiosco ___?",
+   "kontext": "In dieser Gegend",
+   "hinweis": "aquí kennst du: hier. por aquí: hier irgendwo.",
+   "raetsel": "Gibt es … einen Bäcker? Irgendwo in der Gegend?",
+   "lueckeLoesung": "por aquí",
+   "lueckeOptionen": [
+    "por aquí",
+    "por eso",
+    "por favor",
+    "por fin"
+   ]
+  },
+  {
+   "id": "w_cerca",
+   "es": "cerca (de)",
+   "de": "in der Nähe (von)",
+   "wortnetz": "netz_camino",
+   "gruppe": "adverb",
+   "luecke": "El parque está ___ de mi casa.",
+   "kontext": "Nicht weit weg",
+   "hinweis": "cerca, das liegt gleich um die Ecke.",
+   "raetsel": "Zwei Minuten zu Fuß, das ist …",
+   "lueckeLoesung": "cerca"
+  },
+  {
+   "id": "w_lejos",
+   "es": "lejos",
+   "de": "weit (weg)",
+   "wortnetz": "netz_camino",
+   "gruppe": "adverb",
+   "luecke": "La Luna está muy ___.",
+   "kontext": "Nicht in der Nähe",
+   "hinweis": "lejos sprichst du „LE-chos“.",
+   "raetsel": "Der Mond ist es, der Bäcker nicht.",
+   "lueckeLoesung": "lejos"
+  },
+  {
+   "id": "w_todo_recto",
+   "es": "todo recto",
+   "de": "geradeaus",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "Sigue ___ hasta la plaza.",
+   "kontext": "Nicht abbiegen",
+   "hinweis": "recto ist der rechte Winkel. Aber gehen heißt es geradeaus!",
+   "raetsel": "Weder links noch rechts.",
+   "lueckeLoesung": "todo recto",
+   "lueckeOptionen": [
+    "todo recto",
+    "a la derecha",
+    "a la izquierda",
+    "de repente"
+   ]
+  },
+  {
+   "id": "w_derecha",
+   "es": "a la derecha (de)",
+   "de": "rechts (von)",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "El museo está ___.",
+   "kontext": "Die Seite, auf der die meisten schreiben",
+   "hinweis": "derecha hat ein R wie rechts.",
+   "raetsel": "Gegenteil von links.",
+   "lueckeLoesung": "a la derecha",
+   "lueckeOptionen": [
+    "a la derecha",
+    "a la izquierda",
+    "todo recto",
+    "a las diez"
+   ]
+  },
+  {
+   "id": "w_izquierda",
+   "es": "a la izquierda (de)",
+   "de": "links (von)",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "Gira ___ en la plaza.",
+   "kontext": "Die Seite, auf der das Herz schlägt",
+   "hinweis": "izquierda ist lang wie der Umweg, wenn man falsch abbiegt.",
+   "raetsel": "Gegenteil von rechts.",
+   "lueckeLoesung": "a la izquierda",
+   "lueckeOptionen": [
+    "a la izquierda",
+    "a la derecha",
+    "todo recto",
+    "a las dos"
+   ]
+  },
+  {
+   "id": "w_girar",
+   "es": "girar",
+   "de": "abbiegen",
+   "wortnetz": "netz_camino",
+   "gruppe": "verb",
+   "luecke": "___ a la derecha en la fuente.",
+   "kontext": "Die Richtung ändern",
+   "hinweis": "girar: Eine Giraffe dreht den Hals.",
+   "raetsel": "An der Kreuzung nicht geradeaus.",
+   "konj": {
+    "es": [
+     "giro",
+     "giras",
+     "gira",
+     "giramos",
+     "giráis",
+     "giran"
+    ],
+    "de": [
+     "biege ab",
+     "biegst ab",
+     "biegt ab",
+     "biegen ab",
+     "biegt ab",
+     "biegen ab"
+    ]
+   },
+   "lueckeLoesung": "Gira"
+  },
+  {
+   "id": "w_seguir",
+   "es": "seguir (e → i)",
+   "de": "weitergehen",
+   "wortnetz": "netz_camino",
+   "gruppe": "verb",
+   "luecke": "___ todo recto.",
+   "kontext": "Nicht stehen bleiben",
+   "hinweis": "seguir: ich gehe weiter heißt sigo.",
+   "raetsel": "Nicht anhalten!",
+   "konj": {
+    "es": [
+     "sigo",
+     "sigues",
+     "sigue",
+     "seguimos",
+     "seguís",
+     "siguen"
+    ],
+    "de": [
+     "gehe weiter",
+     "gehst weiter",
+     "geht weiter",
+     "gehen weiter",
+     "geht weiter",
+     "gehen weiter"
+    ]
+   },
+   "lueckeLoesung": "Sigue"
+  },
+  {
+   "id": "w_cruzar",
+   "es": "cruzar algo",
+   "de": "etw. überqueren",
+   "wortnetz": "netz_camino",
+   "gruppe": "verb",
+   "luecke": "___ la calle con cuidado.",
+   "kontext": "Auf die andere Seite gehen",
+   "hinweis": "cruzar: Ein Kreuz (cruz) steckt drin, wie bei der Kreuzung.",
+   "raetsel": "Von einer Seite der Straße zur anderen.",
+   "konj": {
+    "es": [
+     "cruzo",
+     "cruzas",
+     "cruza",
+     "cruzamos",
+     "cruzáis",
+     "cruzan"
+    ],
+    "de": [
+     "überquere",
+     "überquerst",
+     "überquert",
+     "überqueren",
+     "überquert",
+     "überqueren"
+    ]
+   },
+   "lueckeLoesung": "Cruza"
+  },
+  {
+   "id": "w_coger",
+   "es": "coger algo",
+   "de": "(eine Straße) nehmen, etw. nehmen",
+   "wortnetz": "netz_camino",
+   "gruppe": "verb",
+   "luecke": "___ la segunda calle a la izquierda.",
+   "kontext": "Eine Straße wählen oder etwas in die Hand nehmen",
+   "hinweis": "coger: ich nehme heißt cojo, mit j.",
+   "raetsel": "Die zweite Straße, den Bus oder einen Apfel.",
+   "konj": {
+    "es": [
+     "cojo",
+     "coges",
+     "coge",
+     "cogemos",
+     "cogéis",
+     "cogen"
+    ],
+    "de": [
+     "nehme",
+     "nimmst",
+     "nimmt",
+     "nehmen",
+     "nehmt",
+     "nehmen"
+    ]
+   },
+   "lueckeLoesung": "Coge"
+  },
+  {
+   "id": "w_primera_calle",
+   "es": "la primera calle",
+   "de": "die erste Straße",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "Coge la ___ calle a la derecha.",
+   "kontext": "Nummer eins",
+   "hinweis": "primera wie Premiere: das erste Mal.",
+   "raetsel": "Gleich die Nummer eins, nicht weiterlaufen.",
+   "lueckeLoesung": "primera",
+   "lueckeOptionen": [
+    "primera",
+    "segunda",
+    "tercera",
+    "última"
+   ]
+  },
+  {
+   "id": "w_segunda_calle",
+   "es": "la segunda calle",
+   "de": "die zweite Straße",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "Gira en la ___ calle.",
+   "kontext": "Nummer zwei",
+   "hinweis": "segunda wie die Sekunde: der zweite Schritt.",
+   "raetsel": "Eine vorbeilassen, dann abbiegen.",
+   "lueckeLoesung": "segunda",
+   "lueckeOptionen": [
+    "segunda",
+    "primera",
+    "tercera",
+    "pequeña"
+   ]
+  },
+  {
+   "id": "w_tercera_calle",
+   "es": "la tercera calle",
+   "de": "die dritte Straße",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "Mi casa está en la ___ calle.",
+   "kontext": "Nummer drei",
+   "hinweis": "tercera: drei ist tres.",
+   "raetsel": "Zwei vorbeilassen, dann abbiegen.",
+   "lueckeLoesung": "tercera",
+   "lueckeOptionen": [
+    "tercera",
+    "primera",
+    "segunda",
+    "larga"
+   ]
+  },
+  {
+   "id": "w_enfrente_de",
+   "es": "enfrente de",
+   "de": "gegenüber von",
+   "wortnetz": "netz_camino",
+   "gruppe": "ausdruck",
+   "luecke": "El quiosco está ___ del parque.",
+   "kontext": "Auf der anderen Seite",
+   "hinweis": "enfrente: Stirn an Stirn, von Angesicht zu Angesicht.",
+   "raetsel": "Nur die Straße liegt dazwischen.",
+   "lueckeLoesung": "enfrente",
+   "lueckeOptionen": [
+    "enfrente",
+    "encima",
+    "detrás",
+    "dentro"
+   ]
+  },
+  {
+   "id": "w_por_durch",
+   "es": "por (la ciudad)",
+   "de": "durch (die Stadt)",
+   "wortnetz": "netz_camino",
+   "gruppe": "gruppe",
+   "luecke": "Hacemos un paseo ___ la ciudad.",
+   "kontext": "Der Weg führt hindurch",
+   "hinweis": "por kennst du schon: tres veces por semana. Hier heißt es durch.",
+   "raetsel": "Ein Spaziergang … den Park.",
+   "lueckeLoesung": "por",
+   "lueckeOptionen": [
+    "por",
+    "para",
+    "sobre",
+    "desde"
+   ]
+  },
+  {
+   "id": "w_entrar",
+   "es": "entrar",
+   "de": "hereinkommen, eintreten",
+   "wortnetz": "netz_camino",
+   "gruppe": "verb",
+   "luecke": "Los alumnos ___ en el museo.",
+   "kontext": "Von draußen nach drinnen",
+   "hinweis": "entrar, auf dem Schild steht ENTRADA.",
+   "raetsel": "Tür auf, und du bist drin.",
+   "konj": {
+    "es": [
+     "entro",
+     "entras",
+     "entra",
+     "entramos",
+     "entráis",
+     "entran"
+    ],
+    "de": [
+     "komme herein",
+     "kommst herein",
+     "kommt herein",
+     "kommen herein",
+     "kommt herein",
+     "kommen herein"
+    ]
+   },
+   "lueckeLoesung": "entran"
+  },
+  {
+   "id": "w_ven",
+   "es": "¡ven!",
+   "de": "komm!",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausruf",
+   "luecke": "¡___! ¡Aquí hay un pulpo!",
+   "kontext": "Jemand soll zu dir kommen",
+   "hinweis": "ven kommt von venir. Kurz und schnell.",
+   "raetsel": "Das rufst du und winkst mit der Hand.",
+   "lueckeLoesung": "Ven",
+   "lueckeOptionen": [
+    "Ven",
+    "Sal",
+    "Haz",
+    "Ten"
+   ]
+  },
+  {
+   "id": "w_sal",
+   "es": "¡sal!",
+   "de": "geh raus!",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausruf",
+   "luecke": "¡___ de mi habitación!",
+   "kontext": "Jemand soll einen Raum verlassen",
+   "hinweis": "sal heißt auch Salz: Das kommt auch aus dem Streuer raus.",
+   "raetsel": "Das ruft die große Schwester an ihrer Zimmertür.",
+   "lueckeLoesung": "Sal",
+   "lueckeOptionen": [
+    "Sal",
+    "Ven",
+    "Haz",
+    "Ten"
+   ]
+  },
+  {
+   "id": "w_haz",
+   "es": "¡haz!",
+   "de": "mach!",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausruf",
+   "luecke": "¡___ los deberes!",
+   "kontext": "Jemand soll etwas tun",
+   "hinweis": "haz kommt von hacer.",
+   "raetsel": "Das sagt Mamá, und dann kommt „die Hausaufgaben“.",
+   "lueckeLoesung": "Haz",
+   "lueckeOptionen": [
+    "Haz",
+    "Ven",
+    "Sal",
+    "Ten"
+   ]
+  },
+  {
+   "id": "w_ten_cuidado",
+   "es": "¡ten cuidado!",
+   "de": "sei vorsichtig!",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausruf",
+   "luecke": "¡___ cuidado! ¡Un tiburón!",
+   "kontext": "Warnen",
+   "hinweis": "Wörtlich: Hab Vorsicht!",
+   "raetsel": "Das rufst du, wenn eine Bananenschale im Weg liegt.",
+   "lueckeLoesung": "Ten",
+   "lueckeOptionen": [
+    "Ten",
+    "Ven",
+    "Sal",
+    "Haz"
+   ]
+  },
+  {
+   "id": "w_tener_cuidado",
+   "es": "tener cuidado (con)",
+   "de": "aufpassen (auf)",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausdruck",
+   "luecke": "Tienes que tener ___ con los coches.",
+   "kontext": "Vorsichtig sein",
+   "hinweis": "cuidado steht auch auf Warnschildern.",
+   "raetsel": "An der Straße und bei heißer Suppe wichtig.",
+   "lueckeLoesung": "cuidado",
+   "lueckeOptionen": [
+    "cuidado",
+    "ganas",
+    "sed",
+    "años"
+   ]
+  },
+  {
+   "id": "w_venir",
+   "es": "venir (e → ie)",
+   "de": "kommen",
+   "wortnetz": "netz_vamos",
+   "gruppe": "verb",
+   "luecke": "¿___ a la fiesta?",
+   "kontext": "Zum Sprecher hin",
+   "hinweis": "venir: ich komme heißt vengo.",
+   "raetsel": "Das Gegenteil von gehen.",
+   "konj": {
+    "es": [
+     "vengo",
+     "vienes",
+     "viene",
+     "venimos",
+     "venís",
+     "vienen"
+    ],
+    "de": [
+     "komme",
+     "kommst",
+     "kommt",
+     "kommen",
+     "kommt",
+     "kommen"
+    ]
+   },
+   "lueckeLoesung": "Vienes"
+  },
+  {
+   "id": "w_dejar",
+   "es": "dejar algo",
+   "de": "etw. lassen",
+   "wortnetz": "netz_vamos",
+   "gruppe": "verb",
+   "luecke": "___ la mochila en casa.",
+   "kontext": "Etwas an einem Ort zurücklassen",
+   "hinweis": "dejar: Man lässt es einfach da.",
+   "raetsel": "Den Schirm im Bus … Passiert ständig.",
+   "konj": {
+    "es": [
+     "dejo",
+     "dejas",
+     "deja",
+     "dejamos",
+     "dejáis",
+     "dejan"
+    ],
+    "de": [
+     "lasse",
+     "lässt",
+     "lässt",
+     "lassen",
+     "lasst",
+     "lassen"
+    ]
+   },
+   "lueckeLoesung": "Dejo"
+  },
+  {
+   "id": "w_sacar",
+   "es": "sacar algo (de)",
+   "de": "etw. herausholen (aus)",
+   "wortnetz": "netz_vamos",
+   "gruppe": "verb",
+   "luecke": "Ximo ___ un paquete de la mochila.",
+   "kontext": "Von innen nach außen",
+   "hinweis": "sacar: aus dem Sack holen.",
+   "raetsel": "Aus dem Rucksack, aus der Tasche, aus dem Hut.",
+   "konj": {
+    "es": [
+     "saco",
+     "sacas",
+     "saca",
+     "sacamos",
+     "sacáis",
+     "sacan"
+    ],
+    "de": [
+     "hole heraus",
+     "holst heraus",
+     "holt heraus",
+     "holen heraus",
+     "holt heraus",
+     "holen heraus"
+    ]
+   },
+   "lueckeLoesung": "saca"
+  },
+  {
+   "id": "w_pasar_rein",
+   "es": "pasar",
+   "de": "hineingehen",
+   "wortnetz": "netz_vamos",
+   "gruppe": "verb",
+   "luecke": "¡___, la puerta está abierta!",
+   "kontext": "Jemanden hereinbitten",
+   "hinweis": "pasar heißt vieles. An der Tür heißt es: Komm rein!",
+   "raetsel": "Es klopft, und du rufst: …!",
+   "lueckeLoesung": "Pasa"
+  },
+  {
+   "id": "w_que_te_pasa",
+   "es": "¿Qué te pasa?",
+   "de": "Was ist los mit dir?",
+   "wortnetz": "netz_vamos",
+   "gruppe": "frage",
+   "luecke": "¿Qué te ___? ¿Estás enfermo?",
+   "kontext": "Jemand sieht unglücklich aus",
+   "hinweis": "¿Qué pasa? kennst du. Mit te: mit dir.",
+   "raetsel": "Das fragst du eine Freundin, die ganz still ist.",
+   "lueckeLoesung": "pasa",
+   "lueckeOptionen": [
+    "pasa",
+    "gusta",
+    "llama",
+    "dice"
+   ]
+  },
+  {
+   "id": "w_que_pinta",
+   "es": "¿Qué pinta tenéis?",
+   "de": "Wie seht ihr denn aus?",
+   "wortnetz": "netz_vamos",
+   "gruppe": "frage",
+   "luecke": "¡Chicos! ¿Qué ___ tenéis?",
+   "kontext": "Zwei stehen voller Schlamm vor der Tür",
+   "hinweis": "pinta, wie pintado: angemalt.",
+   "raetsel": "Das ruft Oma, wenn ihr aus der Pfütze kommt.",
+   "lueckeLoesung": "pinta",
+   "lueckeOptionen": [
+    "pinta",
+    "hora",
+    "idea",
+    "sed"
+   ]
+  },
+  {
+   "id": "w_tener_sed",
+   "es": "tener sed",
+   "de": "Durst haben",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausdruck",
+   "luecke": "___. ¿Hay agua?",
+   "kontext": "Der Hals ist trocken",
+   "hinweis": "Wie bei tener hambre: Durst „hat“ man.",
+   "raetsel": "Du brauchst dringend ein Glas Wasser.",
+   "lueckeLoesung": "Tengo sed",
+   "lueckeOptionen": [
+    "Tengo sed",
+    "Tengo hambre",
+    "Tengo ganas",
+    "Tengo doce años"
+   ]
+  },
+  {
+   "id": "w_botella",
+   "es": "la botella (de)",
+   "de": "die Flasche",
+   "wortnetz": "netz_vamos",
+   "gruppe": "sache",
+   "luecke": "En la mochila hay una ___ de agua.",
+   "kontext": "Daraus trinkt man",
+   "hinweis": "botella ist der Bottich in klein.",
+   "raetsel": "Aus Glas oder Plastik, mit Deckel.",
+   "lueckeLoesung": "botella"
+  },
+  {
+   "id": "w_adeu",
+   "es": "Adéu (auf Valencianisch)",
+   "de": "Tschüss",
+   "wortnetz": "netz_vamos",
+   "gruppe": "ausruf",
+   "luecke": "En Valencia dicen «___».",
+   "kontext": "Abschied auf Valencianisch",
+   "hinweis": "Adéu ist Valencianisch, adiós ist Spanisch.",
+   "raetsel": "So verabschiedet man sich in Valencia.",
+   "lueckeLoesung": "Adéu",
+   "lueckeOptionen": [
+    "Adéu",
+    "Hola",
+    "Gracias",
+    "Vale"
+   ]
+  },
+  {
+   "id": "w_algo_mas",
+   "es": "¿Algo más?",
+   "de": "Noch etwas?",
+   "wortnetz": "netz_pedir",
+   "gruppe": "frage",
+   "luecke": "Un kilo de naranjas. – ¿___ más?",
+   "kontext": "Die Verkäuferin fragt weiter",
+   "hinweis": "algo ist etwas, más ist mehr.",
+   "raetsel": "Das fragt die Verkäuferin, wenn du schon etwas im Korb hast.",
+   "lueckeLoesung": "Algo",
+   "lueckeOptionen": [
+    "Algo",
+    "Nada",
+    "Poco",
+    "Casi"
+   ]
+  },
+  {
+   "id": "w_y_para_ti",
+   "es": "¿Y para ti?",
+   "de": "Und für dich?",
+   "wortnetz": "netz_pedir",
+   "gruppe": "frage",
+   "luecke": "Un helado para Ana. ¿Y para ___?",
+   "kontext": "Der Nächste ist dran",
+   "hinweis": "ti ohne Akzent, mí mit Akzent.",
+   "raetsel": "Alle haben bestellt, nur du noch nicht.",
+   "lueckeLoesung": "ti",
+   "lueckeOptionen": [
+    "ti",
+    "tú",
+    "yo",
+    "él"
+   ]
+  },
+  {
+   "id": "w_de_beber",
+   "es": "¿Y de beber?",
+   "de": "Und zu trinken?",
+   "wortnetz": "netz_pedir",
+   "gruppe": "frage",
+   "luecke": "Una tortilla. – ¿Y de ___?",
+   "kontext": "Nach dem Essen kommt das Getränk",
+   "hinweis": "beber heißt trinken.",
+   "raetsel": "Das Essen ist bestellt, der Kellner fragt weiter.",
+   "lueckeLoesung": "beber",
+   "lueckeOptionen": [
+    "beber",
+    "comer",
+    "leer",
+    "ver"
+   ]
+  },
+  {
+   "id": "w_cuanto_es",
+   "es": "¿Cuánto es?",
+   "de": "Wie viel macht das?",
+   "wortnetz": "netz_pedir",
+   "gruppe": "frage",
+   "luecke": "¿___ es? – Son tres euros.",
+   "kontext": "Nach dem Preis fragen",
+   "hinweis": "cuántos kennst du schon: wie viele.",
+   "raetsel": "Das fragst du, bevor du den Geldbeutel öffnest.",
+   "lueckeLoesung": "Cuánto",
+   "lueckeOptionen": [
+    "Cuánto",
+    "Cómo",
+    "Cuándo",
+    "Quién"
+   ]
+  },
+  {
+   "id": "w_aqui_tiene",
+   "es": "Aquí tiene.",
+   "de": "Bitte. (beim Bezahlen)",
+   "wortnetz": "netz_pedir",
+   "gruppe": "ausdruck",
+   "luecke": "Son cinco euros. – ___.",
+   "kontext": "Du gibst das Geld",
+   "hinweis": "Wörtlich: Hier haben Sie.",
+   "raetsel": "Das sagst du, während du das Geld hinlegst.",
+   "lueckeLoesung": "Aquí tiene",
+   "lueckeOptionen": [
+    "Aquí tiene",
+    "Allí está",
+    "Lo siento",
+    "No sé"
+   ]
+  },
+  {
+   "id": "w_vendedor",
+   "es": "el vendedor, la vendedora",
+   "de": "der Verkäufer, die Verkäuferin",
+   "wortnetz": "netz_pedir",
+   "gruppe": "person",
+   "luecke": "La ___ pesa las naranjas.",
+   "kontext": "Arbeitet am Marktstand",
+   "hinweis": "vender heißt verkaufen.",
+   "raetsel": "Steht hinter dem Stand und wiegt das Obst.",
+   "lueckeLoesung": "vendedora"
+  },
+  {
+   "id": "w_euro",
+   "es": "el euro",
+   "de": "der Euro",
+   "wortnetz": "netz_pedir",
+   "gruppe": "sache",
+   "luecke": "El helado cuesta dos ___.",
+   "kontext": "Damit bezahlt man",
+   "hinweis": "el euro sprichst du „E-uro“.",
+   "raetsel": "Hundert Cent.",
+   "lueckeLoesung": "euros"
+  },
+  {
+   "id": "w_centimo",
+   "es": "el céntimo",
+   "de": "der Cent",
+   "wortnetz": "netz_pedir",
+   "gruppe": "sache",
+   "luecke": "Son dos euros y diez ___.",
+   "kontext": "Kleine Münze",
+   "hinweis": "céntimo, da steckt cien drin: hundert.",
+   "raetsel": "Hundert davon sind ein Euro.",
+   "lueckeLoesung": "céntimos"
+  },
+  {
+   "id": "w_jamon",
+   "es": "el jamón",
+   "de": "der Schinken",
+   "wortnetz": "netz_pedir",
+   "gruppe": "essen",
+   "luecke": "Un bocadillo de ___, por favor.",
+   "kontext": "Wird in dünne Scheiben geschnitten",
+   "hinweis": "jamón hängt in Spanien am Stück von der Decke.",
+   "raetsel": "Dünne rosa Scheiben auf dem Brot.",
+   "lueckeLoesung": "jamón"
+  },
+  {
+   "id": "w_queso",
+   "es": "el queso",
+   "de": "der Käse",
+   "wortnetz": "netz_pedir",
+   "gruppe": "essen",
+   "luecke": "El ___ es de leche de oveja.",
+   "kontext": "Manchmal mit Löchern",
+   "hinweis": "queso, sag „KE-so“ und lächle: Käse!",
+   "raetsel": "Mäuse sollen ihn lieben.",
+   "lueckeLoesung": "queso"
+  },
+  {
+   "id": "w_tortilla",
+   "es": "la tortilla",
+   "de": "das Kartoffelomelett",
+   "wortnetz": "netz_pedir",
+   "gruppe": "essen",
+   "luecke": "La ___ tiene huevos y patatas.",
+   "kontext": "Rund und goldgelb",
+   "hinweis": "In Mexiko ist es ein Fladen, in Spanien ein Omelett.",
+   "raetsel": "Eier, Kartoffeln, Pfanne, fertig.",
+   "lueckeLoesung": "tortilla"
+  },
+  {
+   "id": "w_naranja",
+   "es": "la naranja",
+   "de": "die Orange",
+   "wortnetz": "netz_pedir",
+   "gruppe": "essen",
+   "luecke": "En Valencia hay muchas ___.",
+   "kontext": "Wächst an Bäumen in Valencia",
+   "hinweis": "naranja: Aus una naranja wurde im Deutschen die Orange.",
+   "raetsel": "Außen und innen hat sie dieselbe Farbe.",
+   "lueckeLoesung": "naranjas"
+  },
+  {
+   "id": "w_helado",
+   "es": "el helado",
+   "de": "das Eis",
+   "wortnetz": "netz_pedir",
+   "gruppe": "essen",
+   "luecke": "Un ___ de limón, por favor.",
+   "kontext": "Kalt und süß",
+   "hinweis": "helado kommt von helar, frieren.",
+   "raetsel": "Es schmilzt schneller, als du schlecken kannst.",
+   "lueckeLoesung": "helado"
+  },
+  {
+   "id": "w_hambre",
+   "es": "el hambre (f.)",
+   "de": "der Hunger",
+   "wortnetz": "netz_pedir",
+   "gruppe": "sache",
+   "luecke": "Tengo ___. ¿Comemos?",
+   "kontext": "Der Bauch knurrt",
+   "hinweis": "el hambre, aber mucha hambre: Es ist weiblich.",
+   "raetsel": "Dein Bauch knurrt laut.",
+   "lueckeLoesung": "hambre"
+  },
+  {
+   "id": "w_pronto",
+   "es": "pronto",
+   "de": "bald",
+   "wortnetz": "netz_ademas",
+   "gruppe": "adverb",
+   "luecke": "¡Hasta ___!",
+   "kontext": "In kurzer Zeit",
+   "hinweis": "prompt klingt ähnlich: schon ganz bald.",
+   "raetsel": "Nicht jetzt, aber auch nicht in hundert Jahren.",
+   "lueckeLoesung": "pronto"
+  },
+  {
+   "id": "w_por_eso",
+   "es": "por eso",
+   "de": "deswegen",
+   "wortnetz": "netz_ademas",
+   "gruppe": "ausdruck",
+   "luecke": "Tengo sed, ___ bebo agua.",
+   "kontext": "Einen Grund nennen",
+   "hinweis": "eso ist das da: wegen dem da.",
+   "raetsel": "Es regnet, … nehme ich den Schirm.",
+   "lueckeLoesung": "por eso",
+   "lueckeOptionen": [
+    "por eso",
+    "por favor",
+    "por aquí",
+    "por fin"
+   ]
+  },
+  {
+   "id": "w_para_inf",
+   "es": "para + inf.",
+   "de": "um zu + Inf.",
+   "wortnetz": "netz_ademas",
+   "gruppe": "gruppe",
+   "luecke": "Voy al centro ___ comprar un regalo.",
+   "kontext": "Den Zweck nennen",
+   "hinweis": "para plus Verb in der Grundform.",
+   "raetsel": "Ich gehe zum Markt, … Obst zu kaufen.",
+   "lueckeLoesung": "para",
+   "lueckeOptionen": [
+    "para",
+    "por",
+    "pero",
+    "porque"
+   ]
+  },
+  {
+   "id": "w_por_cierto",
+   "es": "por cierto",
+   "de": "übrigens",
+   "wortnetz": "netz_ademas",
+   "gruppe": "ausdruck",
+   "luecke": "___, mañana no hay clase.",
+   "kontext": "Ein neues Thema einstreuen",
+   "hinweis": "cierto heißt sicher, wahr.",
+   "raetsel": "Ach ja, da fällt mir noch etwas ein …",
+   "lueckeLoesung": "Por cierto",
+   "lueckeOptionen": [
+    "Por cierto",
+    "Por favor",
+    "Por la tarde",
+    "Por aquí"
+   ]
+  },
+  {
+   "id": "w_sobre_todo",
+   "es": "sobre todo",
+   "de": "vor allem",
+   "wortnetz": "netz_ademas",
+   "gruppe": "ausdruck",
+   "luecke": "Me gusta la fruta, ___ las naranjas.",
+   "kontext": "Das Wichtigste betonen",
+   "hinweis": "Wörtlich: über allem.",
+   "raetsel": "Alles ist gut, aber das ganz besonders.",
+   "lueckeLoesung": "sobre todo",
+   "lueckeOptionen": [
+    "sobre todo",
+    "de todo",
+    "todo recto",
+    "sobre"
+   ]
+  },
+  {
+   "id": "w_pasar_zeit",
+   "es": "pasar (tiempo)",
+   "de": "(Zeit) verbringen",
+   "wortnetz": "netz_ademas",
+   "gruppe": "verb",
+   "luecke": "___ la tarde en el parque.",
+   "kontext": "Einen Nachmittag irgendwo sein",
+   "hinweis": "Die Zeit passiert, und du bist dabei.",
+   "raetsel": "Den ganzen Sommer am Meer …",
+   "lueckeLoesung": "Paso"
+  },
+  {
+   "id": "w_algo",
+   "es": "algo",
+   "de": "etwas",
+   "wortnetz": "netz_ademas",
+   "gruppe": "gruppe",
+   "luecke": "¿Quieres ___ de beber?",
+   "kontext": "Nicht genau gesagt, was",
+   "hinweis": "algo, aber nicht alles.",
+   "raetsel": "Nicht nichts, aber auch nicht alles.",
+   "lueckeLoesung": "algo",
+   "lueckeOptionen": [
+    "algo",
+    "nada",
+    "alto",
+    "casi"
+   ]
+  },
+  {
+   "id": "w_mas",
+   "es": "más",
+   "de": "mehr",
+   "wortnetz": "netz_ademas",
+   "gruppe": "adverb",
+   "luecke": "¡Un poco ___ de helado, por favor!",
+   "kontext": "Die Menge ist noch nicht genug",
+   "hinweis": "más mit Akzent ist mehr.",
+   "raetsel": "Das rufst du, wenn der Teller zu schnell leer ist.",
+   "lueckeLoesung": "más",
+   "lueckeOptionen": [
+    "más",
+    "menos",
+    "mal",
+    "muy"
+   ]
+  }
+ ]
+}

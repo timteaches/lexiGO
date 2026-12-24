@@ -378,6 +378,36 @@
   ],
   "sieg": "Ich … habe vergessen, zu gewinnen.",
   "muede": "Deine Monster schlafen ja schon. Das ist MEIN Beruf. Komm wieder, wenn sie wach sind."
-}
+},
+    {
+      "id": "boss_acuario",
+      "trainer": "npc_abismo",
+      "gebiet": "Valencia",
+      "titel": "Boss des Aquariums",
+      "regel": "flut",
+      "regelName": "Marea alta",
+      "regelText": "Das Wasser steigt mit jedem Gegnerzug! Ganz richtige Antworten senken den Pegel, geschriebene Wörter und Sätze doppelt. Ist er voll, trifft dich eine Welle.",
+      "werte": {
+        "welle": 0.22,
+        "levelPlus": 1,
+        "bonusPlus": 0.12
+      },
+      "phase2": {
+        "ab": 0.5,
+        "art": "strudel",
+        "wert": 1,
+        "text": "„Tiefer! Alle Mann tiefer!“ Ein Strudel öffnet sich. Ab jetzt steigt das Wasser auch, wenn du danebenliegst."
+      },
+      "bonusOhneTipp": 130,
+      "vor": [
+        "Hörst du das? Nein? Genau. So klingt es ganz unten.",
+        "Halt die Luft an."
+      ],
+      "wieder": [
+        "Schon wieder nasse Füße? Bitte sehr."
+      ],
+      "sieg": "Blubb …",
+      "muede": "Deine Monster sind ja schon ganz aufgeweicht. Komm wieder, wenn sie trocken sind."
+    }
   ]
 }

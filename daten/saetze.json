@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "_erklaerung": "3.0: eigene einfache Sätze für das Satzbau-Puzzle (A5). Jeder Satz gehört zu einem Wort (wort) und kommt erst, wenn dieses Wort entdeckt ist. Die Steine sind die Wörter des Satzes (Satzzeichen bleiben am Wort). 8.0: s73 bis s104 für Unidad 4 und 5.",
+ "_erklaerung": "3.0: eigene einfache Sätze für das Satzbau-Puzzle (A5). Jeder Satz gehört zu einem Wort (wort) und kommt erst, wenn dieses Wort entdeckt ist. Die Steine sind die Wörter des Satzes (Satzzeichen bleiben am Wort). 8.0: s73 bis s104 für Unidad 4 und 5. 9.0: s105 bis s164 für Unidad 6, 7 und Módulo 2/3.",
  "saetze": [
   {
    "id": "s01",
@@ -625,6 +625,366 @@
    "wort": "w_contento",
    "es": "Estamos contentos con el regalo.",
    "de": "Wir freuen uns über das Geschenk."
+  },
+  {
+   "id": "s105",
+   "wort": "w_ciudad",
+   "es": "Valencia es una ciudad bonita.",
+   "de": "Valencia ist eine schöne Stadt."
+  },
+  {
+   "id": "s106",
+   "wort": "w_calle",
+   "es": "La calle es muy larga.",
+   "de": "Die Straße ist sehr lang."
+  },
+  {
+   "id": "s107",
+   "wort": "w_museo",
+   "es": "El museo está en la plaza.",
+   "de": "Das Museum ist am Platz."
+  },
+  {
+   "id": "s108",
+   "wort": "w_mercado",
+   "es": "Compramos naranjas en el mercado.",
+   "de": "Wir kaufen Orangen auf dem Markt."
+  },
+  {
+   "id": "s109",
+   "wort": "w_visitar",
+   "es": "El domingo visito a mi abuela.",
+   "de": "Am Sonntag besuche ich meine Oma."
+  },
+  {
+   "id": "s110",
+   "wort": "w_ir_en_bici",
+   "es": "Voy en bicicleta al colegio.",
+   "de": "Ich fahre mit dem Rad zur Schule."
+  },
+  {
+   "id": "s111",
+   "wort": "w_metro",
+   "es": "Vamos al centro en metro.",
+   "de": "Wir fahren mit der Metro ins Zentrum."
+  },
+  {
+   "id": "s112",
+   "wort": "w_a_pie",
+   "es": "No está lejos, vamos a pie.",
+   "de": "Es ist nicht weit, wir gehen zu Fuß."
+  },
+  {
+   "id": "s113",
+   "wort": "w_derecha",
+   "es": "El museo está a la derecha.",
+   "de": "Das Museum ist rechts."
+  },
+  {
+   "id": "s114",
+   "wort": "w_izquierda",
+   "es": "Gira a la izquierda en la plaza.",
+   "de": "Bieg am Platz links ab."
+  },
+  {
+   "id": "s115",
+   "wort": "w_todo_recto",
+   "es": "Sigue todo recto, por favor.",
+   "de": "Geh bitte geradeaus weiter."
+  },
+  {
+   "id": "s116",
+   "wort": "w_primera_calle",
+   "es": "Coge la primera calle a la derecha.",
+   "de": "Nimm die erste Straße rechts."
+  },
+  {
+   "id": "s117",
+   "wort": "w_segunda_calle",
+   "es": "Coge la segunda calle a la izquierda.",
+   "de": "Nimm die zweite Straße links."
+  },
+  {
+   "id": "s118",
+   "wort": "w_cruzar",
+   "es": "Cruza la calle con cuidado.",
+   "de": "Überquere vorsichtig die Straße."
+  },
+  {
+   "id": "s119",
+   "wort": "w_disculpa",
+   "es": "Disculpa, ¿dónde está el metro?",
+   "de": "Entschuldige, wo ist die Metro?"
+  },
+  {
+   "id": "s120",
+   "wort": "w_por_aqui",
+   "es": "¿Hay una heladería por aquí?",
+   "de": "Gibt es hier in der Nähe eine Eisdiele?"
+  },
+  {
+   "id": "s121",
+   "wort": "w_cerca",
+   "es": "La playa está cerca de aquí.",
+   "de": "Der Strand ist hier in der Nähe."
+  },
+  {
+   "id": "s122",
+   "wort": "w_enfrente_de",
+   "es": "El quiosco está enfrente del cine.",
+   "de": "Der Kiosk ist gegenüber vom Kino."
+  },
+  {
+   "id": "s123",
+   "wort": "w_mar",
+   "es": "Me gusta nadar en el mar.",
+   "de": "Ich schwimme gern im Meer."
+  },
+  {
+   "id": "s124",
+   "wort": "w_tiburon",
+   "es": "El tiburón tiene mucha hambre.",
+   "de": "Der Hai hat großen Hunger."
+  },
+  {
+   "id": "s125",
+   "wort": "w_dormir",
+   "es": "El gato duerme en mi cama.",
+   "de": "Die Katze schläft in meinem Bett."
+  },
+  {
+   "id": "s126",
+   "wort": "w_aprender",
+   "es": "Aprendemos mucho sobre los animales.",
+   "de": "Wir lernen viel über die Tiere."
+  },
+  {
+   "id": "s127",
+   "wort": "w_para_inf",
+   "es": "Voy al parque para jugar.",
+   "de": "Ich gehe in den Park, um zu spielen."
+  },
+  {
+   "id": "s128",
+   "wort": "w_por_eso",
+   "es": "Estoy cansado, por eso duermo.",
+   "de": "Ich bin müde, deswegen schlafe ich."
+  },
+  {
+   "id": "s129",
+   "wort": "w_mucho_adj",
+   "es": "En la plaza hay mucha gente.",
+   "de": "Auf dem Platz sind viele Leute."
+  },
+  {
+   "id": "s130",
+   "wort": "w_poco",
+   "es": "Tengo poco dinero hoy.",
+   "de": "Ich habe heute wenig Geld."
+  },
+  {
+   "id": "s131",
+   "wort": "w_ven",
+   "es": "¡Ven a mi casa!",
+   "de": "Komm zu mir nach Hause!"
+  },
+  {
+   "id": "s132",
+   "wort": "w_ten_cuidado",
+   "es": "¡Ten cuidado con el perro!",
+   "de": "Sei vorsichtig mit dem Hund!"
+  },
+  {
+   "id": "s133",
+   "wort": "w_venir",
+   "es": "Mis abuelos vienen el domingo.",
+   "de": "Meine Großeltern kommen am Sonntag."
+  },
+  {
+   "id": "s134",
+   "wort": "w_tener_sed",
+   "es": "Tengo sed, quiero agua.",
+   "de": "Ich habe Durst, ich möchte Wasser."
+  },
+  {
+   "id": "s135",
+   "wort": "w_queso",
+   "es": "Un bocadillo de queso, por favor.",
+   "de": "Ein Käsebrötchen, bitte."
+  },
+  {
+   "id": "s136",
+   "wort": "w_helado",
+   "es": "Quiero un helado de naranja.",
+   "de": "Ich möchte ein Orangeneis."
+  },
+  {
+   "id": "s137",
+   "wort": "w_cuanto_es",
+   "es": "¿Cuánto es todo, por favor?",
+   "de": "Wie viel macht alles, bitte?"
+  },
+  {
+   "id": "s138",
+   "wort": "w_algo",
+   "es": "¿Quieres algo de beber?",
+   "de": "Möchtest du etwas trinken?"
+  },
+  {
+   "id": "s139",
+   "wort": "w_semana",
+   "es": "Una semana tiene siete días.",
+   "de": "Eine Woche hat sieben Tage."
+  },
+  {
+   "id": "s140",
+   "wort": "w_cuando_frage",
+   "es": "¿Cuándo es tu cumpleaños?",
+   "de": "Wann ist dein Geburtstag?"
+  },
+  {
+   "id": "s141",
+   "wort": "w_empezar",
+   "es": "La película empieza a las ocho.",
+   "de": "Der Film beginnt um acht."
+  },
+  {
+   "id": "s142",
+   "wort": "w_fiesta",
+   "es": "La fiesta es el sábado.",
+   "de": "Die Party ist am Samstag."
+  },
+  {
+   "id": "s143",
+   "wort": "w_vacaciones",
+   "es": "Por fin tenemos vacaciones.",
+   "de": "Endlich haben wir Ferien."
+  },
+  {
+   "id": "s144",
+   "wort": "w_ir_a_inf",
+   "es": "Mañana voy a nadar.",
+   "de": "Morgen werde ich schwimmen."
+  },
+  {
+   "id": "s145",
+   "wort": "w_campamento",
+   "es": "El campamento está en el bosque.",
+   "de": "Das Ferienlager ist im Wald."
+  },
+  {
+   "id": "s146",
+   "wort": "w_piscina",
+   "es": "La piscina está cerrada hoy.",
+   "de": "Das Schwimmbad ist heute geschlossen."
+  },
+  {
+   "id": "s147",
+   "wort": "w_viajar",
+   "es": "En julio viajamos a los Pirineos.",
+   "de": "Im Juli reisen wir in die Pyrenäen."
+  },
+  {
+   "id": "s148",
+   "wort": "w_primera_vez",
+   "es": "Escalo una montaña por primera vez.",
+   "de": "Ich klettere zum ersten Mal auf einen Berg."
+  },
+  {
+   "id": "s149",
+   "wort": "w_no_importa",
+   "es": "Llueve, pero no importa.",
+   "de": "Es regnet, aber das macht nichts."
+  },
+  {
+   "id": "s150",
+   "wort": "w_barca",
+   "es": "La barca está en el lago.",
+   "de": "Das Boot ist auf dem See."
+  },
+  {
+   "id": "s151",
+   "wort": "w_piragua",
+   "es": "Hoy vamos en piragua.",
+   "de": "Heute fahren wir Kanu."
+  },
+  {
+   "id": "s152",
+   "wort": "w_bosque",
+   "es": "En el bosque hay muchos animales.",
+   "de": "Im Wald gibt es viele Tiere."
+  },
+  {
+   "id": "s153",
+   "wort": "w_hoguera",
+   "es": "Cantamos juntos en la hoguera.",
+   "de": "Wir singen zusammen am Lagerfeuer."
+  },
+  {
+   "id": "s154",
+   "wort": "w_primero",
+   "es": "Primero desayuno, después salgo.",
+   "de": "Zuerst frühstücke ich, danach gehe ich raus."
+  },
+  {
+   "id": "s155",
+   "wort": "w_hace_sol",
+   "es": "Hoy hace sol en Valencia.",
+   "de": "Heute scheint in Valencia die Sonne."
+  },
+  {
+   "id": "s156",
+   "wort": "w_hace_frio",
+   "es": "Por la noche hace mucho frío.",
+   "de": "Nachts ist es sehr kalt."
+  },
+  {
+   "id": "s157",
+   "wort": "w_llover",
+   "es": "Cuando llueve, leo un libro.",
+   "de": "Wenn es regnet, lese ich ein Buch."
+  },
+  {
+   "id": "s158",
+   "wort": "w_cuando",
+   "es": "Cuando tengo tiempo, toco la guitarra.",
+   "de": "Wenn ich Zeit habe, spiele ich Gitarre."
+  },
+  {
+   "id": "s159",
+   "wort": "w_postal",
+   "es": "Escribo una postal a mi abuelo.",
+   "de": "Ich schreibe meinem Opa eine Postkarte."
+  },
+  {
+   "id": "s160",
+   "wort": "w_mandar",
+   "es": "Te mando un mensaje mañana.",
+   "de": "Ich schicke dir morgen eine Nachricht."
+  },
+  {
+   "id": "s161",
+   "wort": "w_le",
+   "es": "A Irene le escribo una carta.",
+   "de": "Irene schreibe ich einen Brief."
+  },
+  {
+   "id": "s162",
+   "wort": "w_lo_siento",
+   "es": "Lo siento mucho, Irene.",
+   "de": "Es tut mir sehr leid, Irene."
+  },
+  {
+   "id": "s163",
+   "wort": "w_cobertura",
+   "es": "En la montaña no hay cobertura.",
+   "de": "In den Bergen gibt es keinen Empfang."
+  },
+  {
+   "id": "s164",
+   "wort": "w_de_acuerdo",
+   "es": "De acuerdo, quedamos a las seis.",
+   "de": "Einverstanden, wir treffen uns um sechs."
   }
  ]
 }

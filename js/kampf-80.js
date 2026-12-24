@@ -8,7 +8,7 @@
 'use strict';
 const V80 = LX.V80, SZ = LX.Szenen, B = LX.Battle; if (!V80 || !SZ || !B || !LX.U4) return;
 const C = () => LX.Content, SP = () => LX.Spielstand, LS = () => LX.Lernstoff, sicher = V80.sicher;
-const def = ort => { const d = ort && (C().rooms[ort] || C().gebiete[ort]); return d && (d.u4 || d.u5) ? d : null; };
+const def = ort => { const d = ort && (C().rooms[ort] || C().gebiete[ort]); return d && (d.u4 || d.u5 || d.u6 || d.u7) ? d : null; };
 const K80 = LX.Kampf80 = { def, anteil: 0.75,
   woerter(ort) { const d = def(ort); if (!d || !d.netze) return []; const alle = d.netze.flatMap(n => LS().woerterImNetz(n)); return alle.filter(w => LX.Sammlung.has(w.id)); } };
 const P = SZ.MapScene.prototype, eb = P.enterBattle; P.enterBattle = function (o) {

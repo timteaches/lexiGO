@@ -1,0 +1,376 @@
+{
+ "schema": 1,
+ "stand": "24.12.2026 (Version 9.0)",
+ "_hinweis": "Fehlende Wörter aus Módulo 2 und 3, gehören zu Unidad 3. Erzeugt von werkzeuge/lernstoff_90.py, eingemischt in js/u6.js.",
+ "wortnetze": [
+  {
+   "id": "netz_meses",
+   "titel": "Monate, Woche, Datum (Módulo 2)",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u3_b"
+   ]
+  },
+  {
+   "id": "netz_planes",
+   "titel": "Film, Fest, Spiel: Wann fängt es an? (Módulo 3)",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u3_b"
+   ]
+  }
+ ],
+ "monster": [],
+ "woerter": [
+  {
+   "id": "w_enero",
+   "es": "enero",
+   "de": "Januar",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "El año empieza en ___.",
+   "kontext": "Erster Monat, Neujahr",
+   "hinweis": "enero, der Januar ohne Jan.",
+   "raetsel": "Der allererste Monat.",
+   "lueckeLoesung": "enero"
+  },
+  {
+   "id": "w_febrero",
+   "es": "febrero",
+   "de": "Februar",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ hay carnaval.",
+   "kontext": "Kürzester Monat",
+   "hinweis": "febrero klingt wie Februar mit gerolltem r.",
+   "raetsel": "Er hat nur 28 Tage, manchmal 29.",
+   "lueckeLoesung": "febrero"
+  },
+  {
+   "id": "w_marzo",
+   "es": "marzo",
+   "de": "März",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ empieza la primavera.",
+   "kontext": "Der Frühling beginnt",
+   "hinweis": "marzo, wie März mit o.",
+   "raetsel": "Der Frühling fängt an.",
+   "lueckeLoesung": "marzo"
+  },
+  {
+   "id": "w_abril",
+   "es": "abril",
+   "de": "April",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ llueve mucho.",
+   "kontext": "Der Monat macht, was er will",
+   "hinweis": "abril: abrir heißt öffnen, die Knospen gehen auf.",
+   "raetsel": "Sonne, Regen, Sonne, Hagel.",
+   "lueckeLoesung": "abril"
+  },
+  {
+   "id": "w_mayo",
+   "es": "mayo",
+   "de": "Mai",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "El uno de ___ no hay clase.",
+   "kontext": "Fünfter Monat, alles blüht",
+   "hinweis": "mayo, wie der Mai mit o.",
+   "raetsel": "Am Ersten ist Feiertag, alles blüht.",
+   "lueckeLoesung": "mayo"
+  },
+  {
+   "id": "w_junio",
+   "es": "junio",
+   "de": "Juni",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "El verano empieza en ___.",
+   "kontext": "Sechster Monat, längster Tag",
+   "hinweis": "junio mit n, julio mit l. n kommt im Alphabet nach l, im Kalender ist es umgekehrt!",
+   "raetsel": "Der Monat mit dem längsten Tag.",
+   "lueckeLoesung": "junio"
+  },
+  {
+   "id": "w_julio",
+   "es": "julio",
+   "de": "Juli",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ hace mucho calor.",
+   "kontext": "Siebter Monat, Ferienzeit",
+   "hinweis": "julio mit l, das l steht für laue Nächte.",
+   "raetsel": "Der siebte Monat, mitten im Sommer.",
+   "lueckeLoesung": "julio"
+  },
+  {
+   "id": "w_agosto",
+   "es": "agosto",
+   "de": "August",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ vamos a la playa.",
+   "kontext": "Achter Monat, halb Spanien ist am Meer",
+   "hinweis": "agosto, im August gibt es agua und Sonne.",
+   "raetsel": "Halb Spanien hat jetzt Urlaub.",
+   "lueckeLoesung": "agosto"
+  },
+  {
+   "id": "w_septiembre",
+   "es": "septiembre",
+   "de": "September",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "El cole empieza en ___.",
+   "kontext": "Neunter Monat, Schulanfang in Spanien",
+   "hinweis": "septiembre endet wie noviembre und diciembre auf -iembre.",
+   "raetsel": "In Spanien beginnt die Schule.",
+   "lueckeLoesung": "septiembre"
+  },
+  {
+   "id": "w_octubre",
+   "es": "octubre",
+   "de": "Oktober",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ los árboles son amarillos.",
+   "kontext": "Zehnter Monat, buntes Laub",
+   "hinweis": "octubre: Nur er endet auf -ubre.",
+   "raetsel": "Kürbisse und buntes Laub.",
+   "lueckeLoesung": "octubre"
+  },
+  {
+   "id": "w_noviembre",
+   "es": "noviembre",
+   "de": "November",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "En ___ hay niebla.",
+   "kontext": "Elfter Monat, grau und neblig",
+   "hinweis": "noviembre, das v bleibt weich wie ein w.",
+   "raetsel": "Der vorletzte Monat, grau und neblig.",
+   "lueckeLoesung": "noviembre"
+  },
+  {
+   "id": "w_diciembre",
+   "es": "diciembre",
+   "de": "Dezember",
+   "wortnetz": "netz_meses",
+   "gruppe": "monat",
+   "luecke": "El último mes es ___.",
+   "kontext": "Zwölfter Monat, Weihnachten",
+   "hinweis": "diciembre: Da steckt diez drin, im alten Rom war er der zehnte Monat.",
+   "raetsel": "Kerzen, Geschenke, und dann ist das Jahr vorbei.",
+   "lueckeLoesung": "diciembre"
+  },
+  {
+   "id": "w_mes",
+   "es": "el mes (Pl. los meses)",
+   "de": "der Monat",
+   "wortnetz": "netz_meses",
+   "gruppe": "zeit",
+   "luecke": "Enero es el primer ___ del año.",
+   "kontext": "Zwölf davon sind ein Jahr",
+   "hinweis": "mes, meses: Im Plural kommt es dazu.",
+   "raetsel": "Er hat 28, 30 oder 31 Tage.",
+   "lueckeLoesung": "mes"
+  },
+  {
+   "id": "w_semana",
+   "es": "la semana",
+   "de": "die Woche",
+   "wortnetz": "netz_meses",
+   "gruppe": "zeit",
+   "luecke": "La ___ tiene siete días.",
+   "kontext": "Von Montag bis Sonntag",
+   "hinweis": "fin de semana kennst du: das Ende der Woche.",
+   "raetsel": "Sieben Tage.",
+   "lueckeLoesung": "semana"
+  },
+  {
+   "id": "w_dia",
+   "es": "el día (m.)",
+   "de": "der Tag",
+   "wortnetz": "netz_meses",
+   "gruppe": "zeit",
+   "luecke": "Hoy es un ___ muy bonito.",
+   "kontext": "24 Stunden",
+   "hinweis": "el día endet auf -a und ist trotzdem männlich. Buenos días!",
+   "raetsel": "Er hat 24 Stunden.",
+   "lueckeLoesung": "día"
+  },
+  {
+   "id": "w_cuando_frage",
+   "es": "¿cuándo?",
+   "de": "wann?",
+   "wortnetz": "netz_meses",
+   "gruppe": "frage",
+   "luecke": "¿___ es tu cumpleaños?",
+   "kontext": "Nach der Zeit fragen",
+   "hinweis": "Als Frage mit Akzent: ¿cuándo?",
+   "raetsel": "Damit fragst du nach einem Termin.",
+   "lueckeLoesung": "Cuándo",
+   "lueckeOptionen": [
+    "Cuándo",
+    "Cuánto",
+    "Cómo",
+    "Quién"
+   ]
+  },
+  {
+   "id": "w_cumplir",
+   "es": "cumplir … años",
+   "de": "… Jahre alt werden",
+   "wortnetz": "netz_meses",
+   "gruppe": "ausdruck",
+   "luecke": "El viernes Irene ___ trece años.",
+   "kontext": "Kerzen auf der Torte",
+   "hinweis": "el cumpleaños: Der Tag, an dem man Jahre „erfüllt“.",
+   "raetsel": "Die Torte bekommt eine Kerze mehr.",
+   "lueckeLoesung": "cumple",
+   "lueckeOptionen": [
+    "cumple",
+    "tiene",
+    "come",
+    "compra"
+   ]
+  },
+  {
+   "id": "w_que_dia",
+   "es": "¿Qué día es hoy?",
+   "de": "Welcher Tag ist heute?",
+   "wortnetz": "netz_meses",
+   "gruppe": "frage",
+   "luecke": "¿Qué ___ es hoy? – Hoy es martes.",
+   "kontext": "Nach dem Datum fragen",
+   "hinweis": "Antwort: Hoy es lunes, el tres de abril.",
+   "raetsel": "Du hast in den Ferien den Überblick verloren.",
+   "lueckeLoesung": "día",
+   "lueckeOptionen": [
+    "día",
+    "hora",
+    "mes",
+    "tal"
+   ]
+  },
+  {
+   "id": "w_fiesta",
+   "es": "la fiesta",
+   "de": "die Party, das Fest",
+   "wortnetz": "netz_planes",
+   "gruppe": "sache",
+   "luecke": "La ___ empieza a las ocho.",
+   "kontext": "Musik, Tanz und Kuchen",
+   "hinweis": "fiesta sagt man sogar auf Deutsch.",
+   "raetsel": "Musik, Luftballons und alle Freunde.",
+   "lueckeLoesung": "fiesta"
+  },
+  {
+   "id": "w_pelicula",
+   "es": "la película (= la peli)",
+   "de": "der Film",
+   "wortnetz": "netz_planes",
+   "gruppe": "sache",
+   "luecke": "La ___ termina a las diez.",
+   "kontext": "Läuft im Kino",
+   "hinweis": "película, kurz la peli.",
+   "raetsel": "Zwei Stunden Leinwand und Popcorn.",
+   "lueckeLoesung": "película"
+  },
+  {
+   "id": "w_partido",
+   "es": "el partido",
+   "de": "das Spiel, das Match",
+   "wortnetz": "netz_planes",
+   "gruppe": "sache",
+   "luecke": "El ___ es el sábado.",
+   "kontext": "Zwei Mannschaften, ein Ball",
+   "hinweis": "partido: Zwei Teams, das Feld ist geteilt.",
+   "raetsel": "Zwei Halbzeiten und ein Abpfiff.",
+   "lueckeLoesung": "partido"
+  },
+  {
+   "id": "w_curso_salsa",
+   "es": "el curso de salsa",
+   "de": "der Salsakurs",
+   "wortnetz": "netz_planes",
+   "gruppe": "sache",
+   "luecke": "El ___ de salsa es los jueves.",
+   "kontext": "Hier lernt man tanzen",
+   "hinweis": "curso ist der Kurs. Und Salsa ist hier keine Soße.",
+   "raetsel": "Eins, zwei, drei, und Hüfte!",
+   "lueckeLoesung": "curso",
+   "lueckeOptionen": [
+    "curso",
+    "cuaderno",
+    "concierto",
+    "cartón"
+   ]
+  },
+  {
+   "id": "w_empezar",
+   "es": "empezar algo (e → ie)",
+   "de": "etw. anfangen, beginnen",
+   "wortnetz": "netz_planes",
+   "gruppe": "verb",
+   "luecke": "La clase ___ a las ocho.",
+   "kontext": "Der Startschuss",
+   "hinweis": "empezar: ich fange an heißt empiezo.",
+   "raetsel": "Das Gegenteil von aufhören.",
+   "konj": {
+    "es": [
+     "empiezo",
+     "empiezas",
+     "empieza",
+     "empezamos",
+     "empezáis",
+     "empiezan"
+    ],
+    "de": [
+     "fange an",
+     "fängst an",
+     "fängt an",
+     "fangen an",
+     "fangt an",
+     "fangen an"
+    ]
+   },
+   "lueckeLoesung": "empieza"
+  },
+  {
+   "id": "w_terminar",
+   "es": "terminar algo",
+   "de": "enden, etw. beenden",
+   "wortnetz": "netz_planes",
+   "gruppe": "verb",
+   "luecke": "La clase ___ a las dos.",
+   "kontext": "Danach ist Schluss",
+   "hinweis": "terminar: Am Terminal endet die Reise.",
+   "raetsel": "Der Abspann läuft, der Vorhang fällt.",
+   "konj": {
+    "es": [
+     "termino",
+     "terminas",
+     "termina",
+     "terminamos",
+     "termináis",
+     "terminan"
+    ],
+    "de": [
+     "beende",
+     "beendest",
+     "beendet",
+     "beenden",
+     "beendet",
+     "beenden"
+    ]
+   },
+   "lueckeLoesung": "termina"
+  }
+ ]
+}

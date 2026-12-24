@@ -537,6 +537,49 @@
    "hinweis": "amuleto = Amulett, ein Glücksbringer.",
    "fundText": "[[el amuleto]]. Den Gegenstand kann ein Monster tragen.",
    "bonuswort": true
+  },
+  {
+   "id": "b_metro",
+   "es": "el billete de metro",
+   "de": "die Metrokarte",
+   "art": "belohnung",
+   "fundText": "Eine kleine Karte mit einem roten M: [[el billete de metro]]. Zehn Fahrten nach Valencia und zurück.",
+   "hinweis": "el billete heißt auch: der Geldschein."
+  },
+  {
+   "id": "b_plano",
+   "es": "el plano",
+   "de": "der Plan",
+   "art": "belohnung",
+   "fundText": "Ein gefalteter Bauplan vom Aquarium: [[el plano]]. Jemand hat Rohre eingezeichnet, die von Becken zu Becken führen.",
+   "hinweis": "el plano – ein ebenes, planes Blatt Papier."
+  },
+  {
+   "id": "b_llave",
+   "es": "la llave",
+   "de": "der Schlüssel",
+   "art": "belohnung",
+   "fundText": "Ein Schlüssel mit einem kleinen Hai als Anhänger: [[la llave]]. Er riecht nach Paella.",
+   "hinweis": "llave spricht man „JA-we“."
+  },
+  {
+   "id": "b_lampara",
+   "es": "la lámpara de bici",
+   "de": "die Fahrradlampe",
+   "art": "belohnung",
+   "fundText": "Die Lampe vom roten Rad: [[la lámpara de bici]]. Klick. Hell. Klick. Dunkel.",
+   "hinweis": "la lámpara kennst du schon aus deinem Zimmer."
+  },
+  {
+   "id": "t_perla",
+   "es": "la perla",
+   "de": "die Perle",
+   "art": "tragen",
+   "wirk": "ATK und LP +8 %.",
+   "quelle": "Preis für Don Abismo, den Boss im Aquarium",
+   "hinweis": "perla – eine Perle mit a.",
+   "fundText": "[[la perla]]. Den Gegenstand kann ein Monster tragen.",
+   "bonuswort": true
   }
  ],
  "kampfItems": {

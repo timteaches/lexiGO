@@ -26,7 +26,7 @@ function bau() {
 }
 const kopf = (cv, look) => V80.sicher('Bild', () => { const g = cv.getContext('2d'); g.clearRect(0, 0, 16, 16); LX.Art.portrait(cv, look); });
 /* ---------- Bühne: beide Personen stehen sich am Ort gegenüber (Hintergrund aus js/arena-bild.js, Figuren aus der Welt) ---------- */
-const ORTB = [[/^u4_patio|^schule_flur|^u1_/, 'schulhof'], [/^u4_teatro/, 'teatro'], [/^u4_gym/, 'gimnasio'], [/^u5_cine/, 'cine80'], [/^u5_playa/, 'playa'], [/^u5_centro/, 'ciudad'], [/^u5_jardin/, 'park'], [/^u3_(granja|pueblo|estacion)|^casa_(calle|jardin)/, 'dorf']];
+const ORTB = [[/^u6_(acuario|tiburones)/, 'acuario90'], [/^u6_turia/, 'park'], [/^u6_museo/, 'zuhause'], [/^u6_/, 'ciudad'], [/^u7_(torre|cima)/, 'torre100'], [/^u7_/, 'montana100'], [/^u4_patio|^schule_flur|^u1_/, 'schulhof'], [/^u4_teatro/, 'teatro'], [/^u4_gym/, 'gimnasio'], [/^u5_cine/, 'cine80'], [/^u5_playa/, 'playa'], [/^u5_centro/, 'ciudad'], [/^u5_jardin/, 'park'], [/^u3_(granja|pueblo|estacion)|^casa_(calle|jardin)/, 'dorf']];
 let buehne = null;
 function stelle() {
   const cv = el.querySelector('.ch80-sz'), b = cv.clientWidth, h = cv.clientHeight; buehne = null; if (!b || !h || !LX.ArenaBild) return; const sk = b > 560 ? 3 : 2, cw = cv.width = Math.round(b / sk), ch = cv.height = Math.round(h / sk), sc = LX.Game.active, ort = sc && sc.ortId ? sc.ortId() : '', th = (ORTB.find(q => q[0].test(ort)) || [0, 'klasse'])[1], AB = LX.ArenaBild;

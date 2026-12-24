@@ -9,7 +9,7 @@
 'use strict';
 const V81 = LX.V81, V = LX.V46, V60 = LX.V60, B = LX.Battle, MO = LX.Monster, SZ = LX.Szenen, SB = LX.Sammelbuch, A = LX.Art, I = LX.Inventar, G = LX.Gegenstaende; if (!V81 || !V || !B || !MO || !SZ || !I || !G || V81.aus('tragen81')) return;
 const SP = () => LX.Spielstand, KL = () => LX.Klang60, sicher = V81.sicher, esc = V.esc;
-const BOSS = { boss_schule: 't_anillo', boss_park: 't_espejo', boss_casa: 't_bufanda', boss_granja: 't_corazon', boss_teatro: 't_gafas', boss_cine: 't_corona' };
+const BOSS = { boss_schule: 't_anillo', boss_park: 't_espejo', boss_casa: 't_bufanda', boss_granja: 't_corazon', boss_teatro: 't_gafas', boss_cine: 't_corona', boss_acuario: 't_perla', boss_torre: 't_rosa' };
 /* ---------- Symbole ---------- */
 const ZE = {
   t_anillo: w => { w.o(8, 10, 5, 4.6, '#e8b02a'); w.g.clearRect(6, 8, 4, 4); w.p(5, 8, '#fff0a8'); w.poly([[8, 1], [11, 4], [8, 7], [5, 4]], '#e8443a'); w.p(7, 3, '#ffb0a0'); },
@@ -21,6 +21,8 @@ const ZE = {
   t_campana: w => { w.o(8, 7, 4.2, 5, '#f0b83a'); w.r(3, 10, 10, 2, '#d89a1e'); w.o(8, 13, 1.6, 1.4, '#a86a10'); w.r(7, 1, 2, 2, '#a86a10'); w.l(6, 5, 6, 9, '#fff0a8'); },
   t_capa: w => { w.poly([[5, 2], [11, 2], [14, 14], [2, 14]], '#7a4fc0'); w.poly([[7, 3], [9, 3], [10, 14], [6, 14]], '#5a349a'); w.r(5, 2, 6, 2, '#ffc93c'); w.p(8, 3, '#e8443a'); w.l(4, 8, 3, 13, '#a88ae0'); },
   t_reloj: w => { w.r(6, 0, 4, 16, '#8a5a34'); w.o(8, 8, 5.2, 5.2, '#c9ccd2'); w.o(8, 8, 3.8, 3.8, '#fff8ea'); w.l(8, 8, 8, 5, '#17393f'); w.l(8, 8, 10, 8, '#e8443a'); },
+  t_perla: w => { w.poly([[1, 9], [15, 9], [12, 14], [4, 14]], '#e8a0b0'); w.poly([[1, 8], [4, 3], [12, 3], [15, 8]], '#ffc8d0'); [4, 8, 12].forEach(x => w.l(x, 4, x, 7, '#e88aa0')); w.o(8, 9, 3.4, 3.4, '#f4f8ff'); w.o(7, 8, 1.2, 1.2, '#ffffff'); w.p(10, 11, '#b8c8e0'); },
+  t_rosa: w => { w.l(8, 8, 7, 15, '#3f8f3c'); w.l(9, 8, 8, 15, '#3f8f3c'); w.poly([[8, 12], [13, 9], [12, 13]], '#5fae4c'); w.o(8, 5, 4.4, 4.2, '#a81c30'); w.o(8, 4.6, 3, 2.8, '#d8344a'); w.o(8, 4.4, 1.4, 1.3, '#ff7a8a'); w.p(5, 3, '#ff9aa8'); },
   t_amuleto: w => { w.l(4, 1, 7, 6, '#c98a12'); w.l(12, 1, 9, 6, '#c98a12'); w.o(8, 10, 4.4, 4.4, '#2ec4b6'); w.o(8, 10, 2.4, 2.4, '#fff0a8'); w.p(8, 10, '#e8443a'); w.p(6, 8, '#c8fff6'); }
 };
 const ic0 = A.itemIcon, zw = {}; A.itemIcon = function (id) { if (!ZE[id]) return ic0.apply(this, arguments); if (zw[id]) return zw[id]; const { c, g } = A.cv(16, 16), W = { g, r(x, y, w, h, f) { g.fillStyle = f; g.fillRect(x, y, w, h); }, p(x, y, f) { g.fillStyle = f; g.fillRect(x, y, 1, 1); }, o(x, y, a, b, f) { A.ell(g, x, y, a, b, f); }, poly(pts, f) { g.fillStyle = f; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }, l(x0, y0, x1, y1, f) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) this.p(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), f); } }; ZE[id](W);
@@ -43,7 +45,7 @@ const TR = LX.Tragen81 = {
 const mbild = e => { const c = A.monsterBild ? A.monsterBild(e.art, e.stufe || 1, 0, false, e.shiny ? 's' : false) : null; return c && c.toDataURL ? c.toDataURL() : ''; };
 
 /* ---------- Werte: Ring und Herz ---------- */
-const we = MO.werte; MO.werte = function (uid) { const w = we.apply(this, arguments); if (!w) return w; const t = TR.von(uid); w.trag81 = t; if (t === 't_anillo') w.atk += Math.max(2, Math.round(w.atk * 0.12)); if (t === 't_corazon') { w.lpMax += Math.max(5, Math.round(w.lpMax * 0.15)); w.lp = Math.max(0, w.lpMax - MO.schadenJetzt(SP().eintrag(uid), w.lpMax)); w.angeschlagen = w.lp < w.lpMax * 0.5; } return w; };
+const we = MO.werte; MO.werte = function (uid) { const w = we.apply(this, arguments); if (!w) return w; const t = TR.von(uid); w.trag81 = t; const lp81 = q => { w.lpMax += Math.max(4, Math.round(w.lpMax * q)); w.lp = Math.max(0, w.lpMax - MO.schadenJetzt(SP().eintrag(uid), w.lpMax)); w.angeschlagen = w.lp < w.lpMax * 0.5; }; if (t === 't_perla') { w.atk += Math.max(2, Math.round(w.atk * 0.08)); lp81(0.08); } if (t === 't_rosa') { w.atk += Math.max(3, Math.round(w.atk * 0.12)); w.def += Math.max(2, Math.round(w.def * 0.12)); lp81(0.12); } if (t === 't_anillo') w.atk += Math.max(2, Math.round(w.atk * 0.12)); if (t === 't_corazon') { w.lpMax += Math.max(5, Math.round(w.lpMax * 0.15)); w.lp = Math.max(0, w.lpMax - MO.schadenJetzt(SP().eintrag(uid), w.lpMax)); w.angeschlagen = w.lp < w.lpMax * 0.5; } return w; };
 
 /* ---------- Kampf ---------- */
 const echt = b => b.active && b.ally && b.mode !== 'tutorial' && b.mode !== 'zaehmen', trag = b => b.ally && b.ally.trag81;

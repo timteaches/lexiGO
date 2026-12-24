@@ -1,0 +1,1007 @@
+{
+ "schema": 1,
+ "stand": "24.12.2026 (Version 10.0)",
+ "_hinweis": "Unidad 7 (Buch 1). Vokabeln und deutsche Bedeutung aus der Liste; alle Sätze, Merkhilfen und Rätsel sind eigene. Erzeugt von werkzeuge/lernstoff_90.py. Monster: noch Vorschläge (js/vorschau-90.js), die Netze haben deshalb monster: null.",
+ "einheit": {
+  "id": "b1_u7",
+  "typ": "unidad",
+  "nummer": 7,
+  "titel": "Por fin vacaciones",
+  "spielbar": true,
+  "abschnitte": [
+   {
+    "id": "b1_u7_acercate",
+    "typ": "acercate",
+    "titel": "¡Acércate!",
+    "thema": "Ferienpläne, ir a + Infinitiv, Telefon",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u7_camp",
+    "wortnetze": [
+     "netz_vacaciones",
+     "netz_correo"
+    ]
+   },
+   {
+    "id": "b1_u7_a",
+    "typ": "A",
+    "titel": "¡Muchos recuerdos!",
+    "thema": "Wetter, Karten schreiben, me/te/le, cuando",
+    "spielbar": true,
+    "raum": null,
+    "gebiet": "u7_camp",
+    "wortnetze": [
+     "netz_aventura",
+     "netz_clima",
+     "netz_correo"
+    ]
+   }
+  ]
+ },
+ "wortnetze": [
+  {
+   "id": "netz_vacaciones",
+   "titel": "Endlich Ferien!",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u7_acercate"
+   ]
+  },
+  {
+   "id": "netz_aventura",
+   "titel": "Wald, See und Lagerfeuer",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u7_a"
+   ]
+  },
+  {
+   "id": "netz_clima",
+   "titel": "Das Wetter",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u7_a"
+   ]
+  },
+  {
+   "id": "netz_correo",
+   "titel": "Karten, Briefe, Telefon",
+   "art": "T",
+   "monster": null,
+   "abschnitte": [
+    "b1_u7_acercate",
+    "b1_u7_a"
+   ]
+  }
+ ],
+ "monster": [],
+ "woerter": [
+  {
+   "id": "w_por_fin",
+   "es": "por fin",
+   "de": "endlich",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausdruck",
+   "luecke": "¡___ vacaciones!",
+   "kontext": "Lange darauf gewartet",
+   "hinweis": "fin kennst du vom Kino: das Ende. Am Ende also: endlich.",
+   "raetsel": "Nach zehn Monaten Schule rufst du das.",
+   "lueckeLoesung": "Por fin",
+   "lueckeOptionen": [
+    "Por fin",
+    "Por eso",
+    "Por aquí",
+    "Por favor"
+   ]
+  },
+  {
+   "id": "w_vacaciones",
+   "es": "las vacaciones",
+   "de": "die Ferien, der Urlaub",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "sache",
+   "luecke": "En las ___ no hay clase.",
+   "kontext": "Keine Schule",
+   "hinweis": "Immer im Plural, wie die Ferien.",
+   "raetsel": "Sechs Wochen ohne Hausaufgaben.",
+   "lueckeLoesung": "vacaciones"
+  },
+  {
+   "id": "w_ir_a_inf",
+   "es": "ir a + inf.",
+   "de": "etw. tun werden",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "gruppe",
+   "luecke": "Mañana ___ nadar.",
+   "kontext": "Pläne für die Zukunft",
+   "hinweis": "Wie im Englischen going to.",
+   "raetsel": "Morgen. Ich habe es fest vor.",
+   "lueckeLoesung": "voy a",
+   "lueckeOptionen": [
+    "voy a",
+    "voy en",
+    "tengo a",
+    "estoy a"
+   ]
+  },
+  {
+   "id": "w_campamento",
+   "es": "el campamento",
+   "de": "das Ferienlager",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "En el ___ dormimos en tiendas.",
+   "kontext": "Zelte, Feuer und viele Kinder",
+   "hinweis": "campamento, da steckt campo und Camp drin.",
+   "raetsel": "Viele Zelte und jemand, der morgens weckt.",
+   "lueckeLoesung": "campamento"
+  },
+  {
+   "id": "w_campamento_verano",
+   "es": "el campamento de verano",
+   "de": "das Sommercamp",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "El campamento de ___ está en la montaña.",
+   "kontext": "Ferienlager in der heißen Jahreszeit",
+   "hinweis": "el verano kennst du: der Sommer.",
+   "raetsel": "Ein Ferienlager im Juli.",
+   "lueckeLoesung": "verano",
+   "lueckeOptionen": [
+    "verano",
+    "invierno",
+    "semana",
+    "escuela"
+   ]
+  },
+  {
+   "id": "w_piscina",
+   "es": "la piscina",
+   "de": "das Schwimmbad",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "El agua de la ___ está fría.",
+   "kontext": "Blaues Wasser, ein Sprungbrett",
+   "hinweis": "piscina: Fische gibt es darin aber keine.",
+   "raetsel": "Hier schwimmt man, wenn kein Meer da ist.",
+   "lueckeLoesung": "piscina"
+  },
+  {
+   "id": "w_taller",
+   "es": "el taller",
+   "de": "der Workshop",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "sache",
+   "luecke": "En el ___ de música hago una guitarra.",
+   "kontext": "Man baut oder lernt etwas zusammen",
+   "hinweis": "taller ist auch die Werkstatt.",
+   "raetsel": "Zusammen basteln, sägen oder kochen.",
+   "lueckeLoesung": "taller"
+  },
+  {
+   "id": "w_juego",
+   "es": "el juego",
+   "de": "das Spiel",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "sache",
+   "luecke": "Este ___ es para cuatro personas.",
+   "kontext": "Mit Regeln und Würfeln",
+   "hinweis": "jugar ist spielen, el juego das Spiel.",
+   "raetsel": "Würfel, Karten, Regeln.",
+   "lueckeLoesung": "juego"
+  },
+  {
+   "id": "w_sala_juegos",
+   "es": "la sala de juegos",
+   "de": "der Spieletreff, das Spielzimmer",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "En la ___ de juegos hay un futbolín.",
+   "kontext": "Hier spielt man bei Regen",
+   "hinweis": "sala ist der Saal.",
+   "raetsel": "Ein Raum mit Kicker und Brettspielen.",
+   "lueckeLoesung": "sala",
+   "lueckeOptionen": [
+    "sala",
+    "casa",
+    "silla",
+    "plaza"
+   ]
+  },
+  {
+   "id": "w_ultima_semana",
+   "es": "la última semana",
+   "de": "die letzte Woche",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausdruck",
+   "luecke": "La ___ semana de las vacaciones es la mejor.",
+   "kontext": "Danach ist Schluss",
+   "hinweis": "última: das Ultimative, danach kommt nichts mehr.",
+   "raetsel": "Danach fängt die Schule wieder an.",
+   "lueckeLoesung": "última",
+   "lueckeOptionen": [
+    "última",
+    "primera",
+    "única",
+    "otra"
+   ]
+  },
+  {
+   "id": "w_ano",
+   "es": "el año",
+   "de": "das Jahr",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "sache",
+   "luecke": "El ___ tiene doce meses.",
+   "kontext": "Zwölf Monate",
+   "hinweis": "año mit ñ! Ohne die Welle heißt es etwas ganz anderes.",
+   "raetsel": "Von Januar bis Dezember.",
+   "lueckeLoesung": "año"
+  },
+  {
+   "id": "w_viajar",
+   "es": "viajar (a)",
+   "de": "reisen (nach)",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "verb",
+   "luecke": "En agosto ___ a Mallorca.",
+   "kontext": "Mit Koffer unterwegs",
+   "hinweis": "viajar, der Zug nimmt den via, den Weg.",
+   "raetsel": "Koffer packen und los.",
+   "konj": {
+    "es": [
+     "viajo",
+     "viajas",
+     "viaja",
+     "viajamos",
+     "viajáis",
+     "viajan"
+    ],
+    "de": [
+     "reise",
+     "reist",
+     "reist",
+     "reisen",
+     "reist",
+     "reisen"
+    ]
+   },
+   "lueckeLoesung": "viajamos"
+  },
+  {
+   "id": "w_primera_vez",
+   "es": "por primera vez",
+   "de": "zum ersten Mal",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausdruck",
+   "luecke": "Hoy escalo ___.",
+   "kontext": "Noch nie vorher gemacht",
+   "hinweis": "la vez kennst du: das Mal.",
+   "raetsel": "Vorher noch nie. Und jetzt doch!",
+   "lueckeLoesung": "por primera vez",
+   "lueckeOptionen": [
+    "por primera vez",
+    "por la mañana",
+    "por favor",
+    "por semana"
+   ]
+  },
+  {
+   "id": "w_pasada",
+   "es": "Es una pasada. (fam.)",
+   "de": "Es ist fantastisch.",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausruf",
+   "luecke": "¡El lago es una ___!",
+   "kontext": "Begeisterung unter Freunden",
+   "hinweis": "Wörtlich: Es ist eine Überschreitung. Also: mega!",
+   "raetsel": "Du stehst auf dem Gipfel und findest keine anderen Worte.",
+   "lueckeLoesung": "pasada",
+   "lueckeOptionen": [
+    "pasada",
+    "postal",
+    "piscina",
+    "visita"
+   ]
+  },
+  {
+   "id": "w_no_importa",
+   "es": "no importa",
+   "de": "das macht nichts, egal",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausdruck",
+   "luecke": "Llueve, pero ___.",
+   "kontext": "Halb so schlimm",
+   "hinweis": "importa: Es ist wichtig, wie importante. no importa: nicht wichtig.",
+   "raetsel": "Der Saft ist umgekippt. Halb so wild!",
+   "lueckeLoesung": "no importa",
+   "lueckeOptionen": [
+    "no importa",
+    "no sé",
+    "no tengo",
+    "no puedo"
+   ]
+  },
+  {
+   "id": "w_pirineos",
+   "es": "los Pirineos",
+   "de": "die Pyrenäen",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "Los ___ están entre España y Francia.",
+   "kontext": "Hohe Berge zwischen zwei Ländern",
+   "hinweis": "Pirineos immer im Plural, wie die Alpen.",
+   "raetsel": "Diese Berge trennen Spanien und Frankreich.",
+   "lueckeLoesung": "Pirineos",
+   "lueckeOptionen": [
+    "Pirineos",
+    "Alpes",
+    "Barrios",
+    "Mares"
+   ]
+  },
+  {
+   "id": "w_mallorca",
+   "es": "Mallorca",
+   "de": "größte Insel der Balearen",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "___ es una isla en el mar.",
+   "kontext": "Eine Insel im Mittelmeer",
+   "hinweis": "Mallorca sprichst du mit lj: „Maljorka“.",
+   "raetsel": "Eine Insel, auf der viele Deutsche Urlaub machen.",
+   "lueckeLoesung": "Mallorca",
+   "lueckeOptionen": [
+    "Mallorca",
+    "Madrid",
+    "Valencia",
+    "Barcelona"
+   ]
+  },
+  {
+   "id": "w_retiro",
+   "es": "el Retiro",
+   "de": "Park in Madrid",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay un estanque con barcas.",
+   "kontext": "Ein Park mit Ruderbooten in der Hauptstadt",
+   "hinweis": "retiro heißt Rückzug: Dorthin zieht man sich zurück.",
+   "raetsel": "Der berühmteste Park von Madrid.",
+   "lueckeLoesung": "Retiro",
+   "lueckeOptionen": [
+    "Retiro",
+    "Turia",
+    "Mestalla",
+    "Museo"
+   ]
+  },
+  {
+   "id": "w_escarrilla",
+   "es": "Escarrilla",
+   "de": "Dorf in den Pyrenäen",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ort",
+   "luecke": "___ es un pueblo en los Pirineos.",
+   "kontext": "Kleine Häuser vor hohen Gipfeln",
+   "hinweis": "Escarrilla, mit gerolltem rr wie ein Bergbach.",
+   "raetsel": "Ein kleines Dorf hoch in den Pyrenäen.",
+   "lueckeLoesung": "Escarrilla",
+   "lueckeOptionen": [
+    "Escarrilla",
+    "Mallorca",
+    "Valencia",
+    "Madrid"
+   ]
+  },
+  {
+   "id": "w_escalar",
+   "es": "escalar",
+   "de": "klettern",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "verb",
+   "luecke": "Irene ___ la montaña.",
+   "kontext": "Mit Seil und Helm nach oben",
+   "hinweis": "escalar: Die Rolltreppe heißt escalera mecánica, die Leiter escalera.",
+   "raetsel": "Mit Händen und Füßen die Wand hinauf.",
+   "konj": {
+    "es": [
+     "escalo",
+     "escalas",
+     "escala",
+     "escalamos",
+     "escaláis",
+     "escalan"
+    ],
+    "de": [
+     "klettere",
+     "kletterst",
+     "klettert",
+     "klettern",
+     "klettert",
+     "klettern"
+    ]
+   },
+   "lueckeLoesung": "escala"
+  },
+  {
+   "id": "w_hacer_camping",
+   "es": "hacer camping",
+   "de": "zelten",
+   "wortnetz": "netz_vacaciones",
+   "gruppe": "ausdruck",
+   "luecke": "En verano ___.",
+   "kontext": "Schlafen unter einer dünnen Plane",
+   "hinweis": "Mit hacer, wie bei hacer deporte.",
+   "raetsel": "Zelt, Schlafsack, Mücken.",
+   "lueckeLoesung": "hacemos camping",
+   "lueckeOptionen": [
+    "hacemos camping",
+    "hacemos deberes",
+    "tomamos el sol",
+    "tenemos sed"
+   ]
+  },
+  {
+   "id": "w_estanque",
+   "es": "el estanque",
+   "de": "der Teich",
+   "wortnetz": "netz_aventura",
+   "gruppe": "ort",
+   "luecke": "En el ___ hay patos.",
+   "kontext": "Kleiner als ein See",
+   "hinweis": "estanque: das Wasser steht (estar).",
+   "raetsel": "Enten, Seerosen und kein Meer.",
+   "lueckeLoesung": "estanque"
+  },
+  {
+   "id": "w_barca",
+   "es": "la barca",
+   "de": "das Boot",
+   "wortnetz": "netz_aventura",
+   "gruppe": "sache",
+   "luecke": "La ___ es para tres personas.",
+   "kontext": "Schwimmt auf dem Wasser",
+   "hinweis": "barca, die Barke.",
+   "raetsel": "Mit Rudern über den Teich.",
+   "lueckeLoesung": "barca"
+  },
+  {
+   "id": "w_alquilar",
+   "es": "alquilar",
+   "de": "mieten",
+   "wortnetz": "netz_aventura",
+   "gruppe": "verb",
+   "luecke": "En el lago ___ una barca.",
+   "kontext": "Man bezahlt und gibt es zurück",
+   "hinweis": "alquilar: Du bekommst es, aber es gehört dir nicht.",
+   "raetsel": "Nicht kaufen, sondern nur für eine Stunde haben.",
+   "konj": {
+    "es": [
+     "alquilo",
+     "alquilas",
+     "alquila",
+     "alquilamos",
+     "alquiláis",
+     "alquilan"
+    ],
+    "de": [
+     "miete",
+     "mietest",
+     "mietet",
+     "mieten",
+     "mietet",
+     "mieten"
+    ]
+   },
+   "lueckeLoesung": "alquilamos"
+  },
+  {
+   "id": "w_piragua",
+   "es": "ir en piragua",
+   "de": "Kanu fahren",
+   "wortnetz": "netz_aventura",
+   "gruppe": "ausdruck",
+   "luecke": "Por la mañana ___.",
+   "kontext": "Mit dem Paddel über den See",
+   "hinweis": "piragua: Da steckt fast agua drin.",
+   "raetsel": "Paddel links, Paddel rechts.",
+   "lueckeLoesung": "vamos en piragua",
+   "lueckeOptionen": [
+    "vamos en piragua",
+    "vamos a pie",
+    "vamos en metro",
+    "vamos al cine"
+   ]
+  },
+  {
+   "id": "w_excursion",
+   "es": "la excursión (Pl. las excursiones)",
+   "de": "der Ausflug",
+   "wortnetz": "netz_aventura",
+   "gruppe": "sache",
+   "luecke": "Hoy hay una ___ al bosque.",
+   "kontext": "Rucksack auf und los",
+   "hinweis": "excursión, eine Exkursion.",
+   "raetsel": "Rucksack, Brote, gute Schuhe, abends zurück.",
+   "lueckeLoesung": "excursión"
+  },
+  {
+   "id": "w_bosque",
+   "es": "el bosque",
+   "de": "der Wald",
+   "wortnetz": "netz_aventura",
+   "gruppe": "ort",
+   "luecke": "En el ___ viven muchos animales.",
+   "kontext": "Bäume über Bäume",
+   "hinweis": "bosque, da wächst viel Buschiges.",
+   "raetsel": "Viele Bäume, Pilze und Rehe.",
+   "lueckeLoesung": "bosque"
+  },
+  {
+   "id": "w_pescar",
+   "es": "pescar",
+   "de": "angeln, fischen",
+   "wortnetz": "netz_aventura",
+   "gruppe": "verb",
+   "luecke": "Mi abuelo ___ en el río.",
+   "kontext": "Mit Rute und viel Geduld",
+   "hinweis": "Der Fisch auf dem Teller heißt pescado.",
+   "raetsel": "Stundenlang am Wasser sitzen und auf ein Zucken warten.",
+   "konj": {
+    "es": [
+     "pesco",
+     "pescas",
+     "pesca",
+     "pescamos",
+     "pescáis",
+     "pescan"
+    ],
+    "de": [
+     "angle",
+     "angelst",
+     "angelt",
+     "angeln",
+     "angelt",
+     "angeln"
+    ]
+   },
+   "lueckeLoesung": "pesca"
+  },
+  {
+   "id": "w_hoguera",
+   "es": "la hoguera",
+   "de": "das Lagerfeuer",
+   "wortnetz": "netz_aventura",
+   "gruppe": "sache",
+   "luecke": "Por la noche cantamos en la ___.",
+   "kontext": "Es knistert und wärmt",
+   "hinweis": "hoguera: hogar ist das Heim, wo das Feuer brennt.",
+   "raetsel": "Holz, Funken, Lieder und Marshmallows.",
+   "lueckeLoesung": "hoguera"
+  },
+  {
+   "id": "w_primero",
+   "es": "primero (adv.)",
+   "de": "zuerst",
+   "wortnetz": "netz_aventura",
+   "gruppe": "adverb",
+   "luecke": "___ desayuno, después salgo.",
+   "kontext": "Der erste Schritt",
+   "hinweis": "primera calle kennst du schon: die erste.",
+   "raetsel": "Vor allem anderen.",
+   "lueckeLoesung": "Primero",
+   "lueckeOptionen": [
+    "Primero",
+    "Después",
+    "Pronto",
+    "Siempre"
+   ]
+  },
+  {
+   "id": "w_calor",
+   "es": "el calor",
+   "de": "die Hitze, die Wärme",
+   "wortnetz": "netz_clima",
+   "gruppe": "sache",
+   "luecke": "En agosto hace mucho ___.",
+   "kontext": "Man schwitzt",
+   "hinweis": "calor: Kalorien wärmen von innen.",
+   "raetsel": "Alle suchen Schatten und Eis.",
+   "lueckeLoesung": "calor"
+  },
+  {
+   "id": "w_hace_calor",
+   "es": "hace mucho calor",
+   "de": "es ist sehr heiß",
+   "wortnetz": "netz_clima",
+   "gruppe": "ausdruck",
+   "luecke": "Bebe agua, hoy ___.",
+   "kontext": "Vierzig Grad im Schatten",
+   "hinweis": "Beim Wetter steht hacer: Es „macht“ Hitze.",
+   "raetsel": "Vierzig Grad, und der Teer wird weich.",
+   "lueckeLoesung": "hace mucho calor",
+   "lueckeOptionen": [
+    "hace mucho calor",
+    "hace frío",
+    "llueve",
+    "hace deporte"
+   ]
+  },
+  {
+   "id": "w_frio",
+   "es": "el frío",
+   "de": "die Kälte",
+   "wortnetz": "netz_clima",
+   "gruppe": "sache",
+   "luecke": "No me gusta el ___ del invierno.",
+   "kontext": "Man braucht Mütze und Schal",
+   "hinweis": "frío, man friert.",
+   "raetsel": "Deswegen trägst du im Januar Handschuhe.",
+   "lueckeLoesung": "frío"
+  },
+  {
+   "id": "w_hace_frio",
+   "es": "hace frío",
+   "de": "es ist kalt",
+   "wortnetz": "netz_clima",
+   "gruppe": "ausdruck",
+   "luecke": "En los Pirineos por la noche ___.",
+   "kontext": "Man braucht eine Jacke",
+   "hinweis": "hace frío, da frierst du.",
+   "raetsel": "Der Atem wird zu Wölkchen.",
+   "lueckeLoesung": "hace frío",
+   "lueckeOptionen": [
+    "hace frío",
+    "hace calor",
+    "hace sol",
+    "hace camping"
+   ]
+  },
+  {
+   "id": "w_hace_sol",
+   "es": "hace sol",
+   "de": "die Sonne scheint",
+   "wortnetz": "netz_clima",
+   "gruppe": "ausdruck",
+   "luecke": "Hoy ___, vamos a la playa.",
+   "kontext": "Keine Wolke am Himmel",
+   "hinweis": "Wörtlich: Es macht Sonne.",
+   "raetsel": "Sonnenbrille auf!",
+   "lueckeLoesung": "hace sol",
+   "lueckeOptionen": [
+    "hace sol",
+    "hace frío",
+    "llueve",
+    "hace mal tiempo"
+   ]
+  },
+  {
+   "id": "w_buen_tiempo",
+   "es": "hace buen tiempo",
+   "de": "das Wetter ist gut",
+   "wortnetz": "netz_clima",
+   "gruppe": "ausdruck",
+   "luecke": "Cuando ___, como en el jardín.",
+   "kontext": "Ideal für einen Ausflug",
+   "hinweis": "el tiempo ist Zeit und Wetter.",
+   "raetsel": "Perfekt für einen Ausflug.",
+   "lueckeLoesung": "hace buen tiempo",
+   "lueckeOptionen": [
+    "hace buen tiempo",
+    "hace mal tiempo",
+    "hace los deberes",
+    "tiene tiempo"
+   ]
+  },
+  {
+   "id": "w_mal_tiempo",
+   "es": "hace mal tiempo",
+   "de": "das Wetter ist schlecht",
+   "wortnetz": "netz_clima",
+   "gruppe": "ausdruck",
+   "luecke": "Cuando ___, leo en casa.",
+   "kontext": "Sturm, Wolken, Nieselregen",
+   "hinweis": "mal ist schlecht, wie bei muy mal.",
+   "raetsel": "Heute bleibt man besser drinnen.",
+   "lueckeLoesung": "hace mal tiempo",
+   "lueckeOptionen": [
+    "hace mal tiempo",
+    "hace buen tiempo",
+    "hace sol",
+    "hace deporte"
+   ]
+  },
+  {
+   "id": "w_llover",
+   "es": "llover (o → ue)",
+   "de": "regnen",
+   "wortnetz": "netz_clima",
+   "gruppe": "verb",
+   "luecke": "¡___! ¿Dónde está el paraguas?",
+   "kontext": "Wasser vom Himmel",
+   "hinweis": "Es regnet: llueve. Nur diese eine Form brauchst du.",
+   "raetsel": "Pfützen entstehen, Schnecken freuen sich.",
+   "lueckeLoesung": "Llueve",
+   "lueckeOptionen": [
+    "Llueve",
+    "Nada",
+    "Escala",
+    "Pesca"
+   ]
+  },
+  {
+   "id": "w_cuando",
+   "es": "cuando",
+   "de": "(immer) wenn",
+   "wortnetz": "netz_clima",
+   "gruppe": "gruppe",
+   "luecke": "___ tengo tiempo, toco el piano.",
+   "kontext": "Immer dann",
+   "hinweis": "Ohne Akzent und ohne Fragezeichen: wenn. Mit Akzent: wann?",
+   "raetsel": "Immer …, dann …",
+   "lueckeLoesung": "Cuando",
+   "lueckeOptionen": [
+    "Cuando",
+    "Cuándo",
+    "Cuánto",
+    "Como"
+   ]
+  },
+  {
+   "id": "w_carta",
+   "es": "la carta",
+   "de": "der Brief",
+   "wortnetz": "netz_correo",
+   "gruppe": "sache",
+   "luecke": "Escribo una ___ a mi abuela.",
+   "kontext": "Papier in einem Umschlag",
+   "hinweis": "Die Karte heißt postal, la carta ist der Brief. Und im Restaurant die Speisekarte!",
+   "raetsel": "Er steckt in einem Umschlag mit Marke.",
+   "lueckeLoesung": "carta"
+  },
+  {
+   "id": "w_postal",
+   "es": "la postal",
+   "de": "die Postkarte",
+   "wortnetz": "netz_correo",
+   "gruppe": "sache",
+   "luecke": "Mando una ___ desde la playa.",
+   "kontext": "Vorne Bild, hinten Text",
+   "hinweis": "postal, sie kommt mit der Post.",
+   "raetsel": "Vorne ein Strand, hinten drei Sätze.",
+   "lueckeLoesung": "postal"
+  },
+  {
+   "id": "w_mandar",
+   "es": "mandar algo (a alguien)",
+   "de": "(jdm) etw. schicken",
+   "wortnetz": "netz_correo",
+   "gruppe": "verb",
+   "luecke": "___ un mensaje a Irene.",
+   "kontext": "Etwas geht auf die Reise",
+   "hinweis": "mandar, wie der Mandant, der etwas in Auftrag gibt.",
+   "raetsel": "Briefmarke drauf und ab in den Kasten.",
+   "konj": {
+    "es": [
+     "mando",
+     "mandas",
+     "manda",
+     "mandamos",
+     "mandáis",
+     "mandan"
+    ],
+    "de": [
+     "schicke",
+     "schickst",
+     "schickt",
+     "schicken",
+     "schickt",
+     "schicken"
+    ]
+   },
+   "lueckeLoesung": "Mando"
+  },
+  {
+   "id": "w_recuerdo",
+   "es": "el recuerdo",
+   "de": "der Gruß, die Erinnerung",
+   "wortnetz": "netz_correo",
+   "gruppe": "sache",
+   "luecke": "Muchos ___ a tu familia.",
+   "kontext": "Damit denkt man an jemanden",
+   "hinweis": "recordar heißt sich erinnern. Ein Gruß ist eine Erinnerung.",
+   "raetsel": "„Bestell deiner Oma schöne …!“",
+   "lueckeLoesung": "recuerdos"
+  },
+  {
+   "id": "w_recuerdos_desde",
+   "es": "recuerdos desde …",
+   "de": "Grüße aus …",
+   "wortnetz": "netz_correo",
+   "gruppe": "ausdruck",
+   "luecke": "Muchos ___ Valencia.",
+   "kontext": "Anfang einer Postkarte",
+   "hinweis": "desde kennst du: von, seit.",
+   "raetsel": "So beginnt deine Postkarte aus den Ferien.",
+   "lueckeLoesung": "recuerdos desde",
+   "lueckeOptionen": [
+    "recuerdos desde",
+    "abrazos por",
+    "besos en",
+    "saludos sobre"
+   ]
+  },
+  {
+   "id": "w_saludo",
+   "es": "el saludo",
+   "de": "der Gruß",
+   "wortnetz": "netz_correo",
+   "gruppe": "sache",
+   "luecke": "Muchos ___, Pedro.",
+   "kontext": "Ende eines Briefs",
+   "hinweis": "salud heißt Gesundheit: Man wünscht sie sich.",
+   "raetsel": "Er steht am Ende der Mail, vor deinem Namen.",
+   "lueckeLoesung": "saludos"
+  },
+  {
+   "id": "w_beso",
+   "es": "un beso",
+   "de": "Küsschen (im Brief)",
+   "wortnetz": "netz_correo",
+   "gruppe": "ausdruck",
+   "luecke": "___ muy grande, tu abuela.",
+   "kontext": "Ende einer Karte an liebe Menschen",
+   "hinweis": "beso, die Bussi-Variante.",
+   "raetsel": "Oma schreibt es unter jede Karte.",
+   "lueckeLoesung": "Un beso",
+   "lueckeOptionen": [
+    "Un beso",
+    "Un piso",
+    "Un vaso",
+    "Un queso"
+   ]
+  },
+  {
+   "id": "w_le",
+   "es": "le",
+   "de": "ihm, ihr",
+   "wortnetz": "netz_correo",
+   "gruppe": "gruppe",
+   "luecke": "A Irene ___ mando una postal.",
+   "kontext": "Jemand anderes bekommt etwas",
+   "hinweis": "me, te, le: mir, dir, ihm oder ihr.",
+   "raetsel": "Ich schicke … (Irene) eine Karte.",
+   "lueckeLoesung": "le",
+   "lueckeOptionen": [
+    "le",
+    "me",
+    "te",
+    "la"
+   ]
+  },
+  {
+   "id": "w_me",
+   "es": "me",
+   "de": "mir",
+   "wortnetz": "netz_correo",
+   "gruppe": "gruppe",
+   "luecke": "Mi abuela ___ manda una carta.",
+   "kontext": "Ich bekomme etwas",
+   "hinweis": "me kennst du aus me gusta: mir gefällt.",
+   "raetsel": "Oma schreibt … einen Brief.",
+   "lueckeLoesung": "me",
+   "lueckeOptionen": [
+    "me",
+    "te",
+    "le",
+    "yo"
+   ]
+  },
+  {
+   "id": "w_te",
+   "es": "te",
+   "de": "dir",
+   "wortnetz": "netz_correo",
+   "gruppe": "gruppe",
+   "luecke": "¿___ mando una foto?",
+   "kontext": "Du bekommst etwas",
+   "hinweis": "te kennst du aus ¿Te gusta?",
+   "raetsel": "Soll ich … ein Foto schicken?",
+   "lueckeLoesung": "Te",
+   "lueckeOptionen": [
+    "Te",
+    "Me",
+    "Le",
+    "Tú"
+   ]
+  },
+  {
+   "id": "w_cobertura",
+   "es": "la cobertura",
+   "de": "der Handyempfang",
+   "wortnetz": "netz_correo",
+   "gruppe": "sache",
+   "luecke": "En la montaña no hay ___.",
+   "kontext": "Balken oben auf dem Handy",
+   "hinweis": "cobertura ist die Abdeckung: Das Netz deckt den Ort ab.",
+   "raetsel": "Ohne ihn zeigt dein Handy keinen einzigen Balken.",
+   "lueckeLoesung": "cobertura"
+  },
+  {
+   "id": "w_si_diga",
+   "es": "¿Sí, diga?",
+   "de": "Ja, hallo? (am Telefon)",
+   "wortnetz": "netz_correo",
+   "gruppe": "frage",
+   "luecke": "¡Rin, rin! – ¿___?",
+   "kontext": "Den Hörer abnehmen",
+   "hinweis": "Wörtlich: Ja, sagen Sie?",
+   "raetsel": "So meldet man sich in Spanien am Telefon.",
+   "lueckeLoesung": "Sí, diga",
+   "lueckeOptionen": [
+    "Sí, diga",
+    "Sí, claro",
+    "Sí, gracias",
+    "No sé"
+   ]
+  },
+  {
+   "id": "w_lo_siento",
+   "es": "lo siento",
+   "de": "es tut mir leid",
+   "wortnetz": "netz_correo",
+   "gruppe": "ausdruck",
+   "luecke": "¡Ay! ___, es tu helado.",
+   "kontext": "Sich entschuldigen",
+   "hinweis": "Wörtlich: Ich fühle es. Zwei kleine, wichtige Wörter.",
+   "raetsel": "Du hast etwas kaputt gemacht. Diese zwei Wörter helfen.",
+   "lueckeLoesung": "Lo siento",
+   "lueckeOptionen": [
+    "Lo siento",
+    "Lo mismo",
+    "Por cierto",
+    "De acuerdo"
+   ]
+  },
+  {
+   "id": "w_de_acuerdo",
+   "es": "de acuerdo",
+   "de": "einverstanden",
+   "wortnetz": "netz_correo",
+   "gruppe": "ausdruck",
+   "luecke": "¿Vamos a las cinco? – ___.",
+   "kontext": "Ja sagen zu einem Plan",
+   "hinweis": "acuerdo ist der Akkord, die Übereinkunft.",
+   "raetsel": "Beide nicken und geben sich die Hand.",
+   "lueckeLoesung": "De acuerdo",
+   "lueckeOptionen": [
+    "De acuerdo",
+    "De repente",
+    "De todo",
+    "De nada"
+   ]
+  },
+  {
+   "id": "w_todo_bien",
+   "es": "Por aquí todo bien.",
+   "de": "Hier ist alles in Ordnung.",
+   "wortnetz": "netz_correo",
+   "gruppe": "ausdruck",
+   "luecke": "¿Qué tal en el campamento? – ___.",
+   "kontext": "Beruhigender Satz in einer Karte",
+   "hinweis": "por aquí: hier bei uns.",
+   "raetsel": "Mamá macht sich Sorgen. Das schreibst du ihr.",
+   "lueckeLoesung": "Por aquí todo bien",
+   "lueckeOptionen": [
+    "Por aquí todo bien",
+    "Todo recto",
+    "Por favor",
+    "Está muy mal"
+   ]
+  }
+ ]
+}

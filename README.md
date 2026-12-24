@@ -1,6 +1,6 @@
-# lexiGÓ · Version 8.2 „¡Atrapado!“
+# lexiGÓ · Version 9.0 „En Valencia“
 
-Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio und die Stadt Villamar laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
+Pixel-Rollenspiel zum Spanischlernen: Mit Pedro oder Sofía durch Villapalabra, die Casa, die Granja, das Colegio die Stadt Villamar und Valencia laufen, Wörter entdecken und mit Wort-Monstern kämpfen.
 
 ## Veröffentlichen (Vercel)
 
@@ -14,6 +14,14 @@ Das Spiel ist eine reine statische Website, ganz ohne Build-Schritt. `index.html
 Jeder Push auf `main` löst automatisch ein neues Deployment aus. Phaser 3.80.1 liegt in `js/lib/`. Alle anderen Dateien (Daten, Bilder, Musik, Schrift) liegen in diesem Repository.
 
 Lokal testen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Daten per `fetch` geladen werden.
+
+## Neu in 9.0 („En Valencia“)
+
+- **Unidad 6**: Mit der Metro nach Valencia: Plaza, Barrio, Jardín del Turia, Ciudad de las Artes, Markthalle, Museum und Aquarium. 106 neue Wörter, sieben Aufträge, drei Gespräche auf Spanisch. (`js/gebiete-u6.js`, `js/grafik-u6.js`, `js/u6.js`, `js/metro-90.js`)
+- **Wege**: Pakete nach Wegbeschreibung zustellen (24 Türen) und Herrn Becker den Weg auf Spanisch beschreiben. (`js/wege-90.js`)
+- **Markthalle, Radfahrt, Aquarium**: Bestellen und passend zahlen, drei Spuren mit Wort-Toren, nachts an Wachen vorbeischleichen. (`js/markt-90.js`, `js/spur-90.js`, `js/acuario-90.js`)
+- **Boss Don Abismo** mit der Regel „Marea alta“, danach die Rettung und das Kapitelende. (`js/boss-90.js`, `js/story-90.js`)
+- **24 fehlende Wörter** aus Módulo 2 und 3 (Monate, Woche, Feste) und 14 neue Monstervorschläge. (`daten/lernstoff-m23.json`, `js/vorschau-90.js`)
 
 ## Neu in 8.2 („¡Atrapado!“)
 

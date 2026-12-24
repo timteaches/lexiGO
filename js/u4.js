@@ -45,6 +45,7 @@ function einheit(nr, vorher) {
     }
   };
 }
+LX.Einheit80 = einheit;   // 9.0: auch für Unidad 6 und 7 (js/u6.js, js/u7.js)
 const U4 = LX.U4 = einheit(4, () => LX.U3), U5 = LX.U5 = einheit(5, () => LX.U4);
 const mein = def => def && ((def.u4 && U4.an()) || (def.u5 && U5.an()));
 

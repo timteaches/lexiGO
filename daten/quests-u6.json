@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "_hinweis": "Erzeugt von werkzeuge/dialoge_90.py (Version 9.0/10.0). Eigene Texte. {{w_…}} = Lernwort, [[…]] = Spanisch, {zw}/{z:a|b} = Zwilling.",
+ "quests": [
+  {
+   "id": "q6_medianoche",
+   "typ": "finde",
+   "npc": "npc_irene6",
+   "ort": "u6_plaza",
+   "titel": "A medianoche",
+   "kurz": "Plan, Schlüssel, Licht und eine Spur für das Aquarium besorgen",
+   "ziel": {
+    "flags": [
+     "u6_plano",
+     "u6_llave",
+     "u6_lampara",
+     "u6_pista"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Hör zu, das ist die Lage: Um Mitternacht müssen wir ins Aquarium. Dafür brauchen wir vier Dinge.",
+     "Einen Plan vom Gebäude, den hat vielleicht das Museum. Einen Schlüssel, frag auf dem Markt. Licht, frag im Turia-Park. Und jemanden, der weiß, was da hineingeliefert wird: Im Barrio kennt Ximo jedes Paket.",
+     "Hilf den Leuten, dann helfen sie dir. So funktioniert Valencia."
+    ],
+    "erinnerung": [
+     "{a} von {b}. Plan: Señora Blasco im Museum. Schlüssel: Amparo auf dem Markt. Licht: Lluc im Turia-Park. Spur: Ximo im Barrio."
+    ],
+    "abgabe": [
+     "Plan, Schlüssel, Lampe, und hundert leere Flaschen für „Don J.“ … Das reicht. Heute Nacht holen wir {zw} da raus!",
+     "Das Aquarium steht in der weißen Stadt, am Ende vom Turia-Park. Oder drei Stationen mit der Metro. Mach dein Team fit, {name}."
+    ],
+    "danach": [
+     "Ich habe heute zum ersten Mal in meinem Leben nicht gewusst, was ich sagen soll. Schön war das."
+    ]
+   }
+  },
+  {
+   "id": "q6_camino",
+   "typ": "finde",
+   "npc": "npc_ximo",
+   "ort": "u6_barrio",
+   "titel": "Los paquetes de Ximo",
+   "kurz": "Vier Pakete nach Wegbeschreibung zustellen",
+   "ziel": {
+    "flags": [
+     "u6_paq1",
+     "u6_paq2",
+     "u6_paq3",
+     "u6_paq4"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Vier Pakete, ein kaputter Knöchel, keine Straßenschilder. Hilfst du mir? Ich sage dir den Weg, du läufst.",
+     "Wenn du etwas nicht verstehst, tipp auf den Zettel, dann liest du es noch einmal. Klingelst du falsch, ist das nicht schlimm. Nur manchmal … überraschend."
+    ],
+    "erinnerung": [
+     "{a} von {b} Paketen sind da. Sprich mich an, dann bekommst du das nächste. Der Weg steht auf dem Zettel."
+    ],
+    "abgabe": [
+     "Alle vier! Und keiner hat sich beschwert. Das ist mir noch nie passiert.",
+     "Du suchst das Aquarium? Komisch. Dahin habe ich gestern hundert leere Flaschen gebracht. Empfänger: „Don J., Keller, neben den Haien“. Unterschrieben hat ein Mann mit einer Rose im Knopfloch."
+    ],
+    "danach": [
+     "Wenn du Lust auf einen Botenjob hast: Ich habe immer Pakete."
+    ]
+   }
+  },
+  {
+   "id": "q6_paella",
+   "typ": "finde",
+   "npc": "npc_amparo",
+   "ort": "u6_mercado",
+   "titel": "La cesta de Amparo",
+   "kurz": "An vier Ständen einkaufen und passend bezahlen",
+   "ziel": {
+    "flags": [
+     "u6_m_fruta",
+     "u6_m_queso",
+     "u6_m_pan",
+     "u6_m_agua"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Ich packe Tono einen Korb. Einen richtigen. Danach ist er wieder ein Mensch. Aber ich kann hier nicht weg, der Reis!",
+     "Orangen und Zitronen von Vicenta, Käse und Schinken von Pau, Brot und Tortilla von Rosa, Wasser und Saft von Rafa. Auf Spanisch bestellen, passend bezahlen. Das Geld gebe ich dir."
+    ],
+    "erinnerung": [
+     "{a} von {b} Ständen. Obst links hinten, Käse und Schinken rechts hinten, Brot links vorne, Getränke rechts vorne."
+    ],
+    "abgabe": [
+     "Alles da, alles frisch, und das Wechselgeld stimmt auch. Du bist engagiert!",
+     "Tono hat den Schlüssel vom Aquarium noch in der Jacke. Nimm ihn. Und wenn du die Grauen siehst: Richte ihnen aus, dass man meinen Sohn nicht einfach nach Hause schickt."
+    ],
+    "danach": [
+     "Tono hat zwei Teller gegessen. ZWEI! Ich bin wieder glücklich."
+    ]
+   }
+  },
+  {
+   "id": "q6_arte",
+   "typ": "sammel",
+   "npc": "npc_blasco",
+   "ort": "u6_museo",
+   "titel": "Obras sin nombre",
+   "kurz": "Wörter für die namenlosen Kunstwerke sammeln",
+   "ziel": {
+    "woerter": [
+     "w_arte",
+     "w_obra",
+     "w_obra_de_arte",
+     "w_moderno",
+     "w_antiguo",
+     "w_historico",
+     "w_bonito",
+     "w_ideal",
+     "w_mono",
+     "w_experimento"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Meine Bilder brauchen neue Schilder. Aber ohne Wörter wie „modern“, „alt“ oder „schön“ kann ich keine schreiben.",
+     "Sammle sie für mich ein: hier im Museum, draußen auf der Plaza, im Park und in der weißen Stadt. Schau genau hin!"
+    ],
+    "erinnerung": [
+     "{a} von {b} Wörtern. Bilder und Vitrinen hier, der alte Turm auf der Plaza, die Kuppel in der weißen Stadt, die Bank im Turia-Park."
+    ],
+    "abgabe": [
+     "Moderno, antiguo, histórico … Die Schilder schreiben sich fast von selbst. Nur eine kleine Prüfung noch, für die Wissenschaft!"
+    ],
+    "danach": [
+     "Den Plan vom Aquarium habe ich dir gegeben. Der Architekt hatte eine Schwäche für geheime Türen."
+    ]
+   }
+  },
+  {
+   "id": "q6_bici",
+   "typ": "finde",
+   "npc": "npc_lluc",
+   "ort": "u6_turia",
+   "titel": "En bici por el Turia",
+   "kurz": "Eine Runde mit dem Fahrrad durch den Park fahren",
+   "ziel": {
+    "flags": [
+     "u6_bici"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Willst du eine Runde drehen? Kostet nichts. Du musst nur die richtigen Wege nehmen: Über jeder Spur hängt ein Wort.",
+     "Ich rufe dir das Deutsche zu, du fährst durch das passende spanische. Sprich mit den Rädern da drüben. Also: tipp sie an."
+    ],
+    "erinnerung": [
+     "Die Räder stehen am Verleih, gleich links von mir. Helm auf und los!"
+    ],
+    "abgabe": [
+     "Sauber gefahren! Und nur ein bisschen Gänseblümchen im Haar.",
+     "Du brauchst Licht für heute Nacht? Hier, die Lampe vom roten Rad. Die leuchtet bis zum Mond. Na ja, bis zum Zaun."
+    ],
+    "danach": [
+     "Noch eine Runde? Die Räder stehen da. Der Rekord wartet."
+    ]
+   }
+  },
+  {
+   "id": "q6_turista",
+   "typ": "finde",
+   "npc": "npc_becker",
+   "ort": "u6_plaza",
+   "titel": "¿Por dónde, por favor?",
+   "kurz": "Herrn Becker den Weg auf Spanisch beschreiben",
+   "ziel": {
+    "flags": [
+     "u6_turista"
+    ]
+   },
+   "texte": {
+    "auftrag": [
+     "Ich will ins Museum, dann zum Markt und danach zur Metro. Meine Frau sagt, wenn ich noch einmal in der falschen Straße lande, fährt sie allein heim.",
+     "Sag es mir bitte auf Spanisch. Ich muss es ja lernen! Ich laufe genau so, wie du es sagst. Wirklich genau so."
+    ],
+    "erinnerung": [
+     "Sprich mich noch einmal an, dann laufe ich los. Bitte keine Einbahnstraßen."
+    ],
+    "abgabe": [
+     "Gira a la derecha, sigue todo recto … Ich kann es! Ich KANN es! Meine Frau wird staunen. Und sie wartet am Kiosk. Sie hat ein Eis für mich."
+    ],
+    "danach": [
+     "¡Disculpa! ¡Sigue todo recto! … Ich übe nur."
+    ]
+   }
+  },
+  {
+   "id": "q6_jagd",
+   "typ": "jagd",
+   "npc": "npc_vela",
+   "ort": "u6_barrio",
+   "titel": "La alfombra perdida",
+   "kurz": "Zwei wilde Casaki im Barrio besiegen",
+   "ziel": {
+    "gegner": "mon_casaki",
+    "anzahl": 2
+   },
+   "texte": {
+    "auftrag": [
+     "Diese Wohnungsmonster! Zuerst die Zeitung, dann der Teppich. Morgen ist es das Sofa.",
+     "Sie sitzen im hohen Gras unten links, am Eingang vom Viertel. Zwei Stück. Bitte!"
+    ],
+    "erinnerung": [
+     "{a} von {b}. Das hohe Gras unten links, wo es immer raschelt."
+    ],
+    "abgabe": [
+     "Der Teppich ist wieder da! Mit Bissspuren. Das sieht jetzt modern aus."
+    ],
+    "danach": [
+     "Turbo schläft auf dem Teppich. Er hat ihn nie gemocht, als er noch heil war."
+    ]
+   }
+  }
+ ]
+}
